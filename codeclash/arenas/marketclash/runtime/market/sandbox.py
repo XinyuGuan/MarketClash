@@ -119,7 +119,7 @@ class PolicyController:
         timeout: float,
         max_errors: int,
         memory_mb: int = 1024,
-        startup_timeout: float = 10.0,
+        startup_timeout: float = 60.0,
     ) -> None:
         self.player_name = player_name
         self.timeout = max(float(timeout), 0.001)
@@ -143,6 +143,8 @@ class PolicyController:
         self.process.start()
         child_conn.close()
 
+        # Generous: submissions are already import-checked by the arena's validation, and a stalled VM can
+        # delay a fresh interpreter by seconds; failing here would cost the bot a whole trading day.
         if not self._conn.poll(startup_timeout):
             self._fail(f"bot import exceeded {startup_timeout}s timeout")
             return

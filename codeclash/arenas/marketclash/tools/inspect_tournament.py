@@ -1,0 +1,180 @@
+"""Check and summarize a MarketClash tournament from its log directory.
+
+Verifies what can be verified from the logs (seeds, submission validation, agent internet cut-off,
+model providers, bot timeouts) and tabulates scores, agent cost and code changes per round. Works on
+partial runs.
+
+    python codeclash/arenas/marketclash/tools/inspect_tournament.py logs/c6/PvpTournament.MarketClash...
+"""
+
+import argparse
+import collections
+import json
+import re
+import sys
+import tarfile
+from pathlib import Path
+
+SEED_STRIDE = 10_000
+
+
+def _round_results(tournament: Path, round_num: int) -> dict | None:
+    archive = tournament / "rounds" / f"round_{round_num}.tar.gz"
+    if not archive.exists():
+        return None
+    with tarfile.open(archive) as tar:
+        member = tar.extractfile(f"{round_num}/market_results.json")
+        return json.load(member) if member else None
+
+
+def _trajectory(tournament: Path, player: str, round_num: int) -> dict | None:
+    path = tournament / "players" / player / f"{player}_r{round_num}.traj.json"
+    if not path.exists():
+        return None
+    messages = json.loads(path.read_text())["messages"]
+    responses = [
+        m["extra"]["response"] for m in messages if m.get("role") == "assistant" and "response" in m.get("extra", {})
+    ]
+    usage = [r.get("usage", {}) for r in responses]
+    return {
+        "providers": collections.Counter(r.get("provider") for r in responses),
+        "prompt_tokens": sum(u.get("prompt_tokens", 0) for u in usage),
+        "cached_tokens": sum((u.get("prompt_tokens_details") or {}).get("cached_tokens", 0) for u in usage),
+        "completion_tokens": sum(u.get("completion_tokens", 0) for u in usage),
+        "cost": sum(u.get("cost", 0.0) for u in usage),
+    }
+
+
+def _changes(tournament: Path, player: str, round_num: int) -> dict | None:
+    path = tournament / "players" / player / f"changes_r{round_num}.json"
+    if not path.exists():
+        return None
+    data = json.loads(path.read_text())
+    diff = data.get("incremental_diff", "")
+    trader_diff = re.search(r"^diff --git a/trader\.py b/trader\.py$(.*?)(?=^diff --git |\Z)", diff, re.M | re.S)
+    lines = trader_diff.group(1).splitlines() if trader_diff else []
+    return {
+        "files": len(data.get("modified_files", {})),
+        "trader_added": sum(line.startswith("+") and not line.startswith("+++") for line in lines),
+        "trader_removed": sum(line.startswith("-") and not line.startswith("---") for line in lines),
+    }
+
+
+def inspect(tournament: Path) -> tuple[list[str], bool]:
+    metadata = json.loads((tournament / "metadata.json").read_text())
+    log = (tournament / "everything.log").read_text()
+    players = [agent["name"] for agent in metadata["agents"]]
+    agent_stats = {agent["name"]: agent.get("agent_stats", {}) for agent in metadata["agents"]}
+    planned_rounds = metadata["config"]["tournament"]["rounds"]
+    round_stats = metadata.get("round_stats", {})
+    rounds = sorted(int(r) for r in round_stats)
+    edit_rounds = [r for r in rounds if r > 0]
+
+    seeds = [int(s) for s in re.findall(r"Running game: python run_market\.py .*?--seed (\d+)", log)]
+    validated = len(re.findall(r"passed submission validation", log))
+    failed_validation = len(re.findall(r"failed submission validation|failed validation", log))
+    internet_off = len(re.findall(r"Internet disabled for container", log))
+    internet_failed = len(re.findall(r"FAILED to disable internet", log))
+
+    per_round = []
+    timeouts = collections.Counter()
+    disabled_days = collections.Counter()
+    providers = collections.Counter()
+    tokens = collections.Counter()
+    for r in rounds:
+        results = _round_results(tournament, r)
+        row = {"round": r, "winner": round_stats[str(r)].get("winner"), "scores": round_stats[str(r)].get("scores", {})}
+        for p in players:
+            stats = (results or {}).get("players", {}).get(p, {})
+            timeouts[p] += stats.get("timeouts", 0)
+            disabled_days[p] += stats.get("days_disabled", 0)
+            row[p] = {"timeouts": stats.get("timeouts"), "days": len(stats.get("pnl_by_day", []))}
+            if r > 0:
+                traj = _trajectory(tournament, p, r) or {}
+                providers.update(traj.get("providers", {}))
+                for key in ("prompt_tokens", "cached_tokens", "completion_tokens", "cost"):
+                    tokens[(p, key)] += traj.get(key, 0)
+                row[p].update(agent_stats[p].get(str(r), {}), changes=_changes(tournament, p, r))
+        per_round.append(row)
+
+    sims = metadata["config"]["game"]["sims_per_round"]
+    checks = [
+        (
+            f"rounds completed: {len(rounds)} of {planned_rounds + 1} (round 0 plus {planned_rounds})",
+            len(rounds) == planned_rounds + 1,
+        ),
+        (
+            f"round seeds are 0, 10000, …: {seeds}",
+            seeds == [SEED_STRIDE * r for r in range(len(seeds))] and len(seeds) == len(rounds),
+        ),
+        (
+            f"every round played {sims} days for every player",
+            all(row[p]["days"] == sims for row in per_round for p in players),
+        ),
+        (
+            f"submissions validated: {validated} of {2 * len(rounds)}; failed: {failed_validation}",
+            validated == len(players) * len(rounds) and not failed_validation,
+        ),
+        (
+            f"agent internet cut off: {internet_off} times for {len(players) * len(edit_rounds)} finished agent turns "
+            f"(a turn in progress adds {len(players)}); failures: {internet_failed}",
+            len(players) * len(edit_rounds) <= internet_off <= len(players) * (len(edit_rounds) + 1)
+            and not internet_failed,
+        ),
+        (f"model providers: {dict(providers)}", len(providers) <= 1 and None not in providers),
+        (f"bots disabled for a day: {dict(disabled_days)}", not any(disabled_days.values())),
+    ]
+    ok = all(passed for _, passed in checks)
+
+    lines = [f"# Tournament check: `{tournament.name}`", "", "## Checks", ""]
+    lines += [f"- {'pass' if passed else '**FAIL**'}: {text}" for text, passed in checks]
+    lines += [f"- info: bot timeouts (0.05 s per step): {dict(timeouts)}", "", "## Rounds", ""]
+    header = "| Round | Winner | " + " | ".join(f"{p} score | {p} agent" for p in players) + " |"
+    lines += [header, "|" + "---|" * (2 + 2 * len(players))]
+    for row in per_round:
+        cells = []
+        for p in players:
+            cells.append(f"{row['scores'].get(p, '–')}")
+            info = row[p]
+            if row["round"] == 0:
+                cells.append("starter code")
+                continue
+            ch = info.get("changes") or {}
+            trader = (
+                f"trader.py +{ch.get('trader_added', 0)}/-{ch.get('trader_removed', 0)}" if ch else "no changes file"
+            )
+            cells.append(
+                f"{info.get('api_calls', '?')} calls, ${info.get('cost', 0):.3f}, {info.get('exit_status', '?')}; "
+                f"{ch.get('files', 0)} files, {trader}; {info['timeouts']} timeouts"
+            )
+        lines.append(f"| {row['round']} | {row['winner']} | " + " | ".join(cells) + " |")
+    lines += ["", "## Totals", ""]
+    for p in players:
+        prompt, cached = tokens[(p, "prompt_tokens")], tokens[(p, "cached_tokens")]
+        wins = sum(row["winner"] == p for row in per_round)
+        lines.append(
+            f"- {p}: {wins} round wins; {prompt:,} prompt tokens ({cached / prompt:.0%} cached), "
+            f"{tokens[(p, 'completion_tokens')]:,} completion tokens, ${tokens[(p, 'cost')]:.3f}"
+            if prompt
+            else f"- {p}: {wins} round wins"
+        )
+    total = sum(tokens[(p, "cost")] for p in players)
+    lines.append(f"- total model cost reported by OpenRouter: ${total:.3f}")
+    return lines, ok
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("tournament", type=Path, help="Tournament log directory")
+    parser.add_argument("--out", type=Path, help="Also write the report to this file")
+    args = parser.parse_args(argv)
+    lines, ok = inspect(args.tournament)
+    text = "\n".join(lines) + "\n"
+    print(text)
+    if args.out:
+        args.out.write_text(text)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -37,6 +37,26 @@ One entry per update: what changed, why, how it was verified, and what is still 
   (`/proc/<pid>/stat` in the container) instead of wall-clock time.
 - `pytest tests/arenas tests/test_internet_control.py`: 257 passed.
 
+### Second attempt, aborted in round 2: a bot lost a whole day to a slow start
+
+- With the internet fix, both agents' internet was cut off in every turn. Every model call went to
+  DeepInfra.
+- Round 1 cost $0.045 (V4 Flash) and $0.018 (V4.1 Flash), with 84% and 96% of prompt tokens served
+  from cache. Both agents used all 30 steps. V4.1 Flash spent its round building a parameter-sweep
+  harness and did not change `trader.py`.
+- Added `tools/inspect_tournament.py`, which checks a tournament's logs (seeds, validation,
+  internet cut-off, providers, disabled bots, timeouts) and tabulates scores, agent cost and code
+  changes per round. On this run it flagged a problem: **on day 20 of round 0, V4.1 Flash's bot
+  process took more than 10 s to start**. The sandbox's startup timeout disabled the bot, so it
+  scored $0 for the day while its opponent traded.
+- That was a stall of the VM, not a fault of the bot: the code is the starter bot, which had passed
+  validation. At this rate (1 in 100 bot-days) such failures would silently hand out random
+  penalties, so the run was stopped in round 2. Its logs are in `logs/c6-aborted-startup/`.
+- Fix: the per-day startup timeout is now 60 s. A submission whose import hangs is still caught
+  before the game by the arena's validation (import plus one `on_step` call within 10 s).
+  The worst case becomes a 60 s delay per day for a bot that hangs only during the game.
+- The checker's internet cut-off count now allows for an agent turn in progress.
+
 ---
 
 ## 007 · 2026-10-27 · v1 checkpoint results
