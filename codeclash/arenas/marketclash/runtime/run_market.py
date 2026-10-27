@@ -7,6 +7,7 @@ Example (from the workspace root):
 
 import argparse
 import json
+import random
 import statistics
 import sys
 from pathlib import Path
@@ -86,17 +87,21 @@ def main(argv: list[str] | None = None) -> int:
     days_by_player: dict[str, list[dict]] = {name: [] for name in agents}
     for day_idx in range(args.sims):
         seed = args.seed + day_idx
+        # Bot processes start one after another and the day begins once the last one is ready; under CPU
+        # load the newest process is the most likely to miss early deadlines, so the start order varies.
+        spawn_order = sorted(agents)
+        random.Random(f"{seed}:spawn").shuffle(spawn_order)
         # Every bot gets the same RNG seed for a given day (common random numbers).
         controllers = {
             name: PolicyController(
                 name,
-                path,
+                agents[name],
                 seed=seed,
                 timeout=args.decision_timeout,
                 max_errors=args.max_policy_errors,
                 memory_mb=args.memory_mb,
             )
-            for name, path in sorted(agents.items())
+            for name in spawn_order
         }
         try:
             day = TradingDay(

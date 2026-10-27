@@ -24,6 +24,8 @@ DEFAULT_LIMITS = {
 }
 MARK_MODES = ("fundamental", "last", "mid")
 DEPTH_LEVELS = 5
+REFERENCE_MAX_SPREAD = 30
+"""Ticks. While the quoted spread is wider than this, the reference price does not move."""
 EQUITY_SAMPLE_EVERY = 10
 MAX_REJECT_SAMPLES = 5
 
@@ -92,11 +94,14 @@ class TradingDay:
         self.book = OrderBook()
         self.fundamental = FundamentalValue(random.Random(f"{seed}:fundamental"))
         self.background = build_background(background_spec, seed)
-        self._order_rng = random.Random(f"{seed}:order")
         self.participants = list(self.bots) + [t.name for t in self.background]
+        self._priority_rngs = {name: random.Random(f"{seed}:order:{name}") for name in self.participants}
+        """Each participant draws its own priority every step; the order is a uniformly random permutation,
+        and adding or removing a participant does not reorder the others (common random numbers)."""
         self.accounts = {name: Account() for name in self.participants}
 
         self.initial_reference = round(self.fundamental.value)
+        self._reference = self.initial_reference
         self.last_price: int | None = None
         self.history: list[int] = []
         self.step = 0
@@ -109,12 +114,16 @@ class TradingDay:
     # --- Snapshot helpers ---
 
     def reference(self) -> int:
+        """Mid price while the spread is at most REFERENCE_MAX_SPREAD, else the last such mid.
+
+        Background traders quote around this price. When one side of a thin book is emptied, a lone
+        far-away order becomes the best price; following that mid would re-center the whole market
+        on the stub quote.
+        """
         bid, ask = self.book.best_bid(), self.book.best_ask()
-        if bid is not None and ask is not None:
-            return (bid + ask) // 2
-        if self.last_price is not None:
-            return self.last_price
-        return self.initial_reference
+        if bid is not None and ask is not None and ask - bid <= REFERENCE_MAX_SPREAD:
+            self._reference = (bid + ask) // 2
+        return self._reference
 
     def observation(self, name: str, previous_trades: list[Fill]) -> dict:
         account = self.accounts[name]
@@ -160,6 +169,7 @@ class TradingDay:
         side = action.get("side")
         qty = _as_int(action.get("qty"))
         price = None
+        ioc = False
         if side not in SIDES:
             account.reject(self.step, f"side must be 'buy' or 'sell', got {side!r}")
             return
@@ -171,22 +181,26 @@ class TradingDay:
             if price is None or price <= 0:
                 account.reject(self.step, f"price must be a positive integer (ticks), got {action.get('price')!r}")
                 return
-        if is_bot and not self._within_limits(name, kind, side, qty):
+            ioc = action.get("ioc", False)
+            if not isinstance(ioc, bool):
+                account.reject(self.step, f"ioc must be true or false, got {ioc!r}")
+                return
+        if is_bot and not self._within_limits(name, side, qty, resting=kind == "limit" and not ioc):
             return
 
         account.orders += 1
-        _, _, fills = self.book.submit(name, side, qty, price)
+        _, _, fills = self.book.submit(name, side, qty, price, ioc=ioc)
         for fill in fills:
             self._settle(fill)
 
-    def _within_limits(self, name: str, kind: str, side: str, qty: int) -> bool:
+    def _within_limits(self, name: str, side: str, qty: int, *, resting: bool) -> bool:
         account = self.accounts[name]
         limits = self.limits
         if qty > limits["max_order_qty"]:
             account.reject(self.step, f"qty {qty} exceeds max_order_qty {limits['max_order_qty']}")
             return False
         open_orders = self.book.open_orders(name)
-        if kind == "limit" and len(open_orders) >= limits["max_open_orders"]:
+        if resting and len(open_orders) >= limits["max_open_orders"]:
             account.reject(self.step, f"already {len(open_orders)} open orders (max_open_orders)")
             return False
         pending = sum(o.qty for o in open_orders if o.side == side)
@@ -248,8 +262,7 @@ class TradingDay:
 
             self._step_trades = []
             self._bot_fills = {name: [] for name in self.bots}
-            order = list(self.participants)
-            self._order_rng.shuffle(order)
+            order = sorted(self.participants, key=lambda name: (self._priority_rngs[name].random(), name))
             for name in order:
                 is_bot = name in self.bots
                 actions = decisions.get(name, [])

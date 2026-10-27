@@ -60,6 +60,17 @@ class TestOrderBook:
         assert book.stp_intercepts == {"a": 1}
         assert book.depth(SELL) == [[100, 2]]
 
+    def test_ioc_limit_drops_remainder(self):
+        book = OrderBook()
+        book.submit("maker", SELL, 1, 100)
+        book.submit("maker", SELL, 1, 103)
+
+        _, resting, fills = book.submit("taker", BUY, 3, 101, ioc=True)
+
+        assert [(f.price, f.qty) for f in fills] == [(100, 1)]
+        assert resting is None and book.best_bid() is None
+        assert book.depth(SELL) == [[103, 1]]
+
     def test_cancel_requires_owner(self):
         book = OrderBook()
         order_id, _, _ = book.submit("a", BUY, 1, 99)
@@ -117,6 +128,56 @@ class TestTradingDay:
         assert abs(day.accounts["bot"].position) <= day.limits["max_position"]
         assert result["rejected"] > 0
         assert any("price must be a positive integer" in s for s in result["reject_samples"])
+
+    def test_ioc_orders_do_not_rest(self):
+        def policy(obs):
+            return [
+                {"type": "limit", "side": BUY, "price": 1, "qty": 1, "ioc": True},
+                {"type": "limit", "side": BUY, "price": 1, "qty": 1, "ioc": "yes"},
+            ]
+
+        day = TradingDay({"bot": FakeController(policy)}, seed=1, n_steps=50)
+        result = day.run()["bots"]["bot"]
+
+        assert day.book.open_orders("bot") == []
+        assert result["orders"] == 50 and result["rejected"] == 50
+        assert all("ioc must be true or false" in s for s in result["reject_samples"])
+
+    def test_far_quotes_do_not_move_the_market(self):
+        """Regression: a lone far-away quote on a thin book used to re-center the background on it."""
+
+        def stub_quotes(obs):
+            if obs["best_bid"] is None or obs["best_ask"] is None:
+                return []
+            return [
+                {"type": "cancel_all"},
+                {"type": "limit", "side": BUY, "price": obs["best_bid"] - 300, "qty": 10},
+                {"type": "limit", "side": SELL, "price": obs["best_ask"] + 300, "qty": 10},
+            ]
+
+        result = TradingDay({"bot": FakeController(stub_quotes)}, seed=1_000_000, n_steps=1000).run()
+
+        assert result["bots"]["bot"]["fills"] == 0
+
+    def test_idle_bot_does_not_change_the_day(self):
+        """Common random numbers across lineups: a participant that never trades changes nothing."""
+
+        def quote(obs):
+            if obs["step"] % 10 or obs["best_bid"] is None or obs["best_ask"] is None:
+                return []
+            return [
+                {"type": "cancel_all"},
+                {"type": "limit", "side": BUY, "price": obs["best_bid"], "qty": 2},
+                {"type": "limit", "side": SELL, "price": obs["best_ask"], "qty": 2},
+            ]
+
+        alone = TradingDay({"bot": FakeController(quote)}, seed=5, n_steps=300).run()
+        with_idle = TradingDay(
+            {"bot": FakeController(quote), "idle": FakeController(lambda obs: [])}, seed=5, n_steps=300
+        ).run()
+
+        assert with_idle["bots"]["bot"] == alone["bots"]["bot"]
+        assert with_idle["trades"] == alone["trades"]
 
     def test_fundamental_hidden_unless_revealed(self):
         hidden = TradingDay({}, seed=1, n_steps=20).run()

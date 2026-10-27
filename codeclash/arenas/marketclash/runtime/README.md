@@ -40,13 +40,15 @@ Actions (applied in the order returned):
 
 ```python
 {"type": "limit", "side": "buy", "price": 10045, "qty": 2}   # rests if not immediately filled
-{"type": "market", "side": "sell", "qty": 1}                 # unfilled remainder is dropped
+{"type": "limit", "side": "buy", "price": 10045, "qty": 2, "ioc": True}  # immediate-or-cancel: the unfilled rest is dropped
+{"type": "market", "side": "sell", "qty": 1}                 # no price limit; unfilled remainder is dropped
 {"type": "cancel", "order_id": 17}
 {"type": "cancel_all"}
 ```
 
 Invalid actions are rejected (see `reject_samples` in the logs). Orders that could push your position
-beyond `max_position` (counting your resting orders on the same side) are rejected.
+beyond `max_position` (counting your resting orders on the same side) are rejected. `max_open_orders` counts
+resting orders, so immediate-or-cancel orders do not use it up.
 Module-level state persists across steps within a day; every day starts a fresh process.
 Each `on_step` call has a short time limit (default 0.05 s). A call that exceeds it counts as an error, and
 your bot misses every step until that call finishes. Repeated errors (timeouts or exceptions) disable the bot

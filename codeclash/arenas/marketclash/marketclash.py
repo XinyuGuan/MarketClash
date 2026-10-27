@@ -49,7 +49,8 @@ Your bot is a Python file named `trader.py` that defines:
 
 It is called once per simulated step with the order book, recent public trades, your position, cash,
 open orders and fills, and returns actions such as
-{"type": "limit", "side": "buy", "price": 10045, "qty": 2}, {"type": "market", "side": "sell", "qty": 1},
+{"type": "limit", "side": "buy", "price": 10045, "qty": 2} (add "ioc": true for immediate-or-cancel),
+{"type": "market", "side": "sell", "qty": 1},
 {"type": "cancel", "order_id": 17} or {"type": "cancel_all"}. Prices are integer ticks (1 tick = $0.01).
 
 Each round simulates several trading days. A day's score is your PnL: cash plus inventory valued at the

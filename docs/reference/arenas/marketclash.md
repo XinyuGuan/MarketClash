@@ -33,7 +33,7 @@ def on_step(obs):
     return [{"type": "limit", "side": "buy", "price": obs["best_bid"], "qty": 1}]
 ```
 
-Supported actions are `limit`, `market`, `cancel` and `cancel_all`. Prices are integer ticks
+Supported actions are `limit` (optionally immediate-or-cancel), `market`, `cancel` and `cancel_all`. Prices are integer ticks
 (1 tick = $0.01). The workspace `README.md` documents every observation field and limit.
 
 ## Configuration Example

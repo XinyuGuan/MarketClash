@@ -66,10 +66,13 @@ class OrderBook:
 
     # --- Mutations ---
 
-    def submit(self, owner: str, side: str, qty: int, price: int | None = None) -> tuple[int, Order | None, list[Fill]]:
+    def submit(
+        self, owner: str, side: str, qty: int, price: int | None = None, *, ioc: bool = False
+    ) -> tuple[int, Order | None, list[Fill]]:
         """Submit a limit order (`price` given) or a market order (`price=None`).
 
-        Returns (order id, resting order or None, fills). Unfilled market quantity is dropped.
+        Returns (order id, resting order or None, fills). Unfilled market quantity is dropped, and so
+        is unfilled quantity of an immediate-or-cancel (`ioc`) limit order.
         Self-trade prevention uses cancel-newest: if the incoming order would trade against a
         resting order of the same owner, the rest of the incoming order is cancelled.
         """
@@ -102,7 +105,7 @@ class OrderBook:
             remaining -= traded
             if maker.qty == 0:
                 self._remove(maker)
-        if remaining > 0 and price is not None:
+        if remaining > 0 and price is not None and not ioc:
             order = Order(order_id=order_id, owner=owner, side=side, price=price, qty=remaining)
             self._insert(order)
             return order_id, order, fills

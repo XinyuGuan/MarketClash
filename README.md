@@ -51,7 +51,7 @@ cd MarketClash
 uv sync --extra dev
 
 # Unit tests (no Docker needed)
-uv run pytest tests/arenas/test_marketclash.py tests/arenas/test_marketclash_engine.py
+uv run pytest tests/arenas/test_marketclash*.py
 
 # Full tournament with dummy players (run from the repository root; builds the Docker image)
 uv run codeclash run configs/test/marketclash.yaml
@@ -64,6 +64,16 @@ cd codeclash/arenas/marketclash/runtime
 python run_market.py --agent me=trader.py --agent rival=trader.py --sims 2 --output /tmp/mc/results.json
 ```
 
+To compare bots over many paired days with confidence intervals, or to regenerate the
+[v1 checkpoint report](marketclash/results/checkpoint.md) (about 15 minutes on 8 cores):
+
+```bash
+python codeclash/arenas/marketclash/tools/evaluate.py --days 200 \
+    --agent naive=codeclash/arenas/marketclash/baselines/naive_mm.py \
+    --agent inventory=codeclash/arenas/marketclash/baselines/inventory_mm.py
+python codeclash/arenas/marketclash/tools/checkpoint.py --days 200
+```
+
 To run real models, copy `.env.example` to `.env` and add API keys (see the CodeClash documentation).
 After changing the runtime, remove the cached image with `docker rmi codeclash/marketclash`.
 
@@ -73,6 +83,9 @@ After changing the runtime, remove the cached image with `docker rmi codeclash/m
 |---|---|
 | `codeclash/arenas/marketclash/` | The arena: CodeClash wrapper (`marketclash.py`) and Dockerfile |
 | `codeclash/arenas/marketclash/runtime/` | Market engine, bot sandbox, runner, starter bot; becomes the agents' `/workspace` |
+| `codeclash/arenas/marketclash/baselines/` | Reference strategies and exploit probes (not visible to agents) |
+| `codeclash/arenas/marketclash/tools/` | Paired multi-day evaluation (`evaluate.py`) and the v1 checkpoint experiments (`checkpoint.py`) |
+| `marketclash/results/` | Generated evaluation reports |
 | `configs/test/marketclash.yaml` | Smoke-test tournament config |
 | `tests/arenas/test_marketclash*.py` | Unit tests for the arena and the engine |
 | `docs/reference/arenas/marketclash.md` | Arena reference page |

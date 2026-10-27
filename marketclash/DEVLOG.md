@@ -4,6 +4,59 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 006 · 2026-10-27 · Reference bots, evaluation tools and three engine fixes
+
+### Added
+
+| File | Content |
+|---|---|
+| `codeclash/arenas/marketclash/baselines/` | Reference strategies: `noop`, `naive_mm` (symmetric quotes), `inventory_mm` (same quotes around an Avellaneda–Stoikov reservation price), `momentum` and `mean_reversion` (both takers). Outside `runtime/`, so agents never see them |
+| `baselines/probes/` | Exploit probes: `spammer` (order spam and far-away quotes), `close_marker` (lifts the closing price) and its control `long_holder` |
+| `tools/evaluate.py` | Runs the trusted runner over many days in parallel chunks; mean daily PnL with 95% bootstrap intervals, paired differences, days needed for a given precision. Evaluation seeds start at 1,000,000, disjoint from tournament seeds |
+| `tools/checkpoint.py` | The C2–C5 experiments of `doc/v1-checkpoint.md`; writes `marketclash/results/checkpoint.md` and `.json` |
+| `runtime/market/orderbook.py`, `simulation.py` | Immediate-or-cancel limit orders (`"ioc": true`), for bots and background traders |
+| `tests/arenas/test_marketclash_baselines.py`, engine tests | Bots pass validation and trade a day without rejections; statistics helpers; regression tests for the fixes below |
+
+### Engine fixes found by the probes
+
+1. **A far-away quote could move the whole market.** In a single day, the spammer probe earned
+   +$27.59 from 3 fills on quotes 300 ticks away. One side of the book occasionally empties (33 of
+   10,000 steps even without any bots: at the open, and after bursts of market orders), so a far quote
+   becomes the best price. The background traders center on the mid, so the market re-centered about
+   150 ticks from the fundamental, and unprotected background market orders filled against the stub.
+   Fix:
+   - the reference price ignores spreads wider than 30 ticks and keeps the last mid (over 10,000
+     steps without bots, the natural spread has p99.9 = 25 and max = 38);
+   - background market orders are IOC limits at most 20 ticks through the reference;
+   - informed traders never pay more than their value minus their margin.
+
+   With the fix, the stub quoter gets 0 fills (it got 3 on the old engine; there is a regression test).
+2. **Under CPU load, timeouts fell on the bot whose process started last.** Five parallel runs gave
+   21, 0 and 0 timeouts for the bots whose names sort last, middle and first. Bot processes start one
+   after another in name order, and the day begins as soon as the last one is ready. The fix shuffles
+   the start order per day with a seeded RNG, which gave 11, 8 and 8. Load-induced timeouts remain
+   (about 0.04% of steps with 8 parallel runs), so tournaments should not share a heavily loaded
+   machine. Evaluations use a 0.5 s decision timeout; the reference bots need microseconds per step.
+   Shuffling the order in which bots are sent observations made no difference and was reverted.
+3. **Adding a participant reshuffled everyone's execution order.** One RNG shuffled the full
+   participant list every step. Adding a bot that never trades changed the starter bot's PnL on 200
+   of 200 days (paired sd $5.59) and produced a spurious "significant" effect of −$0.86. This broke
+   common random numbers across lineups, which the with/without-competitor comparisons and the
+   proposal's progress score rely on. The fix gives each participant its own priority stream: the
+   order is still a uniformly random permutation every step, but the relative order of the others no
+   longer depends on who else is present. With the fix, the results are identical on 40 of 40 days
+   (there is a unit test).
+
+All three fixes change outcomes compared with v0, so v0 numbers are not comparable. Rebuild the image
+(`docker rmi codeclash/marketclash`) before the next Docker run.
+
+### Verification
+
+- `pytest tests/arenas`: 255 passed, 24 of them new. `ruff format` and `ruff check` are clean.
+- Checkpoint results follow in the next entry.
+
+---
+
 ## 005 · 2026-10-27 · Engine survey and v1 checkpoint
 
 - Two deep-research reports surveyed open-source limit-order-book simulators (one with a constrained

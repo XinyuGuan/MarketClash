@@ -9,6 +9,20 @@ from dataclasses import dataclass
 
 from market.orderbook import BUY, SELL, Order
 
+PROTECTION_TICKS = 20
+"""Background "market" orders are immediate-or-cancel limits this far through the reference price, so
+they are never filled against a far-away quote that is left alone on one side of a thin book."""
+
+
+def protected_order(side: str, qty: int, limit_price: float) -> dict:
+    """Immediate-or-cancel limit order: trades up to `limit_price`, the rest is dropped."""
+    price = max(int(limit_price) if side == BUY else -int(-limit_price), 1)
+    return {"type": "limit", "side": side, "price": price, "qty": qty, "ioc": True}
+
+
+def protected_market_order(side: str, qty: int, reference: int) -> dict:
+    return protected_order(side, qty, reference + PROTECTION_TICKS if side == BUY else reference - PROTECTION_TICKS)
+
 
 @dataclass
 class MarketState:
@@ -60,7 +74,7 @@ class NoiseTrader(BackgroundTrader):
         side = BUY if rng.random() < 0.5 else SELL
         qty = rng.randint(1, self.max_qty)
         if rng.random() < self.market_prob:
-            actions.append({"type": "market", "side": side, "qty": qty})
+            actions.append(protected_market_order(side, qty, state.reference))
         else:
             price = state.reference + rng.randint(-self.max_offset, self.max_offset)
             actions.append({"type": "limit", "side": side, "price": max(price, 1), "qty": qty})
@@ -108,9 +122,9 @@ class MomentumTrader(BackgroundTrader):
             return []
         move = state.reference - state.history[-self.window]
         if move > self.threshold:
-            return [{"type": "market", "side": BUY, "qty": self.qty}]
+            return [protected_market_order(BUY, self.qty, state.reference)]
         if move < -self.threshold:
-            return [{"type": "market", "side": SELL, "qty": self.qty}]
+            return [protected_market_order(SELL, self.qty, state.reference)]
         return []
 
 
@@ -144,7 +158,11 @@ class FundamentalTrader(BackgroundTrader):
 
 
 class InformedTrader(BackgroundTrader):
-    """Sees the true fundamental and only trades when the market is clearly mispriced."""
+    """Sees the true fundamental and only trades when the market is clearly mispriced.
+
+    Takes liquidity with immediate-or-cancel limits at the value minus (plus) its margin, so it never
+    pays more than it believes the asset is worth.
+    """
 
     kind = "informed"
 
@@ -159,9 +177,9 @@ class InformedTrader(BackgroundTrader):
             return []
         value = state.fundamental
         if state.best_ask is not None and state.best_ask < value - self.margin:
-            return [{"type": "market", "side": BUY, "qty": self.qty}]
+            return [protected_order(BUY, self.qty, value - self.margin)]
         if state.best_bid is not None and state.best_bid > value + self.margin:
-            return [{"type": "market", "side": SELL, "qty": self.qty}]
+            return [protected_order(SELL, self.qty, value + self.margin)]
         return []
 
 
