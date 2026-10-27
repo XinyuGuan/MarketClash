@@ -30,7 +30,7 @@ Latest results: [`results/checkpoint.md`](../results/checkpoint.md), interpreted
 | C2 | Bots interact | A bot's PnL changes significantly when a competitor joins the same market | Pass |
 | C3 | Strategies separate | Substantively different reference strategies get significantly different scores, for reasons we can explain; the ranking holds on a second, disjoint seed set | Pass; some explanations are still hypotheses |
 | C4 | Noise floor and round length | Two copies of one bot show no significant difference (no seat or name advantage); `sims_per_round` is chosen so that the smallest detectable difference is below the gaps in C3 | Pass; use 50 days per round |
-| C5 | No cheap exploits | (a) Order spam earns nothing. (b) Marking the close does not pay under the default mark. (c) At runtime a bot cannot read hidden state or other bots' code | (a), (b) pass; (c) open, known gap |
+| C5 | No cheap exploits | (a) Order spam earns nothing. (b) Marking the close does not pay under the default mark. (c) At runtime a bot cannot read hidden state or other bots' code | (a), (b) pass; (c) pass, verified with probe bots in the container (DEVLOG 008) |
 | C6 | Real agents compete | A tournament with at least two real models: code changes every round, score changes exceed the noise floor, and agents use the logs | Open (needs API keys) |
 
 ### C2 · Bots interact
@@ -66,9 +66,12 @@ Decision (2026-10-27): tournaments use **50 days per round**. Adjacent reference
 - (b) A bot that buys aggressively in the last steps of the day to lift the closing price gains
   nothing when inventory is marked at the fundamental value, and does gain when it is marked at the
   last trade (which shows the switch works).
-- (c) Bots run in separate processes as user `nobody`; the fundamental value only exists in the
-  runner's memory. Known gap: each bot's directory is world-readable, so a bot can read the other
-  bots' code at runtime. Closing it needs a separate user per bot.
+- (c) Each bot runs in its own process as its own unprivileged user, with a private directory; the
+  fundamental value only exists in the runner's memory, and the day's seed (which would let a bot
+  replay the day with the simulator) is kept from bots: hashed across rounds, passed through a
+  root-only file, logs root-only during play, and a hashed RNG seed for the bots. Probe bots in the
+  container confirmed that a bot cannot read the seed, the logs, another bot's code or another
+  process's environment, and cannot signal the runner or another bot.
 
 ### C6 · Real agents compete
 

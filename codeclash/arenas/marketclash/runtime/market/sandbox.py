@@ -2,8 +2,8 @@
 
 The bot's `on_step(observation)` executes in a child process. Messages cross the process
 boundary as JSON bytes (never pickle), so bot code cannot smuggle objects into the runner.
-When the runner is root (inside Docker), the worker drops to `nobody` before importing the
-bot, so the bot cannot write the result logs or signal the runner.
+When the runner is root (inside Docker), the worker drops to an unprivileged user of its own before
+importing the bot, so the bot cannot write the result logs or signal the runner or the other bots.
 """
 
 import contextlib
@@ -39,11 +39,11 @@ def _bot_traceback(exc: BaseException) -> str:
     return "".join(traceback.format_list(frames))
 
 
-def _restrict_process(memory_mb: int) -> None:
+def _restrict_process(memory_mb: int, uid: int) -> None:
     if hasattr(os, "getuid") and os.getuid() == 0:
         os.setgroups([])
-        os.setgid(NOBODY_ID)
-        os.setuid(NOBODY_ID)
+        os.setgid(uid)
+        os.setuid(uid)
     if memory_mb > 0 and sys.platform.startswith("linux"):
         import resource
 
@@ -66,9 +66,9 @@ def load_policy_module(player_name: str, path: str):
     return module
 
 
-def policy_worker(conn, player_name: str, path: str, seed: int, memory_mb: int) -> None:
+def policy_worker(conn, player_name: str, path: str, seed: int, memory_mb: int, uid: int = NOBODY_ID) -> None:
     try:
-        _restrict_process(memory_mb)
+        _restrict_process(memory_mb, uid)
         random.seed(seed)
         with contextlib.suppress(ImportError):
             import numpy as np
@@ -119,6 +119,7 @@ class PolicyController:
         timeout: float,
         max_errors: int,
         memory_mb: int = 1024,
+        uid: int = NOBODY_ID,
         startup_timeout: float = 60.0,
     ) -> None:
         self.player_name = player_name
@@ -138,7 +139,7 @@ class PolicyController:
         ctx = mp.get_context("spawn")
         self._conn, child_conn = ctx.Pipe(duplex=True)
         self.process = ctx.Process(
-            target=policy_worker, args=(child_conn, player_name, path, seed, memory_mb), daemon=True
+            target=policy_worker, args=(child_conn, player_name, path, seed, memory_mb, uid), daemon=True
         )
         self.process.start()
         child_conn.close()

@@ -93,6 +93,18 @@ One entry per update: what changed, why, how it was verified, and what is still 
 - Tests: seed derivation, seeds not revealing later rounds, a random tournament seed when none is
   set, `--seed-file`, and the hashed bot seed. `pytest tests/arenas tests/test_internet_control.py`:
   261 passed. The log checker now verifies the new seed scheme.
+- **One user per bot (closes C5(c)).** Both bots ran as `nobody`, so a bot could kill its opponent's
+  process (`os.kill`) and knock it out for the day, or read the opponent's code and process
+  information.
+  - Each bot now runs as its own uid (60000 + index, by sorted name).
+  - As root, the runner gives each bot's directory to that uid with mode 700, using `lchown`
+    without following symlinks.
+  - Verified in the container with an attacker bot against a victim bot:
+    - it cannot list or read the victim's directory (`PermissionError`);
+    - it cannot signal the runner (uid 0) or the victim (uid 60001), nor read their environment;
+    - a symlink to the seed file in its directory left that file owned by root;
+    - the victim made all its decisions with 0 errors.
+  - `pytest`: 262 passed.
 
 ---
 

@@ -8,6 +8,7 @@ Example (from the workspace root):
 import argparse
 import hashlib
 import json
+import os
 import random
 import statistics
 import sys
@@ -18,6 +19,8 @@ from market.sandbox import PolicyController
 from market.simulation import DEFAULT_LIMITS, MARK_MODES, TradingDay
 
 SUMMARY_SAMPLE_LIMIT = 5
+BOT_UID_BASE = 60_000
+"""As root (inside Docker) each bot runs as its own user, so bots cannot signal or inspect each other."""
 
 
 def parse_agents(values: list[str]) -> dict[str, str]:
@@ -101,12 +104,31 @@ def main(argv: list[str] | None = None) -> int:
             d.chmod(mode)
 
 
+def isolate_bots(agents: dict[str, str]) -> dict[str, int]:
+    """Assign each bot its own uid. As root, also make each bot's directory private to that uid.
+
+    Ownership is changed with lchown and symlinks are never followed, so a submitted symlink cannot hand a
+    bot ownership of files outside its directory.
+    """
+    uids = {name: BOT_UID_BASE + i for i, name in enumerate(sorted(agents))}
+    dirs = {name: Path(path).parent for name, path in agents.items()}
+    if os.getuid() != 0 or len(set(dirs.values())) < len(dirs) or any(d.is_symlink() for d in dirs.values()):
+        return uids
+    for name, directory in dirs.items():
+        for root, subdirs, files in os.walk(directory):
+            for entry in (Path(root), *(Path(root, e) for e in subdirs + files)):
+                os.lchown(entry, uids[name], uids[name])
+        directory.chmod(0o700)
+    return uids
+
+
 def bot_seed(day_seed: int) -> int:
     """RNG seed handed to the bot processes. A bot can read it, so it must not reveal the day's seed."""
     return int.from_bytes(hashlib.sha256(f"{day_seed}:bot".encode()).digest()[:4], "big")
 
 
 def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir: Path) -> int:
+    uids = isolate_bots(agents)
     days_by_player: dict[str, list[dict]] = {name: [] for name in agents}
     for day_idx in range(args.sims):
         seed = args.seed + day_idx
@@ -123,6 +145,7 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
                 timeout=args.decision_timeout,
                 max_errors=args.max_policy_errors,
                 memory_mb=args.memory_mb,
+                uid=uids[name],
             )
             for name in spawn_order
         }

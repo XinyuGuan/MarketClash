@@ -68,7 +68,8 @@ After each round, `/logs/rounds/<round>/` contains:
   the anonymous trade tape (`trades`: `[step, price, qty, aggressor]`), and each bot's results.
 
 While a round is played, bots cannot read these logs or the day's seed; tournament seeds are not
-predictable from earlier rounds.
+predictable from earlier rounds. Each bot runs as its own unprivileged user: it cannot read the other
+bots' directories or signal their processes.
 
 ## Local testing
 
