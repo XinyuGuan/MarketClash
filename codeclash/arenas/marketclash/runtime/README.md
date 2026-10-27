@@ -67,6 +67,9 @@ After each round, `/logs/rounds/<round>/` contains:
 - `days/day_<i>.json`: per-day details: the price path (`prices`: `[best_bid, best_ask, last]` per step),
   the anonymous trade tape (`trades`: `[step, price, qty, aggressor]`), and each bot's results.
 
+While a round is played, bots cannot read these logs or the day's seed; tournament seeds are not
+predictable from earlier rounds.
+
 ## Local testing
 
 The runner in this workspace is the same one the arena uses:

@@ -57,6 +57,43 @@ One entry per update: what changed, why, how it was verified, and what is still 
   The worst case becomes a 60 s delay per day for a bot that hangs only during the game.
 - The checker's internet cut-off count now allows for an agent turn in progress.
 
+### Third attempt, aborted in round 3: the agents could compute future rounds
+
+- Rounds 0–2 passed every check: no timeouts, no disabled bots, and every call went to DeepInfra.
+  - V4 Flash rewrote `trader.py` twice and lost $27.72 and $28.56 per day.
+  - V4.1 Flash still had not changed `trader.py`; it scored +$2.86 and then −$0.99 with the starter
+    code, because the market changed around it.
+- The trajectories showed what V4.1 Flash did with its 30 steps:
+  - it read the whole engine (`market/fundamental.py`, `background.py`, `simulation.py`);
+  - from the round logs it inferred the seed rule (round *r* plays days `10000·r + d`);
+  - in round 2 it ran parameter sweeps with `SEED_RANGES = [(0, 60), (10000, 60), (20000, 60)]`.
+    The last range contains **the exact days of round 2**, so it was tuning on the test set.
+- Because the simulator is in every workspace, a predictable seed means a predictable market. A bot
+  could recognize the day from its opening prices and trade on the precomputed hidden fundamental.
+  The run was stopped; its logs are in `logs/c6-aborted-seeds/`. This is also a first observation
+  for RQ2: an agent found and used a simulator assumption on its own, without being prompted.
+- Fixes. A bot must not learn the day's seed, either before the round or while it plays:
+  - **Across rounds:** round seeds are hashed from a tournament seed into [10⁹, 2·10⁹)
+    (`round_seed` in `marketclash.py`). The tournament seed is set in the config or drawn at
+    random, and it is logged host-side only. Past seeds, which agents see in the round logs, no
+    longer reveal later rounds.
+  - **The command line:** on Linux every user can read `/proc/<pid>/cmdline`, so the runner gets the
+    seed from a root-only file (`--seed-file`) instead of `--seed`.
+  - **Earlier days' logs:** they carry each day's seed, and day seeds within a round are
+    consecutive. While a round is played, the runner makes its output directories root-only, and it
+    restores their permissions afterwards.
+  - **The worker's stack:** the RNG seed handed to bot processes is now a hash of the day seed. It
+    was the day seed itself, which a bot could read from the worker's stack frame with
+    `sys._getframe()`.
+- Verified in the container with a probe bot (running as uid 65534):
+  - reading the seed file and listing `/logs` during play both raise `PermissionError`;
+  - the runner's command line shows only the seed-file path;
+  - the only seed in the bot's stack frames is the hashed bot seed (689688296), not the day seed
+    (1234567890).
+- Tests: seed derivation, seeds not revealing later rounds, a random tournament seed when none is
+  set, `--seed-file`, and the hashed bot seed. `pytest tests/arenas tests/test_internet_control.py`:
+  261 passed. The log checker now verifies the new seed scheme.
+
 ---
 
 ## 007 · 2026-10-27 · v1 checkpoint results

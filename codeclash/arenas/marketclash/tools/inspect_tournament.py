@@ -15,7 +15,7 @@ import sys
 import tarfile
 from pathlib import Path
 
-SEED_STRIDE = 10_000
+ROUND_SEED_RANGE = (1_000_000_000, 2_000_000_000)
 
 
 def _round_results(tournament: Path, round_num: int) -> dict | None:
@@ -63,14 +63,14 @@ def _changes(tournament: Path, player: str, round_num: int) -> dict | None:
 def inspect(tournament: Path) -> tuple[list[str], bool]:
     metadata = json.loads((tournament / "metadata.json").read_text())
     log = (tournament / "everything.log").read_text()
-    players = [agent["name"] for agent in metadata["agents"]]
+    players = sorted(agent["name"] for agent in metadata["agents"])
     agent_stats = {agent["name"]: agent.get("agent_stats", {}) for agent in metadata["agents"]}
     planned_rounds = metadata["config"]["tournament"]["rounds"]
     round_stats = metadata.get("round_stats", {})
     rounds = sorted(int(r) for r in round_stats)
     edit_rounds = [r for r in rounds if r > 0]
 
-    seeds = [int(s) for s in re.findall(r"Running game: python run_market\.py .*?--seed (\d+)", log)]
+    seeds = [int(s) for s in re.findall(r"Round seed: (\d+)", log)]
     validated = len(re.findall(r"passed submission validation", log))
     failed_validation = len(re.findall(r"failed submission validation|failed validation", log))
     internet_off = len(re.findall(r"Internet disabled for container", log))
@@ -104,8 +104,10 @@ def inspect(tournament: Path) -> tuple[list[str], bool]:
             len(rounds) == planned_rounds + 1,
         ),
         (
-            f"round seeds are 0, 10000, …: {seeds}",
-            seeds == [SEED_STRIDE * r for r in range(len(seeds))] and len(seeds) == len(rounds),
+            f"round seeds are distinct, hashed from the tournament seed and in [1e9, 2e9): {seeds}",
+            len(set(seeds)) == len(seeds) == len(rounds)
+            and all(ROUND_SEED_RANGE[0] <= s < ROUND_SEED_RANGE[1] for s in seeds)
+            and "Tournament seed (host-side only)" in log,
         ),
         (
             f"every round played {sims} days for every player",

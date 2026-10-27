@@ -45,7 +45,7 @@ game:
   name: MarketClash
   sims_per_round: 3          # trading days per round
   n_steps: 500               # steps per trading day
-  seed: 0                    # round r uses seeds seed + 10000 * r + day
+  seed: my-secret            # tournament seed (optional; random if omitted); round seeds are hashed from it
   decision_timeout: 0.05     # seconds per on_step call
   background: noise=10,mm=2,momentum=3,fundamental=5,informed=1
   mark: fundamental          # closing price for inventory: fundamental | last | mid

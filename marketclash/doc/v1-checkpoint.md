@@ -7,9 +7,10 @@ follow Report B of the [engine survey](engine-survey.md), adapted to the v0 code
 
 ## Evaluation protocol
 
-- **Seeds.** Tournament round *r* uses day seeds `seed + 10000·r + day` with base seed 0. Evaluation
-  uses base seeds from 1,000,000 upward, so evaluation days never appear in tournament logs (for
-  fewer than 100 rounds).
+- **Seeds.** Each tournament round's day seeds are hashed from a tournament seed that agents never
+  see, and lie in [10⁹, 2·10⁹). Seeds of past rounds therefore do not reveal later rounds, and during
+  a round a bot cannot learn the day's seed (DEVLOG 008). Evaluation uses base seeds from 1,000,000
+  upward, so evaluation days never appear in tournament logs.
 - **Scenario.** v0 defaults unless stated: 1,000 steps per day, background
   `noise=10,mm=2,momentum=3,fundamental=5,informed=1`, inventory marked at the closing fundamental.
 - **Paired comparisons.** Every bot in a comparison trades the same days (common random numbers), and

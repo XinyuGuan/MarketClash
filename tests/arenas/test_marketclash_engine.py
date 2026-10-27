@@ -221,6 +221,30 @@ class TestRunner:
         assert "startup error" in players["noimport"]["error_samples"][0]
         assert (tmp_path / "out" / "days" / "day_0.json").exists()
 
+    def test_seed_file_matches_seed(self, tmp_path):
+        bot = write_bots(tmp_path, ["good"])
+        (tmp_path / "seed").write_text("12345\n")
+
+        run_market.main([*bot, "--sims=1", "--steps=50", "--seed=12345", f"--output={tmp_path / 'a' / 'r.json'}"])
+        run_market.main(
+            [
+                *bot,
+                "--sims=1",
+                "--steps=50",
+                f"--seed-file={tmp_path / 'seed'}",
+                f"--output={tmp_path / 'b' / 'r.json'}",
+            ]
+        )
+
+        assert (tmp_path / "a" / "days" / "day_0.json").read_text() == (
+            tmp_path / "b" / "days" / "day_0.json"
+        ).read_text()
+        assert (tmp_path / "b").stat().st_mode & 0o777 != 0o700, "log directory permissions are restored"
+
+    def test_bots_do_not_get_the_day_seed(self):
+        assert run_market.bot_seed(12345) != 12345
+        assert run_market.bot_seed(12345) == run_market.bot_seed(12345) != run_market.bot_seed(12346)
+
     def test_agent_order_does_not_change_results(self, tmp_path):
         good = BOTS["good"]
         for name in ("a", "b"):

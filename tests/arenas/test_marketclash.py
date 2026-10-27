@@ -3,7 +3,13 @@ import subprocess
 from pathlib import Path
 
 from codeclash.arenas.arena import RoundStats
-from codeclash.arenas.marketclash.marketclash import CRASH_SCORE, SEED_STRIDE, MarketClashArena
+from codeclash.arenas.marketclash.marketclash import (
+    CRASH_SCORE,
+    ROUND_SEED_BASE,
+    SEED_FILE,
+    MarketClashArena,
+    round_seed,
+)
 from codeclash.constants import RESULT_TIE
 
 from .conftest import MockEnvironment, MockPlayer
@@ -153,8 +159,10 @@ class TestMarketClashExecution:
 
         arena.execute_round([MockPlayer("Alice"), MockPlayer("Bob")])
 
-        cmd = arena.environment._executed_commands[0]
+        write_seed, cmd = arena.environment._executed_commands
+        assert write_seed.startswith("umask 077 && ") and write_seed.endswith(f"> {SEED_FILE}")
         assert "python run_market.py" in cmd
+        assert f"--seed-file {SEED_FILE}" in cmd and "--seed " not in cmd
         assert "--sims 3" in cmd
         assert "--steps 200" in cmd
         assert "--decision-timeout 0.1" in cmd
@@ -165,13 +173,27 @@ class TestMarketClashExecution:
         assert "--agent Bob=/Bob/trader.py" in cmd
         assert "--reveal-fundamental" not in cmd
 
-    def test_each_round_uses_fresh_seeds(self):
+    def test_round_seeds_come_from_the_tournament_seed(self):
         arena = make_arena({"seed": 7, "reveal_fundamental": True})
 
         arena.execute_round([MockPlayer("Alice")])
         arena.execute_round([MockPlayer("Alice")])
 
-        first, second = arena.environment._executed_commands
-        assert "--seed 7 " in first
-        assert f"--seed {7 + SEED_STRIDE} " in second
-        assert "--reveal-fundamental" in first
+        commands = arena.environment._executed_commands
+        assert f"printf '%d' {round_seed('7', 0)} " in commands[0]
+        assert f"printf '%d' {round_seed('7', 1)} " in commands[2]
+        assert "--reveal-fundamental" in commands[1]
+
+    def test_round_seeds_do_not_reveal_later_rounds(self):
+        seeds = [round_seed("secret", r) for r in range(5)]
+        steps = {b - a for a, b in zip(seeds, seeds[1:])}
+
+        assert all(ROUND_SEED_BASE <= s < 2 * ROUND_SEED_BASE for s in seeds)
+        assert len(steps) == len(seeds) - 1
+        assert round_seed("other", 0) != seeds[0]
+
+    def test_missing_tournament_seed_is_drawn_at_random(self):
+        first, second = make_arena(), make_arena()
+
+        assert first._get_tournament_seed() != second._get_tournament_seed()
+        assert first._get_tournament_seed() == first._get_tournament_seed()

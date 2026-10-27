@@ -6,6 +6,7 @@ Example (from the workspace root):
 """
 
 import argparse
+import hashlib
 import json
 import random
 import statistics
@@ -66,7 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--agent", action="append", default=[], help="NAME=PATH to a trader.py (repeatable)")
     parser.add_argument("--sims", type=int, default=3, help="Number of simulated trading days")
     parser.add_argument("--steps", type=int, default=1000, help="Steps per trading day")
-    parser.add_argument("--seed", type=int, default=0, help="Seed of day 0; day i uses seed + i")
+    seed_group = parser.add_mutually_exclusive_group()
+    seed_group.add_argument("--seed", type=int, default=0, help="Seed of day 0; day i uses seed + i")
+    seed_group.add_argument("--seed-file", help="Read --seed from this file (keeps it off the command line)")
     parser.add_argument("--decision-timeout", type=float, default=0.05, help="Seconds per on_step call")
     parser.add_argument("--max-policy-errors", type=int, default=25, help="Errors before a bot is disabled")
     parser.add_argument("--memory-mb", type=int, default=1024, help="Address-space limit per bot (Linux only)")
@@ -80,10 +83,30 @@ def main(argv: list[str] | None = None) -> int:
     agents = parse_agents(args.agent)
     if not agents:
         parser.error("at least one --agent is required")
+    if args.seed_file:
+        args.seed = int(Path(args.seed_file).read_text().strip())
     output = Path(args.output)
     log_dir = Path(args.log_dir) if args.log_dir else output.parent / "days"
     log_dir.mkdir(parents=True, exist_ok=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    # Bots run as another user. While the round is played they must not read earlier days' logs, whose day
+    # seeds would let a bot replay the remaining days with the simulator in its own directory.
+    private = {d: d.stat().st_mode & 0o777 for d in {output.parent, log_dir}}
+    for d in private:
+        d.chmod(0o700)
+    try:
+        return _run(args, agents, output, log_dir)
+    finally:
+        for d, mode in private.items():
+            d.chmod(mode)
 
+
+def bot_seed(day_seed: int) -> int:
+    """RNG seed handed to the bot processes. A bot can read it, so it must not reveal the day's seed."""
+    return int.from_bytes(hashlib.sha256(f"{day_seed}:bot".encode()).digest()[:4], "big")
+
+
+def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir: Path) -> int:
     days_by_player: dict[str, list[dict]] = {name: [] for name in agents}
     for day_idx in range(args.sims):
         seed = args.seed + day_idx
@@ -96,7 +119,7 @@ def main(argv: list[str] | None = None) -> int:
             name: PolicyController(
                 name,
                 agents[name],
-                seed=seed,
+                seed=bot_seed(seed),
                 timeout=args.decision_timeout,
                 max_errors=args.max_policy_errors,
                 memory_mb=args.memory_mb,
@@ -141,7 +164,6 @@ def main(argv: list[str] | None = None) -> int:
         "average_scores": {name: summary["mean_pnl"] for name, summary in players.items()},
         "details": details,
     }
-    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2))
     print("FINAL_RESULTS")
     for name, summary in sorted(players.items(), key=lambda kv: -kv[1]["mean_pnl"]):

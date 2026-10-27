@@ -4,7 +4,9 @@ Submitted bots trade one synthetic asset in a limit order book alongside backgro
 (noise traders, market makers, momentum, fundamental and informed traders). The score is PnL.
 """
 
+import hashlib
 import json
+import secrets
 import shlex
 import subprocess
 
@@ -15,8 +17,21 @@ from codeclash.utils.environment import assert_zero_exit_code
 
 RESULTS_JSON = "market_results.json"
 CRASH_SCORE = -1_000_000.0
-SEED_STRIDE = 10_000
-"""Each executed round shifts the base seed by this much, so rounds never replay the same days."""
+ROUND_SEED_BASE = 1_000_000_000
+"""Tournament day seeds lie in [1e9, 2e9), disjoint from the evaluation seeds of tools/evaluate.py."""
+SEED_FILE = "/root/.marketclash_seed"
+"""How the round seed reaches the runner: bots run as `nobody` and could read a command line."""
+
+
+def round_seed(tournament_seed: str, round_idx: int) -> int:
+    """Base seed of a round's trading days.
+
+    Hash-derived, so the seeds of past rounds (which agents see in the logs) do not reveal future rounds.
+    The simulator is in every agent's workspace, so a known seed would mean a known future market.
+    """
+    digest = hashlib.sha256(f"{tournament_seed}:{round_idx}".encode()).digest()
+    return ROUND_SEED_BASE + int.from_bytes(digest[:8], "big") % ROUND_SEED_BASE
+
 
 VALIDATION_OBSERVATION = {
     "step": 0,
@@ -58,7 +73,7 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
 """
     default_args: dict = {
         "n_steps": 1000,
-        "seed": 0,
+        "seed": None,  # tournament seed, never shown to agents; None draws a random one (logged host-side)
         "decision_timeout": 0.05,
         "max_policy_errors": 25,
         "memory_mb": 1024,
@@ -69,9 +84,17 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
         "timeout": 1800,
     }
     _rounds_executed: int = 0
+    _tournament_seed: str | None = None
 
     def _game_arg(self, key: str):
         return getattr(self, "game_config", {}).get(key, self.default_args[key])
+
+    def _get_tournament_seed(self) -> str:
+        if self._tournament_seed is None:
+            configured = self._game_arg("seed")
+            self._tournament_seed = str(configured) if configured is not None else secrets.token_hex(16)
+            self.logger.info(f"Tournament seed (host-side only): {self._tournament_seed}")
+        return self._tournament_seed
 
     def validate_code(self, agent: Player) -> tuple[bool, str | None]:
         quoted_submission = shlex.quote(self.submission)
@@ -111,8 +134,12 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
         return True, None
 
     def execute_round(self, agents: list[Player]) -> None:
-        seed = int(self._game_arg("seed")) + SEED_STRIDE * self._rounds_executed
+        seed = round_seed(self._get_tournament_seed(), self._rounds_executed)
         self._rounds_executed += 1
+        self.logger.info(f"Round seed: {seed}")
+        assert_zero_exit_code(
+            self.environment.execute(f"umask 077 && printf '%d' {seed} > {SEED_FILE}"), logger=self.logger
+        )
 
         agent_args = []
         for agent in agents:
@@ -125,8 +152,8 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
             str(self.game_config["sims_per_round"]),
             "--steps",
             str(self._game_arg("n_steps")),
-            "--seed",
-            str(seed),
+            "--seed-file",
+            SEED_FILE,
             "--decision-timeout",
             str(self._game_arg("decision_timeout")),
             "--max-policy-errors",

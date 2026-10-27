@@ -31,8 +31,8 @@ RUNTIME_DIR = ARENA_DIR / "runtime"
 BASELINES_DIR = ARENA_DIR / "baselines"
 
 EVAL_SEED = 1_000_000
-"""Base seed of evaluation days. Tournament round r uses seeds from 10000 * r, so evaluation days never
-appear in tournament logs (for fewer than 100 rounds)."""
+"""Base seed of evaluation days. Tournament day seeds lie in [1e9, 2e9), so evaluation days never appear in
+tournament logs."""
 DEFAULT_JOBS = max(1, (os.cpu_count() or 2) // 2)
 """Each job runs the runner plus one process per bot; leave headroom so bots do not time out."""
 CHUNK_DAYS = 10
