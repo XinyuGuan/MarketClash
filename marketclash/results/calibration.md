@@ -83,6 +83,13 @@ In the efficient candidate market only liquidity provision earns (from noise tra
 is a heavy loser. That is realistic for naive short-horizon momentum, but it narrows the strategy
 space.
 
+## Status
+
+This attempt added mechanisms until most checks passed. It is superseded by a review of how
+established simulators build their background markets ([`doc/background-models.md`](../doc/background-models.md)):
+the candidate below is not recommended, and the next step is a background model from the
+literature, measured as is.
+
 ## Open
 
 - F4: clustering exists at short lags but does not persist. Days are 1,000 steps and independent,

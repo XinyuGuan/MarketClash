@@ -4,6 +4,40 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 013 · 2026-10-27 · How established simulators build their background markets
+
+The calibration attempt in entry 011 added mechanisms until most stylized-fact checks passed. That
+risks designing the market to fit the test. Instead, I read the background-trader code of ABIDES-JPMC
+(`f9cbe51`), PAMS (`6cd5381`) and PyMarketSim (`336cfae`) at their pinned commits (read only, not
+run), plus the ABIDES stylized-facts paper ("Get Real", arXiv:1912.04941). Summary:
+[`doc/background-models.md`](doc/background-models.md).
+
+- **The common design.** In all three, the bulk of the background liquidity is anchored on an
+  estimate of the fundamental:
+  - ABIDES: 102 value agents with Kalman-filtered estimates. Its 1,000 noise agents only take
+    liquidity, once a day each.
+  - PAMS: heterogeneous FCN agents that order at their own expected price.
+  - PyMarketSim: ZI agents pricing at their estimate plus a private value.
+- **What MarketClash v1 does differently.** Its main liquidity, the noise traders, is anchored on
+  the mid. Its fundamental traders redraw a noisy estimate with no learning. This is the cause of
+  the trending returns found in entry 011's ablations.
+- **What established models achieve.** Even they do not reproduce every stylized fact. ABIDES
+  configurations failed absence of autocorrelation, the volume–volatility correlation and the
+  intraday volume shape. PAMS's fat tails come partly from one-sided-book spikes. Validation should
+  report what a faithful model reproduces.
+- **Status.** The entry-011 candidate (value-anchored market makers plus an activity process) is
+  marked as not recommended in `results/calibration.md`. Its options stay in the engine, off by
+  default.
+- **Options for the background,** each implemented from its published description with published
+  parameters:
+  1. a scaled ABIDES RMSC04 population;
+  2. FCN agents (Chiarella & Iori, 2002);
+  3. Wellman ZI with private values.
+
+  The choice is open.
+
+---
+
 ## 012 · 2026-10-27 · v1 release
 
 - Tagged `v1` and created the GitHub Release from the v1 section of `RELEASE_NOTES.md`. All v1
