@@ -84,7 +84,7 @@ After changing the runtime, remove the cached image with `docker rmi codeclash/m
 | `codeclash/arenas/marketclash/` | The arena: CodeClash wrapper (`marketclash.py`) and Dockerfile |
 | `codeclash/arenas/marketclash/runtime/` | Market engine, bot sandbox, runner, starter bot; becomes the agents' `/workspace` |
 | `codeclash/arenas/marketclash/baselines/` | Reference strategies and exploit probes (not visible to agents) |
-| `codeclash/arenas/marketclash/tools/` | Paired multi-day evaluation (`evaluate.py`) and the v1 checkpoint experiments (`checkpoint.py`) |
+| `codeclash/arenas/marketclash/tools/` | Paired multi-day evaluation (`evaluate.py`), v1 checkpoint experiments (`checkpoint.py`), tournament log checks (`inspect_tournament.py`) and progress evaluation (`progress.py`) |
 | `marketclash/results/` | Generated evaluation reports |
 | `configs/test/marketclash.yaml` | Smoke-test tournament config |
 | `tests/arenas/test_marketclash*.py` | Unit tests for the arena and the engine |

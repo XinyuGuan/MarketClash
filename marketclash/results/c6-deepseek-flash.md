@@ -17,6 +17,8 @@ First MarketClash tournament with real models (checklist item C6 in
 
 The four aborted attempts and the fixes they led to are in DEVLOG entry 008.
 
+Progress evaluation of every bot version on held-out days: [`c6-progress.md`](c6-progress.md) (DEVLOG entry 010).
+
 ## Checks
 
 - pass: rounds completed: 16 of 16 (round 0 plus 15)

@@ -4,6 +4,86 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 010 · 2026-10-27 · Progress evaluation of the C6 tournament
+
+Added `tools/progress.py`, which implements the proposal's three scores for a finished tournament.
+
+- **Rebuilding versions.** For every player and round, the codebase that traded is rebuilt by
+  applying `full_diff` from `changes_r*.json` to the runtime at the tournament's commit.
+  - Each rebuild is cross-checked against the `trader.py` content recorded in the same file.
+  - Rounds are merged when `trader.py` and the local modules it imports hash equal.
+  - Result: 15 distinct versions for V4 Flash (round 15 equals round 14) and 3 for V4.1 Flash
+    (rounds 0, 3 and 4; rounds 5–15 reuse round 4).
+- **Scores.** All runs use evaluation seeds, which agents never saw:
+  - static: each version alone with the background, 200 days;
+  - progress: each version head-to-head against every earlier version of the same player, 50 days
+    per pair;
+  - versus opponent: each version against the opponent's final version, 100 days;
+  - control: two rounds with identical code, which should score zero (proposal validation (d)).
+- **Isolation.** The bots are agent-written code, so all 146 lineups (10,900 days) ran inside the
+  arena image with `--network none`. That took about an hour on the 4-CPU colima VM and no API
+  cost.
+
+Two bugs found on the way, both fixed before any result was used:
+- **`git apply` silently did nothing.** Run inside a subdirectory of an enclosing repository (the
+  work directory is under `logs/`), it skips every path outside that subdirectory without an error,
+  so every "version" was the starter code. The `trader.py` cross-check caught this in round 1. The
+  fix sets `GIT_CEILING_DIRECTORIES`.
+- **A path lookup only valid on the host** crashed the container worker at import.
+
+Report: [`results/c6-progress.md`](results/c6-progress.md); data:
+[`results/c6-progress.json`](results/c6-progress.json). Work directory (rebuilt versions, per-day
+records): `logs/c6/progress/`, archived as `logs/c6-progress-2026-10-27.tar.gz` (1.7 MB).
+
+### Sanity checks
+
+- **Identical code gives identical results.** Both players' round-0 versions are the starter bot,
+  and their static scores are identical (+$4.56/day, CI +3.47 to +5.56).
+- **Errors are accounted for.** There were 0 timeouts. All 25,000 errors are V4 Flash's round-7
+  `NameError`: 25 per day over the 1,000 evaluation days that involve that version.
+- **Validation (d) passes.** An unchanged bot scores zero against itself:
+  - V4.1 Flash, round 15 vs. round 4: −$0.09 (−0.62 to +0.35).
+  - V4 Flash, round 15 vs. round 14: +$1.64 (−1.17 to +4.52).
+
+  The V4 Flash interval is wide because two copies of an aggressive bot differ by up to about $8 on
+  a single day, so 50-day pairs only resolve about ±$3 for such bots.
+
+### Results
+
+- **Absolute improvement is real.** Static scores per day:
+  - V4 Flash went from $4.56 (round 0) to a peak of $23.79 (round 12) and $23.09 (round 13). Its
+    round-14 rewrite regressed to $15.82, still 3.5× the starter.
+  - Round 3 was a collapse: −$15.53 static, and it lost to every earlier version.
+  - The round-7 bot still made $11.94 although it was disabled around step 800 every day.
+  - V4.1 Flash went from $4.56 to $6.48 (round 3) to $17.49 (round 4), then never changed its bot.
+- **Who was better.** At their best, V4 Flash's round-12 and round-13 bots beat V4.1 Flash's
+  round-4 bot on the static metric ($23.79 vs. $17.49). V4.1 Flash won the last two tournament
+  rounds because V4 Flash's round-14 rewrite regressed.
+- **Tournament scores track absolute strength in this run.** The correlation between a round's
+  tournament score and its version's static score is 0.94 (V4 Flash) and 0.92 (V4.1 Flash). Gains
+  against the opponent's final version track the static gains.
+- **RQ1: head-to-head progress can overstate absolute progress.**
+  - Over V4 Flash's 105 version pairs, head-to-head and static differences give the same
+    significant verdict in 87, and their correlation is 0.71.
+  - In 9 pairs the newer version wins head-to-head without being better statically. The extreme
+    case: round 14 beats round 8 by $28.53/day head-to-head, while its static score is $0.83 lower.
+    The same holds for round 14 against rounds 9–11.
+  - The round-14 bot appears to be specifically good against market makers of its own earlier
+    family rather than better overall. A score built only from wins against earlier versions would
+    have called it a big step forward.
+
+### Caveats and next steps
+
+- One tournament with one model pair, and 50-day head-to-head pairs.
+- Evaluation used a 0.5 s decision timeout instead of 0.05 s. No timeouts occurred in either, but a
+  bot that is slow only under load would be favoured.
+- The pair runs used the CPUs poorly (5 chunks of 10 days on 4 workers): use smaller chunks next
+  time.
+- Next: look at what the round-14 bot does against the round 8–11 bots (order logs); run more model
+  pairs; turn the per-pair matrix into a Plackett–Luce progress ranking.
+
+---
+
 ## 009 · 2026-10-27 · C6: first full tournament with real models
 
 The fifth attempt (commit `4e51de7`) ran to completion: DeepSeek V4 Flash vs. V4.1 Flash, 15 rounds
