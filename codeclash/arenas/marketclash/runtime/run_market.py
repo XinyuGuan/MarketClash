@@ -1,0 +1,148 @@
+"""Trusted MarketClash runner: simulates trading days with the submitted bots.
+
+Example (from the workspace root):
+
+    python run_market.py --agent me=trader.py --agent rival=trader.py --sims 2 --output /tmp/mc/results.json
+"""
+
+import argparse
+import json
+import statistics
+import sys
+from pathlib import Path
+
+from market.background import DEFAULT_BACKGROUND
+from market.sandbox import PolicyController
+from market.simulation import DEFAULT_LIMITS, MARK_MODES, TradingDay
+
+SUMMARY_SAMPLE_LIMIT = 5
+
+
+def parse_agents(values: list[str]) -> dict[str, str]:
+    agents: dict[str, str] = {}
+    for value in values:
+        name, sep, path = value.partition("=")
+        if not sep or not name or not path:
+            raise SystemExit(f"--agent expects NAME=PATH, got {value!r}")
+        if name in agents:
+            raise SystemExit(f"Duplicate agent name {name!r}")
+        agents[name] = path
+    return agents
+
+
+def summarize(days: list[dict]) -> dict:
+    pnls = [d["pnl"] for d in days]
+    mean = statistics.fmean(pnls) if pnls else 0.0
+    std = statistics.pstdev(pnls) if len(pnls) > 1 else 0.0
+    summary = {
+        "mean_pnl": round(mean, 2),
+        "std_pnl": round(std, 2),
+        "sharpe": round(mean / std, 3) if std > 0 else 0.0,
+        "pnl_by_day": pnls,
+        "mean_max_drawdown": round(statistics.fmean(d["max_drawdown"] for d in days), 2) if days else 0.0,
+        "mean_abs_final_position": round(statistics.fmean(abs(d["final_position"]) for d in days), 2) if days else 0.0,
+        "days_disabled": sum(d["disabled"] for d in days),
+    }
+    for key in (
+        "orders",
+        "rejected",
+        "fills",
+        "volume",
+        "stp_intercepts",
+        "decisions",
+        "timeouts",
+        "skipped_steps",
+        "errors",
+    ):
+        summary[key] = sum(d[key] for d in days)
+    for key in ("error_samples", "reject_samples"):
+        summary[key] = [s for d in days for s in d[key]][:SUMMARY_SAMPLE_LIMIT]
+    return summary
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--agent", action="append", default=[], help="NAME=PATH to a trader.py (repeatable)")
+    parser.add_argument("--sims", type=int, default=3, help="Number of simulated trading days")
+    parser.add_argument("--steps", type=int, default=1000, help="Steps per trading day")
+    parser.add_argument("--seed", type=int, default=0, help="Seed of day 0; day i uses seed + i")
+    parser.add_argument("--decision-timeout", type=float, default=0.05, help="Seconds per on_step call")
+    parser.add_argument("--max-policy-errors", type=int, default=25, help="Errors before a bot is disabled")
+    parser.add_argument("--memory-mb", type=int, default=1024, help="Address-space limit per bot (Linux only)")
+    parser.add_argument("--background", default=DEFAULT_BACKGROUND, help="Background traders, e.g. noise=10,mm=2")
+    parser.add_argument("--mark", choices=MARK_MODES, default="fundamental", help="Closing price for inventory")
+    parser.add_argument("--reveal-fundamental", action="store_true", help="Write the fundamental path to day logs")
+    parser.add_argument("--output", required=True, help="Path of the results JSON")
+    parser.add_argument("--log-dir", default=None, help="Directory for per-day logs (default: <output dir>/days)")
+    args = parser.parse_args(argv)
+
+    agents = parse_agents(args.agent)
+    if not agents:
+        parser.error("at least one --agent is required")
+    output = Path(args.output)
+    log_dir = Path(args.log_dir) if args.log_dir else output.parent / "days"
+    log_dir.mkdir(parents=True, exist_ok=True)
+
+    days_by_player: dict[str, list[dict]] = {name: [] for name in agents}
+    for day_idx in range(args.sims):
+        seed = args.seed + day_idx
+        # Every bot gets the same RNG seed for a given day (common random numbers).
+        controllers = {
+            name: PolicyController(
+                name,
+                path,
+                seed=seed,
+                timeout=args.decision_timeout,
+                max_errors=args.max_policy_errors,
+                memory_mb=args.memory_mb,
+            )
+            for name, path in sorted(agents.items())
+        }
+        try:
+            day = TradingDay(
+                controllers,
+                seed=seed,
+                n_steps=args.steps,
+                background_spec=args.background,
+                mark=args.mark,
+                reveal_fundamental=args.reveal_fundamental,
+            ).run()
+        finally:
+            for controller in controllers.values():
+                controller.close()
+        (log_dir / f"day_{day_idx}.json").write_text(json.dumps(day))
+        for name in agents:
+            days_by_player[name].append(day["bots"][name])
+        pnl_line = ", ".join(f"{name}={day['bots'][name]['pnl']:+.2f}" for name in sorted(agents))
+        print(f"day {day_idx} (seed {seed}): {pnl_line}", flush=True)
+
+    players = {name: summarize(days) for name, days in days_by_player.items()}
+    details = []
+    for name, summary in sorted(players.items()):
+        brief = {k: v for k, v in summary.items() if k not in ("pnl_by_day", "error_samples", "reject_samples")}
+        details.append(json.dumps({"player": name, **brief}, sort_keys=True))
+    result = {
+        "config": {
+            "sims": args.sims,
+            "steps": args.steps,
+            "seed": args.seed,
+            "decision_timeout": args.decision_timeout,
+            "max_policy_errors": args.max_policy_errors,
+            "background": args.background,
+            "mark": args.mark,
+            "limits": DEFAULT_LIMITS,
+        },
+        "players": players,
+        "average_scores": {name: summary["mean_pnl"] for name, summary in players.items()},
+        "details": details,
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2))
+    print("FINAL_RESULTS")
+    for name, summary in sorted(players.items(), key=lambda kv: -kv[1]["mean_pnl"]):
+        print(f"{name}: mean_pnl={summary['mean_pnl']:+.2f} std={summary['std_pnl']:.2f} errors={summary['errors']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

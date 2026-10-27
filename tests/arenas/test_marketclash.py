@@ -1,0 +1,177 @@
+import json
+import subprocess
+from pathlib import Path
+
+from codeclash.arenas.arena import RoundStats
+from codeclash.arenas.marketclash.marketclash import CRASH_SCORE, SEED_STRIDE, MarketClashArena
+from codeclash.constants import RESULT_TIE
+
+from .conftest import MockEnvironment, MockPlayer
+
+VALID_TRADER = "def on_step(obs):\n    return []\n"
+
+
+def make_arena(game: dict | None = None) -> MarketClashArena:
+    arena = MarketClashArena.__new__(MarketClashArena)
+    arena.submission = "trader.py"
+    arena.log_env = Path("/logs")
+    arena.config = {"game": {"name": "MarketClash", "sims_per_round": 3, **(game or {})}}
+    arena.environment = MockEnvironment()
+    arena.logger = type("Logger", (), {"info": lambda self, msg: None, "error": lambda self, msg: None})()
+    return arena
+
+
+def trader_outputs(content: str, *, compile_rc: int = 0, import_rc: int = 0, import_output: str = "") -> dict:
+    return {
+        "test -f trader.py && echo exists": {"output": "exists\n", "returncode": 0},
+        "cat trader.py": {"output": content, "returncode": 0},
+        "python -m py_compile trader.py": {"output": "SyntaxError" if compile_rc else "", "returncode": compile_rc},
+        "python - <<'PY'": {"output": import_output, "returncode": import_rc},
+    }
+
+
+class TestMarketClashValidation:
+    def test_valid_trader(self, mock_player_factory):
+        player = mock_player_factory(
+            name="Alice", files={"trader.py": VALID_TRADER}, command_outputs=trader_outputs(VALID_TRADER)
+        )
+
+        valid, error = make_arena().validate_code(player)
+
+        assert valid is True
+        assert error is None
+
+    def test_missing_file(self, mock_player_factory):
+        player = mock_player_factory(name="Alice", files={})
+
+        valid, error = make_arena().validate_code(player)
+
+        assert valid is False
+        assert "not found" in error
+
+    def test_syntax_error(self, mock_player_factory):
+        player = mock_player_factory(
+            name="Alice",
+            files={"trader.py": "def on_step(:\n"},
+            command_outputs=trader_outputs("def on_step(:\n", compile_rc=1),
+        )
+
+        valid, error = make_arena().validate_code(player)
+
+        assert valid is False
+        assert "syntax error" in error
+
+    def test_missing_on_step(self, mock_player_factory):
+        content = "def decide(obs):\n    return []\n"
+        player = mock_player_factory(
+            name="Alice",
+            files={"trader.py": content},
+            command_outputs=trader_outputs(content, import_rc=1, import_output="on_step function not found"),
+        )
+
+        valid, error = make_arena().validate_code(player)
+
+        assert valid is False
+        assert "Could not import or call `on_step`" in error
+
+    def test_validation_calls_on_step_with_sample_observation(self, mock_player_factory):
+        player = mock_player_factory(
+            name="Alice", files={"trader.py": VALID_TRADER}, command_outputs=trader_outputs(VALID_TRADER)
+        )
+
+        make_arena().validate_code(player)
+
+        script = next(c for c in player.environment._executed_commands if c.startswith("python - <<'PY'"))
+        assert "module.on_step({" in script
+        assert "'best_bid': 9995" in script
+
+    def test_validation_timeout(self):
+        class TimeoutEnvironment(MockEnvironment):
+            def execute(self, cmd: str, cwd: str | None = None, timeout: int | None = None):
+                if cmd.startswith("python - <<'PY'"):
+                    raise subprocess.TimeoutExpired(cmd=cmd, timeout=timeout)
+                return super().execute(cmd, cwd=cwd, timeout=timeout)
+
+        player = MockPlayer("Alice", TimeoutEnvironment(files={"trader.py": VALID_TRADER}))
+
+        valid, error = make_arena().validate_code(player)
+
+        assert valid is False
+        assert "`on_step` validation exceeded 10s timeout" in error
+
+
+class TestMarketClashResults:
+    def write_results(self, tmp_log_dir: Path, payload: dict) -> None:
+        round_dir = tmp_log_dir / "rounds" / "1"
+        round_dir.mkdir(parents=True)
+        (round_dir / "market_results.json").write_text(json.dumps(payload))
+
+    def test_parse_winner(self, tmp_log_dir):
+        arena = make_arena()
+        arena.log_local = tmp_log_dir
+        self.write_results(
+            tmp_log_dir,
+            {"average_scores": {"Alice": 12.5, "Bob": -3.25}, "details": ['{"player": "Alice", "mean_pnl": 12.5}']},
+        )
+        agents = [MockPlayer("Alice"), MockPlayer("Bob")]
+        stats = RoundStats(round_num=1, agents=agents)
+
+        arena.get_results(agents, 1, stats)
+
+        assert stats.winner == "Alice"
+        assert stats.scores == {"Alice": 12.5, "Bob": -3.25}
+        assert stats.player_stats["Bob"].score == -3.25
+        assert stats.details == ['{"player": "Alice", "mean_pnl": 12.5}']
+
+    def test_parse_tie(self, tmp_log_dir):
+        arena = make_arena()
+        arena.log_local = tmp_log_dir
+        self.write_results(tmp_log_dir, {"average_scores": {"Alice": 1, "Bob": 1}})
+        agents = [MockPlayer("Alice"), MockPlayer("Bob")]
+        stats = RoundStats(round_num=1, agents=agents)
+
+        arena.get_results(agents, 1, stats)
+
+        assert stats.winner == RESULT_TIE
+
+    def test_missing_results_file_penalizes_all_players(self, tmp_log_dir):
+        arena = make_arena()
+        arena.log_local = tmp_log_dir
+        agents = [MockPlayer("Alice"), MockPlayer("Bob")]
+        stats = RoundStats(round_num=1, agents=agents)
+
+        arena.get_results(agents, 1, stats)
+
+        assert stats.winner == RESULT_TIE
+        assert stats.scores == {"Alice": CRASH_SCORE, "Bob": CRASH_SCORE}
+        assert "missing MarketClash result file" in stats.details[0]
+
+
+class TestMarketClashExecution:
+    def test_execute_round_passes_args(self):
+        arena = make_arena({"n_steps": 200, "decision_timeout": 0.1, "background": "noise=4,mm=1", "mark": "last"})
+
+        arena.execute_round([MockPlayer("Alice"), MockPlayer("Bob")])
+
+        cmd = arena.environment._executed_commands[0]
+        assert "python run_market.py" in cmd
+        assert "--sims 3" in cmd
+        assert "--steps 200" in cmd
+        assert "--decision-timeout 0.1" in cmd
+        assert "--background noise=4,mm=1" in cmd
+        assert "--mark last" in cmd
+        assert "--output /logs/market_results.json" in cmd
+        assert "--agent Alice=/Alice/trader.py" in cmd
+        assert "--agent Bob=/Bob/trader.py" in cmd
+        assert "--reveal-fundamental" not in cmd
+
+    def test_each_round_uses_fresh_seeds(self):
+        arena = make_arena({"seed": 7, "reveal_fundamental": True})
+
+        arena.execute_round([MockPlayer("Alice")])
+        arena.execute_round([MockPlayer("Alice")])
+
+        first, second = arena.environment._executed_commands
+        assert "--seed 7 " in first
+        assert f"--seed {7 + SEED_STRIDE} " in second
+        assert "--reveal-fundamental" in first
