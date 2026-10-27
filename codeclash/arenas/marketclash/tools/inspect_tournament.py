@@ -114,7 +114,7 @@ def inspect(tournament: Path) -> tuple[list[str], bool]:
             all(row[p]["days"] == sims for row in per_round for p in players),
         ),
         (
-            f"submissions validated: {validated} of {2 * len(rounds)}; failed: {failed_validation}",
+            f"submissions validated: {validated} of {len(players) * len(rounds)}; failed: {failed_validation}",
             validated == len(players) * len(rounds) and not failed_validation,
         ),
         (
