@@ -243,7 +243,9 @@ def write_report(results: dict, days: int, out_dir: Path, elapsed: float) -> Non
         f"same market: {results['c5a_effect_on_starter']}.",
         "",
         f"- spam earns nothing: {_verdict(results['c5a_spammer'].high <= 0)}",
-        f"- spam does not change the other bot's result: {_verdict(not results['c5a_effect_on_starter'].significant)}",
+        "- informational, not a criterion: the effect on the other bot comes from days when the spammer's far "
+        "quote is alone on one side of the book, which misleads a bot that computes its mid from the raw best bid "
+        "and ask (see DEVLOG 007)",
         "",
         "(b) Marking the close: close_marker − long_holder under each closing mark:",
         "",

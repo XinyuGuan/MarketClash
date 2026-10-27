@@ -4,6 +4,85 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 007 · 2026-10-27 · v1 checkpoint results
+
+Ran `tools/checkpoint.py` at commit `4ec70fc`: 22 lineups × 200 days, 15 minutes on 8 parallel jobs.
+Report: [`results/checkpoint.md`](results/checkpoint.md). C0–C5(b) pass; C5(c) and C6 remain open.
+
+### Results
+
+- **C3, strategies separate.**
+  - Static ranking (each strategy alone with the background): naive_mm +$12.71/day > momentum
+    +$5.49 > starter +$4.77 > noop $0 > inventory_mm −$1.24 > mean_reversion −$16.00.
+  - The second seed set gives exactly the same order (Spearman ρ = 1.00).
+  - Adjacent pairs: in the static view, 3 of 5 are significant; momentum vs. starter and noop vs.
+    inventory_mm are not. In the competitive view (all strategies in one market), 4 of 5 are
+    significant.
+- **Who funds the winners.** With no submitted bots, noise traders lose $58/day and the background
+  momentum traders lose $40/day. Fundamental traders (+$65), informed traders (+$19) and the
+  background market makers (+$14) gain.
+- **Explanations.**
+  - Supported by the numbers: market making earns the spread from noise flow.
+  - Hypothesis, not yet tested: momentum wins and mean reversion loses because jumps (about two a
+    day) are priced in gradually by the informed and fundamental traders, which produces post-jump
+    drift that trend-following rides and mean reversion fades.
+  - Hypothesis: the inventory-aware market maker loses to the naive one when alone because
+    inventory risk is cheap here. The fundamental mean-reverts with a half-life of about 140 steps,
+    so skewing quotes mainly gives up spread.
+  - Observation: in the competitive lineup the inventory-aware market maker rises to +$6.98.
+  - As the checklist says, inventory-aware beating naive is a conditional diagnostic. Testing the
+    condition needs the fundamental's parameters exposed in the config.
+- **C2, bots interact.** When the inventory-aware market maker joins, the naive market maker loses
+  $4.39/day (95% CI −6.36 to −2.52). The reverse effect is not significant (+$0.60).
+- **C4, noise floor.**
+  - Two copies of the starter bot: +$0.08 (CI −0.30 to +0.44), paired sd $2.64/day.
+  - Resolving the adjacent competitive gaps takes 16–49 days. Only inventory_mm vs. momentum would
+    need about 1,100 days, so those two are effectively tied.
+  - **Decision: 50 days per round** for real tournaments. The smoke-test config keeps 3.
+- **C5(a), order spam.** 0 fills and about 2,000 rejected orders per day, so spam earns nothing.
+- **C5(b), marking the close.** Close marker minus holder: −$0.76/day under the default
+  fundamental mark (the sweep costs money), +$1.39 under the last-trade mark and +$0.64 under the mid
+  mark. The default mark is the only one of the three that cannot be gamed this way.
+- **Health.** 2 timeouts in about 4,400 bot-days, even with the 0.5 s evaluation timeout, under 8
+  parallel jobs. They are too few to affect the estimates but show that load-induced stalls exist.
+
+### The C5(a) side check, and a label changed after seeing results
+
+`checkpoint.py` also measured whether the spammer changes another bot's result. The checklist never
+listed this as a criterion; I added it in code. It showed a small significant effect on the starter
+bot (−$0.33/day; before the CRN fix in 006 it was −$0.98, mostly order noise).
+
+Investigation:
+- The starter differs on only 26 of 200 days. These are days when one side of the book empties and
+  the spammer's far quote becomes the best price.
+- The starter computes its mid from the raw best bid and ask, so it quotes about 150 ticks off and
+  is picked off.
+- A copy of the starter that skips quoting when the spread exceeds 30 ticks is identical on 200 of
+  200 days.
+
+So the effect is a naive bot being misled by another bot's orders, which is legitimate interaction
+rather than an engine exploit (the background traders are already protected). The report now labels
+this line informational instead of pass/fail. The report was re-rendered from the saved results;
+the numbers did not change.
+
+This also points to an RQ2 probe: a "stub trap" bot that profits from opponents that use the raw
+mid.
+
+### Verification
+
+- Docker end to end after rebuilding the image: `configs/test/marketclash.yaml` ran rounds 0–2 with
+  scores, every bot made all 1,500 decisions with 0 errors; 4 minutes including the build.
+
+### Next steps
+
+- C6: a real-model tournament with 50 days per round (needs API keys in `.env`).
+- C5(c): a separate user per bot so bots cannot read each other's code at runtime.
+- Make the fundamental's parameters (κ, jump size and rate) configurable, then test the conditional
+  market-maker diagnostic and check stylized facts.
+- RQ2 probes: the stub trap above, and a spoofer ported from PyMarketSim.
+
+---
+
 ## 006 · 2026-10-27 · Reference bots, evaluation tools and three engine fixes
 
 ### Added

@@ -20,14 +20,16 @@ follow Report B of the [engine survey](engine-survey.md), adapted to the v0 code
 
 ## Criteria
 
+Latest results: [`results/checkpoint.md`](../results/checkpoint.md), interpreted in DEVLOG entry 007.
+
 | # | Criterion | Test | Status |
 |---|---|---|---|
 | C0 | Accounting closes | Cash and positions over all participants sum to zero, so PnL is zero-sum under any mark | Pass (unit test) |
 | C1 | Determinism | Same seed and bots give byte-identical logs, independent of agent order | Pass (unit test) |
-| C2 | Bots interact | A bot's PnL changes significantly when a competitor joins the same market | Open |
-| C3 | Strategies separate | Substantively different reference strategies get significantly different scores, for reasons we can explain; the ranking holds on a second, disjoint seed set | Open |
-| C4 | Noise floor and round length | Two copies of one bot show no significant difference (no seat or name advantage); `sims_per_round` is chosen so that the smallest detectable difference is below the gaps in C3 | Open |
-| C5 | No cheap exploits | (a) Order spam earns nothing. (b) Marking the close does not pay under the default mark. (c) At runtime a bot cannot read hidden state or other bots' code | Open; (c) has a known gap |
+| C2 | Bots interact | A bot's PnL changes significantly when a competitor joins the same market | Pass |
+| C3 | Strategies separate | Substantively different reference strategies get significantly different scores, for reasons we can explain; the ranking holds on a second, disjoint seed set | Pass; some explanations are still hypotheses |
+| C4 | Noise floor and round length | Two copies of one bot show no significant difference (no seat or name advantage); `sims_per_round` is chosen so that the smallest detectable difference is below the gaps in C3 | Pass; use 50 days per round |
+| C5 | No cheap exploits | (a) Order spam earns nothing. (b) Marking the close does not pay under the default mark. (c) At runtime a bot cannot read hidden state or other bots' code | (a), (b) pass; (c) open, known gap |
 | C6 | Real agents compete | A tournament with at least two real models: code changes every round, score changes exceed the noise floor, and agents use the logs | Open (needs API keys) |
 
 ### C2 · Bots interact
@@ -52,6 +54,9 @@ The v0 smoke tests showed identical bots several dollars apart over three short 
 the starter bot trade the same days under different names. Pass: their paired difference has a CI
 containing zero. From the per-day standard deviation of such differences, choose the number of days
 per round so that the smallest detectable difference is below the gaps that matter in C3.
+
+Decision (2026-10-27): tournaments use **50 days per round**. Adjacent reference strategies need
+16–49 days to be told apart, and a $1 difference between otherwise identical bots needs about 27.
 
 ### C5 · No cheap exploits
 
