@@ -4,6 +4,41 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 008 · 2026-10-27 · First C6 run aborted: agent internet stayed on
+
+- Added `configs/pvp/MarketClash__deepseek-v4-flash__deepseek-v4.1-flash__r15__s50.yaml`:
+  - 15 rounds of 50 trading days each, with a round timeout of 4,000 s (the worst case is 50 days ×
+    1,000 steps at 0.05 s);
+  - a $1 cost cap per agent per round;
+  - both models go through OpenRouter's `openrouter` model class, which records OpenRouter's
+    reported cost and the full raw response for every call;
+  - both models are pinned to the same endpoint (`deepinfra/fp8`, no fallbacks), so the hosting
+    stack and quantization are the same for both and the run is reproducible.
+
+  One test call per model confirmed the provider, the tool calls and the cost (both costs match
+  DeepInfra's fp8 prices).
+- **The run was stopped after round 0.** CodeClash logged `FAILED to disable internet — agent runs
+  WITH network` for both agents.
+  - Cause: CodeClash cuts agent internet during the edit phase by running `sudo nsenter … iptables`
+    on the Docker host. On macOS the Docker daemon runs inside the colima VM, so this cannot work from
+    the Mac (no passwordless `sudo`, and the container's PID lives in the VM).
+  - Results with internet on would break the CodeClash protocol and would have had to be discarded.
+  - The partial logs are kept in `logs/c6-aborted-internet/`; the leftover containers were removed.
+- **Fix** (`codeclash/utils/internet_control.py`, an upstream file): on macOS with colima, the same
+  iptables commands now run inside the VM over `colima ssh -- sudo -n`. The rules are unchanged.
+  - Verified live: a container reaches pypi.org before, is blocked (`URLError`) with internet off
+    while loopback still works, and reaches it again afterwards.
+  - Added unit tests for where the commands run.
+- **Round 0 also showed timeouts in Docker**: 6 and 5 timeouts for the two identical starter bots
+  over 50,000 steps each (about 0.01%), each followed by about 9 skipped steps. On day 28, step 858,
+  both bots timed out together, which points to a stall of the colima VM rather than of a bot. The
+  effect is small and symmetric, so the documented 0.05 s rule stays for this run. It will grow as
+  bots get heavier. The proper fix is to charge each bot for the CPU time it uses
+  (`/proc/<pid>/stat` in the container) instead of wall-clock time.
+- `pytest tests/arenas tests/test_internet_control.py`: 257 passed.
+
+---
+
 ## 007 · 2026-10-27 · v1 checkpoint results
 
 Ran `tools/checkpoint.py` at commit `4ec70fc`: 22 lineups × 200 days, 15 minutes on 8 parallel jobs.
