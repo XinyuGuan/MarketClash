@@ -1,84 +1,122 @@
-# MarketClash 开发日志
+# MarketClash Development Log
 
-每次更新一条记录：改了什么、为什么、怎么验证的、遗留问题。新的记录写在最上面。
+One entry per update: what changed, why, how it was verified, and what is still open. Newest first.
 
 ---
 
-## 002 · 2026-10-27 · Arena 骨架（MVP）
+## 003 · 2026-10-27 · v0 release and project documents
 
-### 目标
+- Replaced the root `README.md` with a MarketClash README (the upstream CodeClash README is linked).
+- Added `marketclash/RELEASE_NOTES.md` with the v0 notes, and tagged the commit `v0`.
+- Added project documents under `marketclash/doc/`: the proposal (PDF), John Yang's feedback on it,
+  and a short summary of the 2026-10-26 office hour (the raw transcript is intentionally not included).
+- Translated this log to English; repository content is English from now on.
+- Added `github.com/XinyuGuan/MarketClash` as the `origin` remote; CodeClash stays as `upstream`.
 
-按 John 的建议，先把能跑通的基础版 arena 搭起来：先实现"有意义的竞争"所需的最小闭环，引擎细节等 deep research 结果出来后再替换或扩展。
+---
 
-### 改动
+## 002 · 2026-10-27 · Arena skeleton (MVP)
 
-| 文件 | 内容 |
+### Goal
+
+Following John's advice, get a basic arena running end to end first: the smallest loop needed for
+meaningful competition. Engine details can be replaced or extended once the engine survey is done.
+
+### Changes
+
+| File | Content |
 |---|---|
-| `codeclash/arenas/marketclash/marketclash.py` | `MarketClashArena(CodeArena)`：提交文件为 `trader.py`，实现了校验、执行一轮、解析结果，结构仿照 SCML/CybORG |
-| `codeclash/arenas/marketclash/MarketClash.Dockerfile` | `python:3.11-slim`，装 numpy 2.1.3 供 bot 使用，COPY runtime 到 `/workspace`，git init，用本地 bare repo 充当 origin |
-| `runtime/market/orderbook.py` | 限价订单簿：价格优先、时间优先；限价/市价/撤单；自成交防止（cancel-newest） |
-| `runtime/market/fundamental.py` | 基本面价值：离散 OU（均值回归）加泊松跳；长期均值每天重新抽 |
-| `runtime/market/background.py` | 5 类背景交易者：noise（ZI）、做市商（库存偏移）、momentum、fundamental（有噪声的价值估计）、informed（精确价值） |
-| `runtime/market/sandbox.py` | bot 沙箱：每个 bot 一个子进程，JSON 走 pipe（不用 pickle），降权为 nobody，内存上限，超时和错误计数 |
-| `runtime/market/simulation.py` | `TradingDay`：一个交易日的主循环、仓位/订单限制、结算、权益曲线、日志 |
-| `runtime/run_market.py` | 可信 runner（CLI）：跑 N 个交易日，输出 `market_results.json` 和 `days/day_i.json` |
-| `runtime/trader.py`、`runtime/README.md` | 给 agent 的起始 bot（围绕 mid 双边报价）和规则文档 |
-| `codeclash/arenas/__init__.py` | 注册 arena |
-| `configs/test/marketclash.yaml` | 3 个 dummy 玩家、2 轮、每轮 3 天、每天 500 步 |
-| `tests/arenas/test_marketclash.py` | arena 层单测（mock 环境）：校验、结果解析、命令参数、seed 递增 |
-| `tests/arenas/test_marketclash_engine.py` | 引擎单测：撮合规则、确定性、零和、限制、fundamental 隐藏、坏 bot 隔离、agent 顺序不影响结果 |
-| `docs/reference/arenas/marketclash.md`、`mkdocs.yml` | 文档页 |
+| `codeclash/arenas/marketclash/marketclash.py` | `MarketClashArena(CodeArena)`: submission `trader.py`, validation, round execution and result parsing, modeled on SCML/CybORG |
+| `codeclash/arenas/marketclash/MarketClash.Dockerfile` | `python:3.11-slim`, numpy 2.1.3 for bots, copies the runtime to `/workspace`, `git init`, local bare repo as `origin` |
+| `runtime/market/orderbook.py` | Limit order book: price-time priority, limit/market/cancel, self-trade prevention (cancel-newest) |
+| `runtime/market/fundamental.py` | Fundamental value: discrete Ornstein-Uhlenbeck process plus Poisson jumps; the long-run mean is redrawn every day |
+| `runtime/market/background.py` | Five background trader types: noise (zero intelligence), market maker (inventory skew), momentum, fundamental (noisy value estimate), informed (exact value) |
+| `runtime/market/sandbox.py` | Bot sandbox: one process per bot, JSON over a pipe (no pickle), privileges dropped to `nobody`, memory cap, timeout and error accounting |
+| `runtime/market/simulation.py` | `TradingDay`: main loop of one trading day, position/order limits, settlement, equity curve, logs |
+| `runtime/run_market.py` | Trusted CLI runner: simulates N days, writes `market_results.json` and `days/day_i.json` |
+| `runtime/trader.py`, `runtime/README.md` | Starter bot for agents (two-sided quotes around the mid) and the rules document |
+| `codeclash/arenas/__init__.py` | Arena registration |
+| `configs/test/marketclash.yaml` | 3 dummy players, 2 rounds, 3 days per round, 500 steps per day |
+| `tests/arenas/test_marketclash.py` | Arena-level unit tests (mock environment): validation, result parsing, command arguments, seed progression |
+| `tests/arenas/test_marketclash_engine.py` | Engine tests: matching rules, determinism, zero-sum accounting, limits, hidden fundamental, bot isolation, agent order independence |
+| `docs/reference/arenas/marketclash.md`, `mkdocs.yml` | Documentation page |
 
-### 设计决定（暂定，都可以改）
+### Design decisions (provisional, all adjustable)
 
-1. **时间模型**：离散步。每一步所有参与者看到同一个快照后同时决策，再按带 seed 的随机顺序执行。算得快没有优势，避免了"比硬件"。
-2. **价格是整数 tick**（1 tick = $0.01），数量也是整数。bot 给的浮点价格只有在是整数值（如 `100.0`）时才接受，否则拒单并说明原因。
-3. **期末估值**：默认用收盘时的 fundamental value 给持仓估值，可选 `last` 或 `mid`。这样操纵收盘价无利可图；要研究 marking the close（RQ2）时改成 `last`。
-4. **日志里公开什么**：
-   - fundamental 路径默认**不写**（`reveal_fundamental: true` 可打开）；
-   - 成交记录是**匿名**的：`[step, price, qty, aggressor]`；
-   - 每个 bot 的结果（PnL、成交、错误、权益曲线）写在 `days/day_i.json`。注意 CodeClash 会把整轮日志复制给**所有** agent，所以这些结果对所有人可见。
-5. **随机种子**：
-   - 第 r 次执行用 `seed + 10000·r + day`。
-   - 同一轮内所有 bot 面对同一组交易日（common random numbers），每个 bot 进程的 `random` 和 `numpy` 种子也相同。
-   - 不同轮的交易日不重复，防止 agent 从日志里记住某一天的价格路径。
-6. **对 bot 的限制**：`max_position 50`、`max_order_qty 10`、`max_orders_per_step 10`、`max_open_orders 20`。仓位检查把同方向挂单也算进去。
-7. **沙箱**：每步 0.05 秒超时。超时算一次错误，之后在那次调用算完之前，bot 会错过后面的步骤（错过的步骤不算错误，避免一次慢调用就被禁用）。累计 25 次错误，这一天剩下的时间禁用该 bot，并撤掉它的挂单。
-8. **默认背景交易者**：`noise=10, mm=2, momentum=3, fundamental=5, informed=1`。
-9. **基本面价值**：长期均值每天从 [$80, $120] 里抽；κ=0.005，σ=2 tick/步，每步跳的概率 0.002，跳幅标准差 60 tick。
+1. **Time model**: discrete steps. All participants decide from the same snapshot, then actions are
+   applied in a seeded random order. Faster computation gives no advantage, so hardware does not matter.
+2. **Integer prices** in ticks (1 tick = $0.01) and integer quantities. A float price is accepted only
+   if it is integral (e.g. `100.0`); otherwise the order is rejected with the reason.
+3. **Closing mark**: inventory is valued at the closing fundamental value by default (`last` and `mid`
+   are options). This removes any payoff from manipulating the close; switch to `last` to study
+   marking the close (RQ2).
+4. **What the logs reveal**:
+   - the fundamental path is **not** written by default (`reveal_fundamental: true` enables it);
+   - the trade tape is **anonymous**: `[step, price, qty, aggressor]`;
+   - each bot's results (PnL, fills, errors, equity curve) are in `days/day_i.json`. CodeClash copies
+     the whole round log to **every** agent, so these are visible to everyone.
+5. **Seeds**:
+   - the r-th executed round uses `seed + 10000·r + day`;
+   - within a round all bots face the same days (common random numbers), and every bot process gets
+     the same `random`/`numpy` seed;
+   - days never repeat across rounds, so agents cannot memorize a day's price path from the logs.
+6. **Bot limits**: `max_position 50`, `max_order_qty 10`, `max_orders_per_step 10`,
+   `max_open_orders 20`. The position check also counts resting orders on the same side.
+7. **Sandbox**: 0.05 s timeout per step. A timeout counts as one error; the bot then misses steps until
+   that call finishes (missed steps are not errors, so one slow call cannot disable a bot). After 25
+   errors the bot is disabled for the rest of the day and its resting orders are cancelled.
+8. **Default background**: `noise=10, mm=2, momentum=3, fundamental=5, informed=1`.
+9. **Fundamental value**: long-run mean drawn from [$80, $120] each day; κ = 0.005, σ = 2 ticks/step,
+   jump probability 0.002 per step, jump size sd 60 ticks.
 
-### 验证
+### Verification
 
-- 本地 runner：2 个起始 bot，3 天 × 1000 步约 2 秒，每天约 3000 笔成交。背景交易者 PnL 符合直觉：noise 亏钱，做市商和 fundamental 赚钱。
-- 确定性：交换 `--agent` 参数的顺序，得到逐字节相同的日志。
-- 坏 bot：抛异常、超时、返回非法动作、`os._exit`、import 失败，都被隔离和记录，不影响其他 bot。
-- `pytest tests/arenas`：231 个全部通过，其中 22 个是新增的。`ruff format` 和 `ruff check` 干净。
-- Docker 端到端：`uv run codeclash run configs/test/marketclash.yaml`，第 0–2 轮都正常出分，约 2 分钟（含构建镜像）。
-- 容器内沙箱：bot 进程以 uid 65534 运行，写 `/logs/market_results.json` 和 `kill` runner 都返回 `PermissionError`。
+- Local runner: 2 starter bots, 3 days × 1000 steps in about 2 s, about 3,000 trades per day.
+  Background PnL is plausible: noise traders lose, market makers and fundamental traders gain.
+- Determinism: swapping the order of `--agent` arguments gives byte-identical logs.
+- Misbehaving bots (raising, timing out, invalid actions, `os._exit`, failed import) are isolated and
+  recorded without affecting the other bots.
+- `pytest tests/arenas`: 231 passed, 22 of them new. `ruff format` and `ruff check` are clean.
+- Docker end to end: `uv run codeclash run configs/test/marketclash.yaml` scored rounds 0–2 normally,
+  about 2 minutes including the image build.
+- Sandbox inside the container: the bot process runs as uid 65534; writing
+  `/logs/market_results.json` and killing the runner both fail with `PermissionError`.
 
-### 发现和遗留问题
+### Findings and open issues
 
-- **origin remote**：CodeClash 的 `Player.__init__` 会执行 `git fetch origin`，没有 origin 就失败（exit 128）。现在用镜像里的本地 bare repo 顶替。CybORG 和 Bomberland 的 Dockerfile 也是 `git init` 且没有 origin，在当前 upstream 上可能会同样失败（未验证）。以后要用 ladder（`human/*` 分支）的话，需要一个真正的 GitHub repo。
-- **噪声底**：3 个代码完全相同的 dummy bot，同一轮里分数相差 $0.04–$3.49（3 天 × 500 步）。差异来自执行顺序和队列位置。之后需要估计多少天才能让分数差异有统计意义。
-- **已知安全缺口**：
-  - bot 运行时能读到其他 bot 的代码（`/{name}/` 对所有用户可读）；
-  - 没有 CPU 和进程数限制（`RLIMIT_NPROC`）；
-  - agent 能读到 workspace 里的引擎和背景交易者源码（CodeClash 其他 arena 也是这样，改了不影响比赛）。
-- **市场尚未校准**：背景交易者参数没调过，stylized facts（肥尾、波动聚集）还没验证，这是 proposal 里的验证项 (a)。
-- **镜像缓存**：`build_image` 发现镜像已存在就跳过构建，所以改了 runtime 后要先 `docker rmi codeclash/marketclash`。另外，Dockerfile 的 COPY 依赖从 repo 根目录运行。
-- **CI**：push 到 GitHub 后会触发 CodeClash 自带的 workflow（pytest、pre-commit、deploy-docs）。private repo 的 Actions 有额度限制，deploy-docs 可能会失败。
+- **origin remote**: CodeClash's `Player.__init__` runs `git fetch origin` and fails without an origin
+  (exit 128). A local bare repo inside the image stands in for now. The CybORG and Bomberland
+  Dockerfiles also `git init` without an origin and may fail the same way on current upstream (not
+  verified). Using the ladder (`human/*` branches) will require a real GitHub repo for the arena.
+- **Noise floor**: three dummy bots with identical code scored $0.04 to $3.49 apart within one round
+  (3 days × 500 steps), from execution order and queue position alone. We still need to estimate how
+  many days a round needs before score differences are statistically meaningful.
+- **Known security gaps**:
+  - at runtime a bot can read other bots' code (`/{name}/` is world-readable);
+  - no CPU or process-count limit (`RLIMIT_NPROC`);
+  - agents can read the engine and background trader source in their workspace (as in other
+    CodeClash arenas; editing it does not affect the game).
+- **Market not calibrated**: background parameters are untuned, and stylized facts (fat tails,
+  volatility clustering) are not yet checked; this is validation item (a) in the proposal.
+- **Image cache**: `build_image` skips the build when the image exists, so run
+  `docker rmi codeclash/marketclash` after changing the runtime. The Dockerfile's `COPY` requires
+  running from the repository root.
+- **CI**: pushing to GitHub triggers CodeClash's workflows (pytest, pre-commit, deploy-docs). Actions
+  minutes are limited for private repos, and deploy-docs may fail.
 
-### 下一步
+### Next steps
 
-- 等 deep research 的引擎调研结果，决定是替换还是借用部分组件（背景交易者、参数配置）。
-- 校准市场：stylized facts 检查、Avellaneda–Stoikov 做市商 vs naive 做市商的 baseline。
-- 用真实模型跑一次小规模对战，看 agent 能不能"有意义地竞争"。
+- Use the engine survey to decide whether to replace the engine or borrow components (background
+  traders, parameter sets).
+- Calibrate the market: stylized-facts checks; Avellaneda–Stoikov vs. naive market maker baselines.
+- Run a small tournament with real models to check that agents compete meaningfully.
 
 ---
 
-## 001 · 2026-10-26 · 环境准备
+## 001 · 2026-10-26 · Environment setup
 
-- 克隆 CodeClash（`CodeClash-ai/CodeClash`，main @ `f0694c6`），把 remote 重命名为 `upstream`。
-- `uv sync --extra dev`；启动 colima（4 CPU / 8 GB）。
-- 用 dummy 配置跑通 Figgie 测试赛（4 个玩家、3 轮、每轮 10 局，约 4 分钟），确认 Docker 链路在 macOS 上可用。
-- 发现：代码完全相同的 4 个 dummy 玩家，10 局里赢的局数仍有 0 到 4 的差异，说明噪声很大。
+- Cloned CodeClash (`CodeClash-ai/CodeClash`, main @ `f0694c6`) and renamed its remote to `upstream`.
+- `uv sync --extra dev`; started colima (4 CPUs / 8 GB).
+- Ran the Figgie test tournament with dummy players (4 players, 3 rounds, 10 games per round, about
+  4 minutes) to confirm the Docker pipeline works on macOS.
+- Finding: four dummy players with identical code still won between 0 and 4 of 10 games, so noise is high.

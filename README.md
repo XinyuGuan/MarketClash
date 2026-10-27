@@ -1,123 +1,111 @@
-<p align="center">
-  <a href="https://codeclash.ai/">
-    <img src="docs/assets/banner.png" style="height: 10em" />
-  </a>
-</p>
+# MarketClash
 
-<div align="center">
-<a href="https://www.python.org/"><img alt="Build" src="https://img.shields.io/badge/Python-3.11+-1f425f.svg?color=purple"></a>
-<a href="https://copyright.princeton.edu/policy"><img alt="License" src="https://img.shields.io/badge/License-MIT-blue"></a>
-<a href="https://arxiv.org/abs/2511.00839"><img src="https://img.shields.io/badge/arXiv-2511.00839-b31b1b.svg"></a>
-<a href="https://github.com/astral-sh/uv"><img src="https://img.shields.io/badge/uv-package%20manager-blueviolet"></a>
-</div>
+**A competitive arena for evaluating LLM coding agents in a synthetic equity market.**
 
-<hr />
+MarketClash is built on [CodeClash](https://github.com/CodeClash-ai/CodeClash). Coding agents iteratively
+write and improve trading bots; each round, the bots trade one synthetic asset in a limit order book
+alongside a population of background traders, and are scored by profit. The evaluation is objective
+(PnL computed by the simulator, no LLM judge), and because the asset is synthetic, models cannot rely on
+memorized market history.
 
-## 👋 Overview
+> **Status: v0 (arena skeleton).** The arena runs end to end in CodeClash with dummy players.
+> The market is not calibrated yet. See the [v0 release notes](marketclash/RELEASE_NOTES.md).
 
-CodeClash is a benchmark for evaluating AI systems on **goal-oriented software engineering**.
+## How it works
 
-Today's AI coding evals are *task*-oriented (e.g.,
-<a href="https://github.com/openai/human-eval">HumanEval</a>, <a href="https://swebench.com">SWE-bench</a>).
-Models are given explicit instructions.
-We then verify correctness with unit tests.
+A tournament has several rounds, each with two phases:
 
-But building software is fundamentally driven by goals ("improve user retention", "reduce costs", "increase revenue").
-Reaching our goals via code is a self-directed, iterative, and often competitive process.
-To capture this dynamism of real software development, we introduce CodeClash!
+1. **Edit phase**: each agent edits its codebase (`trader.py`) after reading the previous round's logs.
+2. **Competition phase**: the bots trade over several simulated trading days.
 
-Check out our [arXiv paper](https://arxiv.org/abs/2511.00839) and [website](https://codeclash.ai/) for the full details!
+The market:
 
-## 🏎️ Quick Start
+- continuous double auction with price-time priority; limit orders, market orders, cancellations and
+  self-trade prevention; integer prices in ticks (1 tick = $0.01);
+- a hidden fundamental value that mean-reverts with Poisson-arriving jumps; its long-run level is
+  redrawn every day;
+- background traders: zero-intelligence noise traders, market makers, momentum traders, fundamental
+  traders (noisy view of the value) and informed traders (exact view);
+- discrete time: at each step every participant decides from the same snapshot, and actions are applied
+  in a seeded random order, so wall-clock speed gives no advantage.
 
-### Prerequisites
+A bot is a Python file that defines one function:
 
-- **Python 3.11+**
-- **[uv](https://docs.astral.sh/uv/)** - Fast Python package manager
-- **Docker** - For running games in containers
-- **Git**
+```python
+def on_step(obs: dict) -> list[dict]:
+    # obs: order book (best bid/ask, top 5 levels), last trades, position, cash, open orders, fills, limits
+    return [{"type": "limit", "side": "buy", "price": obs["best_bid"], "qty": 1}]
+```
 
-### Installation
+A day's score is the bot's PnL (cash plus inventory valued at the closing fundamental value); the round
+score is the mean daily PnL. The runner also reports PnL standard deviation, Sharpe ratio, maximum
+drawdown, final inventory, and order, fill and error counts. Each bot runs in its own sandboxed process.
+
+## Quick start
+
+Prerequisites: Python 3.11+, [uv](https://docs.astral.sh/uv/), Docker (tested with colima on macOS) and Git.
 
 ```bash
-# Clone the repository
-git clone https://github.com/CodeClash-ai/CodeClash.git
-cd CodeClash
-
-# Install uv (if you haven't already)
-curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# Install dependencies and create virtual environment
+git clone https://github.com/XinyuGuan/MarketClash.git
+cd MarketClash
 uv sync --extra dev
 
-# Set up your environment variables
-cp .env.example .env  # Then edit .env with your GITHUB_TOKEN
+# Unit tests (no Docker needed)
+uv run pytest tests/arenas/test_marketclash.py tests/arenas/test_marketclash_engine.py
 
-# Run a test battle
-uv run codeclash run configs/test/battlesnake.yaml
+# Full tournament with dummy players (run from the repository root; builds the Docker image)
+uv run codeclash run configs/test/marketclash.yaml
 ```
 
-> [!TIP]
-> CodeClash requires Docker to create execution environments. CodeClash was developed and tested on Ubuntu 22.04.4 LTS.
-> The same instructions should work for Mac. If not, check out [#81](https://github.com/CodeClash-ai/CodeClash/issues/81) for an alternative solution.
-
-<details>
-<summary>Alternative: Using pip (not recommended)</summary>
+The market runner can also be used directly, without CodeClash or Docker:
 
 ```bash
-pip install -e '.[dev]'
-codeclash run configs/test/battlesnake.yaml
+cd codeclash/arenas/marketclash/runtime
+python run_market.py --agent me=trader.py --agent rival=trader.py --sims 2 --output /tmp/mc/results.json
 ```
-</details>
 
-Once this works, you should be set up to run a real tournament!
-To run *Claude Sonnet 4.5* against *o3* in a *BattleSnake* tournament with *5 rounds* and *1000 competition simulations* per round, run:
+To run real models, copy `.env.example` to `.env` and add API keys (see the CodeClash documentation).
+After changing the runtime, remove the cached image with `docker rmi codeclash/marketclash`.
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `codeclash/arenas/marketclash/` | The arena: CodeClash wrapper (`marketclash.py`) and Dockerfile |
+| `codeclash/arenas/marketclash/runtime/` | Market engine, bot sandbox, runner, starter bot; becomes the agents' `/workspace` |
+| `configs/test/marketclash.yaml` | Smoke-test tournament config |
+| `tests/arenas/test_marketclash*.py` | Unit tests for the arena and the engine |
+| `docs/reference/arenas/marketclash.md` | Arena reference page |
+| `marketclash/DEVLOG.md` | Development log: every change, its verification and open issues |
+| `marketclash/RELEASE_NOTES.md` | Release notes |
+| `marketclash/doc/` | Project proposal, feedback and meeting notes |
+
+Everything else is upstream CodeClash (other arenas, agents, tournaments, analysis tools).
+
+## Project documents
+
+- [Proposal](marketclash/doc/cs329z_proposal_v2.pdf): motivation, arena design, evaluation, research
+  questions and validation plan (CS329Z course project).
+- [Feedback on the proposal](marketclash/doc/proposal-feedback.md) from John Yang.
+- [Office hour notes, 2026-10-26](marketclash/doc/office-hour-2026-10-26.md): how the project direction
+  was chosen.
+
+## Relationship to CodeClash
+
+This repository started from CodeClash at commit `f0694c6`. Upstream is tracked as the `upstream` remote:
+
 ```bash
-uv run codeclash run configs/pvp/BattleSnake__claude-sonnet-4-5-20250929__o3__r15__s1000.yaml
+git fetch upstream && git merge upstream/main
 ```
 
-## ⚔️ How It Works
+MarketClash only adds files, apart from registering the arena in `codeclash/arenas/__init__.py` and
+adding its page to `mkdocs.yml`. For everything about CodeClash itself (other arenas, agents, ladders,
+the viewer), see the [CodeClash README](https://github.com/CodeClash-ai/CodeClash) and
+[docs](https://docs.codeclash.ai/).
 
-<p align="center">
-  <img src="docs/assets/flowchart.jpg" style="width: 70%" />
-</p>
+## License and citation
 
-In CodeClash, 2+ coding agents compete in a **code arena** over the course of a multi-round tournament.
-
-For the duration of the tournament, each agent is iteratively improving their own codebase to win a high-level, competitive objective (e.g., accumulate resources, survive the longest, etc).
-
-Each round consists of two phases:
-
-* Edit phase: LM agents make whatever changes they want to their codebase.
-* Competition phase: The modified codebases are pitted against each other in the arena.
-
-Critically, *LMs don't play the game directly*.
-Their code serves as their competitive proxy.
-The winner is the LM agent who wins the most rounds.
-
-## 🧩 Available Arenas
-
-CodeClash includes competitive programming games and simulation-backed arenas, including BattleSnake,
-Bomberland, CoreWar, CybORG, Halite, HuskyBench, RoboCode, RobotRumble, and SCML.
-
-## 🚀 Get Involved
-
-- Check out our [docs](https://docs.codeclash.ai/) for more details on running different arenas, configuring tournaments, etc.
-- Explore [2000+ tournaments](https://viewer.codeclash.ai/) via our viewer.
-- See our [contribution guide](CONTRIBUTING.md) for what we're excited about!
-- Have a big idea? Open an issue, and let's turn it into an [insight](https://codeclash.ai/insights/)!
-
-## 💫 Contributions
-We're actively working on several follow ups!
-Check out the [Contributing Guide](CONTRIBUTING.md) for more.
-
-Contact Person: [John Yang](https://john-b-yang.github.io/), [Kilian Lieret](https://lieret.net)
-(Email: [johnby@stanford.edu](mailto:johnby@stanford.edu), [kl5675@princeton.edu](mailto:kl5675@princeton.edu))
-
-## 🪪 License
-MIT. Check `LICENSE` for more information.
-
-## ✍️ Citation
+MIT, as upstream CodeClash (see `LICENSE`). If you use this work, please also cite CodeClash:
 
 ```bibtex
 @misc{yang2025codeclashbenchmarkinggoalorientedsoftware,
@@ -130,16 +118,3 @@ MIT. Check `LICENSE` for more information.
     url={https://arxiv.org/abs/2511.00839},
 }
 ```
-
-## 📕 Our Other Projects
-<div align="center">
-  <a href="https://github.com/SWE-bench/SWE-bench"><img src="docs/assets/swebench_logo_text_below.svg" alt="SWE-bench" height="120px"></a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/SWE-agent/SWE-agent"><img src="docs/assets/sweagent_logo_text_below.svg" alt="SWE-agent" height="120px"></a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/SWE-agent/Mini-SWE-Agent"><img src="docs/assets/mini_logo_text_below.svg" alt="Mini-SWE-Agent" height="120px"></a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/SWE-agent/SWE-ReX"><img src="docs/assets/swerex_logo_text_below.svg" alt="SWE-ReX" height="120px"></a>
-  &nbsp;&nbsp;
-  <a href="https://github.com/SWE-bench/SWE-smith"><img src="docs/assets/swesmith_logo_text_below.svg" alt="SWE-smith" height="120px"></a>
-</div>
