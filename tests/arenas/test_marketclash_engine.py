@@ -241,10 +241,22 @@ class TestRunner:
         ).read_text()
         assert (tmp_path / "b").stat().st_mode & 0o777 != 0o700, "log directory permissions are restored"
 
-    def test_each_bot_gets_its_own_uid(self, tmp_path):
-        uids = run_market.isolate_bots({"b": str(tmp_path / "b" / "trader.py"), "a": str(tmp_path / "a" / "trader.py")})
+    def test_each_bot_gets_its_own_uid(self):
+        uids = run_market.bot_uids({"b": "/b/trader.py", "a": "/a/trader.py"})
 
         assert uids == {"a": run_market.BOT_UID_BASE, "b": run_market.BOT_UID_BASE + 1}
+
+    def test_private_bot_dirs_leaves_directories_as_found(self, tmp_path):
+        agents = {name: str(tmp_path / name / "trader.py") for name in ("a", "b")}
+        for path in agents.values():
+            Path(path).parent.mkdir()
+            Path(path).write_text("")
+        before = {p: (p.stat().st_uid, p.stat().st_mode) for p in tmp_path.rglob("*")}
+
+        with run_market.private_bot_dirs(agents, run_market.bot_uids(agents)):
+            pass
+
+        assert {p: (p.stat().st_uid, p.stat().st_mode) for p in tmp_path.rglob("*")} == before
 
     def test_bots_do_not_get_the_day_seed(self):
         assert run_market.bot_seed(12345) != 12345

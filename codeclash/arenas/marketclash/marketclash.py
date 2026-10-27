@@ -154,6 +154,7 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
             str(self._game_arg("n_steps")),
             "--seed-file",
             SEED_FILE,
+            "--isolate-bots",
             "--decision-timeout",
             str(self._game_arg("decision_timeout")),
             "--max-policy-errors",

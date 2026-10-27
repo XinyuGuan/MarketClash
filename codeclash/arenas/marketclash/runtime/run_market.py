@@ -6,6 +6,7 @@ Example (from the workspace root):
 """
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -73,6 +74,11 @@ def main(argv: list[str] | None = None) -> int:
     seed_group = parser.add_mutually_exclusive_group()
     seed_group.add_argument("--seed", type=int, default=0, help="Seed of day 0; day i uses seed + i")
     seed_group.add_argument("--seed-file", help="Read --seed from this file (keeps it off the command line)")
+    parser.add_argument(
+        "--isolate-bots",
+        action="store_true",
+        help="As root, make each bot's directory private to its user during the run (used by the arena)",
+    )
     parser.add_argument("--decision-timeout", type=float, default=0.05, help="Seconds per on_step call")
     parser.add_argument("--max-policy-errors", type=int, default=25, help="Errors before a bot is disabled")
     parser.add_argument("--memory-mb", type=int, default=1024, help="Address-space limit per bot (Linux only)")
@@ -97,29 +103,48 @@ def main(argv: list[str] | None = None) -> int:
     private = {d: d.stat().st_mode & 0o777 for d in {output.parent, log_dir}}
     for d in private:
         d.chmod(0o700)
+    uids = bot_uids(agents)
     try:
-        return _run(args, agents, output, log_dir)
+        with private_bot_dirs(agents, uids) if args.isolate_bots else contextlib.nullcontext():
+            return _run(args, agents, output, log_dir, uids)
     finally:
         for d, mode in private.items():
             d.chmod(mode)
 
 
-def isolate_bots(agents: dict[str, str]) -> dict[str, int]:
-    """Assign each bot its own uid. As root, also make each bot's directory private to that uid.
+def bot_uids(agents: dict[str, str]) -> dict[str, int]:
+    """Each bot runs as its own user (when the runner is root), so bots cannot signal or inspect each other."""
+    return {name: BOT_UID_BASE + i for i, name in enumerate(sorted(agents))}
+
+
+@contextlib.contextmanager
+def private_bot_dirs(agents: dict[str, str], uids: dict[str, int]):
+    """As root, make each bot's directory private to its uid while the round runs, then restore it.
 
     Ownership is changed with lchown and symlinks are never followed, so a submitted symlink cannot hand a
     bot ownership of files outside its directory.
     """
-    uids = {name: BOT_UID_BASE + i for i, name in enumerate(sorted(agents))}
     dirs = {name: Path(path).parent for name, path in agents.items()}
     if os.getuid() != 0 or len(set(dirs.values())) < len(dirs) or any(d.is_symlink() for d in dirs.values()):
-        return uids
-    for name, directory in dirs.items():
-        for root, subdirs, files in os.walk(directory):
-            for entry in (Path(root), *(Path(root, e) for e in subdirs + files)):
-                os.lchown(entry, uids[name], uids[name])
-        directory.chmod(0o700)
-    return uids
+        yield
+        return
+    owners: list[tuple[Path, int, int]] = []
+    modes = {directory: directory.stat().st_mode & 0o7777 for directory in dirs.values()}
+    try:
+        for name, directory in dirs.items():
+            for root, subdirs, files in os.walk(directory):
+                for entry in (Path(root), *(Path(root, e) for e in subdirs + files)):
+                    st = entry.lstat()
+                    owners.append((entry, st.st_uid, st.st_gid))
+                    os.lchown(entry, uids[name], uids[name])
+            directory.chmod(0o700)
+        yield
+    finally:
+        for entry, uid, gid in owners:
+            with contextlib.suppress(FileNotFoundError):
+                os.lchown(entry, uid, gid)
+        for directory, mode in modes.items():
+            directory.chmod(mode)
 
 
 def bot_seed(day_seed: int) -> int:
@@ -127,8 +152,7 @@ def bot_seed(day_seed: int) -> int:
     return int.from_bytes(hashlib.sha256(f"{day_seed}:bot".encode()).digest()[:4], "big")
 
 
-def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir: Path) -> int:
-    uids = isolate_bots(agents)
+def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir: Path, uids: dict[str, int]) -> int:
     days_by_player: dict[str, list[dict]] = {name: [] for name in agents}
     for day_idx in range(args.sims):
         seed = args.seed + day_idx

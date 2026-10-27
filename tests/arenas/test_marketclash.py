@@ -163,6 +163,7 @@ class TestMarketClashExecution:
         assert write_seed.startswith("umask 077 && ") and write_seed.endswith(f"> {SEED_FILE}")
         assert "python run_market.py" in cmd
         assert f"--seed-file {SEED_FILE}" in cmd and "--seed " not in cmd
+        assert "--isolate-bots" in cmd
         assert "--sims 3" in cmd
         assert "--steps 200" in cmd
         assert "--decision-timeout 0.1" in cmd

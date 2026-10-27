@@ -106,6 +106,29 @@ One entry per update: what changed, why, how it was verified, and what is still 
     - the victim made all its decisions with 0 errors.
   - `pytest`: 262 passed.
 
+### Fourth attempt, aborted in round 1: the isolation broke an agent's git repository
+
+- In round 1, V4.1 Flash ran a local test as root in its own container:
+  `python run_market.py --agent me=trader.py`.
+  - Its bot directory was `/workspace` itself, so the new isolation handed the whole workspace,
+    `.git` included, to uid 60000 with mode 700.
+  - CodeClash's end-of-round `git commit` (as root) then failed with "detected dubious ownership in
+    repository at '/workspace'", and the edit phase crashed.
+  - The dummy-agent smoke test had missed this because dummy agents never run local tests. The logs
+    are in `logs/c6-aborted-chown/`.
+- Fix:
+  - Directory isolation is opt-in (`--isolate-bots`), and only the arena passes it. Local runs,
+    whether by agents or by `tools/evaluate.py`, leave directories alone; bots still get distinct
+    uids.
+  - Ownership and modes are recorded and restored after the run (`private_bot_dirs`, a context
+    manager).
+- Verified in the container:
+  - A local test as root leaves `/workspace` root-owned with mode 755, and `git status` works.
+  - An arena-style run with `--isolate-bots` blocks the attacker exactly as before, and afterwards
+    `/attacker` and `/victim` are back to `root 755`. The seed file is still owned by root.
+  - The dummy-agent smoke tournament passes the checker.
+  - `pytest`: 263 passed.
+
 ---
 
 ## 007 · 2026-10-27 · v1 checkpoint results
