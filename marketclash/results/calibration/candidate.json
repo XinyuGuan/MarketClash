@@ -1,0 +1,1 @@
+{"traders": {"mm": {"value_weight": 1.0, "value_noise_sd": 3.0}}, "activity": {"sd": 1.0, "half_life": 300.0}, "fundamental": {"sigma": 3.0}}

@@ -38,6 +38,10 @@ class MarketState:
     """Reference price at the start of each previous step."""
     fundamental: float
     """True latent value. Only informed/fundamental traders may look at it."""
+    flow: int = 0
+    """Net aggressive volume of the previous step: shares bought by takers minus shares sold."""
+    activity: float = 1.0
+    """Latent market activity (mean one); scales how often noise traders act."""
 
 
 class BackgroundTrader:
@@ -66,7 +70,7 @@ class NoiseTrader(BackgroundTrader):
 
     def decide(self, state, position, open_orders):
         rng = self.rng
-        if rng.random() > self.rate:
+        if rng.random() > self.rate * state.activity:
             return []
         actions = []
         if len(open_orders) >= self.max_open:
@@ -82,22 +86,55 @@ class NoiseTrader(BackgroundTrader):
 
 
 class MarketMaker(BackgroundTrader):
-    """Quotes both sides around the reference price, skewed against its inventory."""
+    """Quotes both sides around the reference price, skewed against its inventory.
+
+    With `flow_impact` > 0 it also learns from order flow, as dealers do in Kyle (1985) and Glosten &
+    Milgrom (1985): net taker buying suggests informed buying, so the quotes move up by `flow_impact`
+    ticks per share of recent net flow (an exponential average with half-life `flow_half_life` steps).
+
+    With `value_weight` > 0 it anchors on value instead of only the mid: the quote center moves towards
+    its own estimate of the fundamental (the true value plus Gaussian noise of `value_noise_sd` ticks,
+    redrawn at each requote). Dealers see the whole order flow and are among the best-informed
+    participants about short-term value; quotes that only chase the mid feed back into trends.
+    """
 
     kind = "mm"
 
-    def __init__(self, name, rng, *, half_spread=4, size=5, requote_every=5, skew=0.2):
+    def __init__(
+        self,
+        name,
+        rng,
+        *,
+        half_spread=4,
+        size=5,
+        requote_every=5,
+        skew=0.2,
+        flow_impact=0.0,
+        flow_half_life=10.0,
+        value_weight=0.0,
+        value_noise_sd=5.0,
+    ):
         super().__init__(name, rng)
         self.half_spread = half_spread
         self.size = size
         self.requote_every = requote_every
         self.skew = skew
+        self.flow_impact = flow_impact
+        self.flow_weight = 1 - 0.5 ** (1 / flow_half_life)
+        self.flow = 0.0
+        self.value_weight = value_weight
+        self.value_noise_sd = value_noise_sd
         self.offset = rng.randrange(requote_every)
 
     def decide(self, state, position, open_orders):
+        self.flow += self.flow_weight * (state.flow - self.flow)
         if state.step % self.requote_every != self.offset:
             return []
-        center = state.reference - round(self.skew * position)
+        anchor = state.reference
+        if self.value_weight > 0:
+            estimate = state.fundamental + self.rng.gauss(0.0, self.value_noise_sd)
+            anchor = (1 - self.value_weight) * state.reference + self.value_weight * estimate
+        center = round(anchor + self.flow_impact * self.flow) - round(self.skew * position)
         return [
             {"type": "cancel_all"},
             {"type": "limit", "side": BUY, "price": max(center - self.half_spread, 1), "qty": self.size},
@@ -201,10 +238,15 @@ def parse_background_spec(spec: str) -> dict[str, int]:
     return counts
 
 
-def build_background(spec: str, seed: int) -> list[BackgroundTrader]:
+def build_background(spec: str, seed: int, params: dict[str, dict] | None = None) -> list[BackgroundTrader]:
+    """`params` maps a trader type to keyword arguments for its constructor."""
+    params = params or {}
+    unknown = set(params) - set(TRADER_TYPES)
+    if unknown:
+        raise ValueError(f"Unknown background trader type(s) in params: {sorted(unknown)}")
     traders = []
     for kind, count in parse_background_spec(spec).items():
         for i in range(count):
             name = f"{kind}{i}"
-            traders.append(TRADER_TYPES[kind](name, random.Random(f"{seed}:bg:{name}")))
+            traders.append(TRADER_TYPES[kind](name, random.Random(f"{seed}:bg:{name}"), **params.get(kind, {})))
     return traders

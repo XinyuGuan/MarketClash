@@ -1,0 +1,62 @@
+{
+ "days": 200,
+ "bars_per_day": 99,
+ "return_acf": [
+  0.362,
+  0.311,
+  0.198,
+  0.096,
+  0.019,
+  -0.048,
+  -0.096,
+  -0.12,
+  -0.153,
+  -0.163
+ ],
+ "abs_return_acf": [
+  0.25,
+  0.196,
+  0.132,
+  0.086,
+  0.044,
+  0.032,
+  0.012,
+  0.011,
+  0.019,
+  0.025
+ ],
+ "abs_return_acf_shuffled": [
+  -0.02,
+  -0.01,
+  0.001,
+  -0.011,
+  -0.005,
+  -0.005,
+  -0.014,
+  -0.013,
+  -0.01,
+  0.012
+ ],
+ "excess_kurtosis_by_horizon": {
+  "1": 68.01,
+  "5": 9.56,
+  "10": 4.46,
+  "25": 4.07,
+  "50": 4.04
+ },
+ "tail_index": 3.67,
+ "volume_volatility_corr": 0.282,
+ "null_band": 0.014,
+ "spread_median": 5.0,
+ "spread_mean": 5.41,
+ "one_sided_steps_per_day": 2.5,
+ "trades_per_day": 2947.6,
+ "mean_abs_mid_minus_fundamental": 13.29,
+ "checks": {
+  "F1 no linear autocorrelation": false,
+  "F2 heavy tails": true,
+  "F3 aggregational Gaussianity": true,
+  "F4 volatility clustering": false,
+  "F5 volume-volatility correlation": true
+ }
+}

@@ -80,6 +80,7 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
         "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
         "mark": "fundamental",
         "reveal_fundamental": False,
+        "market_params": None,  # overrides of the market model, see runtime/market/simulation.py
         "validation_timeout": 10,
         "timeout": 1800,
     }
@@ -171,6 +172,8 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
         ]
         if self._game_arg("reveal_fundamental"):
             cmd.append("--reveal-fundamental")
+        if self._game_arg("market_params"):
+            cmd += ["--market-params", json.dumps(self._game_arg("market_params"), sort_keys=True)]
         full_cmd = " ".join(shlex.quote(part) for part in cmd)
         self.logger.info(f"Running game: {full_cmd}")
         try:

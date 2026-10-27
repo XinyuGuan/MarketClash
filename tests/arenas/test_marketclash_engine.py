@@ -8,6 +8,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 RUNTIME_DIR = Path(__file__).resolve().parents[2] / "codeclash" / "arenas" / "marketclash" / "runtime"
 sys.path.insert(0, str(RUNTIME_DIR))
 
@@ -178,6 +180,30 @@ class TestTradingDay:
 
         assert with_idle["bots"]["bot"] == alone["bots"]["bot"]
         assert with_idle["trades"] == alone["trades"]
+
+    def test_market_params_default_to_the_original_market(self):
+        explicit = {
+            "activity": {"sd": 0.0},
+            "traders": {"mm": {"flow_impact": 0.0, "value_weight": 0.0}},
+        }
+        default = TradingDay({}, seed=11, n_steps=200).run()
+
+        assert TradingDay({}, seed=11, n_steps=200, market_params=explicit).run() == default
+        assert TradingDay({}, seed=11, n_steps=200, market_params={"activity": {"sd": 1.0}}).run() != default
+
+    def test_unknown_market_params_are_rejected(self):
+        with pytest.raises(ValueError, match="market_params"):
+            TradingDay({}, seed=1, n_steps=10, market_params={"fundamentals": {}})
+        with pytest.raises(ValueError, match="trader type"):
+            TradingDay({}, seed=1, n_steps=10, market_params={"traders": {"maker": {}}})
+
+    def test_value_anchored_market_makers_track_the_fundamental(self):
+        def gap(params):
+            day = TradingDay({}, seed=5, n_steps=1000, reveal_fundamental=True, market_params=params).run()
+            mids = [(b + a) / 2 for b, a, _ in day["prices"] if b is not None and a is not None]
+            return sum(abs(m - f) for m, f in zip(mids, day["fundamental"], strict=False)) / len(mids)
+
+        assert gap({"traders": {"mm": {"value_weight": 1.0, "value_noise_sd": 3.0}}}) < gap({})
 
     def test_fundamental_hidden_unless_revealed(self):
         hidden = TradingDay({}, seed=1, n_steps=20).run()

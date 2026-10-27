@@ -85,6 +85,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--background", default=DEFAULT_BACKGROUND, help="Background traders, e.g. noise=10,mm=2")
     parser.add_argument("--mark", choices=MARK_MODES, default="fundamental", help="Closing price for inventory")
     parser.add_argument("--reveal-fundamental", action="store_true", help="Write the fundamental path to day logs")
+    parser.add_argument(
+        "--market-params",
+        default=None,
+        help="JSON (or @path to a JSON file) with keyword arguments: "
+        '{"fundamental": {...}, "activity": {...}, "traders": {"mm": {...}, ...}}',
+    )
     parser.add_argument("--output", required=True, help="Path of the results JSON")
     parser.add_argument("--log-dir", default=None, help="Directory for per-day logs (default: <output dir>/days)")
     args = parser.parse_args(argv)
@@ -94,6 +100,10 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("at least one --agent is required")
     if args.seed_file:
         args.seed = int(Path(args.seed_file).read_text().strip())
+    market_params = args.market_params or "{}"
+    args.market_params = json.loads(
+        Path(market_params[1:]).read_text() if market_params.startswith("@") else market_params
+    )
     output = Path(args.output)
     log_dir = Path(args.log_dir) if args.log_dir else output.parent / "days"
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -181,6 +191,7 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
                 background_spec=args.background,
                 mark=args.mark,
                 reveal_fundamental=args.reveal_fundamental,
+                market_params=args.market_params,
             ).run()
         finally:
             for controller in controllers.values():
@@ -205,6 +216,7 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
             "max_policy_errors": args.max_policy_errors,
             "background": args.background,
             "mark": args.mark,
+            "market_params": args.market_params,
             "limits": DEFAULT_LIMITS,
         },
         "players": players,

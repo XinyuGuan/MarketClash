@@ -4,6 +4,99 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 011 · 2026-10-27 · Market calibration (stylized facts) and the round-14 mechanism
+
+### Stylized facts
+
+Added `tools/stylized_facts.py`, which tests proposal validation (a). Five criteria (F1–F5 after
+Cont 2001) are fixed in the file, and seeds are split: calibration from 3,000,000, validation from
+4,000,000.
+
+**One measurement fix after the first run (thresholds unchanged).** The within-day shuffle null for
+volatility clustering came out at 0.05 instead of about zero, because days differ in overall
+activity. Absolute returns and volume are now also normalized per day, and the null is about zero.
+
+Full report: [`results/calibration.md`](results/calibration.md).
+
+**v1 fails F1 and F4.**
+- F1: returns are strongly autocorrelated (lags 1–3: 0.36, 0.31, 0.20), and the price lags the
+  fundamental by 13 ticks on average. This is the predictability the reference momentum strategy
+  earned from.
+- F4: volatility clustering dies out after about 4 bars.
+
+**Two textbook mechanisms did not help** (30-point grid, `tools/calibrate_market.py`):
+- market makers that learn from order flow (Kyle λ from 0 to 3 ticks per share);
+- a latent activity process (mixture of distributions, sd up to 0.8).
+
+Lag-1 autocorrelation stayed at 0.38–0.47.
+
+**Ablations found the cause.** Every liquidity provider anchors on the current mid, so imbalances
+feed on themselves:
+- removing momentum traders brings lag 1 from 0.35 to 0.15;
+- market makers that requote every step raise it to 0.60.
+
+Market makers that anchor on a noisy estimate of value (a new `value_weight` option: dealers are
+the best-informed participants about short-term value) bring the autocorrelation to about zero.
+
+**Candidate.** Value-anchored market makers (noise 3 ticks), activity sd 1.0 with a 300-step
+half-life, and fundamental sd 3 ticks per step. On the held-out validation days it passes F1, F2,
+F3 and F5:
+
+| Metric | v1 | Candidate |
+|---|---|---|
+| Max \|return ACF\| | 0.36 | 0.056 |
+| Tail index | 3.67 | 2.29 |
+| Mean \|mid − fundamental\| | 13.3 ticks | 6.1 ticks |
+
+F4 still fails: clustering above 0.05 only up to lag 3. With 1,000-step independent days, most
+activity variation falls between days, and per-day normalization removes it.
+
+**The strategy landscape changes** in the candidate market:
+- naive market maker +$18.0/day;
+- inventory-aware market maker +$11.1, up from −$0.2;
+- momentum −$30.3, down from +$5.9;
+- mean reversion −$4.7.
+
+Only liquidity provision earns, which narrows the strategy space.
+
+**Not adopted as default.** That decision is open, because it changes every later experiment.
+
+### Engine options
+
+All new options are off by default, and the default market is byte-identical to the C6 tournament's
+engine (checked on three days with two reference bots):
+
+- `--market-params` (runner) and `market_params` (arena game argument), carrying three groups:
+  - `fundamental`: arguments for the fundamental process;
+  - `activity`: the new `Activity` process;
+  - `traders`: arguments per background trader type.
+- Market makers gained `flow_impact` and `flow_half_life` (learning from order flow) and
+  `value_weight` and `value_noise_sd` (anchoring on value).
+- The fundamental's diffusion and jump rate scale with activity, and so does the noise traders'
+  order rate.
+- `tools/evaluate.py` accepts `market_params` in its `Scenario`.
+
+Tests: defaults equal explicit zero parameters, unknown groups and trader types are rejected, and
+value-anchored market makers track the fundamental more closely. `pytest`: 266 passed.
+
+### The round-14 mechanism
+
+Added `tools/matchup.py`. It runs two bots together and each one alone on the same days, inside
+the arena image, and measures for each bot: time at the best price, volume, edge per share, markout
+and counterparties. Report: [`results/c6-matchup-r14-r8.md`](results/c6-matchup-r14-r8.md).
+
+V4 Flash's round-14 bot quotes tighter, faster and larger than its round-8 bot. Over 20 days
+together:
+- it holds the best price on 76% of steps and pushes round 8 from 58% to 25%;
+- round 8's volume falls by 57%;
+- round 8's remaining fills are adversely selected: markout −1.46 ticks per share instead of −0.58;
+- round 8 goes from +$14.35 to −$9.01 per day, while round 14 is barely affected.
+
+The head-to-head win is competition for the same uninformed flow, not better trading against the
+market. This is a concrete mechanism behind the gap between head-to-head and static progress (RQ1).
+
+---
+
 ## 010 · 2026-10-27 · Progress evaluation of the C6 tournament
 
 Added `tools/progress.py`, which implements the proposal's three scores for a finished tournament.

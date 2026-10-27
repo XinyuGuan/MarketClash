@@ -48,6 +48,8 @@ class Scenario:
     decision_timeout: float = 0.5
     """Seconds per on_step call. Looser than the arena's 0.05 s: under parallel load a bot process is
     occasionally not scheduled in time, which says nothing about the bot and would add noise."""
+    market_params: str | None = None
+    """JSON overrides of the market model (see run_market.py --market-params); None uses the defaults."""
 
 
 @dataclass(frozen=True)
@@ -109,6 +111,8 @@ def _run_chunk(agents: dict[str, Path], seed: int, n_days: int, scenario: Scenar
     cmd += ["--output", str(workdir / "results.json")]
     if scenario.background is not None:
         cmd += ["--background", scenario.background]
+    if scenario.market_params is not None:
+        cmd += ["--market-params", scenario.market_params]
     for name, path in agents.items():
         cmd += ["--agent", f"{name}={path}"]
     proc = subprocess.run(cmd, cwd=RUNTIME_DIR, capture_output=True, text=True)

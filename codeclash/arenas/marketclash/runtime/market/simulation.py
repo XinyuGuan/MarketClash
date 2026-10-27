@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from market.background import DEFAULT_BACKGROUND, MarketState, build_background
-from market.fundamental import FundamentalValue
+from market.fundamental import Activity, FundamentalValue
 from market.orderbook import BUY, SELL, SIDES, Fill, OrderBook
 from market.sandbox import PolicyController
 
@@ -23,6 +23,8 @@ DEFAULT_LIMITS = {
     "max_open_orders": 20,
 }
 MARK_MODES = ("fundamental", "last", "mid")
+MARKET_PARAM_GROUPS = ("fundamental", "activity", "traders")
+"""market_params: keyword arguments for FundamentalValue and Activity, and per background trader type."""
 DEPTH_LEVELS = 5
 REFERENCE_MAX_SPREAD = 30
 """Ticks. While the quoted spread is wider than this, the reference price does not move."""
@@ -81,6 +83,7 @@ class TradingDay:
         limits: dict[str, int] | None = None,
         mark: str = "fundamental",
         reveal_fundamental: bool = False,
+        market_params: dict | None = None,
     ) -> None:
         if mark not in MARK_MODES:
             raise ValueError(f"mark must be one of {MARK_MODES}, got {mark!r}")
@@ -92,8 +95,13 @@ class TradingDay:
         self.reveal_fundamental = reveal_fundamental
 
         self.book = OrderBook()
-        self.fundamental = FundamentalValue(random.Random(f"{seed}:fundamental"))
-        self.background = build_background(background_spec, seed)
+        params = market_params or {}
+        unknown = set(params) - set(MARKET_PARAM_GROUPS)
+        if unknown:
+            raise ValueError(f"Unknown market_params group(s) {sorted(unknown)}; expected {MARKET_PARAM_GROUPS}")
+        self.fundamental = FundamentalValue(random.Random(f"{seed}:fundamental"), **params.get("fundamental", {}))
+        self.activity = Activity(random.Random(f"{seed}:activity"), **params.get("activity", {}))
+        self.background = build_background(background_spec, seed, params.get("traders"))
         self.participants = list(self.bots) + [t.name for t in self.background]
         self._priority_rngs = {name: random.Random(f"{seed}:order:{name}") for name in self.participants}
         """Each participant draws its own priority every step; the order is a uniformly random permutation,
@@ -110,6 +118,7 @@ class TradingDay:
         self.price_log: list[list[int | None]] = []
         self.trade_log: list[list] = []
         self.fundamental_log: list[float] = []
+        self.activity_log: list[float] = []
 
     # --- Snapshot helpers ---
 
@@ -236,7 +245,8 @@ class TradingDay:
         previous_trades: list[Fill] = []
         for step in range(self.n_steps):
             self.step = step
-            self.fundamental.step()
+            activity = self.activity.step()
+            self.fundamental.step(activity)
             state = MarketState(
                 step=step,
                 best_bid=self.book.best_bid(),
@@ -245,6 +255,8 @@ class TradingDay:
                 reference=self.reference(),
                 history=self.history,
                 fundamental=self.fundamental.value,
+                flow=sum(f.qty if f.aggressor == BUY else -f.qty for f in previous_trades),
+                activity=activity,
             )
 
             for name, controller in self.bots.items():
@@ -278,6 +290,7 @@ class TradingDay:
             self.price_log.append([self.book.best_bid(), self.book.best_ask(), self.last_price])
             if self.reveal_fundamental:
                 self.fundamental_log.append(round(self.fundamental.value, 2))
+                self.activity_log.append(round(activity, 3))
             for name in self.bots:
                 equity = self.accounts[name].mark_equity(reference)
                 if step % EQUITY_SAMPLE_EVERY == 0:
@@ -330,5 +343,6 @@ class TradingDay:
         }
         if self.reveal_fundamental:
             log["fundamental"] = self.fundamental_log
+            log["activity"] = self.activity_log
             log["n_jumps"] = self.fundamental.n_jumps
         return log
