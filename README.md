@@ -8,8 +8,9 @@ alongside a population of background traders, and are scored by profit. The eval
 (PnL computed by the simulator, no LLM judge), and because the asset is synthetic, models cannot rely on
 memorized market history.
 
-> **Status: v0 (arena skeleton).** The arena runs end to end in CodeClash with dummy players.
-> The market is not calibrated yet. See the [v0 release notes](marketclash/RELEASE_NOTES.md).
+> **Status: v1 (meaningful competition).** The arena runs end to end with real models; all checkpoint
+> criteria pass, and a first 15-round tournament and its progress evaluation are in `marketclash/results/`.
+> The default market is not calibrated yet. See the [release notes](marketclash/RELEASE_NOTES.md).
 
 ## How it works
 

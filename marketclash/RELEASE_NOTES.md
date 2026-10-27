@@ -1,5 +1,92 @@
 # Release Notes
 
+## v1 · 2026-10-27 · Meaningful competition
+
+Every criterion of the [v1 checkpoint](doc/v1-checkpoint.md) passes (C0–C6), including a first
+15-round tournament with real models. Details are in [`DEVLOG.md`](DEVLOG.md), entries 005–011.
+
+### What is new
+
+- **Reference bots** (`codeclash/arenas/marketclash/baselines/`, not visible to agents):
+  - five strategies: no trading, a naive market maker, an inventory-aware market maker, momentum,
+    and mean reversion;
+  - three exploit probes: order spam, marking the close, and its control.
+- **Tools** (`codeclash/arenas/marketclash/tools/`):
+
+  | Tool | What it does |
+  |---|---|
+  | `evaluate.py` | Paired multi-day evaluation with bootstrap intervals |
+  | `checkpoint.py` | Runs the v1 checkpoint experiments |
+  | `inspect_tournament.py` | Checks a tournament's logs |
+  | `progress.py` | Static, head-to-head progress and versus-opponent scores for every bot version, run in Docker without network |
+  | `matchup.py` | Explains a head-to-head result (price priority, edge, markout, counterparties) |
+  | `stylized_facts.py`, `calibrate_market.py` | Stylized-facts check and calibration grid search |
+
+- **Market options** (`--market-params`, or the arena's `market_params`), all off by default:
+  - market makers that learn from order flow, or that anchor on value;
+  - a latent activity process that scales volatility, jumps and noise-trader activity;
+  - any background-trader or fundamental parameter.
+- **Immediate-or-cancel limit orders** (`"ioc": true`).
+
+### Fixes and behaviour changes since v0
+
+v0 numbers are not comparable with v1.
+
+- **The market.** A lone far-away quote can no longer move it: the reference price ignores very
+  wide spreads, and background market orders are price-protected.
+- **Fairness and pairing.**
+  - Execution priority uses one random stream per participant, so adding or removing a participant
+    does not reorder the others (common random numbers across lineups).
+  - Bot processes start in a seeded random order: under load, timeouts used to hit the bot spawned
+    last.
+  - The bot startup timeout is 60 s: a slow start used to cost a validated bot a whole day.
+- **Bots can no longer learn the day's seed:**
+  - round seeds are hashed from a tournament seed kept outside the agent containers;
+  - the runner reads the seed from a root-only file instead of the command line;
+  - day logs are root-only while a round is played;
+  - bots receive a hashed RNG seed instead of the day seed.
+- **Bots are isolated from each other.** Each runs as its own user. In arena runs, each bot's
+  directory is private while the round is played (`--isolate-bots`), and ownership is restored
+  afterwards.
+- **Agent internet** is now cut off during edits on macOS with colima too (upstream
+  `codeclash/utils/internet_control.py`).
+
+### Results
+
+- **v1 checkpoint** ([`results/checkpoint.md`](results/checkpoint.md)):
+  - reference strategies separate, with an identical ranking on two seed sets;
+  - two copies of one bot show no significant difference;
+  - tournaments use 50 days per round;
+  - order spam earns nothing, and marking the close does not pay under the default mark.
+- **C6 tournament**, DeepSeek V4 Flash vs. V4.1 Flash, 15 rounds of 50 days, $0.885
+  ([`results/c6-deepseek-flash.md`](results/c6-deepseek-flash.md)):
+  - all log checks pass;
+  - agents read the logs and fixed their bugs;
+  - an agent in an earlier, aborted attempt inferred the old seed schedule and tuned on the coming
+    round's days.
+- **Progress evaluation** ([`results/c6-progress.md`](results/c6-progress.md)):
+  - both agents improved in absolute terms, 3.8× and 5× the starter bot at their best;
+  - tournament scores correlate with static scores (0.92 and 0.94);
+  - head-to-head wins can overstate progress. V4 Flash's round-14 bot beats its round-8 bot by
+    $28.5/day while being no better alone. It wins by taking price priority, which leaves the older
+    bot with adversely selected flow
+    ([`results/c6-matchup-r14-r8.md`](results/c6-matchup-r14-r8.md)).
+- **Calibration** ([`results/calibration.md`](results/calibration.md)):
+  - the default market fails two stylized facts: return autocorrelation, and persistent volatility
+    clustering;
+  - a candidate with value-anchored market makers passes four of five on held-out seeds;
+  - the candidate is recorded but not adopted.
+
+### Known gaps
+
+- The market is not calibrated by default. Persistent volatility clustering (F4) is open, and in an
+  efficient market only market making earns, which narrows the strategy space.
+- Wall-clock decision timeouts are rarely but measurably affected by machine load; charging bots
+  for CPU time is the planned fix.
+- Not yet built: Plackett–Luce ranking, manipulation detectors (RQ2), cross-environment comparison
+  (RQ3).
+- After changing the runtime, rebuild the image: `docker rmi codeclash/marketclash`.
+
 ## v0 · 2026-10-27 · Arena skeleton
 
 First runnable version of the MarketClash arena on top of CodeClash.

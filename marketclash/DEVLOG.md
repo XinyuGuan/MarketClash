@@ -4,6 +4,16 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 012 · 2026-10-27 · v1 release
+
+- Tagged `v1` and created the GitHub Release from the v1 section of `RELEASE_NOTES.md`. All v1
+  checkpoint criteria pass (C0–C6). The README status now says v1.
+- Tournament and evaluation logs stay local (`logs/`, gitignored), with archives
+  `logs/c6-logs-2026-10-27.tar.gz` and `logs/c6-progress-2026-10-27.tar.gz`. They are not attached
+  to the release.
+
+---
+
 ## 011 · 2026-10-27 · Market calibration (stylized facts) and the round-14 mechanism
 
 ### Stylized facts
