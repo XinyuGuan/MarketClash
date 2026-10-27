@@ -4,6 +4,27 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 005 · 2026-10-27 · Engine survey and v1 checkpoint
+
+- Two deep-research reports surveyed open-source limit-order-book simulators (one with a constrained
+  prompt, one with an open prompt plus the proposal as context). Added an English summary,
+  [`doc/engine-survey.md`](doc/engine-survey.md); the reports themselves are not included.
+- **Decision: keep the v0 engine.** No candidate works out of the box, and the closest ones would still
+  need the parts v0 already has (self-trade prevention, trusted accounts and limits, sandboxed bots, a
+  seeded step scheduler). We borrow background traders (legacy ABIDES, BSE, PyMarketSim) and
+  calibration references (ABIDES-JPMC RMSC04) instead.
+- Verification of the key claim: PAMS, the constrained report's first choice, executes all volume
+  matched by one order at a single price. We confirmed this in the `_execution` docstring at commit
+  `6cd5381`. We also ran the report's two probes on the v0 order book: a two-level sweep fills at
+  100 and 101, and an account crossing its own order is blocked by self-trade prevention (PAMS,
+  ABIDES-JPMC and Bourse all self-trade).
+- Added [`doc/v1-checkpoint.md`](doc/v1-checkpoint.md): criteria C0–C6 that turn "agents compete in a
+  meaningful manner" into tests (interaction, separation of reference strategies, noise floor and
+  round length, exploit probes, a real-model tournament), with an evaluation protocol that keeps
+  evaluation seeds disjoint from tournament seeds.
+
+---
+
 ## 004 · 2026-10-27 · Repository published
 
 - Pushed `main` and the `v0` tag to `github.com/XinyuGuan/MarketClash` (private) and created the
