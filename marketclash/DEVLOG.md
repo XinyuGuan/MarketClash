@@ -4,6 +4,22 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 004 · 2026-10-27 · Repository published
+
+- Pushed `main` and the `v0` tag to `github.com/XinyuGuan/MarketClash` (private) and created the
+  [v0 GitHub Release](https://github.com/XinyuGuan/MarketClash/releases/tag/v0) from
+  `RELEASE_NOTES.md`.
+- Commits are authored as `Xinyu Guan <guanxinyu@gmail.com>`; the two unpushed commits were
+  re-authored before the first push.
+- **GitHub Actions are disabled for this repo.** The inherited CodeClash workflows do not fit it yet:
+  `deploy-docs` would publish the docs to a `gh-pages` branch with the CNAME `docs.codeclash.ai`
+  (CodeClash's domain), and `pytest` expects a `GH_TOKEN` secret this repo does not have. This has
+  no effect on reproducibility (code, `uv.lock`, the Dockerfile and seeds define the experiments).
+  Tests are run locally and recorded here. Before re-enabling Actions, keep `pytest` and
+  `pre-commit` and remove `deploy-docs`.
+
+---
+
 ## 003 · 2026-10-27 · v0 release and project documents
 
 - Replaced the root `README.md` with a MarketClash README (the upstream CodeClash README is linked).
