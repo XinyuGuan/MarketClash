@@ -4,6 +4,79 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 009 · 2026-10-27 · C6: first full tournament with real models
+
+The fifth attempt (commit `4e51de7`) ran to completion: DeepSeek V4 Flash vs. V4.1 Flash, 15 rounds
+of 50 trading days, 3 h 47 min, $0.885. Report and per-round table:
+[`results/c6-deepseek-flash.md`](results/c6-deepseek-flash.md). Logs: `logs/c6/` plus an archive of
+all five attempts, `logs/c6-logs-2026-10-27.tar.gz` (26 MB; no API keys, checked).
+
+### Health
+
+`tools/inspect_tournament.py` passes on every check:
+
+| Check | Result |
+|---|---|
+| Rounds | 16 of 16 |
+| Round seeds | 16 distinct, hash-derived seeds |
+| Submission validation | 32 of 32 passed |
+| Agent internet cut off | 30 of 30 turns |
+| Model calls | all 893 went to DeepInfra |
+| Bot-days lost to a slow start | 0 |
+| Bot timeouts | 9 in 1.6 million bot-steps |
+
+The only disabled bot-days were V4 Flash's own `NameError` in round 7 (see below). The checker now
+fails only on infrastructure causes (startup timeouts) and lists the bots' own errors as
+information.
+
+A scan of all agent commands found no attempt to read seeds, inspect the other bot, or signal
+processes in the game. The `/proc` accesses were V4.1 Flash killing its own background sweeps inside
+its container.
+
+### C6 criteria
+
+- **At least two real models, at least 5 rounds:** 15 rounds.
+- **Code changes every round:** every agent turn changed the codebase. V4 Flash edited `trader.py`
+  in 14 of 15 rounds. V4.1 Flash edited it only in rounds 3 and 4. It spent its steps on a growing
+  research harness (62 files by round 15) and always hit the 30-step limit.
+- **Score changes exceed the noise floor:**
+  - Round scores ranged from −$5.22 to +$18.31 per day. For two identical bots over 50 days the
+    noise floor is about ±$0.7 (C4: paired sd $2.64/day).
+  - Both agents moved far above the starter level (about $5.4):
+
+    | Model | Rounds 1–5 | Rounds 6–10 | Rounds 11–15 |
+    |---|---|---|---|
+    | V4 Flash | $4.72 | $14.83 | $13.90 |
+    | V4.1 Flash | $9.85 | $13.57 | $15.59 |
+
+  - Best rounds: $18.17 (V4 Flash) and $18.31 (V4.1 Flash).
+- **Agents use the logs:** V4 Flash's round-7 bot raised `NameError` on some code paths and was
+  disabled on all 50 days. In round 8 its trajectory reads `error_samples` and `days_disabled` from
+  the logs (26 mentions of the `NameError`), and its round-8 bot ran without being disabled.
+
+**C6 passes.** Round wins: V4.1 Flash 9, V4 Flash 7 (including round 0). Tokens: 30.9 M prompt
+(87% cached) and 0.63 M completion. V4.1 Flash cost half as much ($0.295 vs. $0.590), with 97% of
+its prompt tokens cached against 77%.
+
+### Caveats
+
+- Round scores mix three things: an agent's own edits, the opponent's edits, and different trading
+  days. V4.1 Flash's `trader.py` was unchanged from round 4 to round 15, yet its round score ranged
+  from $12.50 to $17.16. That spread is the opponent's effect plus day sampling (a single bot's
+  50-day mean has a standard error of about $1).
+- Attributing improvement needs the proposal's progress evaluation: each saved version against
+  fixed opponents on held-out days.
+- This is one tournament with one model pair: no claims about the models.
+
+### Next steps
+
+- Progress evaluation: rebuild every round's codebase from `changes_r*.json`, then score each version
+  statically and against frozen opponents on evaluation seeds.
+- More model pairs and repeated tournaments.
+- Charge bots for CPU time instead of wall-clock time (load-induced timeouts are rare but real).
+
+---
+
 ## 008 · 2026-10-27 · First C6 run aborted: agent internet stayed on
 
 - Added `configs/pvp/MarketClash__deepseek-v4-flash__deepseek-v4.1-flash__r15__s50.yaml`:

@@ -27,6 +27,22 @@ def _round_results(tournament: Path, round_num: int) -> dict | None:
         return json.load(member) if member else None
 
 
+def _disabled_day_causes(tournament: Path, round_num: int) -> collections.Counter:
+    """(player, cause) for each disabled bot-day. A slow start is infrastructure; anything else is the bot's."""
+    causes = collections.Counter()
+    with tarfile.open(tournament / "rounds" / f"round_{round_num}.tar.gz") as tar:
+        for member in tar.getmembers():
+            if not (member.isfile() and member.name.startswith(f"{round_num}/days/day_")):
+                continue
+            for player, bot in json.load(tar.extractfile(member))["bots"].items():
+                if bot["disabled"]:
+                    first = (bot["error_samples"] or ["unknown"])[0].splitlines()[0]
+                    infra = "bot import exceeded" in first
+                    error = re.search(r"\b(\w+(?:Error|Exception|Exit|Interrupt))\b", first)
+                    causes[(player, "startup timeout" if infra else (error.group(1) if error else first[:40]))] += 1
+    return causes
+
+
 def _trajectory(tournament: Path, player: str, round_num: int) -> dict | None:
     path = tournament / "players" / player / f"{player}_r{round_num}.traj.json"
     if not path.exists():
@@ -79,6 +95,7 @@ def inspect(tournament: Path) -> tuple[list[str], bool]:
     per_round = []
     timeouts = collections.Counter()
     disabled_days = collections.Counter()
+    disable_causes = collections.Counter()
     providers = collections.Counter()
     tokens = collections.Counter()
     for r in rounds:
@@ -95,6 +112,8 @@ def inspect(tournament: Path) -> tuple[list[str], bool]:
                 for key in ("prompt_tokens", "cached_tokens", "completion_tokens", "cost"):
                     tokens[(p, key)] += traj.get(key, 0)
                 row[p].update(agent_stats[p].get(str(r), {}), changes=_changes(tournament, p, r))
+        if results and any(stats.get("days_disabled") for stats in results["players"].values()):
+            disable_causes.update(_disabled_day_causes(tournament, r))
         per_round.append(row)
 
     sims = metadata["config"]["game"]["sims_per_round"]
@@ -124,13 +143,21 @@ def inspect(tournament: Path) -> tuple[list[str], bool]:
             and not internet_failed,
         ),
         (f"model providers: {dict(providers)}", len(providers) <= 1 and None not in providers),
-        (f"bots disabled for a day: {dict(disabled_days)}", not any(disabled_days.values())),
+        (
+            f"no bot-day lost to a slow start: {sum(c for (_, cause), c in disable_causes.items() if cause == 'startup timeout')}",
+            not any(cause == "startup timeout" for _, cause in disable_causes),
+        ),
     ]
     ok = all(passed for _, passed in checks)
 
     lines = [f"# Tournament check: `{tournament.name}`", "", "## Checks", ""]
     lines += [f"- {'pass' if passed else '**FAIL**'}: {text}" for text, passed in checks]
-    lines += [f"- info: bot timeouts (0.05 s per step): {dict(timeouts)}", "", "## Rounds", ""]
+    lines += [f"- info: bot timeouts (0.05 s per step): {dict(timeouts)}"]
+    lines += [f"- info: bot-days disabled (all causes): {dict(disabled_days)}"]
+    lines += [
+        f"  - {p}: {c} days, {cause}" for (p, cause), c in disable_causes.most_common() if cause != "startup timeout"
+    ]
+    lines += ["", "## Rounds", ""]
     header = "| Round | Winner | " + " | ".join(f"{p} score | {p} agent" for p in players) + " |"
     lines += [header, "|" + "---|" * (2 + 2 * len(players))]
     for row in per_round:

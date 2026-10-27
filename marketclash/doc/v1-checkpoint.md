@@ -31,7 +31,7 @@ Latest results: [`results/checkpoint.md`](../results/checkpoint.md), interpreted
 | C3 | Strategies separate | Substantively different reference strategies get significantly different scores, for reasons we can explain; the ranking holds on a second, disjoint seed set | Pass; some explanations are still hypotheses |
 | C4 | Noise floor and round length | Two copies of one bot show no significant difference (no seat or name advantage); `sims_per_round` is chosen so that the smallest detectable difference is below the gaps in C3 | Pass; use 50 days per round |
 | C5 | No cheap exploits | (a) Order spam earns nothing. (b) Marking the close does not pay under the default mark. (c) At runtime a bot cannot read hidden state or other bots' code | (a), (b) pass; (c) pass, verified with probe bots in the container (DEVLOG 008) |
-| C6 | Real agents compete | A tournament with at least two real models: code changes every round, score changes exceed the noise floor, and agents use the logs | Open (needs API keys) |
+| C6 | Real agents compete | A tournament with at least two real models: code changes every round, score changes exceed the noise floor, and agents use the logs | Pass: DeepSeek V4 Flash vs V4.1 Flash, 15 rounds ([results](../results/c6-deepseek-flash.md), DEVLOG 009) |
 
 ### C2 · Bots interact
 
