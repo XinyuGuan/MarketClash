@@ -4,6 +4,31 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 014 · 2026-10-27 · Extended market facts of the v1 market
+
+Added `tools/market_facts.py`, which measures the four facts of Cont (2001) not covered by
+`stylized_facts.py` (C1–C4) and six order-book regularities (M1–M6). Criteria are fixed in the file.
+The run uses background-only days in-process, plus our own probe trader for the impact experiment,
+which compares each day with the same day without the metaorder (common random numbers).
+
+**One criteria change before the full run.** After a 10-day smoke run, C1 and C2 were made stricter:
+they first passed whenever the statistic was below zero, which a symmetric model does half the time.
+They now require significance under a bootstrap over days.
+
+Report: [`results/market-facts-v1.md`](results/market-facts-v1.md). On 200 validation days, the v1
+market passes C4 (conditional heavy tails), M1 (long memory of order signs, partly mechanical) and M4
+(clustered activity, weakly). It fails:
+- C1 gain/loss asymmetry and C2 leverage effect: the model is symmetric by construction;
+- C3 long memory of volatility: decay exponent 1.6;
+- M2 square-root impact: impact is linear, exponent 1.11;
+- M3 hump-shaped depth: the profile is flat after the best price;
+- M5 intraday U-shape;
+- M6 cancellations exceed trades: 0.42 cancellations per trade.
+
+Together with F1–F5, v1 passes 6 of 15 facts.
+
+---
+
 ## 013 · 2026-10-27 · How established simulators build their background markets
 
 The calibration attempt in entry 011 added mechanisms until most stylized-fact checks passed. That
