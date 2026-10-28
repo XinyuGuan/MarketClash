@@ -53,6 +53,36 @@ def test_report_averages_members_day_by_day():
     assert json.dumps(out)
 
 
+def test_protocol_outcomes_pair_days_across_markets():
+    import outcomes
+
+    versions = [
+        {"player": "a", "round": 0, "label": "a r0"},
+        {"player": "a", "round": 2, "label": "a r2"},
+        {"player": "b", "round": 1, "label": "b r1"},
+    ]
+    pnl = {  # per version: training market t, held-out h1 and h2, two days each
+        "a r0": {"t": [1, 1], "h1": [0, 0], "h2": [2, 2]},
+        "a r2": {"t": [5, 3], "h1": [0, 2], "h2": [0, 0]},
+        "b r1": {"t": [2, 2], "h1": [4, 4], "h2": [6, 6]},
+    }
+
+    def static(v, m):
+        return pnl[v["label"]][m]
+
+    def panel(v, m):
+        return [x + 10 for x in pnl[v["label"]][m]]
+
+    out = outcomes.outcomes(versions, static, panel, "t", ["h1", "h2"])
+
+    a, b = out["players"]["a"], out["players"]["b"]
+    assert a["delta_train"].startswith("+3.00") and a["delta_held"].startswith("-0.50")
+    assert a["transfer_gap"].startswith("+3.50")  # days (4 - -1) and (2 - 0)
+    assert b["transfer_gap"].startswith("-3.00") and b["kendall_tau_train_vs_held"] is None
+    assert out["model_comparison"]["level"] == 0.95
+    assert out["model_comparison"]["pairs"]["a r2 - b r1"].startswith("-4.50")
+
+
 def _tournament_with_round0(tmp_path, config):
     import io
     import tarfile

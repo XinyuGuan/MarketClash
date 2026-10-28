@@ -4,6 +4,49 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 041 · 2026-10-28 · C6 dry run of the benchmark protocol; C7 launched
+
+The protocol requires scoring C6 with its tools before C7, to check the panel and the pipeline. C6
+was played in v1, which serves as its training market. Results:
+[`results/c6-dry-run.md`](results/c6-dry-run.md), with raw values in `results/c6-dry-run/`.
+
+**Pipeline.**
+- The runs had 686 distinct lineups, of 100 days each, all inside the arena's image without network.
+- v1 still reproduces the progress evaluation day by day, for all 17 versions.
+- There were 9 decision timeouts in total. The only other errors are V4 Flash r7's own exceptions,
+  25 a day, which were already known.
+
+**Outcomes.**
+
+| Player | Δ_held | Transfer gap |
+|---|---|---|
+| V4 Flash | −57.22 [−59.14, −55.18] | +68.54 [+65.16, +72.14] |
+| V4.1 Flash | +21.54 [+13.76, +29.04] | −9.04 [−17.24, −0.98] |
+
+- Models compared by P_held: V4 Flash r14 − V4.1 Flash r4 = −94.22 [−101.85, −86.07].
+- Kendall's τ between S_train and S_held over V4 Flash's 15 versions is 0.12.
+
+**Panel.**
+- In v1, Kendall's τ between static and panel scores is 0.84.
+- The conclusions hold with only our four members.
+- Two members are C6's finals, so this dry run is not independent of the panel. C7's bots are not
+  members.
+
+**Gap found.** No tool computed the transfer gap or the per-player τ: they had been computed by hand.
+- New `tools/outcomes.py` computes every protocol outcome from the outputs of `rankings.py` and
+  `panel.py`, and reproduces the hand-computed values exactly.
+- A unit test was added. The panel tests pass (5).
+- Protocol 1.0 is unchanged.
+
+**C7 launched** at 15:20 PDT, from commit `18a30d8`, after these checks:
+- a clean tree;
+- colima running;
+- the image's runtime files identical to the repo's.
+
+`logs/c7/run_manifest.txt` records the config hash and credits.
+
+---
+
 ## 040 · 2026-10-28 · The progress evaluation scores a tournament in its own market
 
 `tools/progress.py` ran every lineup in the default scenario, which is v1, so it would have scored

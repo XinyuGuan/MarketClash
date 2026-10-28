@@ -3,6 +3,10 @@
 Question (RQ1): do the improvements the agents made during the C6 tournament hold outside the market
 they trained in?
 
+> This page uses the first three held-out configurations (DEVLOG 034). For C6 on the protocol's
+> 13-configuration family, with panel scores and the protocol's outcomes, see
+> [`c6-dry-run.md`](c6-dry-run.md).
+
 **Method.** Every distinct bot version of C6 (17, counting the shared starter once) was scored
 alone with the background (the static score) in five markets:
 - **v1**, the tournament's market;
