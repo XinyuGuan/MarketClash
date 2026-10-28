@@ -4,6 +4,37 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 032 · 2026-10-28 · v2 frozen and scored on validation block 1
+
+v2 is v1 + P1 + P5, frozen as [`markets/v2.json`](../codeclash/arenas/marketclash/markets/v2.json):
+κ = 0, and dealers with θ = 0.8105 and ρ = 0.1364, fitted in the κ = 0 market. The arena's default
+market is still v1; switching is a step-4 decision. The scorecard uses validation block 1 (seeds
+10,100,000–10,100,199), used here for the first time and now in the protocol's registry:
+[`results/scorecard-v2.md`](results/scorecard-v2.md).
+
+**Tier A: 5 of 7.**
+- **A1 fails**, as expected. The largest deviation is −0.267 (20-step returns, lag 3; interval −0.30
+  to −0.23). On development days it was −0.258.
+- **A5 fails, which development days did not show.** A 16-share metaorder over 100 steps moves the
+  price by +1.72 ticks, with an interval from −1.38 to +4.70. On development days it was +8.17 (5.64
+  to 10.59). Larger orders are significant on both seed sets.
+  - v2's response to small, slow orders is weak relative to its noise, and the development result did
+    not replicate.
+  - Following the protocol, it is reported and v2 is not changed in response.
+- **A2, A3, A4, A6 and A7 pass.** A2: no simple strategy earns; the best is −$15.48 per day. A4: the
+  oracle beats the best public strategy by $92.49. A7: 99.37% of steps are two-sided.
+
+**Compared with v1's official scorecard (block 0).**
+- v1 failed A1 (+0.44) and A2: 20-step momentum earned +$6.79.
+- v2 fails A1 (−0.27) and A5.
+- v2 removes the free lunch, but weakens the measurable response to small slow orders.
+
+**Tier B.** Consistent: heavy tails, volatility clustering at lags 1 and 5, the volume–volatility
+correlation, conditional tails, and sign memory at lag 10. Inconsistent: sign memory at lags 1 and
+100, and the impact exponent.
+
+---
+
 ## 031 · 2026-10-28 · P4 re-test: rejected again
 
 Report: [`results/p4-retest-dev.md`](results/p4-retest-dev.md). Code (`902ffc0`, before measuring): the

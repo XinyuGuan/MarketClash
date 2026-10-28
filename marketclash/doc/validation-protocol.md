@@ -160,4 +160,5 @@ These checks are not part of the market scorecard. They are due before the next 
 | Block | Seeds | Market version | Scorecard |
 |---|---|---|---|
 | 0 | 10,000,000–10,000,199 | v1 | [`results/scorecard-v1.md`](../results/scorecard-v1.md) |
+| 1 | 10,100,000–10,100,199 | v2 (v1 + P1 + P5) | [`results/scorecard-v2.md`](../results/scorecard-v2.md) |
 | 99 | 19,900,000–19,900,011 | — | retired: a 12-day smoke test of the tool before `--dev` existed |
