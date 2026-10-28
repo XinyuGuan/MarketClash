@@ -4,6 +4,35 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 037 · 2026-10-28 · Fix: agents' local simulator now runs the arena's market (v2)
+
+**The bug, from step 4's switch to v2 (DEVLOG 033).**
+- The arena passed v2's parameters to its own runs.
+- `run_market.py` in the agents' workspace had no parameters, so it ran the engine's defaults, which
+  are v1.
+- In a v2 tournament, agents would have developed and tested in v1 and been scored in v2.
+
+Found while freezing C6's bots for the reference panel. The final V4.1 Flash bot documents in its
+docstring that it read the engine's source, took κ = 0.005 from it, and built its strategy on v1's
+reversion to the opening level. That is the mechanism the attribution measured (DEVLOG 035). No
+tournament has run on v2, so nothing is affected.
+
+**Fix.**
+- The runtime ships `market_params.json`, the parameters of the arena's default market.
+- `run_market.py` loads it when `--market-params` is not given.
+- The arena always passes `--market-params`, `{}` for v1, so a tournament never depends on that file.
+- The evaluation tools also always pass it, so `Scenario()` is still v1.
+- The agent-facing README says that local runs simulate the arena's market with these parameters.
+
+**Verified.**
+- A test checks that the shipped file equals the arena's default market. Another test checks that the
+  runner uses the file by default and `{}` on request. 276 tests pass.
+- Ten evaluation days of the starter, in v1 and in v2, are identical to the rankings run.
+- The image was rebuilt. Its runtime files hash identically to the repository's, and inside it a
+  plain `python run_market.py` reports v2's parameters.
+
+---
+
 ## 036 · 2026-10-28 · Held-out generator, amendment 1: a fallback for the dealer fit
 
 Committed before candidates 12 onward are drawn. The held-out family has three configurations, all

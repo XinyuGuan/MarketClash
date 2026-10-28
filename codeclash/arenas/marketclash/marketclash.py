@@ -197,9 +197,9 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
         ]
         if self._game_arg("reveal_fundamental"):
             cmd.append("--reveal-fundamental")
+        # Always explicit: without it the runner falls back to the workspace's market_params.json.
         params = market_params(self._game_arg("market"), self._game_arg("market_params"))
-        if params:
-            cmd += ["--market-params", json.dumps(params, sort_keys=True)]
+        cmd += ["--market-params", json.dumps(params, sort_keys=True)]
         full_cmd = " ".join(shlex.quote(part) for part in cmd)
         self.logger.info(f"Running game: {full_cmd}")
         try:

@@ -54,7 +54,7 @@ class Scenario:
     """Seconds per on_step call. Looser than the arena's 0.05 s: under parallel load a bot process is
     occasionally not scheduled in time, which says nothing about the bot and would add noise."""
     market_params: str | None = None
-    """JSON overrides of the market model (see run_market.py --market-params); None uses the defaults."""
+    """JSON overrides of the market model (see run_market.py --market-params); None is v1, the engine's defaults."""
     attribution: bool = False
     """Also split each bot's daily PnL into spread, value and holding parts (attribution.py)."""
 
@@ -125,8 +125,7 @@ def _run_chunk(agents: dict[str, Path], seed: int, n_days: int, scenario: Scenar
     cmd += ["--output", str(workdir / "results.json")]
     if scenario.background is not None:
         cmd += ["--background", scenario.background]
-    if scenario.market_params is not None:
-        cmd += ["--market-params", scenario.market_params]
+    cmd += ["--market-params", scenario.market_params or "{}"]  # explicit: the runner's own default is v2
     if scenario.attribution:
         cmd.append("--reveal-fundamental")
     for name, path in agents.items():

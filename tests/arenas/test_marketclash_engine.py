@@ -330,6 +330,18 @@ def write_bots(tmp_path: Path, names: list[str]) -> list[str]:
 
 
 class TestRunner:
+    def test_runner_simulates_the_shipped_market_by_default(self, tmp_path):
+        agents = write_bots(tmp_path, ["good"])
+        shipped = json.loads(run_market.DEFAULT_MARKET_PARAMS.read_text())
+
+        run_market.main([*agents, "--sims=1", "--steps=20", f"--output={tmp_path / 'a' / 'r.json'}"])
+        run_market.main(
+            [*agents, "--sims=1", "--steps=20", "--market-params={}", f"--output={tmp_path / 'b' / 'r.json'}"]
+        )
+
+        assert json.loads((tmp_path / "a" / "r.json").read_text())["config"]["market_params"] == shipped
+        assert json.loads((tmp_path / "b" / "r.json").read_text())["config"]["market_params"] == {}
+
     def test_misbehaving_bots_are_contained(self, tmp_path):
         output = tmp_path / "out" / "market_results.json"
         agents = write_bots(tmp_path, ["good", "crasher", "sleeper", "noimport"])

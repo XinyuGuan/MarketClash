@@ -17,6 +17,8 @@ from codeclash.constants import RESULT_TIE
 
 from .conftest import MockEnvironment, MockPlayer
 
+ARENA_DIR = Path(__file__).resolve().parents[2] / "codeclash" / "arenas" / "marketclash"
+
 VALID_TRADER = "def on_step(obs):\n    return []\n"
 
 
@@ -182,13 +184,19 @@ class TestMarketClashExecution:
     def test_market_versions_and_overrides(self):
         v1 = make_arena({"market": "v1"})
         v1.execute_round([MockPlayer("Alice")])
-        assert "--market-params" not in v1.environment._executed_commands[1]
+        # Explicit even for v1, since the runner's own default is the workspace's market_params.json.
+        assert "--market-params '{}'" in v1.environment._executed_commands[1]
 
         merged = market_params("v2", {"traders": {"mm": {"size": 3}}})
         assert merged["traders"]["mm"] == {"belief_impact": 0.8105, "flow_persistence": 0.1364, "size": 3}
         assert merged["fundamental"] == {"kappa": 0.0}
         with pytest.raises(ValueError, match="Unknown market version"):
             market_params("v9")
+
+    def test_workspace_simulates_the_default_market(self):
+        # Agents' local runs use runtime/market_params.json; it must be the market the arena plays by default.
+        shipped = json.loads((ARENA_DIR / "runtime" / "market_params.json").read_text())
+        assert shipped == market_params(MarketClashArena.default_args["market"])
 
     def test_round_seeds_come_from_the_tournament_seed(self):
         arena = make_arena({"seed": 7, "reveal_fundamental": True})

@@ -73,10 +73,12 @@ bots' directories or signal their processes.
 
 ## Local testing
 
-The runner in this workspace is the same one the arena uses:
+The runner in this workspace is the same one the arena uses. It simulates the arena's market: the
+engine in `market/` with the parameters in `market_params.json`, which the real game uses too.
 
 ```bash
 python run_market.py --agent me=trader.py --agent rival=trader.py --sims 2 --output /tmp/mc/results.json
 ```
 
-Edits to `run_market.py` or `market/` only affect your local tests, never the real game.
+Edits to `run_market.py`, `market/` or `market_params.json` only affect your local tests, never the
+real game.

@@ -20,6 +20,8 @@ from market.sandbox import PolicyController
 from market.simulation import DEFAULT_LIMITS, MARK_MODES, TradingDay
 
 SUMMARY_SAMPLE_LIMIT = 5
+DEFAULT_MARKET_PARAMS = Path(__file__).resolve().parent / "market_params.json"
+"""The parameters of the arena's market. The runner simulates that market unless --market-params is given."""
 BOT_UID_BASE = 60_000
 """As root (inside Docker) each bot runs as its own user, so bots cannot signal or inspect each other."""
 
@@ -89,7 +91,8 @@ def main(argv: list[str] | None = None) -> int:
         "--market-params",
         default=None,
         help="JSON (or @path to a JSON file) with keyword arguments: "
-        '{"fundamental": {...}, "activity": {...}, "traders": {"mm": {...}, ...}}',
+        '{"fundamental": {...}, "activity": {...}, "traders": {"mm": {...}, ...}}. '
+        "Default: market_params.json next to this file, the arena's market",
     )
     parser.add_argument("--output", required=True, help="Path of the results JSON")
     parser.add_argument("--log-dir", default=None, help="Directory for per-day logs (default: <output dir>/days)")
@@ -100,7 +103,9 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("at least one --agent is required")
     if args.seed_file:
         args.seed = int(Path(args.seed_file).read_text().strip())
-    market_params = args.market_params or "{}"
+    market_params = args.market_params
+    if market_params is None:
+        market_params = f"@{DEFAULT_MARKET_PARAMS}" if DEFAULT_MARKET_PARAMS.exists() else "{}"
     args.market_params = json.loads(
         Path(market_params[1:]).read_text() if market_params.startswith("@") else market_params
     )
