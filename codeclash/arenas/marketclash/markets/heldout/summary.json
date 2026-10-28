@@ -7,6 +7,7 @@
   "A6",
   "A7"
  ],
+ "amended_from": 12,
  "candidates": [
   {
    "candidate": 0,
@@ -594,6 +595,1316 @@
       "max_offset": 17,
       "max_qty": 4,
       "rate": 0.264
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 12,
+   "background": "noise=9,mm=3,momentum=2,fundamental=6,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00254,
+     "jump_sd": 49.388,
+     "kappa": 0.0,
+     "sigma": 2.345
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 4,
+      "noise_sd": 22.146,
+      "qty": 1,
+      "rate": 0.224
+     },
+     "informed": {
+      "margin": 7,
+      "qty": 2,
+      "rate": 0.083
+     },
+     "mm": {
+      "half_spread": 2,
+      "requote_every": 8,
+      "size": 4,
+      "skew": 0.159,
+      "belief_impact": 0.7457,
+      "flow_persistence": 0.104
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.196,
+      "threshold": 6,
+      "window": 19
+     },
+     "noise": {
+      "market_prob": 0.131,
+      "max_offset": 27,
+      "max_qty": 4,
+      "rate": 0.231
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 13,
+   "background": "noise=6,mm=2,momentum=2,fundamental=7,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00327,
+     "jump_sd": 54.714,
+     "kappa": 0.0,
+     "sigma": 1.602
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 6,
+      "noise_sd": 33.065,
+      "qty": 1,
+      "rate": 0.196
+     },
+     "informed": {
+      "margin": 6,
+      "qty": 3,
+      "rate": 0.075
+     },
+     "mm": {
+      "half_spread": 2,
+      "requote_every": 7,
+      "size": 5,
+      "skew": 0.273,
+      "belief_impact": 1.294,
+      "flow_persistence": 0.1727
+     },
+     "momentum": {
+      "qty": 2,
+      "rate": 0.296,
+      "threshold": 6,
+      "window": 33
+     },
+     "noise": {
+      "market_prob": 0.062,
+      "max_offset": 17,
+      "max_qty": 2,
+      "rate": 0.203
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": false
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 14,
+   "background": "noise=8,mm=2,momentum=4,fundamental=6,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.0019,
+     "jump_sd": 49.753,
+     "kappa": 0.0,
+     "sigma": 2.427
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 5,
+      "noise_sd": 39.465,
+      "qty": 3,
+      "rate": 0.234
+     },
+     "informed": {
+      "margin": 13,
+      "qty": 3,
+      "rate": 0.07
+     },
+     "mm": {
+      "half_spread": 4,
+      "requote_every": 4,
+      "size": 7,
+      "skew": 0.299,
+      "belief_impact": 0.8139,
+      "flow_persistence": 0.1899
+     },
+     "momentum": {
+      "qty": 3,
+      "rate": 0.127,
+      "threshold": 5,
+      "window": 10
+     },
+     "noise": {
+      "market_prob": 0.074,
+      "max_offset": 15,
+      "max_qty": 2,
+      "rate": 0.387
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 15,
+   "background": "noise=12,mm=3,momentum=3,fundamental=5,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00261,
+     "jump_sd": 45.074,
+     "kappa": 0.0,
+     "sigma": 2.439
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 5,
+      "noise_sd": 38.584,
+      "qty": 3,
+      "rate": 0.278
+     },
+     "informed": {
+      "margin": 13,
+      "qty": 4,
+      "rate": 0.125
+     },
+     "mm": {
+      "half_spread": 2,
+      "requote_every": 3,
+      "size": 6,
+      "skew": 0.195,
+      "belief_impact": 0.7439,
+      "flow_persistence": 0.3923
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.189,
+      "threshold": 8,
+      "window": 34
+     },
+     "noise": {
+      "market_prob": 0.106,
+      "max_offset": 17,
+      "max_qty": 2,
+      "rate": 0.371
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": false,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 16,
+   "background": "noise=6,mm=1,momentum=3,fundamental=4,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00306,
+     "jump_sd": 68.182,
+     "kappa": 0.0,
+     "sigma": 1.889
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 6,
+      "noise_sd": 33.009,
+      "qty": 1,
+      "rate": 0.103
+     },
+     "informed": {
+      "margin": 6,
+      "qty": 3,
+      "rate": 0.074
+     },
+     "mm": {
+      "half_spread": 5,
+      "requote_every": 4,
+      "size": 4,
+      "skew": 0.289,
+      "belief_impact": 1.5422,
+      "flow_persistence": 0.0766
+     },
+     "momentum": {
+      "qty": 2,
+      "rate": 0.106,
+      "threshold": 7,
+      "window": 26
+     },
+     "noise": {
+      "market_prob": 0.102,
+      "max_offset": 12,
+      "max_qty": 3,
+      "rate": 0.353
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": false
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 17,
+   "background": "noise=12,mm=1,momentum=2,fundamental=7,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00149,
+     "jump_sd": 57.784,
+     "kappa": 0.0,
+     "sigma": 2.743
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 8,
+      "noise_sd": 39.085,
+      "qty": 2,
+      "rate": 0.205
+     },
+     "informed": {
+      "margin": 6,
+      "qty": 3,
+      "rate": 0.143
+     },
+     "mm": {
+      "half_spread": 5,
+      "requote_every": 6,
+      "size": 6,
+      "skew": 0.168,
+      "belief_impact": 0.1295,
+      "flow_persistence": 0.0563
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.2,
+      "threshold": 12,
+      "window": 39
+     },
+     "noise": {
+      "market_prob": 0.126,
+      "max_offset": 12,
+      "max_qty": 3,
+      "rate": 0.324
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": false,
+    "A6": true,
+    "A7": false
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 18,
+   "background": "noise=9,mm=1,momentum=1,fundamental=3,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.0035,
+     "jump_sd": 48.523,
+     "kappa": 0.0,
+     "sigma": 1.829
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 8,
+      "noise_sd": 31.286,
+      "qty": 2,
+      "rate": 0.21
+     },
+     "informed": {
+      "margin": 12,
+      "qty": 2,
+      "rate": 0.148
+     },
+     "mm": {
+      "half_spread": 6,
+      "requote_every": 8,
+      "size": 7,
+      "skew": 0.103,
+      "belief_impact": 0.6785,
+      "flow_persistence": 0.0373
+     },
+     "momentum": {
+      "qty": 3,
+      "rate": 0.159,
+      "threshold": 8,
+      "window": 25
+     },
+     "noise": {
+      "market_prob": 0.099,
+      "max_offset": 24,
+      "max_qty": 4,
+      "rate": 0.283
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 19,
+   "background": "noise=10,mm=3,momentum=3,fundamental=5,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00314,
+     "jump_sd": 40.611,
+     "kappa": 0.0,
+     "sigma": 1.564
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 7,
+      "noise_sd": 32.292,
+      "qty": 2,
+      "rate": 0.233
+     },
+     "informed": {
+      "margin": 12,
+      "qty": 4,
+      "rate": 0.133
+     },
+     "mm": {
+      "half_spread": 4,
+      "requote_every": 4,
+      "size": 3,
+      "skew": 0.299,
+      "belief_impact": 1.0023,
+      "flow_persistence": 0.1085
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.118,
+      "threshold": 12,
+      "window": 39
+     },
+     "noise": {
+      "market_prob": 0.1,
+      "max_offset": 19,
+      "max_qty": 2,
+      "rate": 0.315
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 20,
+   "background": "noise=12,mm=1,momentum=2,fundamental=6,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00177,
+     "jump_sd": 47.309,
+     "kappa": 0.0,
+     "sigma": 2.39
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 5,
+      "noise_sd": 35.362,
+      "qty": 2,
+      "rate": 0.209
+     },
+     "informed": {
+      "margin": 14,
+      "qty": 4,
+      "rate": 0.078
+     },
+     "mm": {
+      "half_spread": 6,
+      "requote_every": 4,
+      "size": 7,
+      "skew": 0.148,
+      "belief_impact": 0.5569,
+      "flow_persistence": 0.024
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.125,
+      "threshold": 8,
+      "window": 38
+     },
+     "noise": {
+      "market_prob": 0.059,
+      "max_offset": 28,
+      "max_qty": 4,
+      "rate": 0.381
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 21,
+   "background": "noise=14,mm=3,momentum=4,fundamental=3,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.0022,
+     "jump_sd": 67.391,
+     "kappa": 0.0,
+     "sigma": 2.398
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 4,
+      "noise_sd": 30.985,
+      "qty": 3,
+      "rate": 0.244
+     },
+     "informed": {
+      "margin": 14,
+      "qty": 2,
+      "rate": 0.091
+     },
+     "mm": {
+      "half_spread": 5,
+      "requote_every": 5,
+      "size": 3,
+      "skew": 0.265,
+      "belief_impact": 0.4339,
+      "flow_persistence": 0.0818
+     },
+     "momentum": {
+      "qty": 2,
+      "rate": 0.129,
+      "threshold": 7,
+      "window": 24
+     },
+     "noise": {
+      "market_prob": 0.129,
+      "max_offset": 16,
+      "max_qty": 4,
+      "rate": 0.269
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": false
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 22,
+   "background": "noise=13,mm=2,momentum=4,fundamental=4,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00373,
+     "jump_sd": 62.149,
+     "kappa": 0.0,
+     "sigma": 2.404
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 5,
+      "noise_sd": 24.523,
+      "qty": 3,
+      "rate": 0.215
+     },
+     "informed": {
+      "margin": 8,
+      "qty": 4,
+      "rate": 0.111
+     },
+     "mm": {
+      "half_spread": 2,
+      "requote_every": 4,
+      "size": 7,
+      "skew": 0.203,
+      "belief_impact": 0.781,
+      "flow_persistence": 0.2108
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.238,
+      "threshold": 10,
+      "window": 16
+     },
+     "noise": {
+      "market_prob": 0.088,
+      "max_offset": 28,
+      "max_qty": 4,
+      "rate": 0.257
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 23,
+   "background": "noise=6,mm=2,momentum=4,fundamental=7,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00312,
+     "jump_sd": 58.699,
+     "kappa": 0.0,
+     "sigma": 1.855
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 6,
+      "noise_sd": 33.279,
+      "qty": 3,
+      "rate": 0.281
+     },
+     "informed": {
+      "margin": 10,
+      "qty": 4,
+      "rate": 0.128
+     },
+     "mm": {
+      "half_spread": 4,
+      "requote_every": 3,
+      "size": 5,
+      "skew": 0.148,
+      "belief_impact": 0.2418,
+      "flow_persistence": 0.0783
+     },
+     "momentum": {
+      "qty": 3,
+      "rate": 0.254,
+      "threshold": 11,
+      "window": 21
+     },
+     "noise": {
+      "market_prob": 0.14,
+      "max_offset": 23,
+      "max_qty": 3,
+      "rate": 0.37
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": false,
+    "A6": true,
+    "A7": false
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 24,
+   "background": "noise=9,mm=2,momentum=3,fundamental=3,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00206,
+     "jump_sd": 58.146,
+     "kappa": 0.0,
+     "sigma": 2.873
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 7,
+      "noise_sd": 33.93,
+      "qty": 2,
+      "rate": 0.23
+     },
+     "informed": {
+      "margin": 9,
+      "qty": 2,
+      "rate": 0.055
+     },
+     "mm": {
+      "half_spread": 6,
+      "requote_every": 8,
+      "size": 8,
+      "skew": 0.167,
+      "belief_impact": 1.1203,
+      "flow_persistence": 0.1335
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.26,
+      "threshold": 9,
+      "window": 24
+     },
+     "noise": {
+      "market_prob": 0.086,
+      "max_offset": 27,
+      "max_qty": 3,
+      "rate": 0.317
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": false,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 25,
+   "background": "noise=7,mm=3,momentum=5,fundamental=5,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.0024,
+     "jump_sd": 51.333,
+     "kappa": 0.0,
+     "sigma": 2.101
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 5,
+      "noise_sd": 35.245,
+      "qty": 2,
+      "rate": 0.249
+     },
+     "informed": {
+      "margin": 9,
+      "qty": 4,
+      "rate": 0.07
+     },
+     "mm": {
+      "half_spread": 5,
+      "requote_every": 7,
+      "size": 8,
+      "skew": 0.158,
+      "belief_impact": 0.8216,
+      "flow_persistence": 0.2282
+     },
+     "momentum": {
+      "qty": 3,
+      "rate": 0.132,
+      "threshold": 8,
+      "window": 37
+     },
+     "noise": {
+      "market_prob": 0.142,
+      "max_offset": 26,
+      "max_qty": 2,
+      "rate": 0.316
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": false,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 26,
+   "background": "noise=11,mm=2,momentum=3,fundamental=6,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00227,
+     "jump_sd": 52.8,
+     "kappa": 0.0,
+     "sigma": 2.002
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 8,
+      "noise_sd": 27.924,
+      "qty": 2,
+      "rate": 0.131
+     },
+     "informed": {
+      "margin": 9,
+      "qty": 3,
+      "rate": 0.109
+     },
+     "mm": {
+      "half_spread": 4,
+      "requote_every": 3,
+      "size": 4,
+      "skew": 0.173,
+      "belief_impact": 0.6042,
+      "flow_persistence": 0.1076
+     },
+     "momentum": {
+      "qty": 2,
+      "rate": 0.283,
+      "threshold": 10,
+      "window": 29
+     },
+     "noise": {
+      "market_prob": 0.081,
+      "max_offset": 26,
+      "max_qty": 4,
+      "rate": 0.391
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": false,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 27,
+   "background": "noise=13,mm=2,momentum=4,fundamental=7,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00303,
+     "jump_sd": 79.81,
+     "kappa": 0.0,
+     "sigma": 2.013
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 5,
+      "noise_sd": 20.143,
+      "qty": 3,
+      "rate": 0.138
+     },
+     "informed": {
+      "margin": 11,
+      "qty": 2,
+      "rate": 0.096
+     },
+     "mm": {
+      "half_spread": 5,
+      "requote_every": 5,
+      "size": 5,
+      "skew": 0.233,
+      "belief_impact": 0.242,
+      "flow_persistence": 0.0801
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.184,
+      "threshold": 10,
+      "window": 40
+     },
+     "noise": {
+      "market_prob": 0.074,
+      "max_offset": 16,
+      "max_qty": 4,
+      "rate": 0.304
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": false,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 28,
+   "background": "noise=8,mm=3,momentum=1,fundamental=7,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00178,
+     "jump_sd": 50.761,
+     "kappa": 0.0,
+     "sigma": 2.078
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 6,
+      "noise_sd": 25.102,
+      "qty": 2,
+      "rate": 0.12
+     },
+     "informed": {
+      "margin": 13,
+      "qty": 4,
+      "rate": 0.11
+     },
+     "mm": {
+      "half_spread": 6,
+      "requote_every": 5,
+      "size": 4,
+      "skew": 0.104,
+      "belief_impact": 1.1912,
+      "flow_persistence": 0.1639
+     },
+     "momentum": {
+      "qty": 3,
+      "rate": 0.295,
+      "threshold": 9,
+      "window": 17
+     },
+     "noise": {
+      "market_prob": 0.086,
+      "max_offset": 18,
+      "max_qty": 2,
+      "rate": 0.264
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 29,
+   "background": "noise=12,mm=1,momentum=4,fundamental=6,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00214,
+     "jump_sd": 60.936,
+     "kappa": 0.0,
+     "sigma": 1.502
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 8,
+      "noise_sd": 24.325,
+      "qty": 3,
+      "rate": 0.201
+     },
+     "informed": {
+      "margin": 8,
+      "qty": 2,
+      "rate": 0.109
+     },
+     "mm": {
+      "half_spread": 2,
+      "requote_every": 5,
+      "size": 8,
+      "skew": 0.279,
+      "belief_impact": 0.0514,
+      "flow_persistence": 0.017
+     },
+     "momentum": {
+      "qty": 3,
+      "rate": 0.163,
+      "threshold": 8,
+      "window": 20
+     },
+     "noise": {
+      "market_prob": 0.143,
+      "max_offset": 24,
+      "max_qty": 3,
+      "rate": 0.322
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": false
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 30,
+   "background": "noise=14,mm=2,momentum=3,fundamental=3,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00115,
+     "jump_sd": 48.613,
+     "kappa": 0.0,
+     "sigma": 2.092
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 5,
+      "noise_sd": 20.685,
+      "qty": 2,
+      "rate": 0.244
+     },
+     "informed": {
+      "margin": 10,
+      "qty": 3,
+      "rate": 0.12
+     },
+     "mm": {
+      "half_spread": 5,
+      "requote_every": 8,
+      "size": 7,
+      "skew": 0.155,
+      "belief_impact": 0.5638,
+      "flow_persistence": 0.1555
+     },
+     "momentum": {
+      "qty": 2,
+      "rate": 0.287,
+      "threshold": 6,
+      "window": 23
+     },
+     "noise": {
+      "market_prob": 0.095,
+      "max_offset": 19,
+      "max_qty": 3,
+      "rate": 0.348
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": true
+   },
+   "accepted": true
+  },
+  {
+   "candidate": 31,
+   "background": "noise=7,mm=2,momentum=5,fundamental=3,informed=2",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00262,
+     "jump_sd": 46.448,
+     "kappa": 0.0,
+     "sigma": 2.339
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 4,
+      "noise_sd": 37.791,
+      "qty": 1,
+      "rate": 0.126
+     },
+     "informed": {
+      "margin": 7,
+      "qty": 3,
+      "rate": 0.064
+     },
+     "mm": {
+      "half_spread": 2,
+      "requote_every": 8,
+      "size": 5,
+      "skew": 0.191,
+      "belief_impact": 0.7904,
+      "flow_persistence": 0.1472
+     },
+     "momentum": {
+      "qty": 2,
+      "rate": 0.149,
+      "threshold": 9,
+      "window": 22
+     },
+     "noise": {
+      "market_prob": 0.142,
+      "max_offset": 17,
+      "max_qty": 3,
+      "rate": 0.322
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": false
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 32,
+   "background": "noise=6,mm=1,momentum=3,fundamental=6,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00152,
+     "jump_sd": 78.124,
+     "kappa": 0.0,
+     "sigma": 1.779
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 5,
+      "noise_sd": 25.51,
+      "qty": 1,
+      "rate": 0.196
+     },
+     "informed": {
+      "margin": 11,
+      "qty": 2,
+      "rate": 0.142
+     },
+     "mm": {
+      "half_spread": 6,
+      "requote_every": 8,
+      "size": 4,
+      "skew": 0.2,
+      "belief_impact": 0.502,
+      "flow_persistence": 0.0217
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.115,
+      "threshold": 8,
+      "window": 17
+     },
+     "noise": {
+      "market_prob": 0.14,
+      "max_offset": 27,
+      "max_qty": 3,
+      "rate": 0.37
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": true,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": false
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 33,
+   "background": "noise=7,mm=3,momentum=5,fundamental=4,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00262,
+     "jump_sd": 63.472,
+     "kappa": 0.0,
+     "sigma": 1.589
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 6,
+      "noise_sd": 24.596,
+      "qty": 3,
+      "rate": 0.254
+     },
+     "informed": {
+      "margin": 6,
+      "qty": 3,
+      "rate": 0.097
+     },
+     "mm": {
+      "half_spread": 2,
+      "requote_every": 5,
+      "size": 7,
+      "skew": 0.264,
+      "belief_impact": 0.3875,
+      "flow_persistence": 0.2777
+     },
+     "momentum": {
+      "qty": 3,
+      "rate": 0.272,
+      "threshold": 9,
+      "window": 36
+     },
+     "noise": {
+      "market_prob": 0.094,
+      "max_offset": 22,
+      "max_qty": 3,
+      "rate": 0.34
+     }
+    }
+   },
+   "checks": {
+    "A1": false,
+    "A2": false,
+    "A3": true,
+    "A4": true,
+    "A5": true,
+    "A6": true,
+    "A7": false
+   },
+   "accepted": false
+  },
+  {
+   "candidate": 34,
+   "background": "noise=7,mm=1,momentum=2,fundamental=7,informed=2",
+   "market_params": {
+    "fundamental": {
+     "kappa": 0.0,
+     "sigma": 1.876,
+     "jump_prob": 0.0032,
+     "jump_sd": 69.361
+    },
+    "traders": {
+     "noise": {
+      "rate": 0.366,
+      "max_offset": 17,
+      "max_qty": 3,
+      "market_prob": 0.069
+     },
+     "mm": {
+      "half_spread": 4,
+      "size": 6,
+      "requote_every": 4,
+      "skew": 0.169
+     },
+     "momentum": {
+      "window": 18,
+      "threshold": 8,
+      "rate": 0.124,
+      "qty": 2
+     },
+     "fundamental": {
+      "noise_sd": 31.674,
+      "margin": 4,
+      "rate": 0.28,
+      "qty": 2
+     },
+     "informed": {
+      "margin": 10,
+      "rate": 0.068,
+      "qty": 3
+     }
+    }
+   },
+   "accepted": false,
+   "reason": "dealer fit did not converge"
+  },
+  {
+   "candidate": 35,
+   "background": "noise=10,mm=1,momentum=2,fundamental=6,informed=1",
+   "market_params": {
+    "fundamental": {
+     "jump_prob": 0.00314,
+     "jump_sd": 53.825,
+     "kappa": 0.0,
+     "sigma": 1.886
+    },
+    "traders": {
+     "fundamental": {
+      "margin": 8,
+      "noise_sd": 20.017,
+      "qty": 1,
+      "rate": 0.241
+     },
+     "informed": {
+      "margin": 8,
+      "qty": 2,
+      "rate": 0.084
+     },
+     "mm": {
+      "half_spread": 5,
+      "requote_every": 8,
+      "size": 6,
+      "skew": 0.254,
+      "belief_impact": 0.6913,
+      "flow_persistence": 0.0393
+     },
+     "momentum": {
+      "qty": 1,
+      "rate": 0.225,
+      "threshold": 6,
+      "window": 21
+     },
+     "noise": {
+      "market_prob": 0.127,
+      "max_offset": 25,
+      "max_qty": 4,
+      "rate": 0.258
      }
     }
    },

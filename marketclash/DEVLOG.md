@@ -4,6 +4,35 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 038 · 2026-10-28 · Held-out family enlarged to 13 configurations
+
+`heldout_markets.py --start 12 --candidates 24` evaluated candidates 12–35 under amendment 1 (DEVLOG
+036). **10 of 24 were accepted:** 12, 14, 18, 19, 20, 22, 27, 28, 30 and 35. They are in
+`markets/heldout/`, and `summary.json` now covers all 36 candidates.
+
+| Outcome of the 24 new candidates | Count |
+|---|---|
+| Accepted | 10 |
+| Fails A7 (both sides quoted on fewer than 99% of steps) | 8 |
+| Fails A2 (a simple public strategy earns) | 4 |
+| Fails A2 and A7 | 1 |
+| Dealer fit has no fixed point | 1 |
+
+**The family now has 13 configurations.**
+- By number of market makers: one in 6 (09, 10, 11, 18, 20, 35), two in 4 (14, 22, 27, 30), three in 3
+  (12, 19, 28). The single-dealer bias of DEVLOG 034 is gone.
+- The fitted dealers' θ ranges from 0.24 to 1.19 (v2: 0.81), and ρ from 0.02 to 0.21.
+- All fail A1, like v2. Candidate 27 also fails A5, which is allowed because v2 fails it too.
+
+**The amendment's fallback mattered once.** It fitted candidate 33 (three dealers, v1 estimate
+−16.5, fixed point θ = 0.39), which then failed A2 and A7. Every accepted configuration was fitted
+by the original bisection, so the amendment changed no acceptance.
+
+**Next.** This family is H, version 1, of the benchmark protocol. The C6 dry run scores C6's
+versions in it.
+
+---
+
 ## 037 · 2026-10-28 · Fix: agents' local simulator now runs the arena's market (v2)
 
 **The bug, from step 4's switch to v2 (DEVLOG 033).**
