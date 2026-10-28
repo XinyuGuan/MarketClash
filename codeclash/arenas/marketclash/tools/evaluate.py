@@ -26,6 +26,10 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from attribution import attribute  # noqa: E402
+
 ARENA_DIR = Path(__file__).resolve().parents[1]
 RUNTIME_DIR = ARENA_DIR / "runtime"
 BASELINES_DIR = ARENA_DIR / "baselines"
@@ -51,6 +55,8 @@ class Scenario:
     occasionally not scheduled in time, which says nothing about the bot and would add noise."""
     market_params: str | None = None
     """JSON overrides of the market model (see run_market.py --market-params); None uses the defaults."""
+    attribution: bool = False
+    """Also split each bot's daily PnL into spread, value and holding parts (attribution.py)."""
 
 
 @dataclass(frozen=True)
@@ -121,6 +127,8 @@ def _run_chunk(agents: dict[str, Path], seed: int, n_days: int, scenario: Scenar
         cmd += ["--background", scenario.background]
     if scenario.market_params is not None:
         cmd += ["--market-params", scenario.market_params]
+    if scenario.attribution:
+        cmd.append("--reveal-fundamental")
     for name, path in agents.items():
         cmd += ["--agent", f"{name}={path}"]
     proc = subprocess.run(cmd, cwd=RUNTIME_DIR, capture_output=True, text=True)
@@ -130,6 +138,11 @@ def _run_chunk(agents: dict[str, Path], seed: int, n_days: int, scenario: Scenar
     for i in range(n_days):
         log = json.loads((workdir / "days" / f"day_{i}.json").read_text())
         bots = {name: {k: stats[k] for k in BOT_FIELDS} for name, stats in log["bots"].items()}
+        if scenario.attribution:
+            for name, stats in log["bots"].items():
+                bots[name]["attribution"] = attribute(
+                    log["prices"], log["fundamental"], stats["fill_log"], log["mark_price"]
+                )
         days.append({"seed": log["seed"], "bots": bots, "background": log["background"]})
     return days
 

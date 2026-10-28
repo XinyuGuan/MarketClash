@@ -115,6 +115,8 @@ class TradingDay:
         self.step = 0
         self._step_trades: list[Fill] = []
         self._bot_fills: dict[str, list[dict]] = {name: [] for name in self.bots}
+        self._bot_fill_log: dict[str, list[list]] = {name: [] for name in self.bots}
+        """Every fill of each bot as [step, side, price, qty]; logged only with reveal_fundamental."""
         self.price_log: list[list[int | None]] = []
         self.trade_log: list[list] = []
         self.fundamental_log: list[float] = []
@@ -235,6 +237,7 @@ class TradingDay:
                 is_taker = fill.aggressor == side
                 order_id = fill.taker_order_id if is_taker else fill.maker_order_id
                 self._bot_fills[name].append({"order_id": order_id, "side": side, "price": fill.price, "qty": fill.qty})
+                self._bot_fill_log[name].append([self.step, side, fill.price, fill.qty])
         self.last_price = fill.price
         self._step_trades.append(fill)
         self.trade_log.append([self.step, fill.price, fill.qty, fill.aggressor])
@@ -323,6 +326,7 @@ class TradingDay:
                 **controller.stats(),
                 "reject_samples": account.reject_samples,
                 "equity_curve": [_dollars(e) for e in account.equity_curve],
+                **({"fill_log": self._bot_fill_log[name]} if self.reveal_fundamental else {}),
             }
         background: dict[str, dict] = {}
         for trader in self.background:

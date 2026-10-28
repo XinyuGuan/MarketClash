@@ -4,6 +4,41 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 035 · 2026-10-28 · C6's bots across markets: rankings and profit attribution
+
+Report: [`results/c6-rankings.md`](results/c6-rankings.md).
+
+**Code.**
+- `tools/rankings.py` scores every distinct version of a tournament alone in v1, v2 and the
+  held-out markets, inside the arena's image without network, and compares rankings with Kendall's
+  τ. The progress worker accepts a market scenario and seed per job.
+- `tools/attribution.py` splits a day's PnL exactly into spread, value and holding parts against the
+  fundamental. It has unit tests, and the parts sum to the PnL.
+- With `reveal_fundamental` the engine logs each bot's fills. Default day logs are unchanged, and
+  the default market is byte-identical.
+- `evaluate.Scenario(attribution=True)` attaches the parts to each day.
+- `tools/attribute_versions.py` runs the attribution for chosen versions in Docker.
+
+**Reproduction.** Re-run in v1 with the current engine, all 17 versions give daily PnL identical to
+C6's progress evaluation.
+
+**Findings.**
+- **Rank agreement.** Kendall's τ between v1 and the held-out markets is −0.12 to −0.06; with v2 it is
+  0.18.
+- **V4 Flash.** The final bot beats the starter by $11.32 per day in v1 but loses to it by $16–83 per
+  day in every other market.
+  - The turn comes at round 12: the best bot in v1 (+$23.67) loses $17.85 in v2.
+  - The cause is adverse selection, not inventory. The value part changes from −5.62 in v1 to −69.21
+    in v2 (round 11: −12.36 and −30.10), while positions stay near flat.
+- **V4.1 Flash.** Its final bot makes +$24.32 per day in v1 from holding, more than its total profit.
+  That is v1's predictable fundamental reversion, which P5 removed: in v2 holding is −$5.57, not
+  significant.
+
+**Caveats.** Three single-dealer held-out markets; v2 bundles P1 and P5; 100 days per cell; one
+tournament.
+
+---
+
 ## 034 · 2026-10-28 · Held-out market configurations
 
 `tools/heldout_markets.py` (committed before running, `838d41e`) drew 12 variations around v2. It
