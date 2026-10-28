@@ -221,6 +221,20 @@ class TestTradingDay:
         assert resting_price(False) in (1100 - 6, 1100 + 6)
         assert resting_price(True) in (1001 - 6, 1001 + 6)
 
+    def test_learning_fundamental_traders_with_a_random_walk_fundamental(self):
+        trader = FundamentalTrader("fundamental0", random.Random(2), rate=1.0, learn=True, kappa=0.0)
+        for step in (0, 100):
+            trader.decide(MarketState(step, None, None, None, 1000, [], 1100.0, n_steps=1000), 0, [])
+
+        # kappa = 0: over 100 steps the prior variance grows by 100 per-step variances (2^2 + 0.002 * 60^2),
+        # and the observation (noise variance 30^2) is weighed against it.
+        prior_variance = 100 * (2.0**2 + 0.002 * 60.0**2)
+        assert trader.variance == pytest.approx(30.0**2 * prior_variance / (30.0**2 + prior_variance))
+        # Nothing reverts, so the closing value is the estimate itself.
+        assert trader._valuation(
+            MarketState(100, None, None, None, 1000, [], 1100.0, n_steps=1000), trader.estimate
+        ) == (pytest.approx(trader.estimate))
+
     def test_institutions_split_parent_orders(self):
         def children(shuffle):
             trader = InstitutionalTrader("institution0", random.Random(3), child_rate=1.0, shuffle_sides=shuffle)

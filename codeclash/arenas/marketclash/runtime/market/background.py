@@ -256,9 +256,12 @@ class FundamentalTrader(BackgroundTrader):
 
     def _valuation(self, state: MarketState, observation: float) -> float:
         """Kalman update of the estimate with one observation (ABIDES ValueAgent.updateEstimates)."""
-        keep = (1 - self.kappa) ** (state.step - self.updated)
+        elapsed = state.step - self.updated
+        keep = (1 - self.kappa) ** elapsed
         prior = (1 - keep) * self.mean + keep * self.estimate
-        prior_variance = keep**2 * self.variance + (1 - keep**2) / (1 - (1 - self.kappa) ** 2) * self.step_variance
+        # Variance added over `elapsed` steps; at kappa = 0 (a random walk) the sum is just `elapsed`.
+        added = (1 - keep**2) / (1 - (1 - self.kappa) ** 2) if self.kappa > 0 else elapsed
+        prior_variance = keep**2 * self.variance + added * self.step_variance
         noise = self.noise_sd**2
         self.estimate = (noise * prior + prior_variance * observation) / (noise + prior_variance)
         self.variance = noise * prior_variance / (noise + prior_variance)
