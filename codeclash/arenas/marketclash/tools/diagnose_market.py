@@ -51,6 +51,7 @@ N_STEPS = 1000
 BAR = 10
 LAGS = (1, 2, 3)
 SIGN_LAGS = (1, 2, 5, 10, 20, 50, 100)
+DECAY_LAGS = (10, 20, 50, 100, 200, 500, 1000)
 BAR_SIZES = (1, 2, 5, 10, 20, 50, 100)
 MIN_JUMP = 30  # ticks
 JUMP_WINDOW = 200  # steps
@@ -186,6 +187,49 @@ def day_record(day: InstrumentedDay, log: dict) -> dict:
 
 
 # --- Signs ---
+
+
+def acf_at(rows: list[np.ndarray], lags) -> list[float]:
+    """Pooled autocorrelation at the given lags, pairs within a day only (as market_facts._acf)."""
+    flat = np.concatenate(rows)
+    mean, var = flat.mean(), flat.var()
+    out = []
+    for k in lags:
+        num = sum(((r[:-k] - mean) * (r[k:] - mean)).sum() for r in rows if len(r) > k)
+        den = sum(len(r) - k for r in rows if len(r) > k)
+        out.append(float(num / den / var))
+    return out
+
+
+def _order_signs(day: dict) -> np.ndarray:
+    """Trade signs counting each incoming order once (its fills are consecutive)."""
+    signs, ids = np.array(day["signs"], float), np.array(day["taker_orders"])
+    return signs[np.r_[True, ids[1:] != ids[:-1]]] if ids.size else signs
+
+
+def sign_decay(days: list[dict], resamples: int = 200) -> dict:
+    """Order-sign autocorrelation per taker order at DECAY_LAGS, and its fitted power-law exponent.
+
+    Splitting parent orders with a size tail exponent alpha predicts an exponent of alpha - 1 (Lillo, Mike &
+    Farmer 2005). The interval resamples whole days.
+    """
+
+    def exponent(acf):
+        lags, values = np.array(DECAY_LAGS, float), np.array(acf)
+        ok = values > 0
+        return float(-np.polyfit(np.log(lags[ok]), np.log(values[ok]), 1)[0]) if ok.sum() >= 3 else math.nan
+
+    rows = [_order_signs(d) for d in days]
+    acf = acf_at(rows, DECAY_LAGS)
+    rng = np.random.default_rng(0)
+    boot = [
+        exponent(acf_at([rows[i] for i in rng.integers(0, len(rows), len(rows))], DECAY_LAGS)) for _ in range(resamples)
+    ]
+    return {
+        "acf": {lag: round(v, 4) for lag, v in zip(DECAY_LAGS, acf, strict=True)},
+        "exponent": round(exponent(acf), 3),
+        "exponent_95": [round(float(np.nanquantile(boot, q)), 3) for q in (0.025, 0.975)],
+    }
 
 
 def sign_decomposition(days: list[dict], *, per_order: bool) -> dict:
@@ -552,29 +596,41 @@ def _days(pool, seeds, background=None, params=None) -> list[dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    sections = ("signs", "discovery", "horizons", "impact", "lifecycle", "zoo")
+    sections = ("signs", "discovery", "horizons", "impact", "lifecycle", "zoo", "decay")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--days", type=int, default=200)
     parser.add_argument("--impact-days", type=int, default=200, help="Days per metaorder size and duration")
     parser.add_argument("--seed", type=int, default=DEV_SEED)
     parser.add_argument("--sections", default=",".join(sections))
+    parser.add_argument("--background", default=None, help="Another market: background spec (as in run_market.py)")
+    parser.add_argument("--market-params", default=None, help="Another market: JSON or @path (as in run_market.py)")
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     chosen = args.sections.split(",")
+    params = None
+    if args.market_params:
+        text = args.market_params
+        params = json.loads(Path(text[1:]).read_text() if text.startswith("@") else text)
+    custom = args.background is not None or params is not None
+    if custom and {"horizons", "impact", "zoo"} & set(chosen):
+        parser.error("--background and --market-params apply to the signs, discovery, lifecycle and decay sections")
     seeds = list(range(args.seed, args.seed + args.days))
-    result: dict = {"seed": args.seed, "days": args.days}
+    result: dict = {"seed": args.seed, "days": args.days, "background": args.background, "market_params": params}
 
     with ProcessPoolExecutor(args.jobs) as pool:
-        days = _days(pool, seeds) if {"signs", "discovery", "lifecycle", "horizons"} & set(chosen) else []
+        needs_days = {"signs", "discovery", "lifecycle", "horizons", "decay"} & set(chosen)
+        days = _days(pool, seeds, args.background, params) if needs_days else []
         if "signs" in chosen:
             result["signs"] = {
                 "per_fill": sign_decomposition(days, per_order=False),
                 "per_taker_order": sign_decomposition(days, per_order=True),
             }
-            for name in ("no momentum traders", "no fundamental traders"):
+            for name in () if custom else ("no momentum traders", "no fundamental traders"):
                 ablated = _days(pool, seeds, *VARIANTS[name])
                 result["signs"][name] = sign_decomposition(ablated, per_order=True)["by_lag"]
+        if "decay" in chosen:
+            result["decay"] = sign_decay(days)
         if "discovery" in chosen:
             result["discovery"] = discovery(days)
         if "lifecycle" in chosen:

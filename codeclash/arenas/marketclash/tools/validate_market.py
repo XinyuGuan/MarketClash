@@ -40,6 +40,7 @@ from diagnose_market import (  # noqa: E402
     InProcessBot,
     InstrumentedDay,
     _exponent,
+    acf_at,
     bar_returns,
     day_record,
     discovery,
@@ -197,18 +198,6 @@ def strategy_day(seed: int, name: str, background: str | None, params: dict | No
 
 
 # --- Statistics ---
-
-
-def acf_at(rows: list[np.ndarray], lags) -> list[float]:
-    """Pooled autocorrelation at the given lags, pairs within a day only (as market_facts._acf)."""
-    flat = np.concatenate(rows)
-    mean, var = flat.mean(), flat.var()
-    out = []
-    for k in lags:
-        num = sum(((r[:-k] - mean) * (r[k:] - mean)).sum() for r in rows if len(r) > k)
-        den = sum(len(r) - k for r in rows if len(r) > k)
-        out.append(float(num / den / var))
-    return out
 
 
 def _bar_volume(day: dict, n_bars: int) -> np.ndarray:

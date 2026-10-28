@@ -4,6 +4,43 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 021 · 2026-10-27 · P2 measured: rejected
+
+Report: [`results/p2-dev.md`](results/p2-dev.md).
+
+**Code.**
+- The `institution` background type in `runtime/market/background.py`, with a unit test. It is off
+  unless listed in the background specification, and has a `shuffle_sides` control that draws the
+  same random numbers.
+- `fit_flow_learning.py` and `diagnose_market.py` take `--background` and `--market-params`.
+- `diagnose_market.py` gains a `decay` section: sign memory at lags 10–1,000 and its power-law
+  exponent with a day-bootstrap interval.
+- `acf_at` moved from `validate_market.py` to `diagnose_market.py`, which `validate_market.py`
+  imports anyway.
+
+**Result for 5 institutions, P1 re-fitted (θ 0.631, ρ 0.092).** Three of the four adoption conditions
+are met:
+- the lag-10 sign split is dominated by "same trader" (0.025);
+- lag-100 sign memory exceeds the control's (0.008 against 0.002);
+- A1's largest deviation falls from −0.29 to −0.18.
+
+The fourth fails: **A7 drops to 98.79% two-sided, below 99%.** P2 is rejected, and the baseline stays
+v1 + P1.
+
+**Other findings.**
+- The dealers now earn: −$1.80 becomes +$46.13 per day, paid mainly by the institutions (−$88.66).
+- The book thins with the institutions' volume, split or not. A7 is 99.27% with 2 institutions,
+  99.06% for the control, 98.79% with 5 and 97.52% with 10. With 10 institutions A4 also fails.
+  Liquidity supply does not respond to demand.
+- The control improves A1 almost as much (−0.21). Most of that gain comes from the added uninformed
+  volume, which lowers the dealers' fitted θ.
+- The sign-decay exponent (0.85; interval 0.39–1.35) cannot separate treatment from control.
+
+**Open.** The next proposal: the planned P3 (value-based liquidity), or liquidity that replenishes
+the consumed side (Mastromatteo, Tóth & Bouchaud 2014), which targets the thinning seen here.
+
+---
+
 ## 020 · 2026-10-27 · Proposal P2: institutions that split parent orders
 
 The second mechanism proposal, committed before any code or measurement:

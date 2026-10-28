@@ -1,0 +1,505 @@
+{
+ "seed": 5000000,
+ "days": 200,
+ "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1,institution=10",
+ "market_params": {
+  "traders": {
+   "mm": {
+    "belief_impact": 0.2765,
+    "flow_persistence": 0.0648
+   }
+  }
+ },
+ "signs": {
+  "per_fill": {
+   "trades": 1028042,
+   "share": {
+    "fundamental": 0.12,
+    "informed": 0.013,
+    "institution": 0.47,
+    "mm": 0.025,
+    "momentum": 0.045,
+    "noise": 0.327
+   },
+   "by_lag": {
+    "1": {
+     "total": 0.085,
+     "same trader": 0.1087,
+     "same type, other trader": 0.0018,
+     "different types": -0.0255,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.012,
+       "same type, other trader": 0.0019
+      },
+      "informed": {
+       "same trader": 0.0049,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.005,
+       "same type, other trader": -0.0007
+      },
+      "mm": {
+       "same trader": 0.0073,
+       "same type, other trader": 0.0001
+      },
+      "momentum": {
+       "same trader": 0.0115,
+       "same type, other trader": 0.0024
+      },
+      "noise": {
+       "same trader": 0.0679,
+       "same type, other trader": -0.002
+      }
+     }
+    },
+    "2": {
+     "total": -0.0019,
+     "same trader": 0.0168,
+     "same type, other trader": 0.0048,
+     "different types": -0.0235,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0004,
+       "same type, other trader": 0.0024
+      },
+      "informed": {
+       "same trader": 0.0007,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0087,
+       "same type, other trader": -0.0002
+      },
+      "mm": {
+       "same trader": 0.002,
+       "same type, other trader": 0.0003
+      },
+      "momentum": {
+       "same trader": 0.0004,
+       "same type, other trader": 0.0037
+      },
+      "noise": {
+       "same trader": 0.0046,
+       "same type, other trader": -0.0014
+      }
+     }
+    },
+    "5": {
+     "total": 0.0135,
+     "same trader": 0.0191,
+     "same type, other trader": 0.0049,
+     "different types": -0.0106,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.0032
+      },
+      "informed": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.017,
+       "same type, other trader": -0.002
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0008
+      },
+      "momentum": {
+       "same trader": 0.0009,
+       "same type, other trader": 0.0028
+      },
+      "noise": {
+       "same trader": 0.0002,
+       "same type, other trader": 0.0002
+      }
+     }
+    },
+    "10": {
+     "total": 0.0206,
+     "same trader": 0.022,
+     "same type, other trader": 0.0056,
+     "different types": -0.007,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0007,
+       "same type, other trader": 0.0032
+      },
+      "informed": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0199,
+       "same type, other trader": -0.0016
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0009
+      },
+      "momentum": {
+       "same trader": 0.0011,
+       "same type, other trader": 0.0022
+      },
+      "noise": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0009
+      }
+     }
+    },
+    "20": {
+     "total": 0.02,
+     "same trader": 0.0221,
+     "same type, other trader": 0.0052,
+     "different types": -0.0073,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.0034
+      },
+      "informed": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0194,
+       "same type, other trader": -0.0011
+      },
+      "mm": {
+       "same trader": 0.0006,
+       "same type, other trader": 0.0004
+      },
+      "momentum": {
+       "same trader": 0.0009,
+       "same type, other trader": 0.0018
+      },
+      "noise": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0007
+      }
+     }
+    },
+    "50": {
+     "total": 0.0155,
+     "same trader": 0.019,
+     "same type, other trader": 0.0033,
+     "different types": -0.0068,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.003
+      },
+      "informed": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0167,
+       "same type, other trader": -0.001
+      },
+      "mm": {
+       "same trader": 0.0005,
+       "same type, other trader": 0.0003
+      },
+      "momentum": {
+       "same trader": 0.0006,
+       "same type, other trader": 0.0012
+      },
+      "noise": {
+       "same trader": 0.0,
+       "same type, other trader": -0.0002
+      }
+     }
+    },
+    "100": {
+     "total": 0.0088,
+     "same trader": 0.0142,
+     "same type, other trader": 0.0022,
+     "different types": -0.0076,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0007,
+       "same type, other trader": 0.0028
+      },
+      "informed": {
+       "same trader": 0.0002,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0128,
+       "same type, other trader": -0.0012
+      },
+      "mm": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0003
+      },
+      "momentum": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0001
+      },
+      "noise": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0002
+      }
+     }
+    }
+   }
+  },
+  "per_taker_order": {
+   "trades": 921875,
+   "share": {
+    "fundamental": 0.121,
+    "informed": 0.009,
+    "institution": 0.524,
+    "mm": 0.019,
+    "momentum": 0.037,
+    "noise": 0.289
+   },
+   "by_lag": {
+    "1": {
+     "total": -0.0204,
+     "same trader": 0.006,
+     "same type, other trader": 0.002,
+     "different types": -0.0284,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0021
+      },
+      "informed": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0055,
+       "same type, other trader": -0.0008
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0001
+      },
+      "momentum": {
+       "same trader": 0.0002,
+       "same type, other trader": 0.0027
+      },
+      "noise": {
+       "same trader": 0.0,
+       "same type, other trader": -0.0022
+      }
+     }
+    },
+    "2": {
+     "total": -0.006,
+     "same trader": 0.0117,
+     "same type, other trader": 0.0043,
+     "different types": -0.0221,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0004,
+       "same type, other trader": 0.0027
+      },
+      "informed": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0109,
+       "same type, other trader": -0.0001
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0002
+      },
+      "momentum": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0025
+      },
+      "noise": {
+       "same trader": 0.0,
+       "same type, other trader": -0.0009
+      }
+     }
+    },
+    "5": {
+     "total": 0.0154,
+     "same trader": 0.024,
+     "same type, other trader": 0.0027,
+     "different types": -0.0112,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.0033
+      },
+      "informed": {
+       "same trader": 0.0002,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0223,
+       "same type, other trader": -0.0027
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0003
+      },
+      "momentum": {
+       "same trader": 0.0007,
+       "same type, other trader": 0.0019
+      },
+      "noise": {
+       "same trader": 0.0,
+       "same type, other trader": -0.0002
+      }
+     }
+    },
+    "10": {
+     "total": 0.0187,
+     "same trader": 0.0267,
+     "same type, other trader": 0.0027,
+     "different types": -0.0107,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.0033
+      },
+      "informed": {
+       "same trader": 0.0002,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0248,
+       "same type, other trader": -0.0024
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0003
+      },
+      "momentum": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.0014
+      },
+      "noise": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0001
+      }
+     }
+    },
+    "20": {
+     "total": 0.02,
+     "same trader": 0.0258,
+     "same type, other trader": 0.0033,
+     "different types": -0.0091,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.0032
+      },
+      "informed": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0238,
+       "same type, other trader": -0.0013
+      },
+      "mm": {
+       "same trader": 0.0004,
+       "same type, other trader": 0.0002
+      },
+      "momentum": {
+       "same trader": 0.0006,
+       "same type, other trader": 0.0012
+      },
+      "noise": {
+       "same trader": -0.0001,
+       "same type, other trader": 0.0
+      }
+     }
+    },
+    "50": {
+     "total": 0.0172,
+     "same trader": 0.0218,
+     "same type, other trader": 0.0026,
+     "different types": -0.0073,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0009,
+       "same type, other trader": 0.0033
+      },
+      "informed": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0199,
+       "same type, other trader": -0.0018
+      },
+      "mm": {
+       "same trader": 0.0002,
+       "same type, other trader": 0.0001
+      },
+      "momentum": {
+       "same trader": 0.0004,
+       "same type, other trader": 0.0007
+      },
+      "noise": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0003
+      }
+     }
+    },
+    "100": {
+     "total": 0.0086,
+     "same trader": 0.016,
+     "same type, other trader": 0.0012,
+     "different types": -0.0087,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.003
+      },
+      "informed": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0
+      },
+      "institution": {
+       "same trader": 0.0151,
+       "same type, other trader": -0.0018
+      },
+      "mm": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0001
+      },
+      "momentum": {
+       "same trader": -0.0,
+       "same type, other trader": -0.0
+      },
+      "noise": {
+       "same trader": -0.0,
+       "same type, other trader": -0.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "decay": {
+  "acf": {
+   "10": 0.0187,
+   "20": 0.02,
+   "50": 0.0172,
+   "100": 0.0086,
+   "200": 0.0034,
+   "500": -0.0013,
+   "1000": -0.0011
+  },
+  "exponent": 0.552,
+  "exponent_95": [
+   0.451,
+   1.272
+  ]
+ }
+}

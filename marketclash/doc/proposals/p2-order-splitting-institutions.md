@@ -1,6 +1,10 @@
 # Proposal P2 · Institutions that split parent orders
 
-Status: **proposed** (2026-10-27). Committed before any implementation or measurement, as required by
+Status: **rejected** (2026-10-27). It met three of the four adoption conditions, but A7 fell below
+99% (98.79%). Results in [`results/p2-dev.md`](../../results/p2-dev.md). The `institution` type stays
+in the engine, off unless listed.
+
+Proposed 2026-10-27. Committed before any implementation or measurement, as required by
 the change rules of the [validation protocol](../validation-protocol.md). Measured on top of P1
 ([`results/p1-dev.md`](../../results/p1-dev.md)): the baseline is v1 with P1's dealers.
 

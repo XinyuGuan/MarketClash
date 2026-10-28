@@ -238,8 +238,45 @@ class InformedTrader(BackgroundTrader):
         return []
 
 
+class InstitutionalTrader(BackgroundTrader):
+    """Liquidity trader that splits parent orders into child orders (Lillo, Mike & Farmer, 2005).
+
+    It always works one parent order, whose side is random and independent of prices and of the
+    fundamental. The size follows a discrete Pareto law, P(size > x) = (x / min_size) ** -tail, capped at
+    max_size. At each step it sends a one-share child order with probability `child_rate`, as a
+    protected market order, and starts the next parent order once one is done.
+
+    With `shuffle_sides`, every child order takes a fresh random side instead: a control with the same
+    volume and no persistence. Both variants draw the same random numbers, so their schedules match.
+    """
+
+    kind = "institution"
+
+    def __init__(self, name, rng, *, min_size=5, max_size=450, tail=1.5, child_rate=0.25, shuffle_sides=False):
+        super().__init__(name, rng)
+        self.min_size = min_size
+        self.max_size = max_size
+        self.tail = tail
+        self.child_rate = child_rate
+        self.shuffle_sides = shuffle_sides
+        self.remaining = 0
+        self.side = BUY
+
+    def decide(self, state, position, open_orders):
+        rng = self.rng
+        if self.remaining == 0:
+            self.remaining = min(int(self.min_size * (1 - rng.random()) ** (-1 / self.tail)), self.max_size)
+            self.side = BUY if rng.random() < 0.5 else SELL
+        if rng.random() > self.child_rate:
+            return []
+        fresh = BUY if rng.random() < 0.5 else SELL
+        self.remaining -= 1
+        return [protected_market_order(fresh if self.shuffle_sides else self.side, 1, state.reference)]
+
+
 TRADER_TYPES: dict[str, type[BackgroundTrader]] = {
-    cls.kind: cls for cls in (NoiseTrader, MarketMaker, MomentumTrader, FundamentalTrader, InformedTrader)
+    cls.kind: cls
+    for cls in (NoiseTrader, MarketMaker, MomentumTrader, FundamentalTrader, InformedTrader, InstitutionalTrader)
 }
 
 DEFAULT_BACKGROUND = "noise=10,mm=2,momentum=3,fundamental=5,informed=1"

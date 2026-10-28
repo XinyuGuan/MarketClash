@@ -30,6 +30,7 @@ TOOLS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS_DIR))
 sys.path.insert(0, str(TOOLS_DIR.parent / "runtime"))
 
+from market.background import DEFAULT_BACKGROUND  # noqa: E402
 from market.orderbook import BUY  # noqa: E402
 from market.simulation import TradingDay  # noqa: E402
 from validate_market import N_STEPS, acf_at  # noqa: E402
@@ -41,13 +42,24 @@ THETA_LOW = 0.05
 """Lower end of the bisection bracket: dealers that barely learn (theta = 0 switches P1 off)."""
 
 
-def market_params(theta: float, rho: float) -> dict | None:
-    return None if theta == 0 else {"traders": {"mm": {"belief_impact": theta, "flow_persistence": rho}}}
+def market_params(theta: float, rho: float, base: dict | None = None) -> dict | None:
+    """`base` (other market parameters) with P1's dealer parameters added; theta = 0 leaves P1 off."""
+    params = json.loads(json.dumps(base or {}))
+    if theta != 0:
+        params.setdefault("traders", {}).setdefault("mm", {}).update({"belief_impact": theta, "flow_persistence": rho})
+    return params or None
 
 
-def fit_day(seed: int, theta: float, rho: float) -> dict:
+def fit_day(seed: int, theta: float, rho: float, background: str | None = None, base: dict | None = None) -> dict:
     """Per-step net taker flow, fundamental and the first market maker's quoting anchor."""
-    day = TradingDay({}, seed=seed, n_steps=N_STEPS, reveal_fundamental=True, market_params=market_params(theta, rho))
+    day = TradingDay(
+        {},
+        seed=seed,
+        n_steps=N_STEPS,
+        background_spec=background or DEFAULT_BACKGROUND,
+        reveal_fundamental=True,
+        market_params=market_params(theta, rho, base),
+    )
     dealer = next(t for t in day.background if t.kind == "mm")
     anchors = []
     decide = dealer.decide
@@ -122,16 +134,24 @@ def bisect(run, v1: dict) -> tuple[dict, bool, list]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--method", choices=("iterate", "bisect"), default="bisect")
+    parser.add_argument("--background", default=None, help="Background spec, as in run_market.py")
+    parser.add_argument("--market-params", default=None, help="Other market parameters: JSON or @path")
     parser.add_argument("--days", type=int, default=200)
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    base = None
+    if args.market_params:
+        text = args.market_params
+        base = json.loads(Path(text[1:]).read_text() if text.startswith("@") else text)
     seeds = list(range(FIT_SEED, FIT_SEED + args.days))
     n = len(seeds)
     with ProcessPoolExecutor(args.jobs) as pool:
 
         def run(theta, rho):
-            estimated = estimate(list(pool.map(fit_day, seeds, [theta] * n, [rho] * n, chunksize=8)))
+            estimated = estimate(
+                list(pool.map(fit_day, seeds, [theta] * n, [rho] * n, [args.background] * n, [base] * n, chunksize=8))
+            )
             print(f"theta {theta}, rho {rho}: estimated {estimated}")
             return estimated
 
@@ -139,6 +159,8 @@ def main(argv: list[str] | None = None) -> int:
         final, converged, records = (iterate if args.method == "iterate" else bisect)(run, v1)
     result = {
         "method": args.method,
+        "background": args.background or DEFAULT_BACKGROUND,
+        "market_params": base,
         "seeds": [seeds[0], seeds[-1]],
         "v1": v1,
         "converged": converged,
@@ -148,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / f"fit-{args.method}.json").write_text(json.dumps(result, indent=1))
     if converged:
-        (args.out / "market_params.json").write_text(json.dumps(market_params(final["theta"], final["rho"])))
+        (args.out / "market_params.json").write_text(json.dumps(market_params(final["theta"], final["rho"], base)))
     print(json.dumps({"converged": converged, "final": final}))
     return 0 if converged else 1
 

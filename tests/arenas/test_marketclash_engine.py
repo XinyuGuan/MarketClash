@@ -15,7 +15,7 @@ RUNTIME_DIR = Path(__file__).resolve().parents[2] / "codeclash" / "arenas" / "ma
 sys.path.insert(0, str(RUNTIME_DIR))
 
 import run_market  # noqa: E402
-from market.background import MarketMaker, MarketState  # noqa: E402
+from market.background import InstitutionalTrader, MarketMaker, MarketState  # noqa: E402
 from market.orderbook import BUY, SELL, OrderBook  # noqa: E402
 from market.simulation import TradingDay  # noqa: E402
 
@@ -182,6 +182,27 @@ class TestTradingDay:
 
         assert with_idle["bots"]["bot"] == alone["bots"]["bot"]
         assert with_idle["trades"] == alone["trades"]
+
+    def test_institutions_split_parent_orders(self):
+        def children(shuffle):
+            trader = InstitutionalTrader("institution0", random.Random(3), child_rate=1.0, shuffle_sides=shuffle)
+            out = []
+            for step in range(400):
+                state = MarketState(step, None, None, None, 1000, [], 0.0)
+                (order,) = trader.decide(state, 0, [])
+                out.append((order["side"], order["qty"], order["ioc"], trader.remaining))
+            return out
+
+        split, shuffled = children(False), children(True)
+        # One parent order at a time: its children share a side, and a new side is drawn only when it is done.
+        for (side, qty, ioc, _), (next_side, _, _, _), (_, _, _, left) in zip(split, split[1:], split, strict=False):
+            assert qty == 1 and ioc
+            assert next_side == side or left == 0
+        sizes = [left + 1 for i, (*_, left) in enumerate(split) if i == 0 or split[i - 1][3] == 0]
+        assert len(sizes) > 3 and all(5 <= size <= 450 for size in sizes)
+        # The control has the same schedule, but every child takes its own side.
+        assert [left for *_, left in shuffled] == [left for *_, left in split]
+        assert sum(a[0] != b[0] for a, b in zip(shuffled, shuffled[1:], strict=False)) > 100
 
     def test_belief_market_maker_moves_only_on_unexpected_flow(self):
         def beliefs(persistence, flows, reference=1000):
