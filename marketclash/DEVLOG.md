@@ -4,6 +4,52 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 017 · 2026-10-27 · v1 scorecard under protocol 1.0
+
+First scorecard, on validation block 0, run after the protocol was committed (`472ed26`). Report:
+[`results/scorecard-v1.md`](results/scorecard-v1.md); raw values: `results/scorecard-v1.json`.
+
+**Tier A: 5 of 7 pass.**
+- **A1 fails.** The worst autocorrelation is 0.44 (interval 0.42–0.47) for 20-step returns at lag 1.
+- **A2 fails.** 20-step momentum earns +$6.79/day (Bonferroni interval +3.64 to +9.82); the other seven
+  strategies do not.
+- **A3–A7 pass:**
+  - the round trips lose $1.35–6.46/day;
+  - the oracle beats the naive market maker by +$52.20/day;
+  - impact is significant from 16 shares, with exponents 0.95 and 1.00;
+  - accounting is exact on every day;
+  - both sides are quoted on 99.7% of steps.
+
+**Tier B.**
+- Consistent with the reference:
+  - B1 heavy tails (tail index 3.38);
+  - B3 volatility clustering at lags 1, 5 and 10;
+  - B4 volume–volatility;
+  - B5 conditional tails;
+  - B6 order signs at lags 10 and 100.
+- Inconsistent:
+  - B6 at lag 1 (−0.015 per taker order);
+  - B7 impact exponents (about 1, against 0.4–0.7).
+
+**New in this run: who pays whom (B16, B12).** Per day:
+- fundamental traders earn +$79;
+- the informed trader earns +$22;
+- market makers earn +$5;
+- momentum traders lose −$36;
+- noise traders lose −$70.
+
+The fundamental traders' resting orders gain 5.9 ticks per share against the mid 50 steps later.
+The noise traders' resting orders lose 4.0: they are the ones picked off.
+
+**Changed after the run, presentation only.** The scorecard table gains a "measured" column. Cell
+text escapes `|`. Values are converted to plain types, which removes `np.float64(...)` from the
+rendered lists. The report was re-rendered from the saved JSON; no criterion or computation changed,
+and block 0 was not run again.
+
+**Open.** Step 2: mechanism proposals, each committed before it is measured on development seeds.
+
+---
+
 ## 016 · 2026-10-27 · Market validation protocol 1.0
 
 Step 1 of the plan in entry 015: a tiered protocol, fixed before the market model changes again.

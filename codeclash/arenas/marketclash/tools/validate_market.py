@@ -503,7 +503,7 @@ def scorecard(days, pnl, impact, *, label: str, block: int | None, background, p
     exponents = impact_exponents(impact)
     report = report_stats(days)
     a = tier_a(days, core, pnl, impact, exponents)
-    return {
+    card = {
         "protocol": PROTOCOL_VERSION,
         "market": label,
         "block": block,
@@ -517,6 +517,36 @@ def scorecard(days, pnl, impact, *, label: str, block: int | None, background, p
         "tier_b_reported": {k: v for k, v in report.items() if k != "tier_c"},
         "tier_c": report["tier_c"],
     }
+    return json.loads(json.dumps(card, default=float))  # plain types, as when read back from the file
+
+
+def _summary(name: str, measured) -> str:
+    """One line of what a Tier A check measured."""
+    if name.startswith("A1"):
+        key, (value, low, high) = max(measured.items(), key=lambda kv: max(abs(kv[1][1]), abs(kv[1][2])))
+        return f"furthest from zero: {key}, {value} ({low}, {high})"
+    if name.startswith(("A2", "A3")):
+        above = [
+            f"{k}: {v['mean']:+.2f} ({v['interval'][0]:+.2f}, {v['interval'][1]:+.2f})" for k, v in measured.items()
+        ]
+        above = [line for line, v in zip(above, measured.values(), strict=True) if v["interval"][0] > 0]
+        if above:
+            return "above zero: " + "; ".join(above)
+        k, v = max(measured.items(), key=lambda kv: kv[1]["mean"])
+        return f"none above zero; highest {k}, {v['mean']:+.2f}"
+    if name.startswith("A4"):
+        return f"oracle {measured['oracle']}; minus {measured['best public']}: {measured['difference']}"
+    if name.startswith("A5"):
+        return "; ".join(
+            f"{t} exponent {v['exponent'][0]} ({v['exponent'][1]}, {v['exponent'][2]})" for t, v in measured.items()
+        )
+    if name.startswith("A6"):
+        return ", ".join(f"{v} {k}" for k, v in measured.items())
+    return f"{measured:.2%} of steps"
+
+
+def _cell(text: str) -> str:
+    return text.replace("|", "\\|")
 
 
 def render(card: dict) -> str:
@@ -530,16 +560,17 @@ def render(card: dict) -> str:
         "",
         f"**Tier A: {'all checks pass' if card['tier_a_passed'] else 'not passed'}.**",
         "",
-        "| Check | Result | Criterion |",
-        "|---|---|---|",
+        "| Check | Result | Measured | Criterion |",
+        "|---|---|---|---|",
     ]
     lines += [
-        f"| {name} | {'pass' if c['pass'] else '**fail**'} | {c['criterion']} |" for name, c in card["tier_a"].items()
+        f"| {name} | {'pass' if c['pass'] else '**fail**'} | {_summary(name, c['measured'])} | {c['criterion']} |"
+        for name, c in card["tier_a"].items()
     ]
     lines += ["", "## Tier B", "", "| Fact | Value (95% interval) | Reference | Label |", "|---|---|---|---|"]
     for name, e in card["tier_b"].items():
         interval = f" ({e['interval'][0]}, {e['interval'][1]})" if "interval" in e else ""
-        lines.append(f"| {name} | {e['value']}{interval} | {e['reference'] or '—'} | {e.get('label', '—')} |")
+        lines.append(f"| {_cell(name)} | {e['value']}{interval} | {e['reference'] or '—'} | {e.get('label', '—')} |")
     report = card["tier_b_reported"]
     found, orders = report["discovery"], report["lifecycle"]
     lines += [
@@ -561,7 +592,7 @@ def render(card: dict) -> str:
         f"- B16 background PnL per day by type ($): {report['background_pnl_per_day']}",
     ]
     lines += ["", "## Tier C (reported only)", "", "| Fact | Value |", "|---|---|"]
-    lines += [f"| {name} | {value} |" for name, value in card["tier_c"].items()]
+    lines += [f"| {_cell(name)} | {value} |" for name, value in card["tier_c"].items()]
     lines += ["", "All values are in the JSON file next to this one.", ""]
     return "\n".join(lines)
 
