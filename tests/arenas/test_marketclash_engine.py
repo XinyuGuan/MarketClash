@@ -15,7 +15,13 @@ RUNTIME_DIR = Path(__file__).resolve().parents[2] / "codeclash" / "arenas" / "ma
 sys.path.insert(0, str(RUNTIME_DIR))
 
 import run_market  # noqa: E402
-from market.background import InstitutionalTrader, MarketMaker, MarketState  # noqa: E402
+from market.background import (  # noqa: E402
+    FundamentalTrader,
+    InstitutionalTrader,
+    MarketMaker,
+    MarketState,
+    NoiseTrader,
+)
 from market.orderbook import BUY, SELL, OrderBook  # noqa: E402
 from market.simulation import TradingDay  # noqa: E402
 
@@ -183,6 +189,38 @@ class TestTradingDay:
         assert with_idle["bots"]["bot"] == alone["bots"]["bot"]
         assert with_idle["trades"] == alone["trades"]
 
+    def test_noise_traders_replenish_the_consumed_side(self):
+        def orders(flow, random_side):
+            trader = NoiseTrader(
+                "noise0", random.Random(1), rate=1.0, market_prob=0.0, replenish=1.0, replenish_random_side=random_side
+            )
+            state = MarketState(0, 990, 1010, None, 1000, [], 0.0, flow=flow)
+            return [trader.decide(state, 0, [])[0] for _ in range(200)]
+
+        after_buying = orders(3, False)
+        assert all(o["side"] == SELL and 1001 <= o["price"] <= 1020 for o in after_buying)
+        assert all(o["side"] == BUY and 980 <= o["price"] <= 999 for o in orders(-3, False))
+        # The control rests the same orders on a random side.
+        control = orders(3, True)
+        assert {o["side"] for o in control} == {BUY, SELL}
+        assert all(o["price"] > 1000 if o["side"] == SELL else o["price"] < 1000 for o in control)
+        assert [o["qty"] for o in control] == [o["qty"] for o in after_buying]
+
+    def test_learning_fundamental_traders_value_at_the_close(self):
+        def resting_price(value_at_close):
+            trader = FundamentalTrader(
+                "fundamental0", random.Random(2), noise_sd=0.001, rate=1.0, learn=True, value_at_close=value_at_close
+            )
+            for step, value in ((0, 1000.0), (100, 1100.0)):
+                state = MarketState(step, None, None, None, 1000, [], value, n_steps=1000)
+                actions = trader.decide(state, 0, [])
+            return actions[-1]["price"]
+
+        # An almost exact observation at step 100 sets the estimate to 1100. The value at the close keeps only
+        # (1 - 0.005) ** 899 of the gap to the daily mean of 1000, about 1 tick.
+        assert resting_price(False) in (1100 - 6, 1100 + 6)
+        assert resting_price(True) in (1001 - 6, 1001 + 6)
+
     def test_institutions_split_parent_orders(self):
         def children(shuffle):
             trader = InstitutionalTrader("institution0", random.Random(3), child_rate=1.0, shuffle_sides=shuffle)
@@ -226,7 +264,11 @@ class TestTradingDay:
     def test_market_params_default_to_the_original_market(self):
         explicit = {
             "activity": {"sd": 0.0},
-            "traders": {"mm": {"flow_impact": 0.0, "value_weight": 0.0, "belief_impact": 0.0}},
+            "traders": {
+                "mm": {"flow_impact": 0.0, "value_weight": 0.0, "belief_impact": 0.0},
+                "noise": {"replenish": 0.0},
+                "fundamental": {"learn": False},
+            },
         }
         default = TradingDay({}, seed=11, n_steps=200).run()
 

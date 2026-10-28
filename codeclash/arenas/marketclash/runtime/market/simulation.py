@@ -257,6 +257,7 @@ class TradingDay:
                 fundamental=self.fundamental.value,
                 flow=sum(f.qty if f.aggressor == BUY else -f.qty for f in previous_trades),
                 activity=activity,
+                n_steps=self.n_steps,
             )
 
             for name, controller in self.bots.items():

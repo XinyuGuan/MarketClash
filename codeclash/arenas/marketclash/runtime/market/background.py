@@ -42,6 +42,8 @@ class MarketState:
     """Net aggressive volume of the previous step: shares bought by takers minus shares sold."""
     activity: float = 1.0
     """Latent market activity (mean one); scales how often noise traders act."""
+    n_steps: int = 0
+    """Steps in the day."""
 
 
 class BackgroundTrader:
@@ -56,17 +58,37 @@ class BackgroundTrader:
 
 
 class NoiseTrader(BackgroundTrader):
-    """Zero-intelligence trader (Gode & Sunder, 1993): random side, price and size."""
+    """Zero-intelligence trader (Gode & Sunder, 1993): random side, price and size.
+
+    With `replenish` = alpha > 0, after a step with net taker flow a limit order is, with probability
+    alpha, a replenishing order: it goes to the side the takers consumed (an ask after net buying) and
+    rests 1 to `max_offset` ticks from the reference (Mastromatteo, Toth & Bouchaud, 2014). With
+    `replenish_random_side` its side is random instead (a control drawing the same random numbers).
+    """
 
     kind = "noise"
 
-    def __init__(self, name, rng, *, rate=0.3, max_offset=20, max_qty=3, max_open=5, market_prob=0.1):
+    def __init__(
+        self,
+        name,
+        rng,
+        *,
+        rate=0.3,
+        max_offset=20,
+        max_qty=3,
+        max_open=5,
+        market_prob=0.1,
+        replenish=0.0,
+        replenish_random_side=False,
+    ):
         super().__init__(name, rng)
         self.rate = rate
         self.max_offset = max_offset
         self.max_qty = max_qty
         self.max_open = max_open
         self.market_prob = market_prob
+        self.replenish = replenish
+        self.replenish_random_side = replenish_random_side
 
     def decide(self, state, position, open_orders):
         rng = self.rng
@@ -79,6 +101,13 @@ class NoiseTrader(BackgroundTrader):
         qty = rng.randint(1, self.max_qty)
         if rng.random() < self.market_prob:
             actions.append(protected_market_order(side, qty, state.reference))
+        elif self.replenish > 0 and state.flow != 0 and rng.random() < self.replenish:
+            random_side = BUY if rng.random() < 0.5 else SELL
+            consumed = SELL if state.flow > 0 else BUY
+            side = random_side if self.replenish_random_side else consumed
+            offset = rng.randint(1, self.max_offset)
+            price = state.reference + offset if side == SELL else state.reference - offset
+            actions.append({"type": "limit", "side": side, "price": max(price, 1), "qty": qty})
         else:
             price = state.reference + rng.randint(-self.max_offset, self.max_offset)
             actions.append({"type": "limit", "side": side, "price": max(price, 1), "qty": qty})
@@ -184,22 +213,69 @@ class MomentumTrader(BackgroundTrader):
 
 
 class FundamentalTrader(BackgroundTrader):
-    """Observes a noisy estimate of the fundamental; takes mispriced quotes, else rests passively."""
+    """Observes a noisy estimate of the fundamental; takes mispriced quotes, else rests passively.
+
+    By default it uses each noisy observation on its own. With `learn` it keeps a Kalman estimate under
+    the fundamental's mean-reverting model, as ABIDES's value agents do: the daily mean is the opening
+    reference price, `kappa`, `sigma`, `jump_prob` and `jump_sd` must match the market's fundamental,
+    and the per-step variance includes the jumps. With `value_at_close` (the default when learning) it
+    values the asset at the expected closing fundamental, at which positions are marked.
+    """
 
     kind = "fundamental"
 
-    def __init__(self, name, rng, *, noise_sd=30.0, margin=6, rate=0.2, qty=2):
+    def __init__(
+        self,
+        name,
+        rng,
+        *,
+        noise_sd=30.0,
+        margin=6,
+        rate=0.2,
+        qty=2,
+        learn=False,
+        value_at_close=True,
+        kappa=0.005,
+        sigma=2.0,
+        jump_prob=0.002,
+        jump_sd=60.0,
+    ):
         super().__init__(name, rng)
         self.noise_sd = noise_sd
         self.margin = margin
         self.rate = rate
         self.qty = qty
+        self.learn = learn
+        self.value_at_close = value_at_close
+        self.kappa = kappa
+        self.step_variance = sigma**2 + jump_prob * jump_sd**2
+        self.mean: float | None = None
+        self.estimate = 0.0
+        self.variance = 0.0
+        self.updated = 0
+
+    def _valuation(self, state: MarketState, observation: float) -> float:
+        """Kalman update of the estimate with one observation (ABIDES ValueAgent.updateEstimates)."""
+        keep = (1 - self.kappa) ** (state.step - self.updated)
+        prior = (1 - keep) * self.mean + keep * self.estimate
+        prior_variance = keep**2 * self.variance + (1 - keep**2) / (1 - (1 - self.kappa) ** 2) * self.step_variance
+        noise = self.noise_sd**2
+        self.estimate = (noise * prior + prior_variance * observation) / (noise + prior_variance)
+        self.variance = noise * prior_variance / (noise + prior_variance)
+        self.updated = state.step
+        if not self.value_at_close:
+            return self.estimate
+        remaining = (1 - self.kappa) ** max(state.n_steps - 1 - state.step, 0)
+        return self.mean + (self.estimate - self.mean) * remaining
 
     def decide(self, state, position, open_orders):
         rng = self.rng
+        if self.learn and self.mean is None:
+            self.mean = self.estimate = float(state.reference)  # the fundamental opens at its mean
         if rng.random() > self.rate:
             return []
-        estimate = round(state.fundamental + rng.gauss(0.0, self.noise_sd))
+        observation = state.fundamental + rng.gauss(0.0, self.noise_sd)
+        estimate = round(self._valuation(state, observation) if self.learn else observation)
         actions = [{"type": "cancel_all"}] if open_orders else []
         if state.best_ask is not None and state.best_ask < estimate - self.margin:
             actions.append({"type": "limit", "side": BUY, "price": state.best_ask, "qty": self.qty})
