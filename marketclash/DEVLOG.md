@@ -4,6 +4,46 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 019 · 2026-10-27 · P1 measured: adopted for development
+
+Report: [`results/p1-dev.md`](results/p1-dev.md). Code (committed before measuring, `1b9f04f`):
+- the `MarketMaker` options `belief_impact` and `flow_persistence`, off by default, with a unit test;
+- `tools/fit_flow_learning.py`.
+
+**Fit.**
+- The proposal's plain fixed-point iteration diverged and ended at θ = −0.23. With large θ the dealers
+  follow noise flow, their belief drifts about 100 ticks from value, and the slope estimated there is
+  small.
+- Amendment 1 (bisection for the same fixed point) was committed before any Tier A or Tier B
+  measurement. It gives θ = 0.777 ticks per share and ρ = 0.130.
+- At that point the dealers' belief is 29.5 ticks RMS from value, against 19.4 for v1's mid.
+
+**Development scorecards** (200 days from 5,000,000).
+- **A2 now passes.** 20-step momentum goes from +$6.30 to −$25.22 per day.
+- **A1 still fails, but less.** The largest deviation falls from 0.44 to 0.29: 10- and 20-step
+  autocorrelations fall from 0.37 and 0.44 to 0.24 and 0.25, but 50-step returns now reverse (−0.26).
+- **Every other Tier A check still passes.**
+- **The reversal does not pay.** Contrarian strategies (new zoo entries, outside protocol 1.0's A2
+  list) lose $28–50 per day.
+- **Pre-registered expectations:** 9 of 12 hit. The misses: the oracle earned more, not less; the gap
+  half-life did not shorten; lag-10 sign memory rose slightly.
+
+**Sensitivity** (reported, not used to choose θ).
+- At 0.5× θ the autocorrelation is closest to zero from 10 steps on (largest deviation 0.19), and the
+  dealers earn $63 per day.
+- At 2× θ the market breaks: A2 fails (mean reversion earns $34–41), A7 fails (98.9% two-sided),
+  the dealers lose $662 per day, and their belief is 106 ticks RMS from value.
+
+**Decision.** The adoption rule is met: A2 improves, A1's worst value falls, and no Tier A pass is
+lost. P1 is adopted for development, and P2 and P3 are measured on top of it.
+
+**Open.**
+- The fitted θ lies near an unstable regime.
+- The dealers lose money with v1's fixed spread.
+- Order-sign memory still comes from herding.
+
+---
+
 ## 018 · 2026-10-27 · Proposal P1: market makers that learn from order-flow surprises
 
 Step 2 begins with the first mechanism proposal, committed before any code or measurement:

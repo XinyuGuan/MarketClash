@@ -1,6 +1,9 @@
 # Proposal P1 · Market makers that learn from surprises in order flow
 
-Status: **proposed** (2026-10-27). Committed before any implementation or measurement, as required
+Status: **adopted for development** (2026-10-27): θ = 0.777, ρ = 0.130. Results in
+[`results/p1-dev.md`](../../results/p1-dev.md).
+
+Proposed 2026-10-27. Committed before any implementation or measurement, as required
 by step 1 of the change rules in the [validation protocol](../validation-protocol.md). Targets Tier A
 failures A1 (predictable returns) and A2 (20-step momentum earns) of the
 [v1 scorecard](../../results/scorecard-v1.md).

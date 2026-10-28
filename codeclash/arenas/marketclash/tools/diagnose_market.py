@@ -442,6 +442,15 @@ def momentum(window: int):
     return module.on_step
 
 
+def contrarian(window: int):
+    """baselines/momentum.py with the target position reversed: bets against moves over `window` steps."""
+    module = _load(BASELINES_DIR / "momentum.py")
+    module.WINDOW = window
+    module._mids = deque(maxlen=window + 1)
+    module.TARGET = -module.TARGET
+    return module.on_step
+
+
 def opening_reversion(scale: int = 20, target: int = 30, every: int = 5):
     """baselines/mean_reversion.py, but anchored on the first mid of the day instead of a moving average."""
     state = {}
@@ -519,6 +528,10 @@ ZOO = {
     "mean reversion to the opening price": opening_reversion,
     "book-imbalance taker": imbalance_taker,
     "order-flow follower": flow_follower,
+    # Added with P1, after protocol 1.0: not part of its A2 list.
+    "contrarian, 10-step window": lambda: contrarian(10),
+    "contrarian, 20-step window": lambda: contrarian(20),
+    "contrarian, 50-step window": lambda: contrarian(50),
 }
 ORACLE = "oracle (knows the fundamental)"
 
