@@ -31,7 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from evaluate import EVAL_SEED, Estimate, estimate, paired, run_lineup, series  # noqa: E402
+from evaluate import EVAL_SEED, Estimate, Scenario, estimate, paired, run_lineup, series  # noqa: E402
 
 ARENA_DIR = Path(__file__).resolve().parents[1]
 IMAGE = "codeclash/marketclash"
@@ -175,13 +175,13 @@ def plan_jobs(versions: list[dict]) -> list[dict]:
     return jobs
 
 
-def run_in_docker(out: Path) -> None:
+def run_in_docker(out: Path, jobs: int = CONTAINER_JOBS) -> None:
     subprocess.run(
         [
             "docker", "run", "--rm", "--network", "none",
             "-v", f"{ARENA_DIR}:/mc:ro",
             "-v", f"{out.resolve()}:/out",
-            IMAGE, "python", "/mc/tools/progress.py", "--worker", "/out",
+            IMAGE, "python", "/mc/tools/progress.py", "--worker", "/out", "--jobs", str(jobs),
         ],
         check=True,
     )  # fmt: skip
@@ -190,8 +190,12 @@ def run_in_docker(out: Path) -> None:
 # --- Worker (inside the container) ---
 
 
-def worker(out: Path) -> None:
-    """Run every planned lineup that has no result yet; results are saved after each lineup."""
+def worker(out: Path, n_jobs: int = CONTAINER_JOBS) -> None:
+    """Run every planned lineup that has no result yet; results are saved after each lineup.
+
+    A job may name a market (`scenario`: Scenario fields, `market`: its label) and a base `seed`;
+    without them it runs the default scenario on the evaluation seeds.
+    """
     sandbox = Path("/tmp/versions")
     if not sandbox.exists():
         shutil.copytree(out / "versions", sandbox)
@@ -200,11 +204,14 @@ def worker(out: Path) -> None:
     results_path = out / "results.json"
     results = json.loads(results_path.read_text()) if results_path.exists() else {}
     for i, job in enumerate(jobs):
-        key = json.dumps({k: job[k] for k in ("kind", "player", "round", "versus") if k in job}, sort_keys=True)
+        key = json.dumps(
+            {k: job[k] for k in ("kind", "player", "round", "versus", "market") if k in job}, sort_keys=True
+        )
         if key in results:
             continue
         agents = {name: str(sandbox.parent / rel) for name, rel in job["agents"].items()}
-        records = run_lineup(agents, days=job["days"], seed=EVAL_SEED, jobs=CONTAINER_JOBS)
+        scenario = Scenario(**job.get("scenario", {}))
+        records = run_lineup(agents, days=job["days"], seed=job.get("seed", EVAL_SEED), scenario=scenario, jobs=n_jobs)
         results[key] = {"job": job, "days": records}
         results_path.write_text(json.dumps(results))
         print(f"[{i + 1}/{len(jobs)}] {key}", flush=True)
@@ -344,10 +351,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("tournament", nargs="?", type=Path, help="Tournament log directory")
     parser.add_argument("--out", type=Path, help="Working and output directory")
     parser.add_argument("--worker", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--jobs", type=int, default=CONTAINER_JOBS, help=argparse.SUPPRESS)
     parser.add_argument("--plan-only", action="store_true", help="Rebuild versions and plan jobs, do not run")
     args = parser.parse_args(argv)
     if args.worker:
-        worker(args.worker)
+        worker(args.worker, args.jobs)
         return 0
     args.out.mkdir(parents=True, exist_ok=True)
     versions = rebuild_versions(args.tournament, args.out)

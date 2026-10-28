@@ -4,6 +4,33 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 034 · 2026-10-28 · Held-out market configurations
+
+`tools/heldout_markets.py` (committed before running, `838d41e`) drew 12 variations around v2. It
+re-fitted P1's dealers in each and scored each on development seeds. **3 of 12 were accepted**:
+candidates 09, 10 and 11, which pass A2, A3, A4, A6 and A7 and fail only A1, like v2. They are in
+`markets/heldout/` (with `summary.json`), outside the runtime that agents see.
+
+**Six candidates failed because the dealer fit did not converge.**
+- P1's bisection assumes that dealers who barely learn (θ = 0.05) leave a positive slope of pricing
+  error on surprise.
+- With a random-walk fundamental (κ = 0) that can fail: such dealers' belief stays near the opening
+  price while the value drifts 60–110 ticks away, and the estimated slope is negative.
+- The bracket then does not exist. This is a limitation of P1's fitting method, not of the
+  candidates. As fixed in advance, they are rejected, and the method is not changed after the fact.
+  v2's own fit brackets.
+
+**Three more candidates failed A7** (both sides quoted on fewer than 99% of steps); one of them also
+failed A5.
+
+**Selection bias.** All three accepted configurations have a single market maker, so the held-out
+family leans towards single-dealer markets.
+
+**Next.** Ranking stability of C6's bots across v1, v2 and the three held-out markets
+(`tools/rankings.py`).
+
+---
+
 ## 033 · 2026-10-28 · Step 4 begins: v2 is the arena's default market; image rebuilt
 
 **The arena's default market is now v2.**
