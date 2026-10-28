@@ -161,7 +161,10 @@ def simulate_day(seed: int, background: str | None, params: dict | None) -> dict
         reveal_fundamental=True,
         market_params=params,
     )
-    log = day.run()
+    return day_record(day, day.run())
+
+
+def day_record(day: InstrumentedDay, log: dict) -> dict:
     kinds = {t.name: t.kind for t in day.background}
     book = day.book
     exits = [(kinds[owner], reason, life) for owner, reason, life in book.exits]
@@ -358,14 +361,24 @@ def metaorder(qty: int, duration: int, side: str):
     return on_step
 
 
-def impact_day(seed: int, qty: int, duration: int) -> list[float]:
+def impact_day(
+    seed: int, qty: int, duration: int, background: str | None = None, params: dict | None = None
+) -> list[float]:
     """Signed mid move caused by the metaorder at completion and after RELAXATION steps."""
     side = BUY if seed % 2 == 0 else SELL
     horizons = [duration, *(duration + h for h in RELAXATION)]
     n_steps = IMPACT_START + horizons[-1] + 1
 
     def moves(bots):
-        mids = _mids(TradingDay(bots, seed=seed, n_steps=n_steps, limits=IMPACT_LIMITS).run()["prices"])
+        day = TradingDay(
+            bots,
+            seed=seed,
+            n_steps=n_steps,
+            limits=IMPACT_LIMITS,
+            background_spec=background or DEFAULT_BACKGROUND,
+            market_params=params,
+        )
+        mids = _mids(day.run()["prices"])
         return np.array([mids[IMPACT_START + h] - mids[IMPACT_START - 1] for h in horizons])
 
     sign = 1 if side == BUY else -1

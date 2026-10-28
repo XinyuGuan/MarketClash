@@ -85,7 +85,7 @@ After changing the runtime, remove the cached image with `docker rmi codeclash/m
 | `codeclash/arenas/marketclash/` | The arena: CodeClash wrapper (`marketclash.py`) and Dockerfile |
 | `codeclash/arenas/marketclash/runtime/` | Market engine, bot sandbox, runner, starter bot; becomes the agents' `/workspace` |
 | `codeclash/arenas/marketclash/baselines/` | Reference strategies and exploit probes (not visible to agents) |
-| `codeclash/arenas/marketclash/tools/` | Paired multi-day evaluation (`evaluate.py`), v1 checkpoint experiments (`checkpoint.py`), tournament log checks (`inspect_tournament.py`), progress evaluation (`progress.py`), head-to-head analysis (`matchup.py`), stylized facts and calibration (`stylized_facts.py`, `calibrate_market.py`) |
+| `codeclash/arenas/marketclash/tools/` | Paired multi-day evaluation (`evaluate.py`), v1 checkpoint experiments (`checkpoint.py`), tournament log checks (`inspect_tournament.py`), progress evaluation (`progress.py`), head-to-head analysis (`matchup.py`), stylized facts and calibration (`stylized_facts.py`, `calibrate_market.py`), market facts (`market_facts.py`), market diagnostics (`diagnose_market.py`), market validation scorecards (`validate_market.py`) |
 | `marketclash/results/` | Generated evaluation reports |
 | `configs/test/marketclash.yaml` | Smoke-test tournament config |
 | `tests/arenas/test_marketclash*.py` | Unit tests for the arena and the engine |
@@ -107,6 +107,12 @@ Everything else is upstream CodeClash (other arenas, agents, tournaments, analys
   why MarketClash keeps its own engine.
 - [v1 checkpoint](marketclash/doc/v1-checkpoint.md): testable criteria for "agents compete in a meaningful
   manner".
+- [Background trader models](marketclash/doc/background-models.md): how ABIDES, PAMS and PyMarketSim build
+  their background markets.
+- [Validation review summary](marketclash/doc/validation-review.md): what we took from the reviews of how to
+  validate the market.
+- [Market validation protocol](marketclash/doc/validation-protocol.md): the tiered checks each market version
+  must pass, fixed in advance.
 
 ## Relationship to CodeClash
 

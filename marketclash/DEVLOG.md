@@ -4,6 +4,44 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 016 · 2026-10-27 · Market validation protocol 1.0
+
+Step 1 of the plan in entry 015: a tiered protocol, fixed before the market model changes again.
+Document: [`doc/validation-protocol.md`](doc/validation-protocol.md); implementation:
+`tools/validate_market.py`, whose constants are the criteria. This commit precedes the first
+scorecard on purpose: the criteria are recorded before any validation-block result exists.
+
+- **Tier A, must pass:**
+  - A1, returns are not predictable at 5- to 50-step horizons;
+  - A2, eight fixed public taker strategies do not earn;
+  - A3, a push-and-reverse round trip does not earn;
+  - A4, an oracle earns more than the best public strategy;
+  - A5, impact responds to orders and grows with size;
+  - A6, accounting is sound;
+  - A7, the book stays two-sided.
+- **Tier B, reported with intervals:** 16 facts, labelled consistent, inconsistent or inconclusive
+  where the literature gives a reference range.
+- **Tier C, reported only:** gain/loss asymmetry, leverage, long memory of volatility, U-shape, hump,
+  cancellation ratio, each with the reason it is not required.
+- **Seeds.** Each reported scorecard uses its own validation block (10,000,000 + 100,000·K), listed
+  in a registry. `--dev` runs on development seeds.
+- **Changing the model.** A proposal (mechanism, justification, parameter source, expected effect
+  on every Tier A check) is committed before it is measured. Mechanisms are tested one at a time with
+  ablations. A mechanism is kept only if no Tier A pass becomes a fail.
+- **One criterion revised during the tool's smoke tests, before any validation run.** A5 first
+  required every metaorder size to have a significant impact. The smallest sizes (4–8 shares) move
+  the mid by about a tick, which even 200 days cannot resolve (diagnostics: +0.51, interval −0.24 to
+  +1.22). A5 now requires significance from 16 shares, plus an impact exponent significantly above
+  zero.
+- **Other code changes.**
+  - `diagnose_market.py`: `day_record` split out of `simulate_day`; `impact_day` takes the
+    background and market parameters.
+  - The README lists the new tools and documents.
+- **Smoke tests.** The first 12-day smoke test ran on validation block 99, before `--dev` existed.
+  Block 99 is retired in the registry.
+
+---
+
 ## 015 · 2026-10-27 · Validation review and step-0 diagnostics
 
 **Validation review.** Four deep-research responses on how to design and validate the market are
