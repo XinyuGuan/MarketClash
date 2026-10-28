@@ -1,6 +1,9 @@
 # Proposal P3 · Limit orders that replenish the side just consumed
 
-Status: **proposed** (2026-10-27). Committed before any implementation or measurement, as required by
+Status: **rejected** (2026-10-27). A1 improved more than in the control, but A2 and A5 became failures.
+Results in [`results/p3-p4-dev.md`](../../results/p3-p4-dev.md). The option stays in the engine, off by default.
+
+Proposed 2026-10-27. Committed before any implementation or measurement, as required by
 the change rules of the [validation protocol](../validation-protocol.md). The baseline is v1 + P1.
 P2 was rejected, and the reason motivates this proposal ([`results/p2-dev.md`](../../results/p2-dev.md)):
 the book thinned as liquidity demand grew, because liquidity supply does not respond to demand.

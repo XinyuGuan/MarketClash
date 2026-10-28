@@ -4,6 +4,43 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 023 · 2026-10-27 · P3 and P4 measured: both rejected
+
+Report: [`results/p3-p4-dev.md`](results/p3-p4-dev.md).
+
+**Implementation** (`0524b42`, committed before measuring): `NoiseTrader.replenish` and
+`FundamentalTrader.learn`, both off by default, with unit tests. `MarketState.n_steps` was added. On
+three checked days the default market's logs are byte-identical to the previous commit's.
+
+**P3, replenishing limit orders (α = 0.5).**
+- A1's largest deviation falls slightly, from 0.29 to 0.27; in the random-side control it rises to
+  0.36.
+- But A2 fails: 20-step momentum earns +$5.44 per day.
+- A5 also fails narrowly: 16-share metaorders over 100 steps have an interval from −0.03 to +8.05
+  ticks.
+- Rejected. A7 rises to 99.87%. Impact did not become concave, and order-sign memory doubled.
+
+**P4, fundamental traders that learn and value at the close.**
+- Positive autocorrelation at 5–20 steps vanishes (10-step lag 1: 0.24 → 0.02), and all other Tier
+  A checks pass.
+- But the 50-step reversal deepens (−0.26 → −0.33), so A1's largest deviation rises. Rejected.
+- As predicted, a jump hardly reaches the mid (14% after 50 steps), and the informed trader's profit
+  falls from $27.6 to $5.5 per day.
+- The ablation that values at the current estimate would have met the rule (0.25). It is reported,
+  not adopted, because the decision was fixed on the full P4.
+
+**Across P1–P4.** Wherever the short-horizon trend weakens, a reversal at 50–100 steps remains and
+becomes A1's binding deviation (100-step lag 1: −0.30 to −0.41 in every variant). Part of it is
+plausibly inherited from the fundamental's own intraday mean reversion (−0.18 at 100 steps). Part may
+come from flow-driven price deviations that decay over about 50–100 steps.
+
+**Open.**
+- A diagnostic, before any further mechanism: a martingale fundamental (no intraday reversion) under
+  v1 + P1 and P4, and the decay of flow-driven deviations.
+- P2 can be re-tested on any new baseline.
+
+---
+
 ## 022 · 2026-10-27 · Proposals P3 and P4
 
 Both mechanisms are tested, each separately against the v1 + P1 baseline. Both proposals are

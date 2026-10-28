@@ -1,6 +1,10 @@
 # Proposal P4 · Fundamental traders that learn the value and price it at the close
 
-Status: **proposed** (2026-10-27). Committed before any implementation or measurement, as required by
+Status: **rejected** (2026-10-27). Trends at 5–20 steps vanished, but the 50-step reversal deepened and A1's largest
+deviation rose from 0.29 to 0.33. Results in [`results/p3-p4-dev.md`](../../results/p3-p4-dev.md). The option stays in
+the engine, off by default.
+
+Proposed 2026-10-27. Committed before any implementation or measurement, as required by
 the change rules of the [validation protocol](../validation-protocol.md). The baseline is v1 + P1. P4
 is tested separately from P3 against the same baseline. It targets Tier A failure A1 and the
 diagnosis that v1's liquidity is not anchored on value ([`doc/background-models.md`](../background-models.md)).

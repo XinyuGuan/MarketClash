@@ -1,0 +1,534 @@
+{
+ "protocol": "1.0",
+ "market": "v1 + P1 + p3",
+ "block": null,
+ "seeds": [
+  5000000,
+  5000199
+ ],
+ "days": 200,
+ "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+ "market_params": {
+  "traders": {
+   "noise": {
+    "replenish": 0.5
+   },
+   "mm": {
+    "belief_impact": 0.6611,
+    "flow_persistence": 0.2198
+   }
+  }
+ },
+ "tier_a_passed": false,
+ "tier_a": {
+  "A1 returns are not predictable at stated horizons": {
+   "criterion": "95% interval of the lag 1-3 autocorrelation of q-step mid returns inside \u00b10.1 for q in (5, 10, 20, 50)",
+   "measured": {
+    "acf q=5 lag=1": [
+     0.021,
+     -0.004,
+     0.044
+    ],
+    "acf q=5 lag=2": [
+     0.101,
+     0.082,
+     0.12
+    ],
+    "acf q=5 lag=3": [
+     0.086,
+     0.068,
+     0.108
+    ],
+    "acf q=10 lag=1": [
+     0.142,
+     0.108,
+     0.172
+    ],
+    "acf q=10 lag=2": [
+     0.13,
+     0.113,
+     0.15
+    ],
+    "acf q=10 lag=3": [
+     0.045,
+     0.029,
+     0.061
+    ],
+    "acf q=20 lag=1": [
+     0.202,
+     0.177,
+     0.229
+    ],
+    "acf q=20 lag=2": [
+     -0.019,
+     -0.038,
+     -0.0
+    ],
+    "acf q=20 lag=3": [
+     -0.132,
+     -0.153,
+     -0.111
+    ],
+    "acf q=50 lag=1": [
+     -0.107,
+     -0.133,
+     -0.083
+    ],
+    "acf q=50 lag=2": [
+     -0.265,
+     -0.295,
+     -0.233
+    ],
+    "acf q=50 lag=3": [
+     -0.087,
+     -0.121,
+     -0.053
+    ]
+   },
+   "pass": false
+  },
+  "A2 simple public strategies do not earn": {
+   "criterion": "no strategy's mean daily PnL significantly above zero (0.9938 intervals, Bonferroni)",
+   "measured": {
+    "momentum, 5-step window": {
+     "mean": -10.17,
+     "interval": [
+      -11.97,
+      -8.38
+     ]
+    },
+    "momentum, 20-step window (baseline)": {
+     "mean": 5.44,
+     "interval": [
+      2.24,
+      8.73
+     ]
+    },
+    "momentum, 50-step window": {
+     "mean": -30.56,
+     "interval": [
+      -35.28,
+      -26.3
+     ]
+    },
+    "momentum, 100-step window": {
+     "mean": -60.75,
+     "interval": [
+      -66.02,
+      -56.04
+     ]
+    },
+    "mean reversion to a moving average (baseline)": {
+     "mean": -14.39,
+     "interval": [
+      -16.46,
+      -12.14
+     ]
+    },
+    "mean reversion to the opening price": {
+     "mean": -2.72,
+     "interval": [
+      -4.96,
+      -0.76
+     ]
+    },
+    "book-imbalance taker": {
+     "mean": -76.57,
+     "interval": [
+      -79.95,
+      -73.48
+     ]
+    },
+    "order-flow follower": {
+     "mean": -149.58,
+     "interval": [
+      -158.9,
+      -141.84
+     ]
+    }
+   },
+   "pass": false
+  },
+  "A3 pushing the price and trading back does not earn": {
+   "criterion": "no round trip's mean daily PnL significantly above zero (0.9833 intervals, Bonferroni)",
+   "measured": {
+    "round trip, 20 shares over 10 + 10 steps": {
+     "mean": -1.67,
+     "interval": [
+      -2.09,
+      -1.34
+     ]
+    },
+    "round trip, 50 shares over 10 + 10 steps": {
+     "mean": -6.98,
+     "interval": [
+      -8.29,
+      -5.84
+     ]
+    },
+    "round trip, 50 shares over 50 + 50 steps": {
+     "mean": -4.35,
+     "interval": [
+      -6.78,
+      -2.13
+     ]
+    }
+   },
+   "pass": true
+  },
+  "A4 there is room for skill": {
+   "criterion": "the oracle earns significantly more than the best public strategy (paired over days)",
+   "measured": {
+    "oracle": "+102.96 [+97.44, +108.47]",
+    "best public": "momentum, 20-step window (baseline)",
+    "difference": "+97.51 [+91.84, +103.50]"
+   },
+   "pass": true
+  },
+  "A5 the price responds to orders, more to larger ones": {
+   "criterion": "for durations (25, 100) steps: metaorder impact significantly positive for 16 shares or more, and the impact exponent over sizes (4, 8, 16, 32, 64, 128) significantly above zero",
+   "measured": {
+    "T=25": {
+     "impact": {
+      "4": "+1.79 [+0.80, +2.73]",
+      "8": "+2.69 [+1.32, +4.19]",
+      "16": "+5.90 [+4.79, +7.08]",
+      "32": "+12.60 [+10.62, +14.71]",
+      "64": "+24.02 [+21.67, +26.41]",
+      "128": "+49.45 [+45.83, +52.94]"
+     },
+     "exponent": [
+      0.986,
+      0.874,
+      1.193
+     ]
+    },
+    "T=100": {
+     "impact": {
+      "4": "-1.19 [-4.30, +1.94]",
+      "8": "+0.11 [-2.36, +2.58]",
+      "16": "+4.10 [-0.03, +8.05]",
+      "32": "+8.60 [+5.47, +11.80]",
+      "64": "+22.00 [+17.81, +26.34]",
+      "128": "+51.47 [+46.67, +56.33]"
+     },
+     "exponent": [
+      2.016,
+      0.988,
+      2.43
+     ]
+    }
+   },
+   "pass": false
+  },
+  "A6 accounting is sound": {
+   "criterion": "no self-trades; positions and cash sum to zero over all participants on every day",
+   "measured": {
+    "days with self-trades": 0,
+    "days where positions do not sum to zero": 0,
+    "days where cash does not sum to zero": 0
+   },
+   "pass": true
+  },
+  "A7 the book stays two-sided": {
+   "criterion": "both sides quoted on at least 99% of steps",
+   "measured": 0.9987,
+   "pass": true
+  }
+ },
+ "tier_b": {
+  "B1 excess kurtosis of 10-step returns": {
+   "value": 36.508,
+   "interval": [
+    24.852,
+    48.089
+   ],
+   "reference": "> 0 (Cont 2001)",
+   "label": "consistent"
+  },
+  "B1 tail index of 10-step returns (Hill, top 2.5%)": {
+   "value": 2.456,
+   "interval": [
+    2.273,
+    2.663
+   ],
+   "reference": "2 to 5 (Cont 2001)",
+   "label": "consistent"
+  },
+  "B3 |r| autocorrelation, lag 1": {
+   "value": 0.18,
+   "interval": [
+    0.167,
+    0.204
+   ],
+   "reference": "> 0 (volatility clustering)",
+   "label": "consistent"
+  },
+  "B3 |r| autocorrelation, lag 5": {
+   "value": 0.067,
+   "interval": [
+    0.056,
+    0.081
+   ],
+   "reference": "> 0 (volatility clustering)",
+   "label": "consistent"
+  },
+  "B3 |r| autocorrelation, lag 10": {
+   "value": 0.03,
+   "interval": [
+    0.013,
+    0.049
+   ],
+   "reference": "> 0 (volatility clustering)",
+   "label": "consistent"
+  },
+  "B4 volume\u2013|r| correlation": {
+   "value": 0.323,
+   "interval": [
+    0.315,
+    0.341
+   ],
+   "reference": "> 0 (Cont 2001)",
+   "label": "consistent"
+  },
+  "B5 excess kurtosis after EWMA standardization": {
+   "value": 20.748,
+   "interval": [
+    15.032,
+    27.492
+   ],
+   "reference": "> 0 (conditional heavy tails)",
+   "label": "consistent"
+  },
+  "B6 order-sign autocorrelation, lag 1 (taker orders)": {
+   "value": 0.014,
+   "interval": [
+    0.01,
+    0.018
+   ],
+   "reference": "> 0, slowly decaying (Lillo & Farmer 2004)",
+   "label": "consistent"
+  },
+  "B6 order-sign autocorrelation, lag 10 (taker orders)": {
+   "value": 0.072,
+   "interval": [
+    0.067,
+    0.076
+   ],
+   "reference": "> 0, slowly decaying (Lillo & Farmer 2004)",
+   "label": "consistent"
+  },
+  "B6 order-sign autocorrelation, lag 100 (taker orders)": {
+   "value": 0.01,
+   "interval": [
+    0.007,
+    0.014
+   ],
+   "reference": "> 0, slowly decaying (Lillo & Farmer 2004)",
+   "label": "consistent"
+  },
+  "B7 metaorder impact exponent, T = 25": {
+   "value": 0.986,
+   "interval": [
+    0.874,
+    1.193
+   ],
+   "reference": "0.4 to 0.7 for metaorders shorter than the book's memory (Toth et al. 2011)",
+   "label": "inconsistent"
+  },
+  "B8 impact remaining after 100 / 300 more steps, T = 25, Q = 128": {
+   "value": [
+    -0.03,
+    0.01
+   ],
+   "reference": null
+  },
+  "B7 metaorder impact exponent, T = 100": {
+   "value": 2.016,
+   "interval": [
+    0.988,
+    2.43
+   ],
+   "reference": "0.4 to 0.7 for metaorders shorter than the book's memory (Toth et al. 2011)",
+   "label": "inconsistent"
+  },
+  "B8 impact remaining after 100 / 300 more steps, T = 100, Q = 128": {
+   "value": [
+    -0.11,
+    0.13
+   ],
+   "reference": null
+  },
+  "B13 PnL/day: starter bot": {
+   "value": "-3.86 [-5.39, -2.54]",
+   "reference": null
+  },
+  "B13 PnL/day: naive market maker": {
+   "value": "-29.88 [-37.03, -22.69]",
+   "reference": null
+  },
+  "B13 PnL/day: inventory-aware market maker": {
+   "value": "-11.91 [-14.89, -8.81]",
+   "reference": null
+  }
+ },
+ "tier_b_reported": {
+  "kurtosis_by_horizon": {
+   "1": 115.61,
+   "10": 36.51,
+   "50": 2.53
+  },
+  "sign_acf_lag10_split": {
+   "total": 0.0716,
+   "same trader": 0.0197,
+   "same type, other trader": 0.0386,
+   "different types": 0.0133
+  },
+  "discovery": {
+   "mid_response": {
+    "10": 0.153,
+    "50": 0.662,
+    "100": 0.778
+   },
+   "fundamental_response": {
+    "10": 0.942,
+    "50": 0.792,
+    "100": 0.624
+   },
+   "gap_half_life_steps": 33,
+   "gap_rms_ticks": 29.72
+  },
+  "spread": {
+   "median": 5.0,
+   "mean": 6.42,
+   "share_1_tick": 0.143
+  },
+  "depth_by_distance": [
+   3.32,
+   1.93,
+   1.94,
+   1.97,
+   1.97,
+   1.95,
+   1.92,
+   1.89,
+   1.78,
+   1.69,
+   1.67
+  ],
+  "lifecycle": {
+   "cancels_per_trade": 0.549,
+   "by_type": {
+    "fundamental": {
+     "orders": 199679,
+     "resting_limit_orders": 199679,
+     "limit_orders_trading_on_arrival": 0.628,
+     "rested": 102729,
+     "exit_share": {
+      "fill": 0.62,
+      "cancel": 0.378,
+      "close": 0.002
+     },
+     "median_life_filled": 1.0,
+     "median_life_cancelled": 2.0,
+     "cancels_per_trade": 0.07
+    },
+    "informed": {
+     "orders": 9037,
+     "resting_limit_orders": 0,
+     "limit_orders_trading_on_arrival": null,
+     "rested": 0,
+     "exit_share": {},
+     "median_life_filled": NaN,
+     "median_life_cancelled": NaN,
+     "cancels_per_trade": 0.0
+    },
+    "mm": {
+     "orders": 160000,
+     "resting_limit_orders": 160000,
+     "limit_orders_trading_on_arrival": 0.16,
+     "rested": 142010,
+     "exit_share": {
+      "fill": 0.309,
+      "cancel": 0.687,
+      "close": 0.004
+     },
+     "median_life_filled": 3.0,
+     "median_life_cancelled": 5.0,
+     "cancels_per_trade": 0.177
+    },
+    "momentum": {
+     "orders": 55080,
+     "resting_limit_orders": 0,
+     "limit_orders_trading_on_arrival": null,
+     "rested": 0,
+     "exit_share": {},
+     "median_life_filled": NaN,
+     "median_life_cancelled": NaN,
+     "cancels_per_trade": 0.0
+    },
+    "noise": {
+     "orders": 600022,
+     "resting_limit_orders": 539963,
+     "limit_orders_trading_on_arrival": 0.256,
+     "rested": 404286,
+     "exit_share": {
+      "fill": 0.57,
+      "cancel": 0.412,
+      "close": 0.018
+     },
+     "median_life_filled": 4.0,
+     "median_life_cancelled": 27.0,
+     "cancels_per_trade": 0.302
+    }
+   },
+   "steps_with_an_empty_side": 0.0013,
+   "steps_with_spread_over_30": 0.0128
+  },
+  "maker_realized_spread": {
+   "noise": {
+    "10": -1.32,
+    "50": -11.39
+   },
+   "fundamental": {
+    "10": 1.11,
+    "50": 6.17
+   },
+   "mm": {
+    "10": 1.45,
+    "50": -1.63
+   }
+  },
+  "activity": {
+   "dispersion_index": 1.42,
+   "deseasoned_acf_lag1": 0.001
+  },
+  "horizon_profile": {
+   "1": -0.261,
+   "2": -0.191,
+   "5": 0.021,
+   "10": 0.142,
+   "20": 0.202,
+   "50": -0.107,
+   "100": -0.395
+  },
+  "background_pnl_per_day": {
+   "fundamental": 150.31,
+   "informed": 32.37,
+   "mm": -54.78,
+   "momentum": -42.42,
+   "noise": -85.49
+  }
+ },
+ "tier_c": {
+  "skew of 50-step returns": -0.261,
+  "leverage, mean corr(r, later |r|), k = 1..10": 0.0018,
+  "|r| autocorrelation power-law exponent, lags 1..50": 0.92,
+  "volume in the first and last tenth / middle of the day": [
+   0.86,
+   1.01
+  ],
+  "distance of the depth peak from the best price (ticks)": 0,
+  "cancellations per trade": 0.549
+ }
+}

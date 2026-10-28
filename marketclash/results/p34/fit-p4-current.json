@@ -1,0 +1,149 @@
+{
+ "method": "bisect",
+ "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+ "market_params": {
+  "traders": {
+   "fundamental": {
+    "learn": true,
+    "value_at_close": false
+   }
+  }
+ },
+ "seeds": [
+  5500000,
+  5500199
+ ],
+ "v1": {
+  "rho": 0.0846,
+  "theta": 1.0517,
+  "rms_error_ticks": 16.75
+ },
+ "converged": true,
+ "final": {
+  "theta": 0.7074,
+  "rho": 0.1211
+ },
+ "runs": [
+  {
+   "used": {
+    "theta": 0.05,
+    "rho": 0.0846
+   },
+   "estimated": {
+    "rho": 0.0793,
+    "theta": 1.6789,
+    "rms_error_ticks": 27.55
+   }
+  },
+  {
+   "used": {
+    "theta": 1.0517,
+    "rho": 0.0793
+   },
+   "estimated": {
+    "rho": 0.1505,
+    "theta": 0.3479,
+    "rms_error_ticks": 90.44
+   }
+  },
+  {
+   "used": {
+    "theta": 1.0517,
+    "rho": 0.1505
+   },
+   "estimated": {
+    "rho": 0.1542,
+    "theta": 0.4641,
+    "rms_error_ticks": 72.44
+   }
+  },
+  {
+   "used": {
+    "theta": 0.5508500000000001,
+    "rho": 0.1542
+   },
+   "estimated": {
+    "rho": 0.0868,
+    "theta": 1.0189,
+    "rms_error_ticks": 20.52
+   }
+  },
+  {
+   "used": {
+    "theta": 0.5508500000000001,
+    "rho": 0.0868
+   },
+   "estimated": {
+    "rho": 0.0936,
+    "theta": 0.9456,
+    "rms_error_ticks": 21.65
+   }
+  },
+  {
+   "used": {
+    "theta": 0.8012750000000001,
+    "rho": 0.0936
+   },
+   "estimated": {
+    "rho": 0.1341,
+    "theta": 0.643,
+    "rms_error_ticks": 45.79
+   }
+  },
+  {
+   "used": {
+    "theta": 0.8012750000000001,
+    "rho": 0.1341
+   },
+   "estimated": {
+    "rho": 0.1369,
+    "theta": 0.7475,
+    "rms_error_ticks": 39.83
+   }
+  },
+  {
+   "used": {
+    "theta": 0.6760625,
+    "rho": 0.1369
+   },
+   "estimated": {
+    "rho": 0.113,
+    "theta": 0.8156,
+    "rms_error_ticks": 28.17
+   }
+  },
+  {
+   "used": {
+    "theta": 0.6760625,
+    "rho": 0.113
+   },
+   "estimated": {
+    "rho": 0.1171,
+    "theta": 0.8403,
+    "rms_error_ticks": 26.35
+   }
+  },
+  {
+   "used": {
+    "theta": 0.73866875,
+    "rho": 0.1171
+   },
+   "estimated": {
+    "rho": 0.1273,
+    "theta": 0.7071,
+    "rms_error_ticks": 35.55
+   }
+  },
+  {
+   "used": {
+    "theta": 0.7074,
+    "rho": 0.1273
+   },
+   "estimated": {
+    "rho": 0.1211,
+    "theta": 0.8117,
+    "rms_error_ticks": 30.85
+   }
+  }
+ ]
+}
