@@ -13,12 +13,23 @@ the literature, and report what they reproduce.
 | Agents | Count | Behaviour (source) |
 |---|---|---|
 | Noise | 1,000 | Wake once per day at a random time and send one order at the opposite best price, i.e. a market order (`agents/noise_agent.py`). They take liquidity and never rest orders around the mid. |
-| Value | 102 | Poisson arrivals. Each observes the fundamental with noise (variance `r_bar/100`), updates a Bayesian (Kalman) estimate under a mean-reverting prior, and predicts the closing value. If the estimate is above the mid it buys, otherwise it sells: 10% at the opposite best, otherwise a limit order up to twice the spread from the opposite best (`agents/value_agent.py`). |
-| Market makers | 2 | Adaptive percentage-of-volume makers: ladders of orders in a window around the mid, the spread an EWMA of the observed spread, optional inventory skew (`agents/market_makers/adaptive_market_maker_agent.py`). |
-| Momentum | 12 | Compare 20- and 50-period moving averages of the mid and send a marketable order in the trend's direction (`agents/examples/momentum_agent.py`). |
+| Value | 102 | Poisson arrivals. The agent class observes the fundamental with noise (variance `r_bar/100`), updates a Kalman estimate under a mean-reverting prior, and predicts the closing value. **In RMSC04 this learning is switched off**: the agents' shock variance `sigma_s` is 0 and their initial variance is 0, so the Kalman gain is zero and they value the asset at `r_bar` all session. If the valuation is above the mid they buy, otherwise they sell: 10% at the opposite best, otherwise a limit order up to twice the spread from the opposite best. They cancel their orders at each wake-up (`agents/value_agent.py`). |
+| Market makers | 2 | Adaptive percentage-of-volume makers, waking about every 60 s. They cancel all orders and place a ladder of 10 levels per side around the mid, shifted by order-flow imbalance (`price_skew` 4). The window is an EWMA of the observed spread (α 0.75, starting at 50 ticks), and the levels are spaced max(1, round(5 · window)). Each level holds 2.5% of the volume of the last 60 s, at least one share (`agents/market_makers/adaptive_market_maker_agent.py`). |
+| Momentum | 12 | Poisson wake-ups about every 37 s. They compare 20- and 50-observation moving averages of the mid and send a marketable order in the trend's direction (`agents/examples/momentum_agent.py`). They need 50 observations first, about 31 minutes, which is longer than the default 30-minute session. |
 
-The fundamental is a sparse mean-reverting oracle with rare "megashocks"
-(`oracles/sparse_mean_reverting_oracle.py`), close to the OU-plus-jumps process MarketClash uses.
+Order sizes of noise agents come from a mixture: 70% near 100 shares, 20% log-normal (median about
+18), and the rest at 200–1,000 (`models/order_size_model.py`). Momentum agents trade 1–9 shares.
+
+**The fundamental is a sparse mean-reverting oracle with rare "megashocks"**
+(`oracles/sparse_mean_reverting_oracle.py`). Its reversion rate (1.67e-16 per nanosecond) gives a
+half-life of about 48 days, and megashocks arrive about once in 11 years. Within a session it is
+therefore effectively a random walk: the standard deviation over the default 30 minutes
+(09:30–10:00) is about 67 cents on a value of $1,000.
+
+**Correction (2026-10-28).** This page first called the oracle "close to the OU-plus-jumps process
+MarketClash uses". That was wrong. MarketClash v1's fundamental reverts with a half-life of about 140
+of the day's 1,000 steps, around a daily mean that the opening price reveals. The row on value agents
+also first described the Kalman update without noting that RMSC04 disables it.
 
 Evidence: "Get Real" (Vyetrenko et al., 2019, arXiv:1912.04941) tested two ABIDES configurations, 100
 ZI agents, and 50 ZI + 25 HBL + 24 momentum + 1 market maker. Heavy tails and aggregational

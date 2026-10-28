@@ -4,6 +4,28 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 024 · 2026-10-28 · Corrections to the ABIDES description
+
+Re-read before porting ABIDES's RMSC04 population, from `abides-jpmc-public` at `f9cbe51`: the config,
+the oracle, and the value, noise, momentum and adaptive market-maker agents.
+[`doc/background-models.md`](doc/background-models.md) had two errors, now corrected:
+
+- **The oracle is not "close to" v1's fundamental.** Its reversion rate of 1.67e-16 per nanosecond gives
+  a half-life of about 48 days, so within a session it is effectively a random walk (about 67 cents
+  standard deviation over the default 30 minutes, on $1,000). v1's fundamental reverts with a
+  half-life of about 140 of 1,000 steps, around a mean the opening price reveals.
+- **RMSC04's value agents do not learn.** The class has a Kalman update, but RMSC04 sets `sigma_s = 0`,
+  and the initial variance is 0. The gain is therefore zero, and the agents value the asset at `r_bar`
+  all session.
+
+Also recorded:
+- the market makers' ladder (10 levels, adaptive window, flow-imbalance skew, 2.5% of 60-s volume);
+- the order-size mixture (mostly about 100 shares);
+- that momentum agents need about 31 minutes of observations, longer than the default 30-minute
+  session.
+
+---
+
 ## 023 · 2026-10-27 · P3 and P4 measured: both rejected
 
 Report: [`results/p3-p4-dev.md`](results/p3-p4-dev.md).
