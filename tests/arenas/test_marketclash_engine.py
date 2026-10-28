@@ -5,6 +5,7 @@ imported from its directory. Runner tests spawn real bot processes but need no D
 """
 
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -14,6 +15,7 @@ RUNTIME_DIR = Path(__file__).resolve().parents[2] / "codeclash" / "arenas" / "ma
 sys.path.insert(0, str(RUNTIME_DIR))
 
 import run_market  # noqa: E402
+from market.background import MarketMaker, MarketState  # noqa: E402
 from market.orderbook import BUY, SELL, OrderBook  # noqa: E402
 from market.simulation import TradingDay  # noqa: E402
 
@@ -181,10 +183,29 @@ class TestTradingDay:
         assert with_idle["bots"]["bot"] == alone["bots"]["bot"]
         assert with_idle["trades"] == alone["trades"]
 
+    def test_belief_market_maker_moves_only_on_unexpected_flow(self):
+        def beliefs(persistence, flows, reference=1000):
+            maker = MarketMaker(
+                "mm0", random.Random(0), requote_every=1, belief_impact=0.5, flow_persistence=persistence
+            )
+            out = []
+            for step, flow in enumerate(flows):
+                state = MarketState(step, None, None, None, reference + 7 * step, [], 0.0, flow=flow)
+                actions = maker.decide(state, 0, [])
+                out.append((maker.belief, actions[1]["price"], actions[2]["price"]))
+            return out
+
+        # Flow that the AR(1) forecast fully predicts leaves the belief in place after the first surprise.
+        assert [b for b, _, _ in beliefs(1.0, [0, 4, 4, 4])] == [1000, 1002, 1002, 1002]
+        # Without persistence every share is news.
+        assert [b for b, _, _ in beliefs(0.0, [0, 4, 4, 4])] == [1000, 1002, 1004, 1006]
+        # Quotes are centred on the belief, not on the moving reference price.
+        assert beliefs(0.0, [0, 4])[-1][1:] == (1002 - 4, 1002 + 4)
+
     def test_market_params_default_to_the_original_market(self):
         explicit = {
             "activity": {"sd": 0.0},
-            "traders": {"mm": {"flow_impact": 0.0, "value_weight": 0.0}},
+            "traders": {"mm": {"flow_impact": 0.0, "value_weight": 0.0, "belief_impact": 0.0}},
         }
         default = TradingDay({}, seed=11, n_steps=200).run()
 

@@ -96,6 +96,12 @@ class MarketMaker(BackgroundTrader):
     its own estimate of the fundamental (the true value plus Gaussian noise of `value_noise_sd` ticks,
     redrawn at each requote). Dealers see the whole order flow and are among the best-informed
     participants about short-term value; quotes that only chase the mid feed back into trends.
+
+    With `belief_impact` > 0 it anchors on its own belief about value instead of the mid (Madhavan,
+    Richardson & Roomans, 1997). The belief starts at the opening reference price and moves at every
+    step by `belief_impact` ticks per share of unexpected net taker flow: the previous step's flow
+    minus `flow_persistence` times the flow of the step before it (an AR(1) forecast). Predictable flow
+    leaves the quotes in place.
     """
 
     kind = "mm"
@@ -113,6 +119,8 @@ class MarketMaker(BackgroundTrader):
         flow_half_life=10.0,
         value_weight=0.0,
         value_noise_sd=5.0,
+        belief_impact=0.0,
+        flow_persistence=0.0,
     ):
         super().__init__(name, rng)
         self.half_spread = half_spread
@@ -124,13 +132,23 @@ class MarketMaker(BackgroundTrader):
         self.flow = 0.0
         self.value_weight = value_weight
         self.value_noise_sd = value_noise_sd
+        self.belief_impact = belief_impact
+        self.flow_persistence = flow_persistence
+        self.belief: float | None = None
+        self.last_flow = 0
         self.offset = rng.randrange(requote_every)
 
     def decide(self, state, position, open_orders):
         self.flow += self.flow_weight * (state.flow - self.flow)
+        if self.belief_impact > 0:
+            if self.belief is None:
+                self.belief = float(state.reference)
+            surprise = state.flow - self.flow_persistence * self.last_flow
+            self.belief += self.belief_impact * surprise
+            self.last_flow = state.flow
         if state.step % self.requote_every != self.offset:
             return []
-        anchor = state.reference
+        anchor = state.reference if self.belief is None else self.belief
         if self.value_weight > 0:
             estimate = state.fundamental + self.rng.gauss(0.0, self.value_noise_sd)
             anchor = (1 - self.value_weight) * state.reference + self.value_weight * estimate

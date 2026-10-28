@@ -104,6 +104,42 @@ Possible failures, to be reported if they occur:
 - **Overcorrection** into negative autocorrelation.
 - **The dealers lose money** to adverse selection (B12, B16).
 
+## Amendment 1 · 2026-10-27 · before any Tier A or Tier B measurement
+
+**What happened.** The fixed-point iteration above was run on 200 development days from 5,500,000
+(`tools/fit_flow_learning.py --method iterate`). It did not converge. It oscillated with growing
+amplitude:
+
+| Run | θ used | θ estimated | ρ estimated | Dealers' RMS error (ticks) |
+|---|---|---|---|---|
+| v1 | — | 1.158 | 0.092 | 19.4 |
+| 1 | 1.158 | 0.373 | 0.165 | 87.2 |
+| 2 | 0.373 | 1.147 | 0.078 | 20.2 |
+| 3 | 1.147 | 0.208 | 0.158 | 98.8 |
+| 4 | 0.208 | 1.343 | 0.069 | 22.5 |
+| 5 | 1.343 | −0.231 | 0.160 | 139.6 |
+
+**Why.** With a large θ, the dealers' belief follows the uninformed noise flow and drifts far from
+value (an RMS error near 100 ticks). In such a market the slope is small. With a small θ the belief
+stays near value and the slope is large. The estimated slope therefore falls steeply as θ rises.
+Plain iteration of such a map overshoots the fixed point and diverges (a cobweb).
+
+**The literal fallback is not meaningful.** The rule above says to use the last values, but the last
+θ is negative: dealers would move their quotes against the flow.
+
+**Amendment.** The estimand is unchanged: the fixed point θ* at which the slope estimated in the
+market that uses θ* equals θ*. Only the method changes, to bisection (`--method bisect`, now the
+default):
+- the bracket runs from θ = 0.05 (dealers that barely learn) to the v1 estimate;
+- at each θ, ρ is re-estimated until it changes by less than 10%;
+- the bracket is halved until its width is below 10% of its midpoint.
+
+**Restrictions.**
+- Neither the amendment nor its outcome uses any Tier A or Tier B quantity. The only results seen so
+  far are the fits in the table.
+- If no bracket exists, or the solution leaves the dealers' RMS error far above v1's, that is
+  reported as a finding. θ is not adjusted to avoid it.
+
 ## Measurement and adoption
 
 1. Estimate ρ and θ (fixed point above) on development seeds.
