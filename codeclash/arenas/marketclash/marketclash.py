@@ -9,6 +9,7 @@ import json
 import secrets
 import shlex
 import subprocess
+from pathlib import Path
 
 from codeclash.agents.player import Player
 from codeclash.arenas.arena import CodeArena, RoundStats
@@ -21,6 +22,29 @@ ROUND_SEED_BASE = 1_000_000_000
 """Tournament day seeds lie in [1e9, 2e9), disjoint from the evaluation seeds of tools/evaluate.py."""
 SEED_FILE = "/root/.marketclash_seed"
 """How the round seed reaches the runner: bots run as `nobody` and could read a command line."""
+
+
+MARKETS_DIR = Path(__file__).resolve().parent / "markets"
+"""Market versions: markets/<name>.json holds a version's parameters; v1 is the engine's defaults."""
+
+
+def _merge(base: dict, overrides: dict) -> dict:
+    merged = dict(base)
+    for key, value in overrides.items():
+        merged[key] = _merge(merged.get(key, {}), value) if isinstance(value, dict) else value
+    return merged
+
+
+def market_params(market: str, overrides: dict | None = None) -> dict:
+    """Parameters of a named market version, with `overrides` merged on top."""
+    if market == "v1":
+        params = {}
+    else:
+        path = MARKETS_DIR / f"{market}.json"
+        if not path.exists():
+            raise ValueError(f"Unknown market version {market!r}; see {MARKETS_DIR}")
+        params = json.loads(path.read_text())
+    return _merge(params, overrides or {})
 
 
 def round_seed(tournament_seed: str, round_idx: int) -> int:
@@ -56,7 +80,7 @@ class MarketClashArena(CodeArena):
     description: str = """MarketClash is a synthetic equity market. Your bot trades one asset in a limit order book
 (continuous double auction, price-time priority) against the other submitted bots and a population of
 background traders: zero-intelligence noise traders, market makers, momentum traders, fundamental traders
-and a few informed traders. The asset has a hidden fundamental value that mean-reverts and occasionally jumps.
+and a few informed traders. The asset has a hidden fundamental value that moves randomly and occasionally jumps.
 
 Your bot is a Python file named `trader.py` that defines:
 
@@ -80,7 +104,8 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
         "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
         "mark": "fundamental",
         "reveal_fundamental": False,
-        "market_params": None,  # overrides of the market model, see runtime/market/simulation.py
+        "market": "v2",  # market version, see markets/README.md (v1: the C6 tournament's market)
+        "market_params": None,  # overrides on top of the market version, see runtime/market/simulation.py
         "validation_timeout": 10,
         "timeout": 1800,
     }
@@ -172,8 +197,9 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
         ]
         if self._game_arg("reveal_fundamental"):
             cmd.append("--reveal-fundamental")
-        if self._game_arg("market_params"):
-            cmd += ["--market-params", json.dumps(self._game_arg("market_params"), sort_keys=True)]
+        params = market_params(self._game_arg("market"), self._game_arg("market_params"))
+        if params:
+            cmd += ["--market-params", json.dumps(params, sort_keys=True)]
         full_cmd = " ".join(shlex.quote(part) for part in cmd)
         self.logger.info(f"Running game: {full_cmd}")
         try:

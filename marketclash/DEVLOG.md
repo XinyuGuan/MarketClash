@@ -4,6 +4,36 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 033 · 2026-10-28 · Step 4 begins: v2 is the arena's default market; image rebuilt
+
+**The arena's default market is now v2.**
+- A new game argument, `market`, names a market version; the default is `"v2"`.
+- `markets/<name>.json` holds each version's parameters, and `v1` means the engine's defaults.
+- `market_params` now holds overrides merged on top of the named version.
+- The C6 config pins `market: v1`, so re-running it reproduces that tournament's market.
+
+**Descriptions.**
+- The agent-facing runtime README, the arena description and the reference page now say the
+  fundamental "moves randomly and occasionally jumps", which is true of both versions.
+- The reference page explains the difference between v1 and v2.
+
+**Tools.** `evaluate.py` gains `--market` on the command line, defaulting to v2 like the arena.
+`Scenario` keeps v1 as its programmatic default, so earlier evaluations such as C6's progress
+evaluation reproduce unchanged.
+
+**Docker.** The previous image is kept as `codeclash/marketclash:c6`, and `codeclash/marketclash` was
+rebuilt from the current runtime.
+- An offline smoke test (`--network none`) ran a 300-step v2 day, with the parameters passed through.
+- The nine runtime files in the image hash identically to the repository's.
+
+**Verified.** 272 tests pass, including new tests:
+- the default command line carries v2's parameters;
+- `market: v1` passes none;
+- overrides merge into a version;
+- unknown versions are rejected.
+
+---
+
 ## 032 · 2026-10-28 · v2 frozen and scored on validation block 1
 
 v2 is v1 + P1 + P5, frozen as [`markets/v2.json`](../codeclash/arenas/marketclash/markets/v2.json):

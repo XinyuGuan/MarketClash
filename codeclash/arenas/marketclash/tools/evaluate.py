@@ -29,6 +29,7 @@ from pathlib import Path
 ARENA_DIR = Path(__file__).resolve().parents[1]
 RUNTIME_DIR = ARENA_DIR / "runtime"
 BASELINES_DIR = ARENA_DIR / "baselines"
+MARKETS_DIR = ARENA_DIR / "markets"
 
 EVAL_SEED = 1_000_000
 """Base seed of evaluation days. Tournament day seeds lie in [1e9, 2e9), so evaluation days never appear in
@@ -67,6 +68,13 @@ class Estimate:
 
     def __str__(self) -> str:
         return f"{self.mean:+.2f} [{self.low:+.2f}, {self.high:+.2f}]"
+
+
+def market_json(name: str) -> str | None:
+    """A market version's parameters as run_market.py's --market-params (markets/README.md); v1 is the default."""
+    if name == "v1":
+        return None
+    return json.dumps(json.loads((MARKETS_DIR / f"{name}.json").read_text()), sort_keys=True)
 
 
 def bootstrap_ci(values: list[float], *, level: float = 0.95, resamples: int = 2000, seed: int = 0):
@@ -161,6 +169,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--background", default=None)
     parser.add_argument("--mark", default="fundamental")
     parser.add_argument("--decision-timeout", type=float, default=Scenario.decision_timeout)
+    parser.add_argument("--market", default="v2", help="Market version (markets/README.md), as in the arena")
     parser.add_argument("--jobs", type=int, default=DEFAULT_JOBS)
     parser.add_argument("--json", help="Write per-day records to this file")
     args = parser.parse_args(argv)
@@ -168,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     agents = dict(value.split("=", 1) for value in args.agent)
     if not agents:
         parser.error("at least one --agent is required")
-    scenario = Scenario(args.steps, args.background, args.mark, args.decision_timeout)
+    scenario = Scenario(args.steps, args.background, args.mark, args.decision_timeout, market_json(args.market))
     days = run_lineup(agents, days=args.days, seed=args.seed, scenario=scenario, jobs=args.jobs)
 
     print(f"{args.days} days from seed {args.seed}, {asdict(scenario)}; health {health(days)}")

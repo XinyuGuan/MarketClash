@@ -2,12 +2,15 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from codeclash.arenas.arena import RoundStats
 from codeclash.arenas.marketclash.marketclash import (
     CRASH_SCORE,
     ROUND_SEED_BASE,
     SEED_FILE,
     MarketClashArena,
+    market_params,
     round_seed,
 )
 from codeclash.constants import RESULT_TIE
@@ -173,6 +176,19 @@ class TestMarketClashExecution:
         assert "--agent Alice=/Alice/trader.py" in cmd
         assert "--agent Bob=/Bob/trader.py" in cmd
         assert "--reveal-fundamental" not in cmd
+        # The default market version is v2.
+        assert "--market-params" in cmd and '"belief_impact": 0.8105' in cmd and '"kappa": 0.0' in cmd
+
+    def test_market_versions_and_overrides(self):
+        v1 = make_arena({"market": "v1"})
+        v1.execute_round([MockPlayer("Alice")])
+        assert "--market-params" not in v1.environment._executed_commands[1]
+
+        merged = market_params("v2", {"traders": {"mm": {"size": 3}}})
+        assert merged["traders"]["mm"] == {"belief_impact": 0.8105, "flow_persistence": 0.1364, "size": 3}
+        assert merged["fundamental"] == {"kappa": 0.0}
+        with pytest.raises(ValueError, match="Unknown market version"):
+            market_params("v9")
 
     def test_round_seeds_come_from_the_tournament_seed(self):
         arena = make_arena({"seed": 7, "reveal_fundamental": True})

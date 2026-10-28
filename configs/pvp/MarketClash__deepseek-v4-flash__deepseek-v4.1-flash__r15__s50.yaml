@@ -3,6 +3,7 @@ tournament:
 game:
   name: MarketClash
   sims_per_round: 50  # trading days per round; see marketclash/doc/v1-checkpoint.md (C4)
+  market: v1  # the C6 tournament ran on v1, before the arena's default became v2
   timeout: 4000  # seconds per round: 50 days x 1000 steps at up to 0.05 s per step, plus overhead
 players:
 - agent: mini

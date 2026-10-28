@@ -6,8 +6,10 @@ population of background traders, and are scored by profit.
 ## Overview
 
 The market is a continuous double auction with price-time priority, limit and market orders,
-cancellations and self-trade prevention. The asset has a hidden fundamental value that follows a
-mean-reverting process with Poisson-arriving jumps; its long-run level is drawn anew every day.
+cancellations and self-trade prevention. The asset has a hidden fundamental value with Poisson-arriving
+jumps; its starting level is drawn anew every day. In the default market version (v2) it is a random walk
+within the day; in v1, the C6 tournament's market, it reverts to the day's level
+(`codeclash/arenas/marketclash/markets/README.md`).
 Background traders (zero-intelligence noise traders, market makers, momentum traders, fundamental
 traders with a noisy view of the value, and informed traders with an exact view) provide liquidity
 and price discovery.
@@ -49,6 +51,7 @@ game:
   decision_timeout: 0.05     # seconds per on_step call
   background: noise=10,mm=2,momentum=3,fundamental=5,informed=1
   mark: fundamental          # closing price for inventory: fundamental | last | mid
+  market: v2                 # market version: v2 (default) | v1
 players:
   - agent: dummy
     name: p1

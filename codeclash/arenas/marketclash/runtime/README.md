@@ -6,7 +6,7 @@ Edit `trader.py`. It must define `on_step(observation)`, which returns a list of
 
 - One synthetic asset traded in a limit order book: continuous double auction, price-time priority.
 - Prices and quantities are **integers**. Prices are in ticks, 1 tick = $0.01 (a price of `10050` is $100.50).
-- The asset has a hidden fundamental value that mean-reverts and occasionally jumps. Its long-run
+- The asset has a hidden fundamental value that moves randomly and occasionally jumps. Its starting
   level is drawn anew for every trading day, so it cannot be memorized.
 - Besides the submitted bots, the market contains background traders: zero-intelligence noise traders,
   market makers, momentum traders, fundamental traders (noisy view of the value) and a few informed
