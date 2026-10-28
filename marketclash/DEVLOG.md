@@ -4,6 +4,27 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 028 · 2026-10-28 · P5 measured: adopted for development
+
+Report: [`results/p5-dev.md`](results/p5-dev.md). With κ = 0, P1's re-fit gives θ = 0.811 and
+ρ = 0.136.
+
+- **The adoption rule is met.** A1's largest deviation falls from 0.29 to 0.26, and A2–A7 all still
+  pass (A7: 99.32%).
+- **The new development baseline is v1 + P1 + P5.**
+- **The inherited part of the reversal was small.**
+  - The 100-step reversal shrinks from −0.39 to −0.30, the 50-step one from −0.26 to −0.23.
+  - The 10–20-step trend also weakens: 0.24 → 0.18 at 10 steps.
+  - What remains comes from trading itself.
+- **Side effects.** Market makers lose $49.80 per day (from $1.80) and noise traders $128.30 (from
+  $62.38). The naive market-maker strategy no longer earns, and the oracle earns more ($90.65).
+- **Sensitivity** (κ = 0.0005, not used to choose): largest deviation 0.29.
+
+**Next.** As fixed in P5, re-test P4, P2 and P3 on the new baseline, each with an addendum committed
+first. P4 needs the κ → 0 limit of its Kalman prior.
+
+---
+
 ## 027 · 2026-10-28 · Proposal P5: a fundamental that does not revert within the day
 
 Committed before any measurement: [`doc/proposals/p5-martingale-fundamental.md`](doc/proposals/p5-martingale-fundamental.md).

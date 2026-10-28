@@ -1,0 +1,168 @@
+{
+ "method": "bisect",
+ "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+ "market_params": {
+  "fundamental": {
+   "kappa": 0.0005
+  }
+ },
+ "seeds": [
+  5500000,
+  5500199
+ ],
+ "v1": {
+  "rho": 0.0941,
+  "theta": 1.2065,
+  "rms_error_ticks": 20.37
+ },
+ "converged": true,
+ "final": {
+  "theta": 0.8812,
+  "rho": 0.1472
+ },
+ "runs": [
+  {
+   "used": {
+    "theta": 0.05,
+    "rho": 0.0941
+   },
+   "estimated": {
+    "rho": 0.0781,
+    "theta": 3.0131,
+    "rms_error_ticks": 52.51
+   }
+  },
+  {
+   "used": {
+    "theta": 0.05,
+    "rho": 0.0781
+   },
+   "estimated": {
+    "rho": 0.0796,
+    "theta": 2.9841,
+    "rms_error_ticks": 52.23
+   }
+  },
+  {
+   "used": {
+    "theta": 1.2065,
+    "rho": 0.0796
+   },
+   "estimated": {
+    "rho": 0.1627,
+    "theta": 0.3069,
+    "rms_error_ticks": 107.52
+   }
+  },
+  {
+   "used": {
+    "theta": 1.2065,
+    "rho": 0.1627
+   },
+   "estimated": {
+    "rho": 0.1687,
+    "theta": 0.3996,
+    "rms_error_ticks": 94.36
+   }
+  },
+  {
+   "used": {
+    "theta": 0.62825,
+    "rho": 0.1687
+   },
+   "estimated": {
+    "rho": 0.1044,
+    "theta": 1.043,
+    "rms_error_ticks": 28.66
+   }
+  },
+  {
+   "used": {
+    "theta": 0.62825,
+    "rho": 0.1044
+   },
+   "estimated": {
+    "rho": 0.109,
+    "theta": 1.0058,
+    "rms_error_ticks": 28.56
+   }
+  },
+  {
+   "used": {
+    "theta": 0.9173749999999999,
+    "rho": 0.109
+   },
+   "estimated": {
+    "rho": 0.1499,
+    "theta": 0.7455,
+    "rms_error_ticks": 49.6
+   }
+  },
+  {
+   "used": {
+    "theta": 0.9173749999999999,
+    "rho": 0.1499
+   },
+   "estimated": {
+    "rho": 0.1506,
+    "theta": 0.7679,
+    "rms_error_ticks": 46.69
+   }
+  },
+  {
+   "used": {
+    "theta": 0.7728124999999999,
+    "rho": 0.1506
+   },
+   "estimated": {
+    "rho": 0.1317,
+    "theta": 0.8984,
+    "rms_error_ticks": 32.16
+   }
+  },
+  {
+   "used": {
+    "theta": 0.7728124999999999,
+    "rho": 0.1317
+   },
+   "estimated": {
+    "rho": 0.1294,
+    "theta": 0.9067,
+    "rms_error_ticks": 36.35
+   }
+  },
+  {
+   "used": {
+    "theta": 0.84509375,
+    "rho": 0.1294
+   },
+   "estimated": {
+    "rho": 0.145,
+    "theta": 0.8066,
+    "rms_error_ticks": 41.08
+   }
+  },
+  {
+   "used": {
+    "theta": 0.84509375,
+    "rho": 0.145
+   },
+   "estimated": {
+    "rho": 0.1377,
+    "theta": 0.8849,
+    "rms_error_ticks": 38.25
+   }
+  },
+  {
+   "used": {
+    "theta": 0.8812,
+    "rho": 0.1377
+   },
+   "estimated": {
+    "rho": 0.1472,
+    "theta": 0.7544,
+    "rms_error_ticks": 41.99
+   }
+  }
+ ]
+}

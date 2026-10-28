@@ -1,6 +1,9 @@
 # Proposal P5 · A fundamental that does not revert within the day
 
-Status: **proposed** (2026-10-28). Committed before any implementation or measurement, as required by
+Status: **adopted for development** (2026-10-28). A1's largest deviation fell from 0.29 to 0.26, and no Tier A
+pass was lost. Results in [`results/p5-dev.md`](../../results/p5-dev.md).
+
+Proposed 2026-10-28. Committed before any implementation or measurement, as required by
 the change rules of the [validation protocol](../validation-protocol.md). The baseline is v1 + P1
 ([`results/p1-dev.md`](../../results/p1-dev.md)). P5 targets A1. In every variant tested so far
 (P1–P4), a reversal at 50–100 steps has been the largest A1 deviation
