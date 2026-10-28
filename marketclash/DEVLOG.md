@@ -4,6 +4,30 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 022 · 2026-10-27 · Proposals P3 and P4
+
+Both mechanisms are tested, each separately against the v1 + P1 baseline. Both proposals are
+committed before any code or measurement.
+
+- **[P3](doc/proposals/p3-replenishing-liquidity.md): replenishing limit orders** (Mastromatteo,
+  Tóth & Bouchaud 2014).
+  - After net taker flow, a noise trader's limit order goes, with probability α = 0.5, passively to
+    the consumed side. The order count is unchanged.
+  - Control: the same passive orders on a random side.
+  - Adoption: A1's largest deviation falls, by more than in the control, and no Tier A pass is lost.
+  - Motivated by P2's finding that supply does not respond to demand.
+- **[P4](doc/proposals/p4-learning-value-traders.md): fundamental traders that learn** (the ABIDES
+  value agent's Kalman update).
+  - They estimate value from noisy observations under the fundamental's own model, and value the
+    asset at its expected closing level, since positions are marked at the close. There is no new
+    free parameter.
+  - Ablation: valuing at the current estimate instead.
+  - Adoption: the protocol's rule.
+  - Risk named in advance: A4 could fail, because the oracle trades on today's fundamental while the
+    payoff is the closing one.
+
+---
+
 ## 021 · 2026-10-27 · P2 measured: rejected
 
 Report: [`results/p2-dev.md`](results/p2-dev.md).
