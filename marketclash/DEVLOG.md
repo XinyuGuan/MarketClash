@@ -4,6 +4,19 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 030 · 2026-10-28 · P4 addendum: re-test on v1 + P1 + P5
+
+Committed before measuring: [`doc/proposals/p4-learning-value-traders.md`](doc/proposals/p4-learning-value-traders.md),
+addendum 1.
+- **Baseline:** v1 + P1 + P5.
+- **Traders' model:** κ = 0, the market's value, with the κ → 0 limit of the Kalman prior variance
+  (v + δ·s²), since the current formula is 0/0 there.
+- **One variant:** at κ = 0 the closing value equals the current estimate, so P4 and its ablation
+  coincide.
+- **Adoption:** A1's largest deviation below 0.26, and no Tier A pass lost.
+
+---
+
 ## 029 · 2026-10-28 · ABIDES RMSC04 under MarketClash's protocol (part 2): strategies
 
 Report: [`results/abides-rmsc04.md`](results/abides-rmsc04.md).

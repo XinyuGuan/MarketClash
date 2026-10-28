@@ -101,3 +101,36 @@ becomes a failure.
    the traders the number of steps in the day.
 2. Re-fit P1 for P4, the ablation and the two sensitivity markets (200 days from 5,500,000).
 3. Run `validate_market.py --dev` for each (200 days from 5,000,000).
+
+## Addendum 1 · 2026-10-28 · re-test on the v1 + P1 + P5 baseline
+
+Committed before any measurement on the new baseline, as P5 requires for re-tests
+([`results/p5-dev.md`](../../results/p5-dev.md)).
+
+**What changes.**
+- **The baseline** is v1 + P1 + P5: a fundamental with κ = 0, and dealers re-fitted in it (θ 0.811,
+  ρ 0.136).
+- **The traders' model uses the market's κ = 0**, as this proposal already requires: their parameters
+  are those of the market's fundamental. The Kalman prior's variance term
+  (1 − (1−κ)^(2δ)) / (1 − (1−κ)²) is 0/0 at κ = 0. It is replaced by its limit δ, so the prior is a
+  random walk: mean r̂ and variance v + δ·s². This fixes the code, not the model.
+- **One variant instead of two.** With κ = 0 the expected closing value equals the current estimate,
+  so P4 and its ablation coincide.
+
+**What does not change.** The mechanism, σ_n = 30, the trading rule, the sensitivity runs at
+observation noise 15 and 60, and the re-fit of P1 in each market.
+
+**Adoption rule.** The protocol's rule with the new baseline's value:
+1. A1's largest deviation (point estimate) falls below 0.26 (v1 + P1 + P5: 20-step returns, lag 3,
+   −0.258);
+2. no Tier A pass becomes a failure.
+
+**Expected effects** against v1 + P1 + P5:
+- the positive autocorrelation at 5–20 steps falls towards zero, as in the first test (10-step lag 1:
+  0.24 → 0.02);
+- the 50-step reversal is the open question. In the first test it deepened to −0.33, when part of it
+  was inherited from the reverting fundamental, which P5 has removed;
+- A4 still passes, but with a smaller margin, since prices absorb value faster;
+- a jump reaches the mid more slowly than under P5 (B9). The learning traders weigh one noisy
+  observation against their prior, rather than reacting to each one fully;
+- everything else as in the original table.
