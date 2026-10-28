@@ -4,6 +4,28 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 031 · 2026-10-28 · P4 re-test: rejected again
+
+Report: [`results/p4-retest-dev.md`](results/p4-retest-dev.md). Code (`902ffc0`, before measuring): the
+κ → 0 limit of the learning traders' Kalman prior, with a unit test. κ > 0 is computed as before.
+
+- **A1's largest deviation does not fall.** It is 0.258435 against the baseline's 0.257675. They
+  agree to three decimals, so the values were recomputed unrounded on the same 200 days. The
+  difference is far inside the ±0.03 uncertainty.
+- **A2–A7 pass.** P4 is rejected under addendum 1.
+- **The pattern of the first test repeats.** The 10–20-step trend halves (10-step lag 1: 0.18 → 0.09),
+  the 100-step reversal shrinks (−0.30 → −0.25), and the 50-step reversal deepens (−0.23 → −0.26).
+- **Side effects.** Market makers lose more ($100.57 per day). Kurtosis rises to 32.5.
+
+**Step 2 so far.** Five mechanisms have been tested on the same development seeds, and P1 and P5 were
+adopted. Since P1, A1's largest deviation has stayed between 0.26 and 0.29, with predictability moving
+between horizons. A2 passes, and ABIDES's standard configuration fails A1 at a similar size.
+
+**Open.** Freeze v2 = v1 + P1 + P5 and score it on validation block 1, or keep searching mechanisms
+on the same development days.
+
+---
+
 ## 030 · 2026-10-28 · P4 addendum: re-test on v1 + P1 + P5
 
 Committed before measuring: [`doc/proposals/p4-learning-value-traders.md`](doc/proposals/p4-learning-value-traders.md),

@@ -1,6 +1,9 @@
 # Proposal P4 · Fundamental traders that learn the value and price it at the close
 
-Status: **rejected** (2026-10-27). Trends at 5–20 steps vanished, but the 50-step reversal deepened and A1's largest
+Status: **rejected again on the v1 + P1 + P5 baseline** (2026-10-28, addendum 1). A1's largest deviation stayed at
+0.258 (0.258435 against the baseline's 0.257675). Results in [`results/p4-retest-dev.md`](../../results/p4-retest-dev.md).
+
+First rejected 2026-10-27. Trends at 5–20 steps vanished, but the 50-step reversal deepened and A1's largest
 deviation rose from 0.29 to 0.33. Results in [`results/p3-p4-dev.md`](../../results/p3-p4-dev.md). The option stays in
 the engine, off by default.
 
