@@ -4,6 +4,27 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 027 · 2026-10-28 · Proposal P5: a fundamental that does not revert within the day
+
+Committed before any measurement: [`doc/proposals/p5-martingale-fundamental.md`](doc/proposals/p5-martingale-fundamental.md).
+
+- **Change.** The fundamental's intraday mean reversion goes from κ = 0.005 per step (a half-life of
+  about 140 steps) to κ = 0. Diffusion, jumps and the random daily level are unchanged.
+- **Justification, independent of A1.**
+  - The fundamental is the payoff, and a rational expectation of a payoff is a martingale
+    (Samuelson 1965; Kyle 1985; Glosten & Milgrom 1985).
+  - The validation review questioned v1's reverting value before these results.
+  - ABIDES's oracle is effectively a random walk within a session.
+- **Expected.**
+  - The 50–100-step reversal shrinks, so A1's largest deviation falls.
+  - A2 is uncertain: persistent moves may feed momentum traders.
+  - The day's fundamental volatility rises to about 1%.
+- **Adoption.** The protocol's rule against v1 + P1.
+- **If adopted,** P4, P2 and P3 may be re-tested on the new baseline, each with an addendum committed
+  first.
+
+---
+
 ## 026 · 2026-10-28 · ABIDES RMSC04 under MarketClash's statistics (part 1)
 
 The original ABIDES runs outside the repository, in its own environment with its pinned
