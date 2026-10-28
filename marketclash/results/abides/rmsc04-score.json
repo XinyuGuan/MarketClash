@@ -1,0 +1,294 @@
+{
+ "days": 200,
+ "A1": {
+  "pass": false,
+  "furthest from zero": [
+   "acf q=50 lag=1",
+   [
+    0.242,
+    0.205,
+    0.275
+   ]
+  ],
+  "measured": {
+   "acf q=5 lag=1": [
+    -0.099,
+    -0.134,
+    -0.06
+   ],
+   "acf q=5 lag=2": [
+    -0.026,
+    -0.06,
+    0.012
+   ],
+   "acf q=5 lag=3": [
+    0.013,
+    -0.018,
+    0.04
+   ],
+   "acf q=10 lag=1": [
+    -0.029,
+    -0.07,
+    0.024
+   ],
+   "acf q=10 lag=2": [
+    0.059,
+    0.031,
+    0.087
+   ],
+   "acf q=10 lag=3": [
+    0.041,
+    0.018,
+    0.065
+   ],
+   "acf q=20 lag=1": [
+    0.093,
+    0.04,
+    0.149
+   ],
+   "acf q=20 lag=2": [
+    0.119,
+    0.099,
+    0.14
+   ],
+   "acf q=20 lag=3": [
+    0.086,
+    0.06,
+    0.112
+   ],
+   "acf q=50 lag=1": [
+    0.242,
+    0.205,
+    0.275
+   ],
+   "acf q=50 lag=2": [
+    0.093,
+    0.056,
+    0.133
+   ],
+   "acf q=50 lag=3": [
+    0.025,
+    -0.008,
+    0.058
+   ]
+  }
+ },
+ "A6 accounting": {
+  "days with self-trades": 107,
+  "days where shares do not sum to zero": 0,
+  "days where cash does not sum to zero": 0
+ },
+ "A7 two-sided": 0.9916,
+ "tier_b": {
+  "excess kurtosis": {
+   "value": 49.954,
+   "interval": [
+    38.62,
+    60.991
+   ],
+   "label": "consistent"
+  },
+  "tail index": {
+   "value": 2.053,
+   "interval": [
+    1.912,
+    2.329
+   ],
+   "label": "inconclusive"
+  },
+  "|r| acf lag=1": {
+   "value": 0.209,
+   "interval": [
+    0.192,
+    0.228
+   ],
+   "label": "consistent"
+  },
+  "|r| acf lag=5": {
+   "value": 0.004,
+   "interval": [
+    -0.01,
+    0.017
+   ],
+   "label": "inconclusive"
+  },
+  "|r| acf lag=10": {
+   "value": -0.025,
+   "interval": [
+    -0.037,
+    -0.015
+   ],
+   "label": "inconsistent"
+  },
+  "volume-volatility corr": {
+   "value": -0.031,
+   "interval": [
+    -0.046,
+    -0.018
+   ],
+   "label": "inconsistent"
+  },
+  "conditional kurtosis": {
+   "value": 84.275,
+   "interval": [
+    44.177,
+    122.17
+   ],
+   "label": "consistent"
+  },
+  "sign acf lag=1": {
+   "value": 0.067,
+   "interval": [
+    0.061,
+    0.073
+   ],
+   "label": "consistent"
+  },
+  "sign acf lag=10": {
+   "value": 0.037,
+   "interval": [
+    0.032,
+    0.042
+   ],
+   "label": "consistent"
+  },
+  "sign acf lag=100": {
+   "value": 0.002,
+   "interval": [
+    -0.005,
+    0.008
+   ],
+   "label": "inconclusive"
+  }
+ },
+ "B7 reference range (not measured here)": [
+  0.4,
+  0.7
+ ],
+ "B6 split at lag 10": {
+  "total": 0.0369,
+  "same trader": 0.0054,
+  "same type, other trader": 0.0395,
+  "different types": -0.008
+ },
+ "B9 gap": {
+  "rms_ticks": 14.42,
+  "half_life_steps": 36
+ },
+ "B10 spread": {
+  "median": 1.0,
+  "mean": 2.03,
+  "share_1_tick": 0.72
+ },
+ "B11 lifecycle": {
+  "cancels_per_trade": 1.296,
+  "by_type": {
+   "mm": {
+    "orders": 216314,
+    "resting_limit_orders": 216314,
+    "limit_orders_trading_on_arrival": 0.004,
+    "rested": 216312,
+    "exit_share": {
+     "fill": 0.063,
+     "cancel": 0.905,
+     "close": 0.032
+    },
+    "median_life_filled": 10.0,
+    "median_life_cancelled": 21.0,
+    "cancels_per_trade": 1.028
+   },
+   "momentum": {
+    "orders": 1696,
+    "resting_limit_orders": 1696,
+    "limit_orders_trading_on_arrival": 0.998,
+    "rested": 1557,
+    "exit_share": {
+     "fill": 0.844,
+     "cancel": 0.0,
+     "close": 0.156
+    },
+    "median_life_filled": 2.0,
+    "median_life_cancelled": NaN,
+    "cancels_per_trade": 0.0
+   },
+   "noise": {
+    "orders": 9453,
+    "resting_limit_orders": 9453,
+    "limit_orders_trading_on_arrival": 0.998,
+    "rested": 9089,
+    "exit_share": {
+     "fill": 0.934,
+     "cancel": 0.0,
+     "close": 0.066
+    },
+    "median_life_filled": 3.0,
+    "median_life_cancelled": NaN,
+    "cancels_per_trade": 0.0
+   },
+   "value": {
+    "orders": 145496,
+    "resting_limit_orders": 145496,
+    "limit_orders_trading_on_arrival": 0.232,
+    "rested": 145209,
+    "exit_share": {
+     "fill": 0.619,
+     "cancel": 0.351,
+     "close": 0.03
+    },
+    "median_life_filled": 5.0,
+    "median_life_cancelled": 41.0,
+    "cancels_per_trade": 0.268
+   }
+  },
+  "steps_with_an_empty_side": 0.0084,
+  "steps_with_spread_over_30": 0.0048
+ },
+ "B12 makers' realized spread": {
+  "value": {
+   "10": -0.24,
+   "50": -1.07
+  },
+  "mm": {
+   "10": -2.12,
+   "50": -5.5
+  },
+  "noise": {
+   "10": -0.96,
+   "50": -2.91
+  },
+  "momentum": {
+   "10": 0.38,
+   "50": 0.73
+  }
+ },
+ "B15 horizon profile": {
+  "1": -0.035,
+  "2": -0.065,
+  "5": -0.099,
+  "10": -0.029,
+  "20": 0.093,
+  "50": 0.242,
+  "100": 0.2
+ },
+ "fundamental horizon profile": {
+  "1": 0.001,
+  "2": 0.001,
+  "5": 0.001,
+  "10": 0.0,
+  "20": -0.003,
+  "50": 0.006,
+  "100": -0.016
+ },
+ "B16 background PnL per day ($)": {
+  "mm": -247.34,
+  "momentum": -82.98,
+  "noise": -251.45,
+  "value": 581.77
+ },
+ "taker fills by type": {
+  "mm": 53.9,
+  "momentum": 31.4,
+  "noise": 183.2,
+  "value": 683.2
+ }
+}

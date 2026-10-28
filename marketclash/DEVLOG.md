@@ -4,6 +4,46 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 026 · 2026-10-28 · ABIDES RMSC04 under MarketClash's statistics (part 1)
+
+The original ABIDES runs outside the repository, in its own environment with its pinned
+dependencies: `abides-jpmc-public` at `f9cbe51`, Python 3.9, pomegranate 0.14.4, since 0.14.5 is no
+longer on PyPI. Instructions are in `tools/abides_reference/README.md`.
+- `run_rmsc04.py` runs `build_config`'s default 30-minute session and exports each one, mapped onto
+  1,000 steps of 1.8 s.
+- `score_abides.py` applies `validate_market.py`'s statistics to the export.
+
+The run covers 200 sessions with seeds from 20,000,000; raw values are in
+`results/abides/rmsc04-score.json`.
+
+- **A1 fails.** The largest autocorrelation is +0.24 (interval 0.21–0.28) for 50-step (90-s) returns
+  at lag 1. 100-step returns give +0.20, 20-step returns +0.09 and +0.12 at lags 1–2, and 5-step
+  returns −0.10.
+- **A6 fails as a check of the engine.** Self-trades occur on 107 of 200 days, because ABIDES has no
+  self-trade prevention. Shares and cash are conserved.
+- **A7 passes** (99.16% two-sided).
+- **Tier B:**
+  - consistent: heavy tails (kurtosis 50), |r| autocorrelation at lag 1 (0.21), conditional tails,
+    and order-sign memory at lags 1 and 10;
+  - inconsistent: |r| autocorrelation at lag 10 (−0.03) and the volume–|r| correlation (−0.03). The
+    second matches "Get Real";
+  - inconclusive: the tail index (2.05) and sign memory at lag 100.
+- **Other values:**
+  - sign memory comes from herding, not splitting (lag-10 split: 0.005 same trader, 0.040 other
+    traders of the same type);
+  - the median spread is 1 tick;
+  - value agents earn $582 per day, while noise traders lose $251, market makers $247 and momentum
+    traders $83;
+  - there are 1.30 cancellations per trade.
+
+The verified noise and momentum timing (45–58 noise orders per session; first momentum fill at
+steps 864–888) is now in `doc/background-models.md`.
+
+**Next.** Part 2: the strategy checks A2–A4 with MarketClash's own strategies running as ABIDES
+agents.
+
+---
+
 ## 025 · 2026-10-28 · Correction to entry 024: RMSC04's value agents do learn
 
 Entry 024 said RMSC04 disables the value agents' Kalman learning. It does not.
