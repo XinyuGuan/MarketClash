@@ -4,6 +4,30 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 036 · 2026-10-28 · Held-out generator, amendment 1: a fallback for the dealer fit
+
+Committed before candidates 12 onward are drawn. The held-out family has three configurations, all
+single-dealer. To enlarge it, the generator will evaluate 24 more candidates (12–35) from the same
+random stream, with the same ranges, seeds and acceptance rule.
+
+**Why the fit changes.** A pilot on the fit seeds re-examined the six failed fits of DEVLOG 034, with
+the excess (estimated slope − θ) computed on a grid of θ from 0.05 to 4.8.
+- In five of them the excess is negative at every θ: in those markets no learning dealer is a fixed
+  point, and rejecting them is right.
+- Candidate 00 (three dealers) has a fixed point near θ ≈ 0.78. Its bracket failed only because the
+  upper end, the v1 estimate, is negative there (−6.25).
+
+**Amendment.** `fit_flow_learning.py --scan`: when the upper end of the bracket fails, θ doubles
+from 0.05 up to 6.4 until the excess turns negative, and the bisection runs on that bracket. A
+bracket that holds is unchanged: re-fitted with `--scan`, candidate 09 gives identical records.
+`heldout_markets.py` passes `--scan` from candidate 12 on (`AMENDED_FROM`) and gains `--start`,
+which continues the stream and keeps the earlier entries of `summary.json`. Candidates 0–11 keep
+their recorded outcome, as DEVLOG 034 fixed; with `--scan`, candidate 00 would fit at θ = 0.775.
+
+Of the 24 new draws, 8 have one dealer, 9 two and 7 three.
+
+---
+
 ## 035 · 2026-10-28 · C6's bots across markets: rankings and profit attribution
 
 Report: [`results/c6-rankings.md`](results/c6-rankings.md).

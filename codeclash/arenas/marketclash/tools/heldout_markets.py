@@ -17,7 +17,13 @@ A candidate is accepted if its development scorecard (tools/validate_market.py -
 Tier A check that v2 passed on its validation block: A2, A3, A4, A6 and A7. A1 and A5 are reported,
 since v2 itself fails them. Ranges, rule and seed were fixed in this file before the first run.
 
+Amendment 1 (DEVLOG 036), fixed before candidate AMENDED_FROM was drawn: the dealer fit runs with
+`--scan`, so a candidate whose bisection bracket fails only at its upper end is still fitted. Earlier
+candidates keep the outcome recorded under the original rule. Candidates are one random stream, so
+`--start` continues it where an earlier run stopped, and summary.json keeps the earlier entries.
+
     python codeclash/arenas/marketclash/tools/heldout_markets.py --candidates 12 --out logs/heldout
+    python codeclash/arenas/marketclash/tools/heldout_markets.py --start 12 --candidates 24 --out logs/heldout
 """
 
 import argparse
@@ -32,6 +38,7 @@ ARENA_DIR = TOOLS_DIR.parent
 HELDOUT_DIR = ARENA_DIR / "markets" / "heldout"
 GENERATOR_SEED = "marketclash-heldout-v2"
 REQUIRED = ("A2", "A3", "A4", "A6", "A7")
+AMENDED_FROM = 12
 
 
 def draw(rng: random.Random) -> dict:
@@ -92,14 +99,19 @@ def run(cmd: list[str]) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--candidates", type=int, default=12)
+    parser.add_argument("--start", type=int, default=0, help="Index of the first candidate to evaluate")
+    parser.add_argument("--candidates", type=int, default=12, help="Number of candidates to evaluate")
     parser.add_argument("--out", type=Path, required=True, help="Working directory for fits and scorecards")
     args = parser.parse_args(argv)
     rng = random.Random(GENERATOR_SEED)
     HELDOUT_DIR.mkdir(parents=True, exist_ok=True)
-    summary = []
-    for i in range(args.candidates):
+    summary_path = HELDOUT_DIR / "summary.json"
+    earlier = json.loads(summary_path.read_text())["candidates"] if summary_path.exists() else []
+    summary = [c for c in earlier if c["candidate"] < args.start]
+    for i in range(args.start + args.candidates):
         candidate = draw(rng)
+        if i < args.start:
+            continue
         work = args.out / f"candidate_{i:02d}"
         work.mkdir(parents=True, exist_ok=True)
         base = json.dumps(candidate["market_params"], sort_keys=True)
@@ -112,6 +124,7 @@ def main(argv: list[str] | None = None) -> int:
                 base,
                 "--out",
                 str(work),
+                *(["--scan"] if i >= AMENDED_FROM else []),
             ]
         )
         fitted = work / "market_params.json"
@@ -150,8 +163,16 @@ def main(argv: list[str] | None = None) -> int:
                 json.dumps({"background": candidate["background"], "market_params": params}, indent=1)
             )
         print(f"candidate {i:02d}: {'accepted' if accepted else 'rejected'} {checks}", flush=True)
-    (HELDOUT_DIR / "summary.json").write_text(
-        json.dumps({"generator_seed": GENERATOR_SEED, "required": REQUIRED, "candidates": summary}, indent=1)
+    summary_path.write_text(
+        json.dumps(
+            {
+                "generator_seed": GENERATOR_SEED,
+                "required": REQUIRED,
+                "amended_from": AMENDED_FROM,
+                "candidates": summary,
+            },
+            indent=1,
+        )
     )
     return 0
 

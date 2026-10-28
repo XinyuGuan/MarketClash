@@ -15,6 +15,11 @@ with growing amplitude and does not converge. The amended default, `--method bis
 fixed point by bisection. Background-only days on development seeds from FIT_SEED, apart from the
 development scorecards (5,000,000).
 
+The bisection's upper end is the v1 estimate, which can lie below THETA_LOW in other markets (some
+held-out candidates). With `--scan`, used by heldout_markets.py from its amendment 1 on, such a failed
+bracket falls back to doubling theta from THETA_LOW, up to THETA_MAX, until the excess turns
+negative. A bracket that holds is unchanged by `--scan`.
+
     python codeclash/arenas/marketclash/tools/fit_flow_learning.py --out logs/p1
 """
 
@@ -40,6 +45,8 @@ TOLERANCE = 0.10
 MAX_ITERATIONS = 5
 THETA_LOW = 0.05
 """Lower end of the bisection bracket: dealers that barely learn (theta = 0 switches P1 off)."""
+THETA_MAX = 6.4
+"""Upper limit of the fallback scan (--scan)."""
 
 
 def market_params(theta: float, rho: float, base: dict | None = None) -> dict | None:
@@ -101,12 +108,13 @@ def iterate(run, v1: dict) -> tuple[dict, bool, list]:
     return {"theta": current["theta"], "rho": current["rho"]}, False, records
 
 
-def bisect(run, v1: dict) -> tuple[dict, bool, list]:
+def bisect(run, v1: dict, scan: bool = False) -> tuple[dict, bool, list]:
     """Amended method (see the proposal): the same fixed point, found by bisection on theta.
 
     At each theta, rho is re-estimated until it changes by less than TOLERANCE. The bracket starts at
     THETA_LOW, where dealers barely learn, and at the v1 estimate; it is halved until its width is
-    below TOLERANCE times its midpoint.
+    below TOLERANCE times its midpoint. With `scan`, a failed upper end is replaced by the first of
+    2, 4, 8, ... times THETA_LOW (up to THETA_MAX) with a negative excess.
     """
     records, state = [], {"rho": v1["rho"]}
 
@@ -121,8 +129,19 @@ def bisect(run, v1: dict) -> tuple[dict, bool, list]:
         return estimated["theta"] - theta
 
     lo, hi = THETA_LOW, v1["theta"]
-    if not excess(lo) > 0 > excess(hi):
+    if not excess(lo) > 0:
         return {"theta": None, "rho": None}, False, records
+    if not 0 > excess(hi):
+        if not scan:
+            return {"theta": None, "rho": None}, False, records
+        hi = None
+        while lo * 2 <= THETA_MAX:
+            if excess(lo * 2) < 0:
+                hi = lo * 2
+                break
+            lo *= 2
+        if hi is None:
+            return {"theta": None, "rho": None}, False, records
     while hi - lo > TOLERANCE * (lo + hi) / 2:
         mid = (lo + hi) / 2
         lo, hi = (mid, hi) if excess(mid) > 0 else (lo, mid)
@@ -134,6 +153,7 @@ def bisect(run, v1: dict) -> tuple[dict, bool, list]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--method", choices=("iterate", "bisect"), default="bisect")
+    parser.add_argument("--scan", action="store_true", help="Fallback scan when the bisection bracket fails")
     parser.add_argument("--background", default=None, help="Background spec, as in run_market.py")
     parser.add_argument("--market-params", default=None, help="Other market parameters: JSON or @path")
     parser.add_argument("--days", type=int, default=200)
@@ -156,9 +176,13 @@ def main(argv: list[str] | None = None) -> int:
             return estimated
 
         v1 = run(0.0, 0.0)
-        final, converged, records = (iterate if args.method == "iterate" else bisect)(run, v1)
+        if args.method == "iterate":
+            final, converged, records = iterate(run, v1)
+        else:
+            final, converged, records = bisect(run, v1, scan=args.scan)
     result = {
         "method": args.method,
+        "scan": args.scan,
         "background": args.background or DEFAULT_BACKGROUND,
         "market_params": base,
         "seeds": [seeds[0], seeds[-1]],
