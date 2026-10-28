@@ -1,0 +1,1277 @@
+{
+ "seed": 5000000,
+ "days": 200,
+ "signs": {
+  "per_fill": {
+   "trades": 590984,
+   "share": {
+    "fundamental": 0.239,
+    "informed": 0.021,
+    "mm": 0.009,
+    "momentum": 0.102,
+    "noise": 0.63
+   },
+   "by_lag": {
+    "1": {
+     "total": 0.191,
+     "same trader": 0.2025,
+     "same type, other trader": 0.0114,
+     "different types": -0.0229,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0271,
+       "same type, other trader": 0.0045
+      },
+      "informed": {
+       "same trader": 0.0082,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0011,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0284,
+       "same type, other trader": 0.0113
+      },
+      "noise": {
+       "same trader": 0.1376,
+       "same type, other trader": -0.0045
+      }
+     }
+    },
+    "2": {
+     "total": 0.0127,
+     "same trader": 0.0151,
+     "same type, other trader": 0.0156,
+     "different types": -0.0179,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0016,
+       "same type, other trader": 0.005
+      },
+      "informed": {
+       "same trader": 0.0013,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0036,
+       "same type, other trader": 0.0161
+      },
+      "noise": {
+       "same trader": 0.0084,
+       "same type, other trader": -0.0056
+      }
+     }
+    },
+    "5": {
+     "total": 0.0363,
+     "same trader": 0.0089,
+     "same type, other trader": 0.0213,
+     "different types": 0.0061,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.002,
+       "same type, other trader": 0.0078
+      },
+      "informed": {
+       "same trader": 0.0009,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0001
+      },
+      "momentum": {
+       "same trader": 0.0061,
+       "same type, other trader": 0.0142
+      },
+      "noise": {
+       "same trader": -0.0001,
+       "same type, other trader": -0.0007
+      }
+     }
+    },
+    "10": {
+     "total": 0.0353,
+     "same trader": 0.0091,
+     "same type, other trader": 0.0199,
+     "different types": 0.0062,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0019,
+       "same type, other trader": 0.0072
+      },
+      "informed": {
+       "same trader": 0.0009,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0001
+      },
+      "momentum": {
+       "same trader": 0.0063,
+       "same type, other trader": 0.013
+      },
+      "noise": {
+       "same trader": 0.0001,
+       "same type, other trader": -0.0003
+      }
+     }
+    },
+    "20": {
+     "total": 0.0332,
+     "same trader": 0.0083,
+     "same type, other trader": 0.0187,
+     "different types": 0.0063,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0016,
+       "same type, other trader": 0.0067
+      },
+      "informed": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0057,
+       "same type, other trader": 0.0117
+      },
+      "noise": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0002
+      }
+     }
+    },
+    "50": {
+     "total": 0.0296,
+     "same trader": 0.0056,
+     "same type, other trader": 0.0147,
+     "different types": 0.0093,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0012,
+       "same type, other trader": 0.0058
+      },
+      "informed": {
+       "same trader": 0.0006,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0039,
+       "same type, other trader": 0.0081
+      },
+      "noise": {
+       "same trader": -0.0001,
+       "same type, other trader": 0.0007
+      }
+     }
+    },
+    "100": {
+     "total": 0.0135,
+     "same trader": 0.0028,
+     "same type, other trader": 0.0071,
+     "different types": 0.0036,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0007,
+       "same type, other trader": 0.0032
+      },
+      "informed": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0018,
+       "same type, other trader": 0.0037
+      },
+      "noise": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0002
+      }
+     }
+    }
+   }
+  },
+  "per_taker_order": {
+   "trades": 473050,
+   "share": {
+    "fundamental": 0.266,
+    "informed": 0.016,
+    "mm": 0.009,
+    "momentum": 0.094,
+    "noise": 0.614
+   },
+   "by_lag": {
+    "1": {
+     "total": -0.0108,
+     "same trader": 0.0036,
+     "same type, other trader": 0.0142,
+     "different types": -0.0286,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0014,
+       "same type, other trader": 0.0057
+      },
+      "informed": {
+       "same trader": 0.0002,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0021,
+       "same type, other trader": 0.0141
+      },
+      "noise": {
+       "same trader": -0.0001,
+       "same type, other trader": -0.0056
+      }
+     }
+    },
+    "2": {
+     "total": 0.0186,
+     "same trader": 0.0068,
+     "same type, other trader": 0.0187,
+     "different types": -0.0069,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0023,
+       "same type, other trader": 0.0082
+      },
+      "informed": {
+       "same trader": 0.0004,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0039,
+       "same type, other trader": 0.0131
+      },
+      "noise": {
+       "same trader": 0.0002,
+       "same type, other trader": -0.0027
+      }
+     }
+    },
+    "5": {
+     "total": 0.0334,
+     "same trader": 0.0091,
+     "same type, other trader": 0.0215,
+     "different types": 0.0029,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0022,
+       "same type, other trader": 0.0096
+      },
+      "informed": {
+       "same trader": 0.0006,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0001
+      },
+      "momentum": {
+       "same trader": 0.0058,
+       "same type, other trader": 0.0116
+      },
+      "noise": {
+       "same trader": 0.0004,
+       "same type, other trader": 0.0002
+      }
+     }
+    },
+    "10": {
+     "total": 0.0288,
+     "same trader": 0.0081,
+     "same type, other trader": 0.0181,
+     "different types": 0.0026,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.002,
+       "same type, other trader": 0.009
+      },
+      "informed": {
+       "same trader": 0.0005,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0054,
+       "same type, other trader": 0.0108
+      },
+      "noise": {
+       "same trader": 0.0001,
+       "same type, other trader": -0.0017
+      }
+     }
+    },
+    "20": {
+     "total": 0.0296,
+     "same trader": 0.008,
+     "same type, other trader": 0.0175,
+     "different types": 0.0041,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0023,
+       "same type, other trader": 0.0083
+      },
+      "informed": {
+       "same trader": 0.0005,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0047,
+       "same type, other trader": 0.0092
+      },
+      "noise": {
+       "same trader": 0.0005,
+       "same type, other trader": -0.0
+      }
+     }
+    },
+    "50": {
+     "total": 0.0219,
+     "same trader": 0.0051,
+     "same type, other trader": 0.0117,
+     "different types": 0.0051,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0019,
+       "same type, other trader": 0.0065
+      },
+      "informed": {
+       "same trader": 0.0003,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": 0.0,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0027,
+       "same type, other trader": 0.0057
+      },
+      "noise": {
+       "same trader": 0.0002,
+       "same type, other trader": -0.0005
+      }
+     }
+    },
+    "100": {
+     "total": 0.0062,
+     "same trader": 0.0016,
+     "same type, other trader": 0.0059,
+     "different types": -0.0013,
+     "per_type": {
+      "fundamental": {
+       "same trader": 0.0008,
+       "same type, other trader": 0.0018
+      },
+      "informed": {
+       "same trader": 0.0001,
+       "same type, other trader": 0.0
+      },
+      "mm": {
+       "same trader": -0.0,
+       "same type, other trader": 0.0
+      },
+      "momentum": {
+       "same trader": 0.0009,
+       "same type, other trader": 0.0019
+      },
+      "noise": {
+       "same trader": -0.0002,
+       "same type, other trader": 0.0021
+      }
+     }
+    }
+   }
+  },
+  "no momentum traders": {
+   "1": {
+    "total": -0.0293,
+    "same trader": 0.0021,
+    "same type, other trader": -0.0011,
+    "different types": -0.0304,
+    "per_type": {
+     "fundamental": {
+      "same trader": 0.0019,
+      "same type, other trader": 0.0048
+     },
+     "informed": {
+      "same trader": 0.0003,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "noise": {
+      "same trader": -0.0,
+      "same type, other trader": -0.0059
+     }
+    }
+   },
+   "2": {
+    "total": -0.0008,
+    "same trader": 0.0031,
+    "same type, other trader": 0.0059,
+    "different types": -0.0098,
+    "per_type": {
+     "fundamental": {
+      "same trader": 0.0027,
+      "same type, other trader": 0.0083
+     },
+     "informed": {
+      "same trader": 0.0004,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "noise": {
+      "same trader": -0.0,
+      "same type, other trader": -0.0023
+     }
+    }
+   },
+   "5": {
+    "total": 0.0119,
+    "same trader": 0.003,
+    "same type, other trader": 0.0109,
+    "different types": -0.002,
+    "per_type": {
+     "fundamental": {
+      "same trader": 0.0023,
+      "same type, other trader": 0.0104
+     },
+     "informed": {
+      "same trader": 0.0006,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "noise": {
+      "same trader": 0.0001,
+      "same type, other trader": 0.0005
+     }
+    }
+   },
+   "10": {
+    "total": 0.0105,
+    "same trader": 0.0025,
+    "same type, other trader": 0.0095,
+    "different types": -0.0015,
+    "per_type": {
+     "fundamental": {
+      "same trader": 0.0024,
+      "same type, other trader": 0.0099
+     },
+     "informed": {
+      "same trader": 0.0006,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "noise": {
+      "same trader": -0.0005,
+      "same type, other trader": -0.0004
+     }
+    }
+   },
+   "20": {
+    "total": 0.0125,
+    "same trader": 0.0032,
+    "same type, other trader": 0.0093,
+    "different types": -0.0,
+    "per_type": {
+     "fundamental": {
+      "same trader": 0.0022,
+      "same type, other trader": 0.0088
+     },
+     "informed": {
+      "same trader": 0.0005,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "noise": {
+      "same trader": 0.0005,
+      "same type, other trader": 0.0005
+     }
+    }
+   },
+   "50": {
+    "total": 0.0044,
+    "same trader": 0.0016,
+    "same type, other trader": 0.0053,
+    "different types": -0.0025,
+    "per_type": {
+     "fundamental": {
+      "same trader": 0.0013,
+      "same type, other trader": 0.0055
+     },
+     "informed": {
+      "same trader": 0.0003,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": -0.0
+     },
+     "noise": {
+      "same trader": 0.0,
+      "same type, other trader": -0.0002
+     }
+    }
+   },
+   "100": {
+    "total": 0.0028,
+    "same trader": 0.0017,
+    "same type, other trader": 0.0036,
+    "different types": -0.0024,
+    "per_type": {
+     "fundamental": {
+      "same trader": 0.0008,
+      "same type, other trader": 0.0037
+     },
+     "informed": {
+      "same trader": 0.0002,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "noise": {
+      "same trader": 0.0007,
+      "same type, other trader": -0.0001
+     }
+    }
+   }
+  },
+  "no fundamental traders": {
+   "1": {
+    "total": 0.0103,
+    "same trader": 0.0041,
+    "same type, other trader": 0.0113,
+    "different types": -0.0051,
+    "per_type": {
+     "informed": {
+      "same trader": 0.0012,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "momentum": {
+      "same trader": 0.0027,
+      "same type, other trader": 0.0138
+     },
+     "noise": {
+      "same trader": 0.0002,
+      "same type, other trader": -0.0025
+     }
+    }
+   },
+   "2": {
+    "total": 0.0181,
+    "same trader": 0.0065,
+    "same type, other trader": 0.0116,
+    "different types": 0.0,
+    "per_type": {
+     "informed": {
+      "same trader": 0.0019,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0001
+     },
+     "momentum": {
+      "same trader": 0.0044,
+      "same type, other trader": 0.0126
+     },
+     "noise": {
+      "same trader": 0.0001,
+      "same type, other trader": -0.0011
+     }
+    }
+   },
+   "5": {
+    "total": 0.0161,
+    "same trader": 0.0079,
+    "same type, other trader": 0.0082,
+    "different types": -0.0,
+    "per_type": {
+     "informed": {
+      "same trader": 0.0024,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "momentum": {
+      "same trader": 0.0055,
+      "same type, other trader": 0.011
+     },
+     "noise": {
+      "same trader": -0.0,
+      "same type, other trader": -0.0028
+     }
+    }
+   },
+   "10": {
+    "total": 0.0185,
+    "same trader": 0.0084,
+    "same type, other trader": 0.0085,
+    "different types": 0.0016,
+    "per_type": {
+     "informed": {
+      "same trader": 0.0024,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0001,
+      "same type, other trader": 0.0
+     },
+     "momentum": {
+      "same trader": 0.0052,
+      "same type, other trader": 0.0106
+     },
+     "noise": {
+      "same trader": 0.0007,
+      "same type, other trader": -0.0022
+     }
+    }
+   },
+   "20": {
+    "total": 0.0191,
+    "same trader": 0.007,
+    "same type, other trader": 0.0098,
+    "different types": 0.0023,
+    "per_type": {
+     "informed": {
+      "same trader": 0.0022,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "momentum": {
+      "same trader": 0.0046,
+      "same type, other trader": 0.0094
+     },
+     "noise": {
+      "same trader": 0.0002,
+      "same type, other trader": 0.0003
+     }
+    }
+   },
+   "50": {
+    "total": 0.0118,
+    "same trader": 0.005,
+    "same type, other trader": 0.0048,
+    "different types": 0.002,
+    "per_type": {
+     "informed": {
+      "same trader": 0.0019,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "momentum": {
+      "same trader": 0.0034,
+      "same type, other trader": 0.0071
+     },
+     "noise": {
+      "same trader": -0.0004,
+      "same type, other trader": -0.0023
+     }
+    }
+   },
+   "100": {
+    "total": 0.0106,
+    "same trader": 0.0043,
+    "same type, other trader": 0.0058,
+    "different types": 0.0005,
+    "per_type": {
+     "informed": {
+      "same trader": 0.0016,
+      "same type, other trader": 0.0
+     },
+     "mm": {
+      "same trader": 0.0,
+      "same type, other trader": 0.0
+     },
+     "momentum": {
+      "same trader": 0.0025,
+      "same type, other trader": 0.0055
+     },
+     "noise": {
+      "same trader": 0.0002,
+      "same type, other trader": 0.0003
+     }
+    }
+   }
+  }
+ },
+ "discovery": {
+  "jumps": 204,
+  "mid_response": {
+   "0": 0.012,
+   "5": 0.067,
+   "10": 0.118,
+   "20": 0.259,
+   "50": 0.71,
+   "100": 0.855,
+   "200": 0.343
+  },
+  "fundamental_response": {
+   "0": 1.0,
+   "5": 0.971,
+   "10": 0.942,
+   "20": 0.894,
+   "50": 0.792,
+   "100": 0.624,
+   "200": 0.327
+  },
+  "gap_rms_ticks": 20.71,
+  "gap_acf": {
+   "1": 0.979,
+   "10": 0.818,
+   "50": 0.079,
+   "100": -0.227,
+   "200": 0.027,
+   "400": -0.002
+  },
+  "gap_half_life_steps": 27,
+  "return_acf_after_jump_vs_quiet": {
+   "after a jump": {
+    "1": {
+     "acf": 0.838,
+     "pairs": 6042
+    },
+    "2": {
+     "acf": 0.704,
+     "pairs": 5981
+    },
+    "3": {
+     "acf": 0.483,
+     "pairs": 5920
+    }
+   },
+   "quiet": {
+    "1": {
+     "acf": 0.168,
+     "pairs": 13288
+    },
+    "2": {
+     "acf": 0.152,
+     "pairs": 12890
+    },
+    "3": {
+     "acf": 0.072,
+     "pairs": 12498
+    }
+   }
+  },
+  "fundamental_return_acf": {
+   "10": [
+    -0.023,
+    -0.021,
+    -0.01
+   ],
+   "50": [
+    -0.127,
+    -0.08,
+    -0.076
+   ]
+  },
+  "mid_return_acf": {
+   "10": [
+    0.374,
+    0.319,
+    0.2
+   ],
+   "50": [
+    0.132,
+    -0.272,
+    -0.209
+   ]
+  }
+ },
+ "lifecycle": {
+  "cancels_per_trade": 0.421,
+  "by_type": {
+   "fundamental": {
+    "orders": 199369,
+    "resting_limit_orders": 199369,
+    "limit_orders_trading_on_arrival": 0.63,
+    "rested": 99090,
+    "exit_share": {
+     "fill": 0.631,
+     "cancel": 0.367,
+     "close": 0.002
+    },
+    "median_life_filled": 1.0,
+    "median_life_cancelled": 2.0,
+    "cancels_per_trade": 0.062
+   },
+   "informed": {
+    "orders": 8094,
+    "resting_limit_orders": 0,
+    "limit_orders_trading_on_arrival": null,
+    "rested": 0,
+    "exit_share": {},
+    "median_life_filled": NaN,
+    "median_life_cancelled": NaN,
+    "cancels_per_trade": 0.0
+   },
+   "mm": {
+    "orders": 160000,
+    "resting_limit_orders": 160000,
+    "limit_orders_trading_on_arrival": 0.028,
+    "rested": 159846,
+    "exit_share": {
+     "fill": 0.477,
+     "cancel": 0.519,
+     "close": 0.004
+    },
+    "median_life_filled": 2.0,
+    "median_life_cancelled": 5.0,
+    "cancels_per_trade": 0.14
+   },
+   "momentum": {
+    "orders": 44811,
+    "resting_limit_orders": 0,
+    "limit_orders_trading_on_arrival": null,
+    "rested": 0,
+    "exit_share": {},
+    "median_life_filled": NaN,
+    "median_life_cancelled": NaN,
+    "cancels_per_trade": 0.0
+   },
+   "noise": {
+    "orders": 599814,
+    "resting_limit_orders": 539799,
+    "limit_orders_trading_on_arrival": 0.431,
+    "rested": 308125,
+    "exit_share": {
+     "fill": 0.555,
+     "cancel": 0.42,
+     "close": 0.025
+    },
+    "median_life_filled": 4.0,
+    "median_life_cancelled": 38.0,
+    "cancels_per_trade": 0.219
+   }
+  },
+  "steps_with_an_empty_side": 0.0027,
+  "steps_with_spread_over_30": 0.0006
+ },
+ "horizons": {
+  "fundamental, default market": {
+   "1": 0.0,
+   "2": -0.004,
+   "5": -0.012,
+   "10": -0.023,
+   "20": -0.042,
+   "50": -0.127,
+   "100": -0.184
+  },
+  "default": {
+   "1": -0.175,
+   "2": -0.105,
+   "5": 0.156,
+   "10": 0.374,
+   "20": 0.442,
+   "50": 0.132,
+   "100": -0.282
+  },
+  "momentum window 10 (default 20)": {
+   "1": -0.201,
+   "2": -0.143,
+   "5": 0.112,
+   "10": 0.284,
+   "20": 0.359,
+   "50": 0.197,
+   "100": -0.155
+  },
+  "momentum window 40": {
+   "1": -0.17,
+   "2": -0.099,
+   "5": 0.155,
+   "10": 0.37,
+   "20": 0.504,
+   "50": 0.216,
+   "100": -0.374
+  },
+  "no momentum traders": {
+   "1": -0.211,
+   "2": -0.173,
+   "5": 0.022,
+   "10": 0.195,
+   "20": 0.313,
+   "50": 0.263,
+   "100": -0.03
+  },
+  "no fundamental traders": {
+   "1": -0.106,
+   "2": -0.047,
+   "5": 0.285,
+   "10": 0.507,
+   "20": 0.644,
+   "50": 0.664,
+   "100": 0.539
+  },
+  "market makers requote every step (default 5)": {
+   "1": 0.212,
+   "2": 0.349,
+   "5": 0.528,
+   "10": 0.599,
+   "20": 0.482,
+   "50": -0.142,
+   "100": -0.416
+  },
+  "market makers requote every 10 steps": {
+   "1": -0.204,
+   "2": -0.188,
+   "5": -0.09,
+   "10": 0.081,
+   "20": 0.154,
+   "50": -0.088,
+   "100": -0.199
+  },
+  "fundamental reverts twice as fast (kappa 0.01)": {
+   "1": -0.178,
+   "2": -0.111,
+   "5": 0.138,
+   "10": 0.351,
+   "20": 0.414,
+   "50": 0.058,
+   "100": -0.38
+  },
+  "fundamental, fundamental reverts twice as fast (kappa 0.01)": {
+   "1": -0.002,
+   "2": -0.009,
+   "5": -0.024,
+   "10": -0.047,
+   "20": -0.085,
+   "50": -0.21,
+   "100": -0.306
+  },
+  "fundamental reverts half as fast (kappa 0.0025)": {
+   "1": -0.18,
+   "2": -0.112,
+   "5": 0.168,
+   "10": 0.401,
+   "20": 0.477,
+   "50": 0.177,
+   "100": -0.233
+  },
+  "fundamental, fundamental reverts half as fast (kappa 0.0025)": {
+   "1": 0.002,
+   "2": -0.001,
+   "5": -0.006,
+   "10": -0.011,
+   "20": -0.02,
+   "50": -0.08,
+   "100": -0.104
+  },
+  "no fundamental jumps": {
+   "1": -0.195,
+   "2": -0.143,
+   "5": 0.053,
+   "10": 0.23,
+   "20": 0.298,
+   "50": -0.017,
+   "100": -0.43
+  },
+  "fundamental, no fundamental jumps": {
+   "1": -0.003,
+   "2": -0.002,
+   "5": -0.002,
+   "10": -0.009,
+   "20": -0.041,
+   "50": -0.134,
+   "100": -0.219
+  }
+ },
+ "impact": {
+  "25": {
+   "impact_at_completion": {
+    "4": "+1.17 [+0.72, +1.61]",
+    "8": "+2.70 [+2.21, +3.17]",
+    "16": "+4.86 [+4.19, +5.54]",
+    "32": "+11.14 [+10.08, +12.18]",
+    "64": "+21.86 [+20.40, +23.25]",
+    "128": "+32.13 [+30.07, +34.16]"
+   },
+   "remaining_after": {
+    "100": {
+     "4": -0.31,
+     "8": -0.53,
+     "16": -0.15,
+     "32": -0.1,
+     "64": -0.09,
+     "128": -0.1
+    },
+    "300": {
+     "4": -0.68,
+     "8": 0.11,
+     "16": 0.05,
+     "32": 0.07,
+     "64": 0.02,
+     "128": -0.0
+    }
+   },
+   "exponent": 0.976,
+   "exponent_95": [
+    0.898,
+    1.104
+   ],
+   "participation_per_step": {
+    "4": 0.16,
+    "8": 0.32,
+    "16": 0.64,
+    "32": 1.28,
+    "64": 2.56,
+    "128": 5.12
+   }
+  },
+  "50": {
+   "impact_at_completion": {
+    "4": "+0.82 [+0.35, +1.28]",
+    "8": "+2.45 [+1.77, +3.12]",
+    "16": "+5.29 [+4.49, +6.14]",
+    "32": "+10.25 [+9.10, +11.43]",
+    "64": "+22.82 [+20.97, +24.69]",
+    "128": "+44.83 [+42.36, +47.32]"
+   },
+   "remaining_after": {
+    "100": {
+     "4": -0.25,
+     "8": -0.12,
+     "16": -0.16,
+     "32": -0.18,
+     "64": -0.12,
+     "128": -0.06
+    },
+    "300": {
+     "4": -0.21,
+     "8": -0.49,
+     "16": -0.09,
+     "32": -0.02,
+     "64": -0.0,
+     "128": 0.01
+    }
+   },
+   "exponent": 1.127,
+   "exponent_95": [
+    1.027,
+    1.32
+   ],
+   "participation_per_step": {
+    "4": 0.08,
+    "8": 0.16,
+    "16": 0.32,
+    "32": 0.64,
+    "64": 1.28,
+    "128": 2.56
+   }
+  },
+  "100": {
+   "impact_at_completion": {
+    "4": "+0.51 [-0.24, +1.22]",
+    "8": "+1.93 [+1.05, +2.81]",
+    "16": "+3.57 [+2.55, +4.60]",
+    "32": "+6.74 [+5.66, +7.81]",
+    "64": "+14.36 [+12.96, +15.88]",
+    "128": "+34.05 [+31.50, +37.08]"
+   },
+   "remaining_after": {
+    "100": {
+     "4": -0.58,
+     "8": -0.5,
+     "16": -0.33,
+     "32": -0.26,
+     "64": -0.16,
+     "128": -0.14
+    },
+    "300": {
+     "4": -0.63,
+     "8": -0.15,
+     "16": -0.02,
+     "32": -0.01,
+     "64": -0.05,
+     "128": 0.01
+    }
+   },
+   "exponent": 1.142,
+   "exponent_95": [
+    0.917,
+    1.592
+   ],
+   "participation_per_step": {
+    "4": 0.04,
+    "8": 0.08,
+    "16": 0.16,
+    "32": 0.32,
+    "64": 0.64,
+    "128": 1.28
+   }
+  },
+  "200": {
+   "impact_at_completion": {
+    "4": "-0.50 [-1.40, +0.40]",
+    "8": "+0.84 [-0.14, +1.79]",
+    "16": "+1.31 [+0.10, +2.47]",
+    "32": "+2.32 [+1.17, +3.43]",
+    "64": "+5.79 [+4.52, +7.04]",
+    "128": "+12.36 [+10.92, +13.77]"
+   },
+   "remaining_after": {
+    "100": {
+     "4": -0.03,
+     "8": -0.01,
+     "16": -0.99,
+     "32": -0.45,
+     "64": -0.37,
+     "128": -0.21
+    },
+    "300": {
+     "4": 2.15,
+     "8": -0.55,
+     "16": 0.22,
+     "32": -0.05,
+     "64": -0.02,
+     "128": -0.02
+    }
+   },
+   "exponent": 0.989,
+   "exponent_95": [
+    0.753,
+    1.692
+   ],
+   "participation_per_step": {
+    "4": 0.02,
+    "8": 0.04,
+    "16": 0.08,
+    "32": 0.16,
+    "64": 0.32,
+    "128": 0.64
+   }
+  }
+ },
+ "zoo": {
+  "noop": {
+   "pnl": "+0.00 [+0.00, +0.00]",
+   "volume_per_day": 0.0,
+   "mean_abs_final_position": 0.0
+  },
+  "starter bot": {
+   "pnl": "+5.19 [+4.15, +6.15]",
+   "volume_per_day": 222.5,
+   "mean_abs_final_position": 15.7
+  },
+  "naive market maker": {
+   "pnl": "+13.17 [+11.29, +15.08]",
+   "volume_per_day": 778.7,
+   "mean_abs_final_position": 19.8
+  },
+  "inventory-aware market maker": {
+   "pnl": "-4.97 [-8.05, -2.16]",
+   "volume_per_day": 734.0,
+   "mean_abs_final_position": 13.6
+  },
+  "momentum, 5-step window": {
+   "pnl": "-0.74 [-1.13, -0.31]",
+   "volume_per_day": 67.7,
+   "mean_abs_final_position": 0.5
+  },
+  "momentum, 20-step window (baseline)": {
+   "pnl": "+6.30 [+4.11, +8.36]",
+   "volume_per_day": 426.3,
+   "mean_abs_final_position": 7.0
+  },
+  "momentum, 50-step window": {
+   "pnl": "-4.71 [-7.19, -2.26]",
+   "volume_per_day": 434.0,
+   "mean_abs_final_position": 12.2
+  },
+  "momentum, 100-step window": {
+   "pnl": "-24.16 [-26.62, -21.63]",
+   "volume_per_day": 318.9,
+   "mean_abs_final_position": 15.0
+  },
+  "mean reversion to a moving average (baseline)": {
+   "pnl": "-15.85 [-17.29, -14.51]",
+   "volume_per_day": 513.3,
+   "mean_abs_final_position": 18.0
+  },
+  "mean reversion to the opening price": {
+   "pnl": "-3.98 [-5.33, -2.60]",
+   "volume_per_day": 454.7,
+   "mean_abs_final_position": 19.6
+  },
+  "book-imbalance taker": {
+   "pnl": "-56.88 [-58.94, -54.92]",
+   "volume_per_day": 1187.9,
+   "mean_abs_final_position": 2.8
+  },
+  "order-flow follower": {
+   "pnl": "-251.53 [-256.10, -246.92]",
+   "volume_per_day": 2997.4,
+   "mean_abs_final_position": 11.2
+  },
+  "oracle (knows the fundamental)": {
+   "pnl": "+62.55 [+57.49, +67.77]",
+   "volume_per_day": 785.6,
+   "mean_abs_final_position": 31.9
+  }
+ }
+}

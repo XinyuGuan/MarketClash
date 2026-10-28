@@ -90,6 +90,12 @@ established simulators build their background markets ([`doc/background-models.m
 the candidate below is not recommended, and the next step is a background model from the
 literature, measured as is.
 
+The step-0 diagnostics ([`diagnostics-v1.md`](diagnostics-v1.md)) refine the cause found by the
+ablations above:
+- news reaches the price slowly and then overshoots;
+- resting liquidity follows the mid;
+- momentum traders amplify the trend without setting its horizon.
+
 ## Open
 
 - F4: clustering exists at short lags but does not persist. Days are 1,000 steps and independent,

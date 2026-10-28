@@ -4,6 +4,62 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 015 · 2026-10-27 · Validation review and step-0 diagnostics
+
+**Validation review.** Four deep-research responses on how to design and validate the market are
+summarized in [`doc/validation-review.md`](doc/validation-review.md); the reports themselves are not
+included. They agree on four points:
+- replace the pass count with checks tied to the benchmark's purpose;
+- fix return predictability first;
+- treat the square-root law as a metaorder property;
+- stay single-asset for now.
+
+They also corrected entry 013. ABIDES's value agents price relative to the book, and its market makers
+quote around the mid, so "anchor on value" does not explain ABIDES's failure, nor would it fix ours.
+[`doc/background-models.md`](doc/background-models.md) now says so.
+
+**Step 0: measurements only.** New tool `tools/diagnose_market.py`. It uses development seeds from
+5,000,000, which calibration and validation never use. Report: [`results/diagnostics-v1.md`](results/diagnostics-v1.md).
+- **News absorption is slow, then overshoots.** After a fundamental jump the mid has moved 12% of the
+  way after 10 steps and 71% after 50, then passes the fundamental. 10-step return autocorrelation is
+  0.84 after jumps and 0.17 in quiet periods.
+- **Liquidity that follows the mid drives the trend.** Market makers requoting every step raise the
+  10-step autocorrelation from 0.37 to 0.60; requoting every 10 steps lowers it to 0.08. Without
+  momentum traders it is 0.20, and their window does not move the 20-step peak.
+- **Order-sign memory comes from herding, not splitting.** At lags 10–100 most of it comes from
+  different momentum or fundamental traders trading the same way. Per fill, lag 1 is inflated (0.19)
+  by orders that walk several resting orders; per taker order it is −0.01.
+- **Impact is linear at every duration** (exponent 0.98–1.14 for 25–200 steps) and fully transient:
+  it reverses within 100 steps, overshoots slightly, and is gone after 300.
+- **Nobody re-prices on information.** 43% of noise traders' and 63% of fundamental traders' limit
+  orders trade on arrival. Cancellations are 0.42 per trade, as in M6.
+- **Exploitability zoo.** Public-information strategies that earn:
+  - the naive market maker, +$13.17/day;
+  - the starter bot, +$5.19;
+  - 20-step momentum, +$6.30.
+
+  An oracle that knows the fundamental earns +$62.55. In-process baselines match the subprocess
+  evaluation within noise.
+
+**Found in the C6 logs.** V4.1 Flash read `market/background.py` in all 15 rounds, V4 Flash in 8.
+Final evaluations should use background configurations the agents have not seen.
+
+**Verified.**
+- The diagnostics reproduce the validation-day autocorrelation (0.37, 0.32, 0.20 against 0.36, 0.31,
+  0.20) and M6 (0.42).
+- The sign decomposition's parts sum to the total.
+- The metaorder relaxation intervals were computed separately for the three largest sizes.
+- `pytest tests/arenas tests/test_internet_control.py`: 266 passed.
+
+**Open.**
+- Fix the tiered validation protocol before changing the model.
+- Then test mechanisms one at a time, under the criterion in the review:
+  - market makers that update on unexpected order flow;
+  - value-based liquidity;
+  - a trader that splits parent orders.
+
+---
+
 ## 014 · 2026-10-27 · Extended market facts of the v1 market
 
 Added `tools/market_facts.py`, which measures the four facts of Cont (2001) not covered by

@@ -65,20 +65,34 @@ outcomes.
 
 ## What the three have in common, and what MarketClash v1 does differently
 
-In all three, **the bulk of the background liquidity is anchored on an estimate of the fundamental**:
+In all three, **the value estimate drives the main background traders**, though not always their
+prices:
 
-| | Main liquidity providers | Anchored on |
-|---|---|---|
-| ABIDES RMSC04 | value agents (Bayesian estimate) | the fundamental estimate |
-| PAMS FCN | heterogeneous FCN agents | a mix of value, trend and noise |
-| PyMarketSim | ZI agents with private values | the fundamental estimate |
-| **MarketClash v1** | zero-intelligence noise traders | **the current mid** |
+| | Main traders | Side chosen by | Price set relative to |
+|---|---|---|---|
+| ABIDES RMSC04 | value agents (Bayesian estimate) | the estimate versus the mid | the opposite best quote |
+| ABIDES RMSC04 | adaptive market makers | — | the mid |
+| PAMS FCN | heterogeneous FCN agents | a mix of value, trend and noise | the agent's expected price |
+| PyMarketSim | ZI agents with private values | random | the estimate plus a private value |
+| **MarketClash v1** | zero-intelligence noise traders | random | **the current mid** |
 
 MarketClash v1's noise traders place limit orders uniformly around the mid. Its fundamental traders
 redraw a very noisy estimate (sd 30 ticks) at every decision, with no learning. Its market makers
-quote around the mid. Nothing in the book is anchored on value, which is the cause of the trending
-returns found in the calibration ablations. The ad-hoc fix of that attempt (anchoring only the two
-market makers on value) points the same way, but is not a standard design and is not recommended.
+quote around the mid.
+
+**Correction (2026-10-27).** An earlier version of this page said that all three simulators anchor
+background liquidity on the fundamental, and that the lack of such anchoring causes v1's trending
+returns. ABIDES does not fit that description: its value agents price relative to the book, its
+market makers quote around the mid, and its own validation also failed absence of autocorrelation
+([`validation-review.md`](validation-review.md)).
+
+The step-0 diagnostics ([`results/diagnostics-v1.md`](../results/diagnostics-v1.md)) locate the trend
+in two places:
+- news reaches the price slowly;
+- resting liquidity follows the mid.
+
+The ad-hoc fix of the calibration attempt (anchoring the two market makers on value) addresses the
+second, but is not a standard design and is not recommended.
 
 Two more lessons:
 - **Measurement.** PAMS measures on one long session with trade-by-trade returns; Get Real compares
