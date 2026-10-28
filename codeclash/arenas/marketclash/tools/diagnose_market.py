@@ -26,11 +26,9 @@ market_facts.py (pooled over days, pairs within a day).
 """
 
 import argparse
-import importlib.util
 import json
 import math
 import sys
-from collections import deque
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -40,11 +38,12 @@ TOOLS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS_DIR))
 sys.path.insert(0, str(TOOLS_DIR.parent / "runtime"))
 
-from evaluate import BASELINES_DIR, RUNTIME_DIR, estimate  # noqa: E402
+from evaluate import estimate  # noqa: E402
 from market.background import DEFAULT_BACKGROUND  # noqa: E402
 from market.orderbook import BUY, SELL, OrderBook  # noqa: E402
 from market.simulation import TradingDay  # noqa: E402
 from market_facts import _acf, _mids  # noqa: E402
+from zoo import ORACLE, ZOO, oracle  # noqa: E402, F401  (re-exported for validate_market)
 
 DEV_SEED = 5_000_000
 N_STEPS = 1000
@@ -461,123 +460,6 @@ def impact_summary(results: dict[tuple[int, int], list[list[float]]]) -> dict:
 
 
 # --- Zoo ---
-
-
-def _load(path: Path):
-    """A fresh copy of a bot module, so module-level state starts empty every day."""
-    spec = importlib.util.spec_from_file_location(f"zoo_{path.stem}", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-def _towards(target: int, obs: dict, max_trade: int) -> list[dict]:
-    gap = target - obs["position"]
-    if gap == 0:
-        return []
-    return [{"type": "market", "side": BUY if gap > 0 else SELL, "qty": min(abs(gap), max_trade)}]
-
-
-def momentum(window: int):
-    """baselines/momentum.py with another look-back window."""
-    module = _load(BASELINES_DIR / "momentum.py")
-    module.WINDOW = window
-    module._mids = deque(maxlen=window + 1)
-    return module.on_step
-
-
-def contrarian(window: int):
-    """baselines/momentum.py with the target position reversed: bets against moves over `window` steps."""
-    module = _load(BASELINES_DIR / "momentum.py")
-    module.WINDOW = window
-    module._mids = deque(maxlen=window + 1)
-    module.TARGET = -module.TARGET
-    return module.on_step
-
-
-def opening_reversion(scale: int = 20, target: int = 30, every: int = 5):
-    """baselines/mean_reversion.py, but anchored on the first mid of the day instead of a moving average."""
-    state = {}
-
-    def on_step(obs):
-        bid, ask = obs["best_bid"], obs["best_ask"]
-        if bid is None or ask is None:
-            return []
-        mid = (bid + ask) / 2
-        state.setdefault("open", mid)
-        if obs["step"] % every:
-            return []
-        deviation = max(-1.0, min(1.0, (mid - state["open"]) / scale))
-        return _towards(-round(deviation * target), obs, 5)
-
-    return on_step
-
-
-def imbalance_taker(threshold: float = 0.3, target: int = 20):
-    """Holds a position on the side of the heavier book (top five levels)."""
-
-    def on_step(obs):
-        bids, asks = sum(q for _, q in obs["bids"]), sum(q for _, q in obs["asks"])
-        if bids + asks == 0:
-            return []
-        imbalance = (bids - asks) / (bids + asks)
-        return _towards(target if imbalance > threshold else -target if imbalance < -threshold else 0, obs, 5)
-
-    return on_step
-
-
-def flow_follower(window: int = 5, threshold: int = 5, target: int = 20):
-    """Holds a position in the direction of the net taker flow of the last `window` steps."""
-    flows = deque(maxlen=window)
-
-    def on_step(obs):
-        flows.append(sum(q if aggressor == BUY else -q for _, q, aggressor in obs["trades"]))
-        flow = sum(flows)
-        return _towards(target if flow > threshold else -target if flow < -threshold else 0, obs, 5)
-
-    return on_step
-
-
-def oracle(fundamental, margin: int = 3):
-    """Knows the current fundamental; takes only quotes mispriced by more than `margin` ticks.
-
-    Immediate-or-cancel limits at the value minus (plus) the margin, like the informed background
-    trader, up to the position limit. A rule that instead chased a target position with market orders
-    paid more in spread than the information was worth.
-    """
-
-    def on_step(obs):
-        value, limits, position = fundamental(), obs["limits"], obs["position"]
-        if obs["best_ask"] is not None and obs["best_ask"] < value - margin and position < limits["max_position"]:
-            qty = min(limits["max_order_qty"], limits["max_position"] - position)
-            return [{"type": "limit", "side": BUY, "price": math.floor(value - margin), "qty": qty, "ioc": True}]
-        if obs["best_bid"] is not None and obs["best_bid"] > value + margin and position > -limits["max_position"]:
-            qty = min(limits["max_order_qty"], limits["max_position"] + position)
-            return [{"type": "limit", "side": SELL, "price": math.ceil(value + margin), "qty": qty, "ioc": True}]
-        return []
-
-    return on_step
-
-
-ZOO = {
-    "noop": lambda: _load(BASELINES_DIR / "noop.py").on_step,
-    "starter bot": lambda: _load(RUNTIME_DIR / "trader.py").on_step,
-    "naive market maker": lambda: _load(BASELINES_DIR / "naive_mm.py").on_step,
-    "inventory-aware market maker": lambda: _load(BASELINES_DIR / "inventory_mm.py").on_step,
-    "momentum, 5-step window": lambda: momentum(5),
-    "momentum, 20-step window (baseline)": lambda: _load(BASELINES_DIR / "momentum.py").on_step,
-    "momentum, 50-step window": lambda: momentum(50),
-    "momentum, 100-step window": lambda: momentum(100),
-    "mean reversion to a moving average (baseline)": lambda: _load(BASELINES_DIR / "mean_reversion.py").on_step,
-    "mean reversion to the opening price": opening_reversion,
-    "book-imbalance taker": imbalance_taker,
-    "order-flow follower": flow_follower,
-    # Added with P1, after protocol 1.0: not part of its A2 list.
-    "contrarian, 10-step window": lambda: contrarian(10),
-    "contrarian, 20-step window": lambda: contrarian(20),
-    "contrarian, 50-step window": lambda: contrarian(50),
-}
-ORACLE = "oracle (knows the fundamental)"
 
 
 def zoo_day(seed: int, name: str) -> dict:

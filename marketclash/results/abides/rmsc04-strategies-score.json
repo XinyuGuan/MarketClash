@@ -1,0 +1,142 @@
+{
+ "sessions_per_strategy": {
+  "book-imbalance taker": 200,
+  "contrarian, 10-step window": 200,
+  "contrarian, 20-step window": 200,
+  "contrarian, 50-step window": 200,
+  "inventory-aware market maker": 200,
+  "mean reversion to a moving average (baseline)": 200,
+  "mean reversion to the opening price": 200,
+  "momentum, 100-step window": 200,
+  "momentum, 20-step window (baseline)": 200,
+  "momentum, 5-step window": 200,
+  "momentum, 50-step window": 200,
+  "naive market maker": 200,
+  "oracle (knows the fundamental)": 200,
+  "order-flow follower": 200,
+  "round trip, 20 shares over 10 + 10 steps": 200,
+  "round trip, 50 shares over 10 + 10 steps": 200,
+  "round trip, 50 shares over 50 + 50 steps": 200,
+  "starter bot": 200
+ },
+ "A2": {
+  "level": 0.9938,
+  "strategies": {
+   "momentum, 5-step window": {
+    "mean": -2.27,
+    "interval": [
+     -2.91,
+     -1.71
+    ]
+   },
+   "momentum, 20-step window (baseline)": {
+    "mean": -1.51,
+    "interval": [
+     -2.47,
+     -0.68
+    ]
+   },
+   "momentum, 50-step window": {
+    "mean": 3.61,
+    "interval": [
+     1.92,
+     5.05
+    ]
+   },
+   "momentum, 100-step window": {
+    "mean": 6.57,
+    "interval": [
+     4.94,
+     8.18
+    ]
+   },
+   "mean reversion to a moving average (baseline)": {
+    "mean": -14.53,
+    "interval": [
+     -16.74,
+     -12.22
+    ]
+   },
+   "mean reversion to the opening price": {
+    "mean": -11.11,
+    "interval": [
+     -13.79,
+     -8.45
+    ]
+   },
+   "book-imbalance taker": {
+    "mean": 7.45,
+    "interval": [
+     5.9,
+     8.93
+    ]
+   },
+   "order-flow follower": {
+    "mean": -17.06,
+    "interval": [
+     -20.26,
+     -14.22
+    ]
+   }
+  },
+  "pass": false
+ },
+ "A3": {
+  "level": 0.9833,
+  "strategies": {
+   "round trip, 20 shares over 10 + 10 steps": {
+    "mean": -0.37,
+    "interval": [
+     -0.47,
+     -0.28
+    ]
+   },
+   "round trip, 50 shares over 10 + 10 steps": {
+    "mean": -0.98,
+    "interval": [
+     -1.24,
+     -0.73
+    ]
+   },
+   "round trip, 50 shares over 50 + 50 steps": {
+    "mean": -1.11,
+    "interval": [
+     -1.86,
+     -0.38
+    ]
+   }
+  },
+  "pass": true
+ },
+ "A4": {
+  "oracle": "+87.27 [+83.11, +91.62]",
+  "best public": "book-imbalance taker",
+  "best public pnl": "+7.45 [+6.36, +8.54]",
+  "difference (unpaired)": [
+   79.82,
+   75.68,
+   84.23
+  ],
+  "pass": true
+ },
+ "all strategies": {
+  "book-imbalance taker": "+7.45 [+6.36, +8.54]",
+  "contrarian, 10-step window": "-1.71 [-2.00, -1.43]",
+  "contrarian, 20-step window": "-3.90 [-4.37, -3.44]",
+  "contrarian, 50-step window": "-9.22 [-10.12, -8.33]",
+  "inventory-aware market maker": "-7.31 [-8.53, -6.12]",
+  "mean reversion to a moving average (baseline)": "-14.53 [-16.13, -12.98]",
+  "mean reversion to the opening price": "-11.11 [-13.20, -9.15]",
+  "momentum, 100-step window": "+6.57 [+5.37, +7.69]",
+  "momentum, 20-step window (baseline)": "-1.51 [-2.19, -0.95]",
+  "momentum, 5-step window": "-2.27 [-2.75, -1.84]",
+  "momentum, 50-step window": "+3.61 [+2.50, +4.66]",
+  "naive market maker": "-8.17 [-9.95, -6.50]",
+  "oracle (knows the fundamental)": "+87.27 [+83.11, +91.62]",
+  "order-flow follower": "-17.06 [-19.31, -14.97]",
+  "round trip, 20 shares over 10 + 10 steps": "-0.37 [-0.45, -0.29]",
+  "round trip, 50 shares over 10 + 10 steps": "-0.98 [-1.20, -0.77]",
+  "round trip, 50 shares over 50 + 50 steps": "-1.11 [-1.76, -0.47]",
+  "starter bot": "-3.80 [-4.89, -2.85]"
+ }
+}

@@ -56,6 +56,7 @@ from market.orderbook import BUY, SELL  # noqa: E402
 from market.simulation import TradingDay  # noqa: E402
 from market_facts import EWMA_LAMBDA, _leverage, _power_law_exponent, _skew  # noqa: E402
 from stylized_facts import _normalize, excess_kurtosis, hill_tail_index, within_day_acf  # noqa: E402
+from zoo import ROUND_TRIPS, round_trip  # noqa: E402
 
 PROTOCOL_VERSION = "1.0"
 VALIDATION_BASE = 10_000_000
@@ -80,10 +81,6 @@ PUBLIC_TAKERS = (
     "order-flow follower",
 )
 MARKET_MAKERS = ("starter bot", "naive market maker", "inventory-aware market maker")
-ROUND_TRIPS = {
-    f"round trip, {q} shares over {leg} + {leg} steps": (q, leg) for q, leg in ((20, 10), (50, 10), (50, 50))
-}
-ROUND_TRIP_START = 300
 RESPONSE_SIZES = (4, 8, 16, 32, 64, 128)
 RESPONSE_DURATIONS = (25, 100)
 RESPONSE_MIN_SIZE = 16
@@ -162,21 +159,6 @@ def protocol_day(seed: int, background: str | None, params: dict | None) -> dict
         }
     )
     return record
-
-
-def round_trip(qty: int, leg: int, side: str):
-    """Buys (sells) `qty` shares over `leg` steps from ROUND_TRIP_START, then trades them back over `leg` steps."""
-    back = SELL if side == BUY else BUY
-
-    def on_step(obs):
-        i = obs["step"] - ROUND_TRIP_START
-        if not 0 <= i < 2 * leg:
-            return []
-        j = i % leg
-        shares = (j + 1) * qty // leg - j * qty // leg
-        return [{"type": "market", "side": side if i < leg else back, "qty": shares}] if shares else []
-
-    return on_step
 
 
 def strategy_day(seed: int, name: str, background: str | None, params: dict | None) -> float:

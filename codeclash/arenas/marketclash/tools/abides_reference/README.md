@@ -28,6 +28,11 @@ It is used only for the order-size mixture.
     --sessions 200 --out logs/abides/rmsc04
 # In MarketClash's environment: the same statistics as tools/validate_market.py.
 python codeclash/arenas/marketclash/tools/abides_reference/score_abides.py logs/abides/rmsc04 --out logs/abides/rmsc04-score
+# In ABIDES's environment: MarketClash's strategies (tools/zoo.py) as one extra ABIDES agent.
+../third_party/abides-env/bin/python -I codeclash/arenas/marketclash/tools/abides_reference/run_rmsc04_strategies.py \
+    --sessions 200 --out logs/abides/strategies
+# In MarketClash's environment: checks A2-A4.
+python codeclash/arenas/marketclash/tools/abides_reference/score_abides_strategies.py logs/abides/strategies
 ```
 
 ## Mapping
@@ -36,6 +41,9 @@ python codeclash/arenas/marketclash/tools/abides_reference/score_abides.py logs/
   1.8 s. Prices and the fundamental are sampled at the end of each step.
 - **Prices:** cents play the role of ticks.
 - **Configuration:** `build_config`'s defaults; only the seed changes, from 20,000,000.
-- **Statistics:** `score_abides.py` covers A1, A6, A7 and the Tier B and C statistics. The checks
-  that need strategies trading in the market (A2–A5) need them as ABIDES agents, and are not part of
-  these two scripts.
+- **Checks:** `score_abides.py` covers A1, A6, A7 and the Tier B and C statistics, and
+  `score_abides_strategies.py` covers A2–A4.
+  - An added agent changes ABIDES's latency model, so a seed is not the same day across strategies.
+    A4 is therefore compared unpaired.
+  - A5 needs paired runs with and without a metaorder, so it is not measured.
+- **Results:** [`marketclash/results/abides-rmsc04.md`](../../../../../marketclash/results/abides-rmsc04.md).

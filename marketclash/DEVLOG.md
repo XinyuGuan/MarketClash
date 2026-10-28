@@ -4,6 +4,35 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 029 · 2026-10-28 · ABIDES RMSC04 under MarketClash's protocol (part 2): strategies
+
+Report: [`results/abides-rmsc04.md`](results/abides-rmsc04.md).
+
+**Code.**
+- MarketClash's reference strategies moved from `diagnose_market.py` and `validate_market.py` into
+  `tools/zoo.py`. It is Python 3.9-compatible and imports nothing from the runtime. Before and after
+  the move, all 18 strategies gave identical PnL on three development days.
+- `abides_reference/run_rmsc04_strategies.py` runs each strategy as one extra ABIDES agent.
+  - The agent wakes every 1.8 s, sees the top five levels and the last step's taker volume, and
+    trades with the arena's limits.
+  - Immediate-or-cancel orders are emulated by cancelling the rest at the next wake-up.
+- `score_abides_strategies.py` applies A2–A4.
+
+**Results** (18 strategies, 200 sessions each, seeds from 20,000,000).
+- **A2 fails.** Three public strategies earn significantly: the book-imbalance taker (+$7.45 per
+  day), 100-step momentum (+$6.57) and 50-step momentum (+$3.61). The momentum gains match ABIDES's
+  positive autocorrelation at 50–100 steps. The imbalance gain is the large-tick effect: the median
+  spread is 1 cent.
+- **A3 passes**: round trips lose $0.37–1.11 per day.
+- **A4 passes**: the oracle earns +$87.27, against +$7.45 for the best public strategy (unpaired).
+- **The market makers lose**: naive −$8.17, inventory-aware −$7.31.
+
+**Scorecard.** ABIDES RMSC04 fails A1, A2 and A6 (self-trades), passes A3, A4 and A7, and A5 is not
+measured. MarketClash's development market (v1 + P1 + P5) fails only A1, with a similar largest
+deviation (0.26 against 0.24). The comparison holds under the stated time mapping (1 step = 1.8 s).
+
+---
+
 ## 028 · 2026-10-28 · P5 measured: adopted for development
 
 Report: [`results/p5-dev.md`](results/p5-dev.md). With κ = 0, P1's re-fit gives θ = 0.811 and
