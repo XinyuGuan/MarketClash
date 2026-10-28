@@ -4,6 +4,31 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 018 · 2026-10-27 · Proposal P1: market makers that learn from order-flow surprises
+
+Step 2 begins with the first mechanism proposal, committed before any code or measurement:
+[`doc/proposals/p1-flow-surprise-market-maker.md`](doc/proposals/p1-flow-surprise-market-maker.md).
+
+- **Mechanism.** The background market makers centre their quotes on a belief μ instead of the mid.
+  μ moves by θ times the unexpected part of the previous step's net taker flow, with an AR(1) forecast
+  ρ (Madhavan, Richardson & Roomans 1997; Glosten & Milgrom 1985; Kyle 1985). Everything else is
+  unchanged, and the mechanism is off by default.
+- **Parameters.** ρ is the lag-1 autocorrelation of flow. θ is the least-squares slope of the dealers'
+  pricing error on the surprise. Both are estimated on development seeds, iterated to a fixed point
+  in the market that uses them.
+- **Expected effects.** Written for every Tier A check and for B1, B3, B6, B7 and B9.
+- **Adoption rule.** P1 is adopted if A1 or A2 improves and no Tier A pass turns into a failure.
+
+Roadmap after the protocol:
+- step 2: mechanisms P1–P3, then a frozen v2 market scored on validation block 1;
+- step 3: a faithful ABIDES RMSC04 population as a reference market;
+- step 4: benchmark checks (held-out configurations, frozen panel, ranking stability, profit
+  attribution);
+- step 5: tournaments with several models;
+- step 6: analysis and writing.
+
+---
+
 ## 017 · 2026-10-27 · v1 scorecard under protocol 1.0
 
 First scorecard, on validation block 0, run after the protocol was committed (`472ed26`). Report:
