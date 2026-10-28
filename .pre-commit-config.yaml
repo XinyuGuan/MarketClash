@@ -2,7 +2,7 @@ ci:
   autoupdate_commit_msg: "chore: update pre-commit hooks"
 
 # Skip notebooks-as-py and committed sample logs (raw game data + imported bot source).
-exclude: '\.ipynb\.py$|^logs/'
+exclude: '\.ipynb\.py$|^logs/|^codeclash/arenas/marketclash/panel/c6/'
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

@@ -6,7 +6,9 @@ the same evaluation days as rankings.py. Bots are agent-written code, so they ru
 image without network.
 
     python codeclash/arenas/marketclash/tools/attribute_versions.py logs/c6/progress --out logs/c6/attribution \\
-        --versions "deepseek-v4-flash r0;deepseek-v4-flash r12" --markets v1,v2
+        --versions "deepseek-v4-flash r0;deepseek-v4-flash r12" --markets v1,v2,held-out
+
+Markets are named as in rankings.py; "held-out" stands for every accepted held-out configuration.
 """
 
 import argparse
@@ -14,12 +16,12 @@ import json
 import shutil
 import statistics
 import sys
-from dataclasses import asdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from evaluate import EVAL_SEED, Scenario, estimate, market_json  # noqa: E402
+from evaluate import EVAL_SEED, estimate  # noqa: E402
+from panel import select_markets  # noqa: E402
 from progress import run_in_docker  # noqa: E402
 from rankings import DAYS, distinct_versions  # noqa: E402
 
@@ -38,10 +40,11 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     if not (args.out / "versions").exists():
         shutil.copytree(args.progress / "versions", args.out / "versions")
-    markets = args.markets.split(",")
+    plan = select_markets(args.markets.split(","))
+    markets = list(plan)
     jobs = [
         {"kind": "attribution", "player": v["player"], "round": v["round"], "market": m, "days": DAYS, "seed": EVAL_SEED,
-         "scenario": asdict(Scenario(market_params=market_json(m), attribution=True)), "agents": {"bot": v["path"]}}
+         "scenario": {**plan[m], "attribution": True}, "agents": {"bot": v["path"]}}
         for m in markets
         for v in versions
     ]  # fmt: skip

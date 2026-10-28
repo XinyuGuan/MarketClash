@@ -96,6 +96,8 @@ exclude = [
     "tests/test_data",
     # Exclude commands so they don't get the __future__ imports
     "config/commands",
+    # Frozen agent-written bots of MarketClash's reference panel: kept byte for byte
+    "codeclash/arenas/marketclash/panel/c6",
 ]
 
 line-length = 120

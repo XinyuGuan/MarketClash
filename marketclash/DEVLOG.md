@@ -4,6 +4,47 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 039 · 2026-10-28 · Benchmark protocol 1.0, the reference panel, and C7's config
+
+Committed before the C6 dry run and before C7, the first tournament under the protocol.
+
+**[`doc/benchmark-protocol.md`](doc/benchmark-protocol.md)** fixes the markets (v2 for training, and
+H, the 13 held-out configurations), the evaluation days (100 per lineup, from 1,000,000), the scores
+and the outcomes.
+- The primary outcomes are held-out progress (Δ_held, final minus starter in H) and the transfer
+  gap (Δ_train − Δ_held).
+- Models are compared by their final versions' panel score in H, with Bonferroni over pairs.
+
+**Reference panel, version 1** (`codeclash/arenas/marketclash/panel/`). Seven frozen members, checked
+by SHA-256 before every run:
+- our four: the starter, `inventory_mm`, `momentum` and `mean_reversion`;
+- three C6 bots: V4 Flash rounds 11 and 14, and V4.1 Flash round 4.
+
+The panel lies outside the agents' workspace. The C6 files are kept byte for byte and excluded from
+linting.
+
+**Tools.**
+- `tools/panel.py` scores versions alone and against each member, in v2 and H. It reports per-member
+  scores, the held-out mean, final minus starter, and the rank agreement of static and panel scores.
+- `tools/attribute_versions.py` now accepts held-out markets.
+- Three unit tests cover the panel: the members are frozen, `held-out` expands, and member scores are
+  averaged day by day. 279 tests pass.
+- A 10-day trial in Docker ran with no timeouts or errors, and its static scores were identical to
+  the rankings run.
+
+**C7** (`configs/pvp/MarketClash__deepseek-v4-flash__deepseek-v4.1-flash__r15__s50__v2.yaml`). The
+user chose to replay C6's pairing, DeepSeek V4 Flash against V4.1 Flash. The config differs from C6's
+in one line, `market: v2`, so with the models held fixed the two tournaments differ only in the
+market.
+
+**Order.**
+1. The C6 dry run: static scores in the new held-out markets, panel scores in v1 (all 17 versions)
+   and in H (the starter and both finals), and attribution in H.
+2. C7. It runs alone, so that load does not cause bot timeouts.
+3. C7 is scored under the protocol.
+
+---
+
 ## 038 · 2026-10-28 · Held-out family enlarged to 13 configurations
 
 `heldout_markets.py --start 12 --candidates 24` evaluated candidates 12–35 under amendment 1 (DEVLOG
