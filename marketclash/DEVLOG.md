@@ -4,6 +4,30 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 020 · 2026-10-27 · Proposal P2: institutions that split parent orders
+
+The second mechanism proposal, committed before any code or measurement:
+[`doc/proposals/p2-order-splitting-institutions.md`](doc/proposals/p2-order-splitting-institutions.md).
+
+- **Mechanism.** A new background type, `institution`. Each institution always works one parent order
+  of random side. Sizes are Pareto-tailed with α = 1.5 (Bershova & Rakhlin 2013; Sato & Kanazawa
+  2023), capped at 10% of daily volume. Orders are executed in one-share child orders at 0.25 per
+  step. Institutions ignore prices and the fundamental.
+- **Target.** The source of order-sign memory. Real markets get it from splitting (Tóth et al. 2015),
+  v1 from herding. The second target is an economic payer for liquidity provision.
+- **Control.** Identical institutions whose child orders draw their side afresh: same volume, no
+  persistence.
+- **P1's θ and ρ are re-fitted** in each market with P1's own method. The dealers' rule is unchanged.
+- **Adoption rule** (P2 targets Tier B, so it is fixed in the proposal):
+  1. the lag-10 sign split is dominated by "same trader";
+  2. lag-100 sign memory exceeds the control's;
+  3. no Tier A pass is lost;
+  4. A1's largest deviation grows by at most 0.05.
+- **Expected:** A1 and A2 are uncertain and may get worse. One-step-ahead dealers cannot anticipate
+  long-memory flow, which is the classic route to trends.
+
+---
+
 ## 019 · 2026-10-27 · P1 measured: adopted for development
 
 Report: [`results/p1-dev.md`](results/p1-dev.md). Code (committed before measuring, `1b9f04f`):
