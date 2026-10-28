@@ -4,6 +4,21 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 025 · 2026-10-28 · Correction to entry 024: RMSC04's value agents do learn
+
+Entry 024 said RMSC04 disables the value agents' Kalman learning. It does not.
+- RMSC04's `sigma_s = 0` goes into the oracle's parameters (`configs/rmsc04.py`, line 127).
+- The value agents are built without it (lines 190–205), so they keep the class default of 100,000.
+- After a typical wait their prior variance dwarfs the observation variance (1,000). Their estimate
+  is in effect the latest noisy observation, with a standard deviation of about 32 cents.
+
+The error came from reading a fetched summary of the config instead of the source. It was caught by
+running RMSC04 locally, where prices followed the fundamental. Since then the pinned repository is
+cloned at `third_party/abides-jpmc-public` and checked directly. The oracle's correction in entry 024
+stands. `doc/background-models.md` is corrected again.
+
+---
+
 ## 024 · 2026-10-28 · Corrections to the ABIDES description
 
 Re-read before porting ABIDES's RMSC04 population, from `abides-jpmc-public` at `f9cbe51`: the config,
