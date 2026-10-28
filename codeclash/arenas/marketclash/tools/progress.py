@@ -8,6 +8,9 @@ whose bot code did not change, and scores the distinct versions on held-out eval
 - versus opponent: each version against the opponent's final version;
 - control: two copies of one unchanged version, which should score zero (proposal validation (d)).
 
+Versions are scored in the market the tournament was played in, as round 0's results record it. C6's
+rounds record no market parameters, so it is scored with the engine's defaults (v1), as before.
+
 Bots are agent-written code, so they run inside the arena's Docker image with networking disabled.
 
     python codeclash/arenas/marketclash/tools/progress.py logs/c6/PvpTournament.MarketClash... \\
@@ -27,11 +30,14 @@ import statistics
 import subprocess
 import sys
 import tarfile
+from dataclasses import asdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "runtime"))
 
-from evaluate import EVAL_SEED, Estimate, Scenario, estimate, paired, run_lineup, series  # noqa: E402
+from evaluate import EVAL_SEED, Estimate, Scenario, estimate, market_json, paired, run_lineup, series  # noqa: E402
+from market.background import DEFAULT_BACKGROUND  # noqa: E402
 
 ARENA_DIR = Path(__file__).resolve().parents[1]
 IMAGE = "codeclash/marketclash"
@@ -121,8 +127,24 @@ def rebuild_versions(tournament: Path, out: Path) -> list[dict]:
     return versions
 
 
-def plan_jobs(versions: list[dict]) -> list[dict]:
-    """Lineups to run. Static runs share one bot name, so the background faces identical random streams."""
+def tournament_market(tournament: Path) -> tuple[str, dict] | None:
+    """(label, Scenario fields) of the market round 0 was played in; None for the engine's defaults."""
+    with tarfile.open(tournament / "rounds" / "round_0.tar.gz") as tar:
+        member = next(m for m in tar.getmembers() if m.name.endswith("market_results.json"))
+        config = json.load(tar.extractfile(member))["config"]
+    params = config.get("market_params") or {}
+    if not params and config["background"] == DEFAULT_BACKGROUND:
+        return None
+    text = json.dumps(params, sort_keys=True) if params else None
+    label = "v2" if text == market_json("v2") and config["background"] == DEFAULT_BACKGROUND else "tournament"
+    return label, asdict(Scenario(background=config["background"], market_params=text))
+
+
+def plan_jobs(versions: list[dict], market: tuple[str, dict] | None = None) -> list[dict]:
+    """Lineups to run. Static runs share one bot name, so the background faces identical random streams.
+
+    `market` (from tournament_market) adds a scenario to every job; None runs the default scenario (v1).
+    """
     players = sorted({v["player"] for v in versions})
     distinct = {p: [] for p in players}
     for v in versions:
@@ -172,6 +194,9 @@ def plan_jobs(versions: list[dict]) -> list[dict]:
                     "agents": {"new": path(same[-1]), "old": path(same[0])},
                 }
             )
+    if market is not None:
+        for job in jobs:
+            job["market"], job["scenario"] = market
     return jobs
 
 
@@ -239,7 +264,8 @@ def report(out: Path, versions: list[dict], tournament: Path) -> str:
         "# Progress Evaluation",
         "",
         f"Tournament `{tournament.name}`. Every distinct bot version was rebuilt from the logs and scored "
-        f"inside the arena image without network, on held-out days from seed {EVAL_SEED}: static runs "
+        f"inside the arena image without network, in the tournament's market "
+        f"({results[0]['job'].get('market', 'v1')}), on held-out days from seed {EVAL_SEED}: static runs "
         f"{STATIC_DAYS} days, head-to-head pairs {PAIR_DAYS} days, versus the opponent's final version "
         f"{OPPONENT_DAYS} days. Values are mean daily PnL in dollars with 95% bootstrap intervals; "
         '"n.s." marks intervals that include zero.',
@@ -360,10 +386,12 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     versions = rebuild_versions(args.tournament, args.out)
     (args.out / "versions.json").write_text(json.dumps(versions, indent=1))
-    jobs = plan_jobs(versions)
+    market = tournament_market(args.tournament)
+    jobs = plan_jobs(versions, market)
     (args.out / "jobs.json").write_text(json.dumps(jobs, indent=1))
     days = sum(job["days"] for job in jobs)
-    print(f"{len(versions)} round versions, {len(jobs)} lineups, {days} simulated days")
+    label = market[0] if market else "v1"
+    print(f"{len(versions)} round versions, {len(jobs)} lineups, {days} simulated days, market {label}")
     if args.plan_only:
         return 0
     run_in_docker(args.out)

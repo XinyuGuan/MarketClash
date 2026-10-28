@@ -4,6 +4,18 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 040 · 2026-10-28 · The progress evaluation scores a tournament in its own market
+
+`tools/progress.py` ran every lineup in the default scenario, which is v1, so it would have scored
+C7's versions in the wrong market. It now reads the market of round 0 from the round's results (the
+runner records `market_params` and `background`), and adds that scenario to every job.
+- C6's rounds record no market parameters and the default background, so C6 keeps the default
+  scenario. Its job plan is identical to the one already run, so its results and keys stay valid.
+- A v2 tournament is labelled `v2`. Any other market is labelled `tournament`.
+- A unit test covers both cases with synthetic round archives. 280 tests pass.
+
+---
+
 ## 039 · 2026-10-28 · Benchmark protocol 1.0, the reference panel, and C7's config
 
 Committed before the C6 dry run and before C7, the first tournament under the protocol.

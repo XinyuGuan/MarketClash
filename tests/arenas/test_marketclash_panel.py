@@ -51,3 +51,34 @@ def test_report_averages_members_day_by_day():
     assert out["final_minus_starter"]["a r3"]["v2"]["static"].startswith("+3.50")
     assert out["final_minus_starter"]["b r2"]["v2"]["panel"].startswith("+8.00")
     assert json.dumps(out)
+
+
+def _tournament_with_round0(tmp_path, config):
+    import io
+    import tarfile
+
+    rounds = tmp_path / "rounds"
+    rounds.mkdir(parents=True)
+    data = json.dumps({"config": config}).encode()
+    with tarfile.open(rounds / "round_0.tar.gz", "w:gz") as tar:
+        info = tarfile.TarInfo("0/market_results.json")
+        info.size = len(data)
+        tar.addfile(info, io.BytesIO(data))
+    return tmp_path
+
+
+def test_tournaments_are_scored_in_their_own_market(tmp_path):
+    import progress
+    from evaluate import market_json
+    from market.background import DEFAULT_BACKGROUND
+
+    v2 = json.loads(market_json("v2"))
+    played_v2 = _tournament_with_round0(tmp_path / "c7", {"background": DEFAULT_BACKGROUND, "market_params": v2})
+    played_v1 = _tournament_with_round0(tmp_path / "c6", {"background": DEFAULT_BACKGROUND})
+
+    label, scenario = progress.tournament_market(played_v2)
+    assert label == "v2" and scenario["market_params"] == market_json("v2")
+    assert progress.tournament_market(played_v1) is None  # C6: the engine's defaults, jobs keep their keys
+    versions = [{"player": p, "round": 0, "fingerprint": "x"} for p in ("a", "b")]
+    jobs = progress.plan_jobs(versions, (label, scenario))
+    assert all(job["market"] == "v2" and job["scenario"] == scenario for job in jobs)
