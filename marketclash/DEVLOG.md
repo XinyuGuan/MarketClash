@@ -4,6 +4,36 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 045 · 2026-10-29 · Fix: a workspace simulates its own tournament's market
+
+Found while planning repeats in v1. The runtime ships `market_params.json` with the default
+market's parameters, v2 (DEVLOG 037). A v1 tournament would therefore let agents test locally in v2
+while it scores them in v1. No tournament is affected:
+- C7 was played in v2.
+- C6 predates the file.
+
+**Fix.**
+- When the arena creates a workspace, it writes the tournament's market, with any overrides, into
+  `market_params.json`.
+- If that differs from the shipped file, the arena commits it as "Tournament market" before any
+  agent turn. The file is then part of the starting codebase, not of an agent's changes.
+- A v2 workspace has nothing to commit, so it is the same as C7's.
+- `tools/progress.py` rebuilds versions from the runtime at the run's commit. It now writes the
+  tournament's market file into that base whenever the runtime has one, so an agent's diff to the
+  file still applies. For C7 the base is byte for byte unchanged.
+
+**Verified.**
+- Tests check that the shipped file equals the default market in the written format, that a v1
+  workspace gets `{}` committed, and that the rebuild uses the tournament's market. 71 MarketClash
+  tests pass.
+- With real containers, a v1 workspace has `{}` in a "Tournament market" commit, and a v2 workspace
+  still has a single commit with the shipped file.
+
+**Remaining difference from C6.** C6's workspace had no `market_params.json`, and its README did
+not mention one. In both cases the agents' local runs simulate v1.
+
+---
+
 ## 044 · 2026-10-29 · C7 scored under protocol 1.0
 
 C7 was scored with the protocol's tools, unchanged since the C6 dry run (DEVLOG 041). Results:

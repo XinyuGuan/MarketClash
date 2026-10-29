@@ -109,6 +109,11 @@ def test_tournaments_are_scored_in_their_own_market(tmp_path):
     label, scenario = progress.tournament_market(played_v2)
     assert label == "v2" and scenario["market_params"] == market_json("v2")
     assert progress.tournament_market(played_v1) is None  # C6: the engine's defaults, jobs keep their keys
+    # Versions are rebuilt from the workspace the arena started (market_file), not from the shipped default.
+    from codeclash.arenas.marketclash.marketclash import market_file
+
+    assert progress.starting_market_file(played_v2) == market_file(v2)
+    assert progress.starting_market_file(played_v1) == market_file({})
     versions = [{"player": p, "round": 0, "fingerprint": "x"} for p in ("a", "b")]
     jobs = progress.plan_jobs(versions, (label, scenario))
     assert all(job["market"] == "v2" and job["scenario"] == scenario for job in jobs)

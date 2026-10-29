@@ -26,6 +26,8 @@ SEED_FILE = "/root/.marketclash_seed"
 
 MARKETS_DIR = Path(__file__).resolve().parent / "markets"
 """Market versions: markets/<name>.json holds a version's parameters; v1 is the engine's defaults."""
+MARKET_FILE = "market_params.json"
+"""The workspace's market parameters, which agents' local runs simulate (runtime/README.md)."""
 
 
 def _merge(base: dict, overrides: dict) -> dict:
@@ -45,6 +47,11 @@ def market_params(market: str, overrides: dict | None = None) -> dict:
             raise ValueError(f"Unknown market version {market!r}; see {MARKETS_DIR}")
         params = json.loads(path.read_text())
     return _merge(params, overrides or {})
+
+
+def market_file(params: dict) -> str:
+    """Contents of the workspace's market_params.json for `params`, in the format the runtime ships."""
+    return json.dumps(params, indent=1, sort_keys=True) + "\n"
 
 
 def round_seed(tournament_seed: str, round_idx: int) -> int:
@@ -114,6 +121,19 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
 
     def _game_arg(self, key: str):
         return getattr(self, "game_config", {}).get(key, self.default_args[key])
+
+    def get_environment(self, branch_name: str | None = None):
+        environment = super().get_environment(branch_name)
+        # The image ships the default market's parameters. Another market's are committed before any
+        # agent turn, so agents test locally in the market they are scored in, and the file belongs to
+        # the starting codebase rather than to an agent's changes.
+        params = market_params(self._game_arg("market"), self._game_arg("market_params"))
+        cmd = (
+            f"printf '%s' {shlex.quote(market_file(params))} > {MARKET_FILE} && git add {MARKET_FILE}"
+            " && (git diff --cached --quiet || git commit -q -m 'Tournament market')"
+        )
+        assert_zero_exit_code(environment.execute(cmd), logger=self.logger)
+        return environment
 
     def _get_tournament_seed(self) -> str:
         if self._tournament_seed is None:

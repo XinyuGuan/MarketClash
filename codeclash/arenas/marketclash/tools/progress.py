@@ -101,6 +101,9 @@ def rebuild_versions(tournament: Path, out: Path) -> list[dict]:
             tar.extractall(out / "archive", filter="data")
         shutil.move(out / "archive" / "codeclash/arenas/marketclash/runtime", base)
         shutil.rmtree(out / "archive")
+        # The archive has the default market's file; the arena commits the tournament's before any turn.
+        if (base / "market_params.json").exists():
+            (base / "market_params.json").write_text(starting_market_file(tournament))
 
     versions = []
     for player in players:
@@ -127,11 +130,21 @@ def rebuild_versions(tournament: Path, out: Path) -> list[dict]:
     return versions
 
 
-def tournament_market(tournament: Path) -> tuple[str, dict] | None:
-    """(label, Scenario fields) of the market round 0 was played in; None for the engine's defaults."""
+def round0_config(tournament: Path) -> dict:
+    """The runner's config in round 0's results, which records the market played."""
     with tarfile.open(tournament / "rounds" / "round_0.tar.gz") as tar:
         member = next(m for m in tar.getmembers() if m.name.endswith("market_results.json"))
-        config = json.load(tar.extractfile(member))["config"]
+        return json.load(tar.extractfile(member))["config"]
+
+
+def starting_market_file(tournament: Path) -> str:
+    """The workspace's market_params.json at the start: the tournament's market (marketclash.market_file)."""
+    return json.dumps(round0_config(tournament).get("market_params") or {}, indent=1, sort_keys=True) + "\n"
+
+
+def tournament_market(tournament: Path) -> tuple[str, dict] | None:
+    """(label, Scenario fields) of the market round 0 was played in; None for the engine's defaults."""
+    config = round0_config(tournament)
     params = config.get("market_params") or {}
     if not params and config["background"] == DEFAULT_BACKGROUND:
         return None

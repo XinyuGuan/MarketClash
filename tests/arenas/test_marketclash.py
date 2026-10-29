@@ -1,15 +1,17 @@
 import json
+import shlex
 import subprocess
 from pathlib import Path
 
 import pytest
 
-from codeclash.arenas.arena import RoundStats
+from codeclash.arenas.arena import CodeArena, RoundStats
 from codeclash.arenas.marketclash.marketclash import (
     CRASH_SCORE,
     ROUND_SEED_BASE,
     SEED_FILE,
     MarketClashArena,
+    market_file,
     market_params,
     round_seed,
 )
@@ -195,8 +197,16 @@ class TestMarketClashExecution:
 
     def test_workspace_simulates_the_default_market(self):
         # Agents' local runs use runtime/market_params.json; it must be the market the arena plays by default.
-        shipped = json.loads((ARENA_DIR / "runtime" / "market_params.json").read_text())
-        assert shipped == market_params(MarketClashArena.default_args["market"])
+        shipped = (ARENA_DIR / "runtime" / "market_params.json").read_text()
+        assert shipped == market_file(market_params(MarketClashArena.default_args["market"]))
+
+    def test_workspace_simulates_the_tournament_market(self, monkeypatch):
+        # Another market's file is committed into each new workspace; the default's leaves nothing to commit.
+        monkeypatch.setattr(CodeArena, "get_environment", lambda self, branch_name=None: MockEnvironment())
+        (cmd,) = make_arena({"market": "v1"}).get_environment("player")._executed_commands
+
+        assert cmd.startswith(f"printf '%s' {shlex.quote(market_file({}))} > market_params.json && git add ")
+        assert cmd.endswith("&& (git diff --cached --quiet || git commit -q -m 'Tournament market')")
 
     def test_round_seeds_come_from_the_tournament_seed(self):
         arena = make_arena({"seed": 7, "reveal_fundamental": True})
