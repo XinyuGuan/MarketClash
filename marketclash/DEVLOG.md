@@ -38,6 +38,9 @@ V4.1 Flash won rounds 1–15.
   forfeited round, and leaves the round out of the correlation between tournament and static scores.
 - Rerun on C6, both tools give their earlier results. The progress report differs only in the
   market label added in DEVLOG 040.
+- `rankings.py` checked reproduction against the progress evaluation in v1 only, and its lookup had
+  no market in the key. It now uses the tournament's own market, v2 for C7. On C6's results the new
+  check still finds 17 of 17 versions identical in v1.
 
 **Versions to score.**
 - V4 Flash has 12 distinct versions: rounds 0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12 and 15.
