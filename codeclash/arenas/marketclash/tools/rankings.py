@@ -2,11 +2,12 @@
 
 Scores every distinct bot version of a tournament alone with the background (the static score) in
 several markets:
-- v1, the C6 tournament's market. It is re-run here and compared day by day with the progress
-  evaluation's static runs (their first DAYS days), which checks that the current engine reproduces
-  the tournament's market;
-- v2, the arena's default;
+- v1, the C6 tournament's market;
+- v2, the arena's default and C7's market;
 - each accepted held-out configuration (markets/heldout/, made by heldout_markets.py).
+
+The tournament's own market (v1 or v2) is compared day by day with the progress evaluation's static
+runs (their first DAYS days), which checks that the current engine reproduces it.
 
 Within a market, every version trades the same days (seeds from EVAL_SEED). Rankings are then
 compared across markets with Kendall's tau-b. Versions with identical code are scored once, which
@@ -136,18 +137,19 @@ def main(argv: list[str] | None = None) -> int:
             )
             scores[name][v["label"]] = series(results[key]["days"], "bot")
     result = report(versions, scores)
-    reproduced = [
-        v["label"]
-        for v in versions
-        if series(
-            progress[json.dumps({"kind": "static", "player": v["player"], "round": v["round"]}, sort_keys=True)][
-                "days"
-            ][:DAYS],
-            "bot",
+    progress_static = {
+        (e["job"]["player"], e["job"]["round"]): e for e in progress.values() if e["job"]["kind"] == "static"
+    }
+    trained = next(iter(progress_static.values()))["job"].get("market", "v1")  # progress.py labels the market
+    if trained in scores:
+        reproduced = [
+            v["label"]
+            for v in versions
+            if series(progress_static[(v["player"], v["round"])]["days"][:DAYS], "bot") == scores[trained][v["label"]]
+        ]
+        result[f"{trained}_reproduces_progress_evaluation"] = (
+            f"{len(reproduced)} of {len(versions)} versions identical day by day"
         )
-        == scores["v1"][v["label"]]
-    ]
-    result["v1_reproduces_progress_evaluation"] = f"{len(reproduced)} of {len(versions)} versions identical day by day"
     (args.out / "rankings.json").write_text(json.dumps(result, indent=1))
     print(json.dumps(result["kendall_tau"], indent=1))
     return 0
