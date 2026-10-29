@@ -4,6 +4,34 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 042 · 2026-10-28 · C7's first launch aborted: V4 Flash's endpoint was rate-limited
+
+The first launch of C7 (DEVLOG 041) was stopped by hand in round 1, at 17:20 PDT. Its logs are kept in
+`logs/c7-aborted-1/`, with the reason in its manifest.
+
+**What went wrong.**
+- **Rate limit.** From 15:21 PDT, every request of deepseek-v4-flash to its pinned endpoint
+  (`deepinfra/fp8`, no fallbacks) returned 429. It made no successful call in round 1.
+  - A one-token test request at 17:19 confirmed it: deepseek-v4-flash returned 429, and
+    deepseek-v4.1-flash on the same provider returned 200.
+  - The limit is DeepInfra's for this model, not the account's.
+- **Hibernation.** The Mac hibernated from 15:55 to 17:14 on a 1% battery.
+
+**Why restart instead of waiting.** The agent retries a failed request only a limited number of
+times. If it gave up, round 1 would have scored a bot that the agent could not edit.
+
+**Decision (Xinyu).** C7 is relaunched from scratch with the same config once the endpoint answers
+again. The endpoint stays pinned, so C7 still differs from C6 only in the market. Round 0 was the
+only round played, so little is lost.
+
+**Relaunch procedure.**
+- A script sends one-token requests to both models' pinned endpoints every 20 minutes.
+- It launches C7 when both answer and a recheck a minute later still succeeds, and only if the tree
+  is clean.
+- It runs under `caffeinate`, so the Mac does not sleep while it is on power.
+
+---
+
 ## 041 · 2026-10-28 · C6 dry run of the benchmark protocol; C7 launched
 
 The protocol requires scoring C6 with its tools before C7, to check the panel and the pipeline. C6
