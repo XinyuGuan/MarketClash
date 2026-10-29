@@ -17,18 +17,27 @@ The first launch of C7 (DEVLOG 041) was stopped by hand in round 1, at 17:20 PDT
   - The limit is DeepInfra's for this model, not the account's.
 - **Hibernation.** The Mac hibernated from 15:55 to 17:14 on a 1% battery.
 
-**Why restart instead of waiting.** The agent retries a failed request only a limited number of
-times. If it gave up, round 1 would have scored a bot that the agent could not edit.
+**Why restart instead of waiting.** An agent that gives up on its model leaves round 1 to a bot it
+could not edit. The run was also stalled for an unknown time.
+
+The agent's retry limit was checked later. CodeClash sets it to 90 attempts
+(`codeclash/agents/minisweagent.py`), which is about 85 minutes of 429s on one call. An endpoint that
+answers only part of the time therefore slows a run but does not cost an agent its round.
 
 **Decision (Xinyu).** C7 is relaunched from scratch with the same config once the endpoint answers
 again. The endpoint stays pinned, so C7 still differs from C6 only in the market. Round 0 was the
 only round played, so little is lost.
 
 **Relaunch procedure.**
-- A script sends one-token requests to both models' pinned endpoints every 20 minutes.
-- It launches C7 when both answer and a recheck a minute later still succeeds, and only if the tree
-  is clean.
+- A script sends one-token requests to both models' pinned endpoints every 5 minutes.
+- It launches C7 as soon as both answer, and only if the tree is clean.
+  - The first version also required a recheck a minute later. At 18:38 V4 Flash answered once and
+    failed the recheck, so the endpoint answers only part of the time.
+  - Given the 90-attempt retry limit, one success is enough.
 - It runs under `caffeinate`, so the Mac does not sleep while it is on power.
+- Xinyu set a limit of a few hours. The plan is that if V4 Flash's endpoint has not recovered by
+  22:00 PDT, both models move together to another provider that serves both in fp8, and the change
+  is recorded here.
 
 ---
 
