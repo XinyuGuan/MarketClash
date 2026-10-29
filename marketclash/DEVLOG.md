@@ -4,6 +4,48 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 046 · 2026-10-29 · Repeats planned: two more tournaments per market
+
+C6 and C7 differ in V4 Flash's transfer gap (+68.54 against +4.41, DEVLOG 044), but with one
+tournament per market that difference cannot be separated from variance between tournaments.
+
+**Decision (Xinyu).** First run two repeats of the pairing in each market. Whether to add more is
+decided after seeing the variance.
+
+**Runs,** in this order, so that drift in the endpoint over time does not line up with the market:
+
+| Run | Market | Config | Config sha256 |
+|---|---|---|---|
+| C8 | v1 | `MarketClash__deepseek-v4-flash__deepseek-v4.1-flash__r15__s50.yaml` (C6's) | `460c2ab4…` |
+| C9 | v2 | `MarketClash__deepseek-v4-flash__deepseek-v4.1-flash__r15__s50__v2.yaml` (C7's) | `13aa3c06…` |
+| C10 | v1 | as C8 | |
+| C11 | v2 | as C9 | |
+
+- Everything else is as in C6 and C7: the models, the pinned endpoint (`deepinfra/fp8`, no
+  fallbacks), the scaffold, the cost cap, and 15 rounds of 50 days.
+- Each tournament draws its own random seed.
+- The image is C7's (`sha256:e9a49df9…`).
+- The code is this commit, with the fix of DEVLOG 045.
+
+**Procedure.** One script runs the four in turn, under `caffeinate`, on power. For each run:
+1. It waits for both endpoints to answer, probing every 5 minutes. If they stay down for 6 hours, it
+   stops the queue.
+2. It plays the tournament, only from a clean tree, and writes a manifest.
+3. It runs `tools/inspect_tournament.py`, and stops the queue if any check fails.
+4. It scores the run under protocol 1.0, with the tournament's market as the training market:
+   - `progress.py` and `rankings.py`;
+   - `panel.py` and `attribute_versions.py`, in the training market and H, for the starter and each
+     final version;
+   - `outcomes.py`.
+
+**Analysis.**
+- Each run's outcomes are reported as for C7.
+- The outcomes are then compared across the three tournaments of each market: C6, C8 and C10 in v1,
+  and C7, C9 and C11 in v2. C6 differs from C8 and C10 only as noted in DEVLOG 045.
+- Estimated time is about 30 hours, at about $0.72 per tournament.
+
+---
+
 ## 045 · 2026-10-29 · Fix: a workspace simulates its own tournament's market
 
 Found while planning repeats in v1. The runtime ships `market_params.json` with the default
