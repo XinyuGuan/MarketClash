@@ -4,6 +4,46 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 044 · 2026-10-29 · C7 scored under protocol 1.0
+
+C7 was scored with the protocol's tools, unchanged since the C6 dry run (DEVLOG 041). Results:
+[`results/c7.md`](results/c7.md), with raw values in `results/c7/`.
+
+**Pipeline.**
+- The runs had 531 lineups of 100 days, after the progress evaluation's 96, all inside the arena's
+  image without network.
+- In v2, all 13 versions reproduce the progress evaluation day by day.
+- There were 7 decision timeouts. The only other errors are V4 Flash r8's `IndexError`, 25 a day,
+  the error that forfeited round 8.
+
+**Outcomes** (training market v2):
+
+| Player | Final | Δ_train | Δ_held | Transfer gap |
+|---|---|---|---|---|
+| V4 Flash | r15 | +1.40 (n.s.) | −3.01 [−4.34, −1.60] | +4.41 [+2.03, +6.92] |
+| V4.1 Flash | r2 | +16.05 [+9.03, +23.50] | +7.94 [+5.78, +10.13] | +8.12 [+1.16, +15.88] |
+
+- Models compared by P_held: V4 Flash r15 − V4.1 Flash r2 = −21.68 [−24.00, −19.34].
+- V4.1 Flash's single code change carries over to H at about half its size. Its four losses in H
+  are all in single-dealer configurations.
+- V4 Flash found no profitable strategy in 11 rewrites. Its final bot barely trades. It hard-codes
+  v2's dealer parameters, read from the shipped `market_params.json`.
+- τ(S_train, S_held) over V4 Flash's 12 versions is 0.88, because its big losers lose everywhere.
+
+**Against C6.**
+- V4.1 Flash is the better model in both tournaments.
+- V4 Flash's v1-specific gain, which reversed in H (G = +68.54), did not recur in v2.
+- C6's and C7's gaps are not measured over the same distance. H is built around v2, so C6's Δ_held
+  also includes the v1-to-v2 mechanism change.
+- One tournament per market cannot separate the market's effect from variance between tournaments.
+
+**Open.**
+- Repeats of the pairing, to measure that variance.
+- More pairings, each recorded here before it runs.
+- A held-out tier that changes mechanisms, not only parameters.
+
+---
+
 ## 043 · 2026-10-28 · C7 played; a forfeited round, and the tools that read it
 
 **C7 ran** from 19:42 to 22:53 PDT. It was the second launch, from commit `38d3b45`, and the
