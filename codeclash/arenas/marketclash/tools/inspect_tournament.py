@@ -23,7 +23,10 @@ def _round_results(tournament: Path, round_num: int) -> dict | None:
     if not archive.exists():
         return None
     with tarfile.open(archive) as tar:
-        member = tar.extractfile(f"{round_num}/market_results.json")
+        try:
+            member = tar.extractfile(f"{round_num}/market_results.json")
+        except KeyError:  # not simulated: a player's submission failed validation
+            return None
         return json.load(member) if member else None
 
 
@@ -92,6 +95,16 @@ def inspect(tournament: Path) -> tuple[list[str], bool]:
     internet_off = len(re.findall(r"Internet disabled for container", log))
     internet_failed = len(re.findall(r"FAILED to disable internet", log))
 
+    # A submission that fails validation forfeits its round: the other player wins automatically, nothing is
+    # simulated, and the round's scores are CodeClash's placeholders, not PnL.
+    forfeits = {}
+    for r in rounds:
+        for p, stats in round_stats[str(r)].get("player_stats", {}).items():
+            if stats.get("valid_submit") is False:
+                forfeits[(r, p)] = (stats.get("invalid_reason") or "unknown").strip().splitlines()[-1]
+    forfeited_rounds = {r for r, _ in forfeits}
+    validation_timeouts = [k for k, reason in forfeits.items() if "validation exceeded" in reason]
+
     per_round = []
     timeouts = collections.Counter()
     disabled_days = collections.Counter()
@@ -124,17 +137,20 @@ def inspect(tournament: Path) -> tuple[list[str], bool]:
         ),
         (
             f"round seeds are distinct, hashed from the tournament seed and in [1e9, 2e9): {seeds}",
-            len(set(seeds)) == len(seeds) == len(rounds)
+            len(set(seeds)) == len(seeds) == len(rounds) - len(forfeited_rounds)  # a forfeited round draws none
             and all(ROUND_SEED_RANGE[0] <= s < ROUND_SEED_RANGE[1] for s in seeds)
             and "Tournament seed (host-side only)" in log,
         ),
         (
-            f"every round played {sims} days for every player",
-            all(row[p]["days"] == sims for row in per_round for p in players),
+            f"every round with valid submissions played {sims} days for every player",
+            all(row[p]["days"] == sims for row in per_round for p in players if row["round"] not in forfeited_rounds),
         ),
         (
-            f"submissions validated: {validated} of {len(players) * len(rounds)}; failed: {failed_validation}",
-            validated == len(players) * len(rounds) and not failed_validation,
+            f"submissions validated: {validated} of {len(players) * len(rounds)}; failed: {failed_validation}, "
+            f"of which validation timeouts: {len(validation_timeouts)}",
+            validated + failed_validation == len(players) * len(rounds)
+            and failed_validation == len(forfeits)
+            and not validation_timeouts,
         ),
         (
             f"agent internet cut off: {internet_off} times for {len(players) * len(edit_rounds)} finished agent turns "
@@ -152,6 +168,8 @@ def inspect(tournament: Path) -> tuple[list[str], bool]:
 
     lines = [f"# Tournament check: `{tournament.name}`", "", "## Checks", ""]
     lines += [f"- {'pass' if passed else '**FAIL**'}: {text}" for text, passed in checks]
+    lines += [f"- info: rounds forfeited by an invalid submission (the bot's own error): {len(forfeits)}"]
+    lines += [f"  - round {r}, {p}: {reason}" for (r, p), reason in sorted(forfeits.items())]
     lines += [f"- info: bot timeouts (0.05 s per step): {dict(timeouts)}"]
     lines += [f"- info: bot-days disabled (all causes): {dict(disabled_days)}"]
     lines += [
@@ -163,7 +181,10 @@ def inspect(tournament: Path) -> tuple[list[str], bool]:
     for row in per_round:
         cells = []
         for p in players:
-            cells.append(f"{row['scores'].get(p, '–')}")
+            if row["round"] in forfeited_rounds:
+                cells.append("forfeit" if (row["round"], p) in forfeits else "automatic win")
+            else:
+                cells.append(f"{row['scores'].get(p, '–')}")
             info = row[p]
             if row["round"] == 0:
                 cells.append("starter code")

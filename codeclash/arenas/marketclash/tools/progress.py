@@ -254,6 +254,13 @@ def report(out: Path, versions: list[dict], tournament: Path) -> str:
     results = [entry for entry in json.loads((out / "results.json").read_text()).values()]
     metadata = json.loads((tournament / "metadata.json").read_text())
     round_scores = {int(r): s["scores"] for r, s in metadata["round_stats"].items()}
+    # A round with an invalid submission is forfeited: nothing is simulated, and its scores are CodeClash's
+    # placeholders (0 and an automatic win), not PnL. Such rounds get no tournament score here.
+    forfeited = {
+        int(r): {q for q, st in s.get("player_stats", {}).items() if st.get("valid_submit") is False}
+        for r, s in metadata["round_stats"].items()
+    }
+    forfeited = {r: qs for r, qs in forfeited.items() if qs}
     players = sorted({v["player"] for v in versions})
     by_kind = lambda kind, p: [e for e in results if e["job"]["kind"] == kind and e["job"]["player"] == p]  # noqa: E731
     health = {
@@ -309,19 +316,27 @@ def report(out: Path, versions: list[dict], tournament: Path) -> str:
                 prog_text = f"{prog:+.2f} (beats {wins}, loses to {losses} of {len(diffs)} earlier)"
             else:
                 prog_text = "–"
+            score = None if r in forfeited else round_scores[r][p]
+            score_text = f"{score:+.2f}" if score is not None else ("forfeit" if p in forfeited[r] else "automatic win")
             lines.append(
-                f"| {r} | r{vr} | {round_scores[r][p]:+.2f} | {_fmt(st)} | "
+                f"| {r} | r{vr} | {score_text} | {_fmt(st)} | "
                 f"{'–' if vr == 0 else _fmt(gain)} | {_fmt(opp)} | {'–' if vr == 0 else _fmt(opp_gain)} | {prog_text} |"
             )
             player_data.append(
-                {"round": r, "version": vr, "tournament": round_scores[r][p], "static": st, "static_gain": gain,
+                {"round": r, "version": vr, "tournament": score, "static": st, "static_gain": gain,
                  "versus_opponent": opp, "versus_opponent_gain": opp_gain, "progress": prog, "beats": wins,
                  "loses": losses, "earlier": len(diffs)}
             )  # fmt: skip
-        tournament_scores = [round_scores[d["round"]][p] for d in player_data if d["round"] > 0]
-        statics = [d["static"].mean for d in player_data if d["round"] > 0]
+        scored = [d for d in player_data if d["round"] > 0 and d["tournament"] is not None]
+        tournament_scores = [d["tournament"] for d in scored]
+        statics = [d["static"].mean for d in scored]
         corr = statistics.correlation(tournament_scores, statics) if len(set(statics)) > 1 else float("nan")
-        lines += ["", f"Correlation between tournament score and static score over rounds 1–15: {corr:.2f}."]
+        excluded = f", without forfeited round(s) {', '.join(map(str, sorted(forfeited)))}" if forfeited else ""
+        lines += [
+            "",
+            f"Correlation between tournament score and static score over rounds 1–{max(round_scores)}{excluded}: "
+            f"{corr:.2f}.",
+        ]
         for e in by_kind("control", p):
             ctrl = paired(series(e["days"], "new"), series(e["days"], "old"))
             lines.append(

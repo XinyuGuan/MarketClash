@@ -4,6 +4,53 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 043 · 2026-10-28 · C7 played; a forfeited round, and the tools that read it
+
+**C7 ran** from 19:42 to 22:53 PDT. It was the second launch, from commit `38d3b45`, and the
+watcher started it on the first successful probe (DEVLOG 042). Model cost was $0.72.
+
+`tools/inspect_tournament.py` passes every check (`logs/c7/inspect.md`):
+- 16 rounds were played, with distinct seeds.
+- All 900 model calls went to DeepInfra.
+- Agent internet was cut off in 30 of 30 turns.
+- No bot timeouts and no disabled bot-days.
+- 16 calls met a 429 during the run, the last at 20:33. All succeeded on retry.
+
+**Round 8 was forfeited.** V4 Flash's `trader.py` failed submission validation with
+`IndexError: list index out of range` at `trade_side = t[3]`.
+- The observation's `trades` are `[price, qty, aggressor]`. The four-field
+  `[step, price, qty, aggressor]` is the trade tape in the round logs, which the bot seems to have
+  assumed.
+- The validator's sample observation uses the engine's format (`runtime/market/simulation.py:149`),
+  so the bot would have failed in the game as well.
+- CodeClash then plays nothing. It gives the other player an automatic win, recorded as a score of
+  50, and the forfeiting player 0. Neither is a PnL.
+
+**Round winners.** V4 Flash won round 0, where both played the starter (−3.22 against −3.72).
+V4.1 Flash won rounds 1–15.
+
+**Tools fixed for forfeited rounds.**
+- `inspect_tournament.py` crashed on a round without `market_results.json`.
+  - It now lists forfeits as information.
+  - The seed check expects no seed for a forfeited round.
+  - Validation fails the check only on a validation timeout, which is an infrastructure cause.
+- `progress.py` would have used the placeholder scores. It now shows no tournament score for a
+  forfeited round, and leaves the round out of the correlation between tournament and static scores.
+- Rerun on C6, both tools give their earlier results. The progress report differs only in the
+  market label added in DEVLOG 040.
+
+**Versions to score.**
+- V4 Flash has 12 distinct versions: rounds 0, 1, 2, 3, 4, 5, 7, 8, 9, 11, 12 and 15.
+  - Round 8's version never played.
+  - It is scored like the others, because the protocol scores every distinct version the agent
+    wrote, and it is marked as forfeited in the results.
+- V4.1 Flash has 2: the starter and round 2.
+  - It changed `trader.py` only in round 2. Its other 38 files are analysis scripts, which
+    `trader.py` does not import.
+  - `progress.bot_fingerprint` would count imported local modules.
+
+---
+
 ## 042 · 2026-10-28 · C7's first launch aborted: V4 Flash's endpoint was rate-limited
 
 The first launch of C7 (DEVLOG 041) was stopped by hand in round 1, at 17:20 PDT. Its logs are kept in
