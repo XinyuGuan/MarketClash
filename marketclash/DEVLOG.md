@@ -4,6 +4,46 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 047 · 2026-10-29 · C8's first launch crashed: an agent's prompt outgrew the context window
+
+**What happened.**
+- C8 started at 04:03 PDT from `f8d1b09`, and rounds 0–11 were played.
+- In round 12, V4 Flash's agent ran `cat /logs/edits/*`, which printed every earlier agent
+  trajectory into its prompt: 4.35 million characters.
+- Its next request was about 1,105,666 tokens, over the endpoint's limit of 1,048,576, and
+  OpenRouter returned HTTP 400.
+- The agent retried the request 90 times. CodeClash then stopped the whole tournament at 07:58,
+  and the queue stopped as designed.
+- Logs: `logs/c8-aborted-1/`. Model cost was $0.57.
+
+**Why it could happen.** The scaffold shows the agent a command's whole output. mini-swe-agent's
+own default configuration cuts output above 10,000 characters, but the template of its OpenRouter
+model does not, and `configs/mini/default.yaml` sets none. C6 and C7 used the same scaffold:
+- 57 and 98 of their observations had at least 10,000 characters;
+- the largest, in C6, had 1.05 million.
+
+**Fix** (`codeclash/agents/minisweagent.py`).
+- A prompt that no longer fits the context window now ends the agent's turn, like the step limit,
+  with exit status `ContextWindowExceeded`.
+- The round is played with the codebase as the agent left it.
+- The request is not retried, since no retry can succeed.
+
+**Why not cut long outputs instead.** That would change what the agents see in 5–9% of
+observations, so the repeats would no longer use C6's and C7's scaffold. The fix changes nothing in
+a run that would not have crashed.
+
+**Verified.** Two new tests, `tests/test_context_overflow.py`, use mini-swe-agent's OpenRouter model
+with faked HTTP responses:
+- an overflow ends the turn after one request;
+- a server error is still retried, and then raised.
+
+The first test fails without the fix. The test suite passes.
+
+**Next.** C8 is relaunched from scratch with the same config, followed by C9–C11 as planned
+(DEVLOG 046).
+
+---
+
 ## 046 · 2026-10-29 · Repeats planned: two more tournaments per market
 
 C6 and C7 differ in V4 Flash's transfer gap (+68.54 against +4.41, DEVLOG 044), but with one

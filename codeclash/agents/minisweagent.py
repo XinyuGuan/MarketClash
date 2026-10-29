@@ -5,6 +5,7 @@ from collections.abc import Callable
 
 from minisweagent.agents.default import AgentConfig, DefaultAgent
 from minisweagent.environments.docker import DockerEnvironment
+from minisweagent.exceptions import LimitsExceeded
 from minisweagent.models import Model, get_model
 
 from codeclash import REPO_DIR
@@ -19,9 +20,37 @@ os.environ["LITELLM_MODEL_REGISTRY_PATH"] = str(
 )
 
 
+class ContextWindowExceeded(Exception):
+    """The prompt no longer fits the model's context window, so no retry can succeed."""
+
+
+def is_context_overflow(e: Exception) -> bool:
+    # OpenRouter answers HTTP 400 "This endpoint's maximum context length is ..."; litellm has its own type.
+    return "maximum context length" in str(e) or type(e).__name__ == "ContextWindowExceededError"
+
+
+def stop_retrying_on_context_overflow(model: Model) -> None:
+    """Make a context overflow abort the model's retries (by default 90 attempts, about 85 minutes)."""
+    if not hasattr(model, "_query") or not hasattr(model, "abort_exceptions"):
+        return
+    query = model._query
+
+    def _query(*args, **kwargs):
+        try:
+            return query(*args, **kwargs)
+        except Exception as e:
+            if is_context_overflow(e):
+                raise ContextWindowExceeded(str(e)) from e
+            raise
+
+    model._query = _query
+    model.abort_exceptions = [*model.abort_exceptions, ContextWindowExceeded]
+
+
 class ClashAgent(DefaultAgent):
     """`DefaultAgent` from mini-SWE-agent (https://github.com/SWE-agent/mini-swe-agent)
-    with per-player debug logging."""
+    with per-player debug logging. A prompt that outgrows the model's context window ends the
+    agent's turn, like the step limit, instead of the tournament."""
 
     def __init__(
         self,
@@ -34,6 +63,21 @@ class ClashAgent(DefaultAgent):
     ):
         super().__init__(model, env, config_class=config_class, **kwargs)
         self.logger = logger
+        stop_retrying_on_context_overflow(model)
+
+    def query(self) -> dict:
+        try:
+            return super().query()
+        except Exception as e:
+            if not is_context_overflow(e):
+                raise
+            self.logger.critical(f"Agent turn ended, the prompt no longer fits the context window: {e}")
+            exit_message = {
+                "role": "exit",
+                "content": "ContextWindowExceeded",
+                "extra": {"exit_status": "ContextWindowExceeded", "submission": ""},
+            }
+            raise LimitsExceeded(exit_message) from e
 
     def add_messages(self, *messages: dict) -> list[dict]:
         result = super().add_messages(*messages)
