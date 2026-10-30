@@ -4,7 +4,8 @@ Scores every distinct bot version of a tournament alone with the background (the
 several markets:
 - v1, the C6 tournament's market;
 - v2, the arena's default and C7's market;
-- each accepted held-out configuration (markets/heldout/, made by heldout_markets.py).
+- each accepted held-out configuration (markets/heldout/, made by heldout_markets.py);
+- on request (--markets), each configuration of the v1 held-out family (markets/heldout-v1/).
 
 The tournament's own market (v1 or v2) is compared day by day with the progress evaluation's static
 runs (their first DAYS days), which checks that the current engine reproduces it.
@@ -17,6 +18,8 @@ Bots are agent-written code, so they run inside the arena's image without networ
 (progress.run_in_docker).
 
     python codeclash/arenas/marketclash/tools/rankings.py logs/c6/progress --out logs/c6/rankings
+    python codeclash/arenas/marketclash/tools/rankings.py logs/c6/progress --markets held-out-v1 \
+        --out logs/c6/rankings-heldout-v1
 """
 
 import argparse
@@ -34,6 +37,8 @@ from progress import run_in_docker  # noqa: E402
 
 DAYS = 100
 CONTAINER_JOBS = 8
+HELD_OUT_FAMILIES = {"held-out": "heldout", "held-out-v1": "heldout-v1"}
+"""A family's name, as given to --markets, and its directory under markets/."""
 
 
 def distinct_versions(progress: Path) -> list[dict]:
@@ -53,11 +58,27 @@ def distinct_versions(progress: Path) -> list[dict]:
 
 def markets() -> dict[str, dict]:
     out = {"v1": asdict(Scenario()), "v2": asdict(Scenario(market_params=market_json("v2")))}
-    for path in sorted((MARKETS_DIR / "heldout").glob("candidate_*.json")):
-        config = json.loads(path.read_text())
-        out[f"held-out {path.stem.split('_')[1]}"] = asdict(
-            Scenario(background=config["background"], market_params=json.dumps(config["market_params"], sort_keys=True))
-        )
+    for family, directory in HELD_OUT_FAMILIES.items():
+        for path in sorted((MARKETS_DIR / directory).glob("candidate_*.json")):
+            config = json.loads(path.read_text())
+            out[f"{family} {path.stem.split('_')[1]}"] = asdict(
+                Scenario(
+                    background=config["background"], market_params=json.dumps(config["market_params"], sort_keys=True)
+                )
+            )
+    return out
+
+
+def select_markets(names: list[str]) -> dict[str, dict]:
+    """Markets by name; a held-out family's name stands for every one of its configurations."""
+    available = markets()
+    out = {}
+    for name in names:
+        matched = [m for m in available if m.startswith(f"{name} ")] if name in HELD_OUT_FAMILIES else [name]
+        for m in matched:
+            if m not in available:
+                raise SystemExit(f"unknown market {m!r}; available: {', '.join(available)}")
+            out[m] = available[m]
     return out
 
 
@@ -107,13 +128,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("progress", type=Path, help="Output directory of progress.py for the tournament")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--markets", default="v1,v2,held-out", help="Comma-separated markets (default: v1,v2,held-out)")
     parser.add_argument("--plan-only", action="store_true")
     args = parser.parse_args(argv)
     versions = distinct_versions(args.progress)
     args.out.mkdir(parents=True, exist_ok=True)
     if not (args.out / "versions").exists():
         shutil.copytree(args.progress / "versions", args.out / "versions")
-    plan = markets()
+    plan = select_markets(args.markets.split(","))
     jobs = [
         {"kind": "static", "player": v["player"], "round": v["round"], "market": name, "days": DAYS, "seed": EVAL_SEED,
          "scenario": scenario, "agents": {"bot": v["path"]}}

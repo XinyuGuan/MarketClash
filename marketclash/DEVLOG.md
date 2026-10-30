@@ -4,6 +4,41 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 051 · 2026-10-30 · Planned: a held-out family around v1
+
+**Why.** Every v1 tournament has a final version far worse than the starter in H, and no v2
+tournament has one (DEVLOG 050). H keeps v2's mechanisms, a random-walk fundamental and P1's
+dealers, so it is closer to v2 than to v1. The contrast may come from that distance rather than
+from what the agents do in v1. A held-out family with v1's mechanisms tells the two apart.
+
+**Design, fixed in `tools/heldout_markets.py --family v1` before its first run.**
+- The same 36 draws as H, candidates 0–35, from the same seed. Candidate i of the two families shares
+  every drawn parameter.
+- v1's mechanisms instead of v2's: the fundamental reverts (κ = 0.005), and the market makers quote
+  around the mid, without P1's belief, so nothing is fitted.
+- A candidate is accepted if it passes every Tier A check that v1 passed on its validation block:
+  A3, A4, A5, A6 and A7. A1 and A2 are reported, since v1 fails them.
+- The accepted configurations form H_v1, in `markets/heldout-v1/`.
+
+**Scoring.**
+- Static scores of every distinct version of C6–C11 in each configuration of H_v1, 100 days each,
+  as for H (`rankings.py --markets held-out-v1`).
+- Δ_held, G and τ against H_v1 per tournament, from static scores alone
+  (`outcomes.py --held-out held-out-v1`). There are no panel scores in H_v1.
+- This is an exploratory analysis. H remains the protocol's held-out family.
+
+**Reading.**
+- If v2's final versions lose against the starter in H_v1, as v1's do in H, the contrast is about
+  the distance from the training market.
+- If the three v1 final versions that reverse in H (V4 Flash in C6 and C10, V4.1 Flash in C8) also
+  lose in H_v1, they do not carry over even to markets with v1's mechanisms.
+
+**Tools.** `rankings.py` gains `--markets`, whose default keeps its earlier plan, and `outcomes.py`
+takes several rankings directories and `--held-out`. `test_marketclash_heldout.py` checks that the v1
+family shares H's draws and that H's own stream is unchanged.
+
+---
+
 ## 050 · 2026-10-30 · C11 scored: three tournaments per market
 
 **Run.** C11 (v2) was played from 05:42 to 08:35 PDT, from `8bbcf3e`, for $1.00. It passes every

@@ -13,6 +13,11 @@ average each day over every configuration of the held-out family, and P over the
 The training market is v2 under the protocol. C6 trained on v1, so its dry run passes --train v1.
 
     python codeclash/arenas/marketclash/tools/outcomes.py logs/c7/rankings --panel logs/c7/panel --train v2
+
+The v1 held-out family (DEVLOG 051) is scored by static scores alone, in its own rankings.py output:
+
+    python codeclash/arenas/marketclash/tools/outcomes.py logs/c6/rankings logs/c6/rankings-heldout-v1 \
+        --train v1 --held-out held-out-v1
 """
 
 import argparse
@@ -95,20 +100,26 @@ def _load_results(dirs: list[Path]) -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("rankings", type=Path, help="Output directory of rankings.py for the tournament")
+    parser.add_argument(
+        "rankings",
+        type=Path,
+        nargs="+",
+        help="Output directories of rankings.py for the tournament; versions from the first",
+    )
     parser.add_argument(
         "--panel", type=Path, action="append", default=[], help="Output directory of panel.py (repeatable)"
     )
     parser.add_argument("--train", default="v2", help="The tournament's market (default: v2)")
+    parser.add_argument("--held-out", default=HELD_OUT, help=f"Held-out family (default: {HELD_OUT})")
     parser.add_argument("--out", type=Path, default=None, help="Write the outcomes as JSON here")
     args = parser.parse_args(argv)
 
     versions = []
-    for label in json.loads((args.rankings / "rankings.json").read_text())["versions"]:
+    for label in json.loads((args.rankings[0] / "rankings.json").read_text())["versions"]:
         player, rnd = label.rsplit(" r", 1)
         versions.append({"player": player, "round": int(rnd), "label": label})
-    held_out = [m for m in markets() if m.startswith(f"{HELD_OUT} ")]
-    static_results = _load_results([args.rankings])
+    held_out = [m for m in markets() if m.startswith(f"{args.held_out} ")]
+    static_results = _load_results(args.rankings)
     panel_results = _load_results(args.panel)
     members = json.loads((args.panel[0] / "panel.json").read_text())["members"] if args.panel else []
 

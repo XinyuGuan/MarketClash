@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from evaluate import EVAL_SEED, estimate, series  # noqa: E402
 from progress import run_in_docker  # noqa: E402
-from rankings import distinct_versions, kendall_tau, markets  # noqa: E402
+from rankings import distinct_versions, kendall_tau, select_markets  # noqa: E402
 
 PANEL_DIR = Path(__file__).resolve().parents[1] / "panel"
 DAYS = 100
@@ -46,18 +46,6 @@ def panel_members() -> list[dict]:
         if digest != m["sha256"]:
             raise SystemExit(f"panel member {m['name']} changed: {m['file']} no longer matches panel.json")
     return members
-
-
-def select_markets(names: list[str]) -> dict[str, dict]:
-    available = markets()
-    out = {}
-    for name in names:
-        matched = [m for m in available if m.startswith(f"{HELD_OUT} ")] if name == HELD_OUT else [name]
-        for m in matched:
-            if m not in available:
-                raise SystemExit(f"unknown market {m!r}; available: {', '.join(available)}")
-            out[m] = available[m]
-    return out
 
 
 def _key(kind: str, version: dict, market: str, versus: str | None = None) -> str:
