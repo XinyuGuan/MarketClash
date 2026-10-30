@@ -4,6 +4,41 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 050 · 2026-10-30 · C11 scored: three tournaments per market
+
+**Run.** C11 (v2) was played from 05:42 to 08:35 PDT, from `8bbcf3e`, for $1.00. It passes every
+check of `tools/inspect_tournament.py`, and the queue scored it as planned in DEVLOG 046. The queue
+is done.
+
+**Results** ([`results/repeats.md`](results/repeats.md), raw values in `results/c11/`):
+
+| | C11 (v2) |
+|---|---|
+| V4 Flash: Δ_train / Δ_held | +32.65 / +22.89 |
+| V4.1 Flash: Δ_train / Δ_held | +12.50 / +7.95 |
+| P_held, V4 Flash final − V4.1 Flash final | +4.58 |
+
+- V4 Flash won 9 of rounds 1–15, its first majority in any of the six tournaments. Its final
+  version, r15, a market maker, is better than the starter in 12 of 13 configurations of H.
+- V4.1 Flash kept one bot from round 3, a liquidity taker that pays the spread and earns from the
+  value part, in v2 and in H. It is worse than the starter only in four single-dealer
+  configurations.
+- Over all six tournaments: each v1 tournament has a final version far worse than the starter in H,
+  and no v2 tournament has one. The player who won more rounds has the better final version in H in
+  5 of 6 tournaments; C8 is the exception.
+
+**Checks.**
+- Static scores reproduce the progress evaluation in v2 for 13 of 13 versions.
+- There were 2 decision timeouts in the static scores and 2 in the panel, and no other errors.
+- In round 14, V4 Flash printed a 4.8-million-character trajectory file into its prompt. The fix of
+  DEVLOG 047 ended the turn after 12 calls, and the tournament went on.
+- The per-call costs OpenRouter reports sum to less than the change in the key's credits in C8, C9
+  and C11. `repeats.md` reports the credits.
+
+**Next.** Decide what to run beyond the two DeepSeek models.
+
+---
+
 ## 049 · 2026-10-30 · C10 scored: a third v1 tournament, a third large reversal
 
 **Run.** C10 (v1) was played from 23:37 to 02:02 PDT, from `9c137e4`, for $0.68. It passes every

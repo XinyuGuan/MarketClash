@@ -1,0 +1,1944 @@
+{
+ "players": {
+  "deepseek-v4-flash": [
+   {
+    "round": 0,
+    "version": 0,
+    "tournament": -1.72,
+    "static": {
+     "mean": -2.6962,
+     "sd": 16.6267,
+     "n": 200,
+     "low": -5.0003,
+     "high": -0.4474
+    },
+    "static_gain": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 200,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "versus_opponent": {
+     "mean": -1.0094,
+     "sd": 14.4785,
+     "n": 100,
+     "low": -4.0084,
+     "high": 1.7049
+    },
+    "versus_opponent_gain": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 100,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "progress": null,
+    "beats": 0,
+    "loses": 0,
+    "earlier": 0
+   },
+   {
+    "round": 1,
+    "version": 1,
+    "tournament": -43.09,
+    "static": {
+     "mean": -56.0499,
+     "sd": 101.6483,
+     "n": 200,
+     "low": -69.3171,
+     "high": -41.5111
+    },
+    "static_gain": {
+     "mean": -53.3538,
+     "sd": 103.255,
+     "n": 200,
+     "low": -67.3511,
+     "high": -39.0897
+    },
+    "versus_opponent": {
+     "mean": -37.796,
+     "sd": 127.4555,
+     "n": 100,
+     "low": -60.9393,
+     "high": -11.4376
+    },
+    "versus_opponent_gain": {
+     "mean": -36.7866,
+     "sd": 129.5456,
+     "n": 100,
+     "low": -60.6076,
+     "high": -10.3495
+    },
+    "progress": -50.3302,
+    "beats": 0,
+    "loses": 1,
+    "earlier": 1
+   },
+   {
+    "round": 2,
+    "version": 2,
+    "tournament": -3.72,
+    "static": {
+     "mean": -3.1113,
+     "sd": 9.1936,
+     "n": 200,
+     "low": -4.3783,
+     "high": -1.8584
+    },
+    "static_gain": {
+     "mean": -0.4152,
+     "sd": 14.0445,
+     "n": 200,
+     "low": -2.3264,
+     "high": 1.5117
+    },
+    "versus_opponent": {
+     "mean": -2.9496,
+     "sd": 9.5862,
+     "n": 100,
+     "low": -4.9209,
+     "high": -1.0856
+    },
+    "versus_opponent_gain": {
+     "mean": -1.9402,
+     "sd": 13.8353,
+     "n": 100,
+     "low": -4.6312,
+     "high": 0.9371
+    },
+    "progress": 36.3994,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 2
+   },
+   {
+    "round": 3,
+    "version": 3,
+    "tournament": 8.67,
+    "static": {
+     "mean": 5.3842,
+     "sd": 8.34,
+     "n": 200,
+     "low": 4.2912,
+     "high": 6.5187
+    },
+    "static_gain": {
+     "mean": 8.0803,
+     "sd": 16.9163,
+     "n": 200,
+     "low": 5.8403,
+     "high": 10.5103
+    },
+    "versus_opponent": {
+     "mean": 10.0901,
+     "sd": 7.7655,
+     "n": 100,
+     "low": 8.5534,
+     "high": 11.5771
+    },
+    "versus_opponent_gain": {
+     "mean": 11.0995,
+     "sd": 14.283,
+     "n": 100,
+     "low": 8.3415,
+     "high": 13.9527
+    },
+    "progress": 64.96093333333333,
+    "beats": 3,
+    "loses": 0,
+    "earlier": 3
+   },
+   {
+    "round": 4,
+    "version": 3,
+    "tournament": 10.92,
+    "static": {
+     "mean": 5.3842,
+     "sd": 8.34,
+     "n": 200,
+     "low": 4.2912,
+     "high": 6.5187
+    },
+    "static_gain": {
+     "mean": 8.0803,
+     "sd": 16.9163,
+     "n": 200,
+     "low": 5.8403,
+     "high": 10.5103
+    },
+    "versus_opponent": {
+     "mean": 10.0901,
+     "sd": 7.7655,
+     "n": 100,
+     "low": 8.5534,
+     "high": 11.5771
+    },
+    "versus_opponent_gain": {
+     "mean": 11.0995,
+     "sd": 14.283,
+     "n": 100,
+     "low": 8.3415,
+     "high": 13.9527
+    },
+    "progress": 64.96093333333333,
+    "beats": 3,
+    "loses": 0,
+    "earlier": 3
+   },
+   {
+    "round": 5,
+    "version": 5,
+    "tournament": 15.71,
+    "static": {
+     "mean": 12.9001,
+     "sd": 7.4632,
+     "n": 200,
+     "low": 11.8461,
+     "high": 13.944
+    },
+    "static_gain": {
+     "mean": 15.5962,
+     "sd": 17.4338,
+     "n": 200,
+     "low": 13.2205,
+     "high": 18.0785
+    },
+    "versus_opponent": {
+     "mean": 14.7224,
+     "sd": 6.699,
+     "n": 100,
+     "low": 13.464,
+     "high": 15.927
+    },
+    "versus_opponent_gain": {
+     "mean": 15.7318,
+     "sd": 15.555,
+     "n": 100,
+     "low": 12.7563,
+     "high": 18.9522
+    },
+    "progress": 53.53575,
+    "beats": 4,
+    "loses": 0,
+    "earlier": 4
+   },
+   {
+    "round": 6,
+    "version": 6,
+    "tournament": 30.29,
+    "static": {
+     "mean": 30.9669,
+     "sd": 12.7757,
+     "n": 200,
+     "low": 29.2087,
+     "high": 32.7214
+    },
+    "static_gain": {
+     "mean": 33.663,
+     "sd": 22.2091,
+     "n": 200,
+     "low": 30.7226,
+     "high": 36.7853
+    },
+    "versus_opponent": {
+     "mean": 30.403,
+     "sd": 14.1643,
+     "n": 100,
+     "low": 27.6064,
+     "high": 33.0272
+    },
+    "versus_opponent_gain": {
+     "mean": 31.4124,
+     "sd": 19.6642,
+     "n": 100,
+     "low": 27.6222,
+     "high": 35.2555
+    },
+    "progress": 72.57624000000001,
+    "beats": 5,
+    "loses": 0,
+    "earlier": 5
+   },
+   {
+    "round": 7,
+    "version": 7,
+    "tournament": 31.67,
+    "static": {
+     "mean": 31.9518,
+     "sd": 9.9648,
+     "n": 200,
+     "low": 30.5804,
+     "high": 33.3122
+    },
+    "static_gain": {
+     "mean": 34.648,
+     "sd": 19.2687,
+     "n": 200,
+     "low": 31.968,
+     "high": 37.2981
+    },
+    "versus_opponent": {
+     "mean": 31.1287,
+     "sd": 11.0456,
+     "n": 100,
+     "low": 28.8626,
+     "high": 33.3779
+    },
+    "versus_opponent_gain": {
+     "mean": 32.1381,
+     "sd": 18.7734,
+     "n": 100,
+     "low": 28.4555,
+     "high": 35.9796
+    },
+    "progress": 56.808099999999996,
+    "beats": 5,
+    "loses": 0,
+    "earlier": 6
+   },
+   {
+    "round": 8,
+    "version": 7,
+    "tournament": 28.18,
+    "static": {
+     "mean": 31.9518,
+     "sd": 9.9648,
+     "n": 200,
+     "low": 30.5804,
+     "high": 33.3122
+    },
+    "static_gain": {
+     "mean": 34.648,
+     "sd": 19.2687,
+     "n": 200,
+     "low": 31.968,
+     "high": 37.2981
+    },
+    "versus_opponent": {
+     "mean": 31.1287,
+     "sd": 11.0456,
+     "n": 100,
+     "low": 28.8626,
+     "high": 33.3779
+    },
+    "versus_opponent_gain": {
+     "mean": 32.1381,
+     "sd": 18.7734,
+     "n": 100,
+     "low": 28.4555,
+     "high": 35.9796
+    },
+    "progress": 56.808099999999996,
+    "beats": 5,
+    "loses": 0,
+    "earlier": 6
+   },
+   {
+    "round": 9,
+    "version": 9,
+    "tournament": 7.36,
+    "static": {
+     "mean": 5.1557,
+     "sd": 4.6537,
+     "n": 200,
+     "low": 4.4533,
+     "high": 5.7992
+    },
+    "static_gain": {
+     "mean": 7.8518,
+     "sd": 16.6002,
+     "n": 200,
+     "low": 5.5729,
+     "high": 10.1447
+    },
+    "versus_opponent": {
+     "mean": 7.9735,
+     "sd": 4.6212,
+     "n": 100,
+     "low": 7.0917,
+     "high": 8.8864
+    },
+    "versus_opponent_gain": {
+     "mean": 8.9829,
+     "sd": 15.0354,
+     "n": 100,
+     "low": 6.1616,
+     "high": 12.1075
+    },
+    "progress": 12.838142857142856,
+    "beats": 4,
+    "loses": 3,
+    "earlier": 7
+   },
+   {
+    "round": 10,
+    "version": 10,
+    "tournament": 7.36,
+    "static": {
+     "mean": 5.8649,
+     "sd": 4.8528,
+     "n": 200,
+     "low": 5.1999,
+     "high": 6.4802
+    },
+    "static_gain": {
+     "mean": 8.561,
+     "sd": 16.3725,
+     "n": 200,
+     "low": 6.3521,
+     "high": 10.8119
+    },
+    "versus_opponent": {
+     "mean": 7.1777,
+     "sd": 3.82,
+     "n": 100,
+     "low": 6.4574,
+     "high": 7.9235
+    },
+    "versus_opponent_gain": {
+     "mean": 8.1871,
+     "sd": 14.7396,
+     "n": 100,
+     "low": 5.4931,
+     "high": 11.204
+    },
+    "progress": 9.515275,
+    "beats": 4,
+    "loses": 2,
+    "earlier": 8
+   },
+   {
+    "round": 11,
+    "version": 11,
+    "tournament": 31.65,
+    "static": {
+     "mean": 31.3789,
+     "sd": 9.4899,
+     "n": 200,
+     "low": 29.9986,
+     "high": 32.7317
+    },
+    "static_gain": {
+     "mean": 34.0751,
+     "sd": 19.2725,
+     "n": 200,
+     "low": 31.4449,
+     "high": 36.7383
+    },
+    "versus_opponent": {
+     "mean": 29.0716,
+     "sd": 10.7923,
+     "n": 100,
+     "low": 27.0126,
+     "high": 31.1303
+    },
+    "versus_opponent_gain": {
+     "mean": 30.081,
+     "sd": 16.9884,
+     "n": 100,
+     "low": 26.9088,
+     "high": 33.4295
+    },
+    "progress": 46.331266666666664,
+    "beats": 7,
+    "loses": 0,
+    "earlier": 9
+   },
+   {
+    "round": 12,
+    "version": 11,
+    "tournament": 30.72,
+    "static": {
+     "mean": 31.3789,
+     "sd": 9.4899,
+     "n": 200,
+     "low": 29.9986,
+     "high": 32.7317
+    },
+    "static_gain": {
+     "mean": 34.0751,
+     "sd": 19.2725,
+     "n": 200,
+     "low": 31.4449,
+     "high": 36.7383
+    },
+    "versus_opponent": {
+     "mean": 29.0716,
+     "sd": 10.7923,
+     "n": 100,
+     "low": 27.0126,
+     "high": 31.1303
+    },
+    "versus_opponent_gain": {
+     "mean": 30.081,
+     "sd": 16.9884,
+     "n": 100,
+     "low": 26.9088,
+     "high": 33.4295
+    },
+    "progress": 46.331266666666664,
+    "beats": 7,
+    "loses": 0,
+    "earlier": 9
+   },
+   {
+    "round": 13,
+    "version": 13,
+    "tournament": 31.51,
+    "static": {
+     "mean": 26.0849,
+     "sd": 15.162,
+     "n": 200,
+     "low": 24.0254,
+     "high": 28.153
+    },
+    "static_gain": {
+     "mean": 28.7811,
+     "sd": 24.7926,
+     "n": 200,
+     "low": 25.4559,
+     "high": 32.178
+    },
+    "versus_opponent": {
+     "mean": 29.043,
+     "sd": 15.3824,
+     "n": 100,
+     "low": 26.2582,
+     "high": 32.0506
+    },
+    "versus_opponent_gain": {
+     "mean": 30.0524,
+     "sd": 20.319,
+     "n": 100,
+     "low": 26.2222,
+     "high": 33.8596
+    },
+    "progress": 35.161,
+    "beats": 7,
+    "loses": 1,
+    "earlier": 10
+   },
+   {
+    "round": 14,
+    "version": 13,
+    "tournament": 28.2,
+    "static": {
+     "mean": 26.0849,
+     "sd": 15.162,
+     "n": 200,
+     "low": 24.0254,
+     "high": 28.153
+    },
+    "static_gain": {
+     "mean": 28.7811,
+     "sd": 24.7926,
+     "n": 200,
+     "low": 25.4559,
+     "high": 32.178
+    },
+    "versus_opponent": {
+     "mean": 29.043,
+     "sd": 15.3824,
+     "n": 100,
+     "low": 26.2582,
+     "high": 32.0506
+    },
+    "versus_opponent_gain": {
+     "mean": 30.0524,
+     "sd": 20.319,
+     "n": 100,
+     "low": 26.2222,
+     "high": 33.8596
+    },
+    "progress": 35.161,
+    "beats": 7,
+    "loses": 1,
+    "earlier": 10
+   },
+   {
+    "round": 15,
+    "version": 15,
+    "tournament": 30.78,
+    "static": {
+     "mean": 31.5563,
+     "sd": 9.8334,
+     "n": 200,
+     "low": 30.2028,
+     "high": 32.9038
+    },
+    "static_gain": {
+     "mean": 34.2525,
+     "sd": 19.267,
+     "n": 200,
+     "low": 31.6612,
+     "high": 36.9209
+    },
+    "versus_opponent": {
+     "mean": 30.6706,
+     "sd": 11.0126,
+     "n": 100,
+     "low": 28.4443,
+     "high": 32.8784
+    },
+    "versus_opponent_gain": {
+     "mean": 31.68,
+     "sd": 19.0452,
+     "n": 100,
+     "low": 28.0188,
+     "high": 35.6109
+    },
+    "progress": 37.37189090909091,
+    "beats": 7,
+    "loses": 0,
+    "earlier": 11
+   }
+  ],
+  "deepseek-v4.1-flash": [
+   {
+    "round": 0,
+    "version": 0,
+    "tournament": -2.37,
+    "static": {
+     "mean": -2.6962,
+     "sd": 16.6267,
+     "n": 200,
+     "low": -5.0003,
+     "high": -0.4474
+    },
+    "static_gain": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 200,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "versus_opponent": {
+     "mean": -7.3324,
+     "sd": 16.4824,
+     "n": 100,
+     "low": -10.77,
+     "high": -4.4191
+    },
+    "versus_opponent_gain": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 100,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "progress": null,
+    "beats": 0,
+    "loses": 0,
+    "earlier": 0
+   },
+   {
+    "round": 1,
+    "version": 0,
+    "tournament": 2.68,
+    "static": {
+     "mean": -2.6962,
+     "sd": 16.6267,
+     "n": 200,
+     "low": -5.0003,
+     "high": -0.4474
+    },
+    "static_gain": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 200,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "versus_opponent": {
+     "mean": -7.3324,
+     "sd": 16.4824,
+     "n": 100,
+     "low": -10.77,
+     "high": -4.4191
+    },
+    "versus_opponent_gain": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 100,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "progress": null,
+    "beats": 0,
+    "loses": 0,
+    "earlier": 0
+   },
+   {
+    "round": 2,
+    "version": 0,
+    "tournament": 0.06,
+    "static": {
+     "mean": -2.6962,
+     "sd": 16.6267,
+     "n": 200,
+     "low": -5.0003,
+     "high": -0.4474
+    },
+    "static_gain": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 200,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "versus_opponent": {
+     "mean": -7.3324,
+     "sd": 16.4824,
+     "n": 100,
+     "low": -10.77,
+     "high": -4.4191
+    },
+    "versus_opponent_gain": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 100,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "progress": null,
+    "beats": 0,
+    "loses": 0,
+    "earlier": 0
+   },
+   {
+    "round": 3,
+    "version": 3,
+    "tournament": 22.97,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 4,
+    "version": 3,
+    "tournament": 18.32,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 5,
+    "version": 3,
+    "tournament": 13.47,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 6,
+    "version": 3,
+    "tournament": 10.34,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 7,
+    "version": 3,
+    "tournament": 13.96,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 8,
+    "version": 3,
+    "tournament": 11.24,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 9,
+    "version": 3,
+    "tournament": 12.35,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 10,
+    "version": 3,
+    "tournament": 13.34,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 11,
+    "version": 3,
+    "tournament": 14.42,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 12,
+    "version": 3,
+    "tournament": 13.65,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 13,
+    "version": 3,
+    "tournament": 25.97,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 14,
+    "version": 3,
+    "tournament": 14.72,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   },
+   {
+    "round": 15,
+    "version": 3,
+    "tournament": 16.46,
+    "static": {
+     "mean": 9.8018,
+     "sd": 38.1047,
+     "n": 200,
+     "low": 4.8486,
+     "high": 15.0147
+    },
+    "static_gain": {
+     "mean": 12.4979,
+     "sd": 41.6145,
+     "n": 200,
+     "low": 7.2285,
+     "high": 18.1909
+    },
+    "versus_opponent": {
+     "mean": 14.77,
+     "sd": 32.1761,
+     "n": 100,
+     "low": 8.4161,
+     "high": 21.093
+    },
+    "versus_opponent_gain": {
+     "mean": 22.1024,
+     "sd": 29.9171,
+     "n": 100,
+     "low": 16.3388,
+     "high": 27.9818
+    },
+    "progress": 7.5644,
+    "beats": 1,
+    "loses": 0,
+    "earlier": 1
+   }
+  ]
+ },
+ "pairs": {
+  "deepseek-v4-flash": [
+   {
+    "new": 1,
+    "old": 0,
+    "diff": {
+     "mean": -50.3302,
+     "sd": 147.8081,
+     "n": 50,
+     "low": -83.4432,
+     "high": -5.9048
+    }
+   },
+   {
+    "new": 2,
+    "old": 0,
+    "diff": {
+     "mean": -0.6758,
+     "sd": 10.8027,
+     "n": 50,
+     "low": -3.5868,
+     "high": 2.3702
+    }
+   },
+   {
+    "new": 3,
+    "old": 0,
+    "diff": {
+     "mean": 12.745,
+     "sd": 14.0441,
+     "n": 50,
+     "low": 8.8,
+     "high": 16.7616
+    }
+   },
+   {
+    "new": 5,
+    "old": 0,
+    "diff": {
+     "mean": 20.8586,
+     "sd": 18.2724,
+     "n": 50,
+     "low": 16.3474,
+     "high": 26.555
+    }
+   },
+   {
+    "new": 6,
+    "old": 0,
+    "diff": {
+     "mean": 49.2548,
+     "sd": 24.215,
+     "n": 50,
+     "low": 42.8404,
+     "high": 56.0348
+    }
+   },
+   {
+    "new": 7,
+    "old": 0,
+    "diff": {
+     "mean": 44.4338,
+     "sd": 20.5721,
+     "n": 50,
+     "low": 39.0754,
+     "high": 50.4896
+    }
+   },
+   {
+    "new": 9,
+    "old": 0,
+    "diff": {
+     "mean": 11.9186,
+     "sd": 20.0556,
+     "n": 50,
+     "low": 6.7674,
+     "high": 17.6716
+    }
+   },
+   {
+    "new": 10,
+    "old": 0,
+    "diff": {
+     "mean": 11.3714,
+     "sd": 19.2348,
+     "n": 50,
+     "low": 6.4332,
+     "high": 17.2612
+    }
+   },
+   {
+    "new": 11,
+    "old": 0,
+    "diff": {
+     "mean": 43.0172,
+     "sd": 23.938,
+     "n": 50,
+     "low": 36.8178,
+     "high": 49.9982
+    }
+   },
+   {
+    "new": 13,
+    "old": 0,
+    "diff": {
+     "mean": 39.029,
+     "sd": 21.8793,
+     "n": 50,
+     "low": 33.0566,
+     "high": 44.9514
+    }
+   },
+   {
+    "new": 15,
+    "old": 0,
+    "diff": {
+     "mean": 43.7056,
+     "sd": 20.0303,
+     "n": 50,
+     "low": 38.4768,
+     "high": 49.6012
+    }
+   },
+   {
+    "new": 2,
+    "old": 1,
+    "diff": {
+     "mean": 73.4746,
+     "sd": 109.8371,
+     "n": 50,
+     "low": 40.7986,
+     "high": 101.7432
+    }
+   },
+   {
+    "new": 3,
+    "old": 1,
+    "diff": {
+     "mean": 165.621,
+     "sd": 127.3637,
+     "n": 50,
+     "low": 131.999,
+     "high": 199.5122
+    }
+   },
+   {
+    "new": 5,
+    "old": 1,
+    "diff": {
+     "mean": 160.3554,
+     "sd": 98.9435,
+     "n": 50,
+     "low": 133.7768,
+     "high": 187.6228
+    }
+   },
+   {
+    "new": 6,
+    "old": 1,
+    "diff": {
+     "mean": 170.5618,
+     "sd": 100.725,
+     "n": 50,
+     "low": 142.06,
+     "high": 198.2512
+    }
+   },
+   {
+    "new": 7,
+    "old": 1,
+    "diff": {
+     "mean": 158.3258,
+     "sd": 95.7018,
+     "n": 50,
+     "low": 131.152,
+     "high": 182.89
+    }
+   },
+   {
+    "new": 9,
+    "old": 1,
+    "diff": {
+     "mean": 139.0642,
+     "sd": 92.3784,
+     "n": 50,
+     "low": 115.0364,
+     "high": 167.0132
+    }
+   },
+   {
+    "new": 10,
+    "old": 1,
+    "diff": {
+     "mean": 128.6304,
+     "sd": 88.246,
+     "n": 50,
+     "low": 104.2182,
+     "high": 152.31
+    }
+   },
+   {
+    "new": 11,
+    "old": 1,
+    "diff": {
+     "mean": 161.5942,
+     "sd": 85.6886,
+     "n": 50,
+     "low": 137.7574,
+     "high": 184.6032
+    }
+   },
+   {
+    "new": 13,
+    "old": 1,
+    "diff": {
+     "mean": 166.3092,
+     "sd": 89.1419,
+     "n": 50,
+     "low": 142.2192,
+     "high": 190.464
+    }
+   },
+   {
+    "new": 15,
+    "old": 1,
+    "diff": {
+     "mean": 159.3832,
+     "sd": 96.6933,
+     "n": 50,
+     "low": 131.6008,
+     "high": 183.8736
+    }
+   },
+   {
+    "new": 3,
+    "old": 2,
+    "diff": {
+     "mean": 16.5168,
+     "sd": 12.1948,
+     "n": 50,
+     "low": 12.9634,
+     "high": 19.8162
+    }
+   },
+   {
+    "new": 5,
+    "old": 2,
+    "diff": {
+     "mean": 24.397,
+     "sd": 12.5878,
+     "n": 50,
+     "low": 20.7576,
+     "high": 27.823
+    }
+   },
+   {
+    "new": 6,
+    "old": 2,
+    "diff": {
+     "mean": 50.2864,
+     "sd": 21.4696,
+     "n": 50,
+     "low": 44.4812,
+     "high": 56.0934
+    }
+   },
+   {
+    "new": 7,
+    "old": 2,
+    "diff": {
+     "mean": 50.431,
+     "sd": 21.1598,
+     "n": 50,
+     "low": 44.6592,
+     "high": 56.3314
+    }
+   },
+   {
+    "new": 9,
+    "old": 2,
+    "diff": {
+     "mean": 14.6348,
+     "sd": 9.4894,
+     "n": 50,
+     "low": 12.1224,
+     "high": 17.2556
+    }
+   },
+   {
+    "new": 10,
+    "old": 2,
+    "diff": {
+     "mean": 14.7518,
+     "sd": 9.9781,
+     "n": 50,
+     "low": 12.2,
+     "high": 17.4862
+    }
+   },
+   {
+    "new": 11,
+    "old": 2,
+    "diff": {
+     "mean": 53.0694,
+     "sd": 27.0971,
+     "n": 50,
+     "low": 45.83,
+     "high": 60.48
+    }
+   },
+   {
+    "new": 13,
+    "old": 2,
+    "diff": {
+     "mean": 43.492,
+     "sd": 28.02,
+     "n": 50,
+     "low": 35.6156,
+     "high": 51.6378
+    }
+   },
+   {
+    "new": 15,
+    "old": 2,
+    "diff": {
+     "mean": 49.6146,
+     "sd": 21.1427,
+     "n": 50,
+     "low": 44.0604,
+     "high": 55.5546
+    }
+   },
+   {
+    "new": 5,
+    "old": 3,
+    "diff": {
+     "mean": 8.532,
+     "sd": 7.6039,
+     "n": 50,
+     "low": 6.4398,
+     "high": 10.5744
+    }
+   },
+   {
+    "new": 6,
+    "old": 3,
+    "diff": {
+     "mean": 51.6508,
+     "sd": 21.5492,
+     "n": 50,
+     "low": 45.5622,
+     "high": 57.5118
+    }
+   },
+   {
+    "new": 7,
+    "old": 3,
+    "diff": {
+     "mean": 48.0672,
+     "sd": 18.7682,
+     "n": 50,
+     "low": 43.3186,
+     "high": 53.377
+    }
+   },
+   {
+    "new": 9,
+    "old": 3,
+    "diff": {
+     "mean": 5.0718,
+     "sd": 11.1412,
+     "n": 50,
+     "low": 2.335,
+     "high": 8.3736
+    }
+   },
+   {
+    "new": 10,
+    "old": 3,
+    "diff": {
+     "mean": 6.2538,
+     "sd": 7.4054,
+     "n": 50,
+     "low": 4.4682,
+     "high": 8.481
+    }
+   },
+   {
+    "new": 11,
+    "old": 3,
+    "diff": {
+     "mean": 48.2776,
+     "sd": 16.7788,
+     "n": 50,
+     "low": 43.8098,
+     "high": 52.8638
+    }
+   },
+   {
+    "new": 13,
+    "old": 3,
+    "diff": {
+     "mean": 32.232,
+     "sd": 24.3606,
+     "n": 50,
+     "low": 25.974,
+     "high": 39.6188
+    }
+   },
+   {
+    "new": 15,
+    "old": 3,
+    "diff": {
+     "mean": 46.4854,
+     "sd": 19.2133,
+     "n": 50,
+     "low": 41.5516,
+     "high": 51.9744
+    }
+   },
+   {
+    "new": 6,
+    "old": 5,
+    "diff": {
+     "mean": 41.1274,
+     "sd": 17.4473,
+     "n": 50,
+     "low": 36.5006,
+     "high": 46.1892
+    }
+   },
+   {
+    "new": 7,
+    "old": 5,
+    "diff": {
+     "mean": 37.0258,
+     "sd": 16.9691,
+     "n": 50,
+     "low": 32.408,
+     "high": 41.9592
+    }
+   },
+   {
+    "new": 9,
+    "old": 5,
+    "diff": {
+     "mean": -4.8154,
+     "sd": 7.703,
+     "n": 50,
+     "low": -6.9498,
+     "high": -2.5166
+    }
+   },
+   {
+    "new": 10,
+    "old": 5,
+    "diff": {
+     "mean": -1.9476,
+     "sd": 12.1837,
+     "n": 50,
+     "low": -5.205,
+     "high": 1.5394
+    }
+   },
+   {
+    "new": 11,
+    "old": 5,
+    "diff": {
+     "mean": 36.1176,
+     "sd": 15.6377,
+     "n": 50,
+     "low": 31.9916,
+     "high": 40.4872
+    }
+   },
+   {
+    "new": 13,
+    "old": 5,
+    "diff": {
+     "mean": 31.1222,
+     "sd": 32.7863,
+     "n": 50,
+     "low": 22.7212,
+     "high": 40.7222
+    }
+   },
+   {
+    "new": 15,
+    "old": 5,
+    "diff": {
+     "mean": 35.7102,
+     "sd": 17.2427,
+     "n": 50,
+     "low": 31.1022,
+     "high": 40.7568
+    }
+   },
+   {
+    "new": 7,
+    "old": 6,
+    "diff": {
+     "mean": 2.565,
+     "sd": 17.0754,
+     "n": 50,
+     "low": -2.1102,
+     "high": 7.041
+    }
+   },
+   {
+    "new": 9,
+    "old": 6,
+    "diff": {
+     "mean": -37.2334,
+     "sd": 15.6908,
+     "n": 50,
+     "low": -41.5626,
+     "high": -33.0832
+    }
+   },
+   {
+    "new": 10,
+    "old": 6,
+    "diff": {
+     "mean": -43.6942,
+     "sd": 18.9103,
+     "n": 50,
+     "low": -49.014,
+     "high": -38.7174
+    }
+   },
+   {
+    "new": 11,
+    "old": 6,
+    "diff": {
+     "mean": -1.1238,
+     "sd": 15.8191,
+     "n": 50,
+     "low": -5.3774,
+     "high": 3.1944
+    }
+   },
+   {
+    "new": 13,
+    "old": 6,
+    "diff": {
+     "mean": -6.3604,
+     "sd": 20.8564,
+     "n": 50,
+     "low": -12.3172,
+     "high": -0.6856
+    }
+   },
+   {
+    "new": 15,
+    "old": 6,
+    "diff": {
+     "mean": 1.5888,
+     "sd": 18.9115,
+     "n": 50,
+     "low": -3.5296,
+     "high": 6.6046
+    }
+   },
+   {
+    "new": 9,
+    "old": 7,
+    "diff": {
+     "mean": -38.7736,
+     "sd": 15.4316,
+     "n": 50,
+     "low": -42.9782,
+     "high": -34.51
+    }
+   },
+   {
+    "new": 10,
+    "old": 7,
+    "diff": {
+     "mean": -40.0222,
+     "sd": 15.0324,
+     "n": 50,
+     "low": -44.0418,
+     "high": -36.0442
+    }
+   },
+   {
+    "new": 11,
+    "old": 7,
+    "diff": {
+     "mean": 1.3642,
+     "sd": 10.1699,
+     "n": 50,
+     "low": -1.4264,
+     "high": 4.0452
+    }
+   },
+   {
+    "new": 13,
+    "old": 7,
+    "diff": {
+     "mean": -4.2764,
+     "sd": 18.4818,
+     "n": 50,
+     "low": -9.1916,
+     "high": 0.7084
+    }
+   },
+   {
+    "new": 15,
+    "old": 7,
+    "diff": {
+     "mean": -1.9232,
+     "sd": 11.846,
+     "n": 50,
+     "low": -5.1688,
+     "high": 1.3662
+    }
+   },
+   {
+    "new": 10,
+    "old": 9,
+    "diff": {
+     "mean": 0.7788,
+     "sd": 4.2939,
+     "n": 50,
+     "low": -0.395,
+     "high": 2.0326
+    }
+   },
+   {
+    "new": 11,
+    "old": 9,
+    "diff": {
+     "mean": 36.5228,
+     "sd": 17.7014,
+     "n": 50,
+     "low": 31.5686,
+     "high": 41.3668
+    }
+   },
+   {
+    "new": 13,
+    "old": 9,
+    "diff": {
+     "mean": 27.661,
+     "sd": 20.6661,
+     "n": 50,
+     "low": 22.1634,
+     "high": 33.2906
+    }
+   },
+   {
+    "new": 15,
+    "old": 9,
+    "diff": {
+     "mean": 36.3808,
+     "sd": 18.89,
+     "n": 50,
+     "low": 30.7718,
+     "high": 41.2874
+    }
+   },
+   {
+    "new": 11,
+    "old": 10,
+    "diff": {
+     "mean": 38.1422,
+     "sd": 14.8574,
+     "n": 50,
+     "low": 33.865,
+     "high": 42.2512
+    }
+   },
+   {
+    "new": 13,
+    "old": 10,
+    "diff": {
+     "mean": 26.7788,
+     "sd": 16.6455,
+     "n": 50,
+     "low": 22.2062,
+     "high": 31.5256
+    }
+   },
+   {
+    "new": 15,
+    "old": 10,
+    "diff": {
+     "mean": 36.6388,
+     "sd": 14.5209,
+     "n": 50,
+     "low": 32.5456,
+     "high": 40.5908
+    }
+   },
+   {
+    "new": 13,
+    "old": 11,
+    "diff": {
+     "mean": -4.3774,
+     "sd": 18.2306,
+     "n": 50,
+     "low": -9.501,
+     "high": 0.6714
+    }
+   },
+   {
+    "new": 15,
+    "old": 11,
+    "diff": {
+     "mean": 0.2424,
+     "sd": 11.8669,
+     "n": 50,
+     "low": -3.2054,
+     "high": 3.4874
+    }
+   },
+   {
+    "new": 15,
+    "old": 13,
+    "diff": {
+     "mean": 3.2642,
+     "sd": 25.2651,
+     "n": 50,
+     "low": -4.253,
+     "high": 9.6696
+    }
+   }
+  ],
+  "deepseek-v4.1-flash": [
+   {
+    "new": 3,
+    "old": 0,
+    "diff": {
+     "mean": 7.5644,
+     "sd": 23.5305,
+     "n": 50,
+     "low": 1.2518,
+     "high": 13.633
+    }
+   }
+  ]
+ },
+ "controls": {
+  "deepseek-v4.1-flash": {
+   "mean": -3.9338,
+   "sd": 19.1621,
+   "n": 50,
+   "low": -9.715,
+   "high": 0.7608
+  }
+ }
+}
