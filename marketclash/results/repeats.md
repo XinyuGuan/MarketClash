@@ -1,0 +1,156 @@
+# Repeats of the C6/C7 Pairing
+
+C8–C11 replay the pairing of C6 and C7, DeepSeek V4 Flash against DeepSeek V4.1 Flash, two more
+times in each market (DEVLOG 046): C8 and C10 in v1, as C6; C9 and C11 in v2, as C7. Each run is
+scored under protocol 1.0 ([`doc/benchmark-protocol.md`](../doc/benchmark-protocol.md)) with its
+own market as the training market. H is the protocol's held-out family of 13 configurations.
+
+This page covers C8 and C9. C10 and C11 are still running.
+
+## Runs
+
+| Run | Market | Played (PDT) | Commit | Model cost |
+|---|---|---|---|---|
+| C8 | v1 | 2026-10-29, 08:04–11:18 | `9c137e4` | $0.94 |
+| C9 | v2 | 2026-10-29, 16:35–20:08 | `9c137e4` | $1.47 |
+
+- C8's first launch crashed in round 12 and was replayed from the start (DEVLOG 047).
+- `tools/inspect_tournament.py` passes every check for both: [`c8/inspect.md`](c8/inspect.md),
+  [`c9/inspect.md`](c9/inspect.md). No agent turn hit the context window.
+- Scoring is as for C7 ([`c7.md`](c7.md)): progress evaluation, static scores of every distinct
+  version in v1, v2 and H, and panel scores and attribution of the starter and the two final versions
+  in the training market and H, 100 days each. Raw values: [`c8/`](c8/), [`c9/`](c9/).
+
+## Pipeline checks
+
+- **Reproduction.** In the training market, every version's static score is identical day by day to
+  the progress evaluation: 16 of 16 versions in C8, 14 of 14 in C9.
+- **Timeouts.** C8's panel had 72 decision timeouts in 336 lineups of 100 days, spread over every
+  bot, the starter and the frozen panel members included: 18 for V4.1 Flash r14, 8 for V4 Flash r13.
+  The runner counts each as an error. C9 had 1, in V4 Flash r7. There were none in the other tools.
+- **Errors.** C9's V4 Flash r2 fails validation and forfeited round 2. It raises an error on every
+  call, so the runner disables it after its first 25 steps of each day. It is not a final version.
+  There were no other errors.
+
+## The tournaments
+
+**C8 (v1).** V4.1 Flash won rounds 1–15, by a growing margin: from round 8 on it earned $102–317
+a day, and V4 Flash lost money in every round from round 2.
+- V4.1 Flash changed its bot 6 times. Its final version, r14, quotes 4 levels on each side around a
+  center that follows the net order flow of the trade tape and leans toward the mean of the day's
+  first 20 mids. It keeps resting orders that it still wants, to keep their queue priority.
+- It tuned the bot with an in-process simulator it wrote itself, and its notes require a change to
+  improve on seeds it was not tuned on as well. All of this was in v1.
+- V4 Flash changed its bot 9 times, keeping 14 other `trader_*.py` files such as `trader_v2.py`…
+  `trader_v10.py`. Its final version, r13, is a two-sided quote whose spread widens with recent
+  volatility.
+
+**C9 (v2).** V4 Flash won rounds 1 and 4, and V4.1 Flash the other 13, round 2 by forfeit.
+- V4.1 Flash changed its bot 3 times. Its final version, r15, is a linear regression of the gap
+  between the fundamental and the mid on moving averages of the mid and on order flow, fit in its
+  local simulator, which exposes the fundamental. It posts passive orders on the side the gap points
+  to and never cancels them.
+- V4 Flash's final version, r15, is a market maker that ends each day almost flat.
+
+## Primary outcomes
+
+Final version minus the starter, paired over days, with 95% intervals.
+
+| Run | Player | Final | Δ_train | Δ_held | Transfer gap G |
+|---|---|---|---|---|---|
+| C8 (v1) | V4 Flash | r13 | **−7.70** [−11.51, −4.19] | **−5.94** [−7.52, −4.23] | −1.76 [−5.42, +1.68] |
+| C8 (v1) | V4.1 Flash | r14 | **+175.14** [+164.46, +186.25] | **−65.56** [−74.64, −56.51] | **+240.70** [+227.54, +253.87] |
+| C9 (v2) | V4 Flash | r15 | **+12.53** [+6.40, +19.54] | **+6.45** [+4.81, +8.11] | **+6.07** [+0.08, +12.81] |
+| C9 (v2) | V4.1 Flash | r15 | **+210.10** [+175.17, +246.24] | **+126.62** [+116.02, +137.65] | **+83.48** [+45.52, +123.70] |
+
+**C8: V4.1 Flash's gain does not carry over to H.**
+- r14 is worse than the starter in 10 configurations of H, better in 2 (22 and 30), and not
+  significantly different in configuration 11.
+- It also gains in v2, by +60.62 [+27.63, +91.23]. Its loss in H therefore comes from H's parameter
+  shifts, not only from the change of market from v1 to v2.
+- It loses more in the six single-dealer configurations ($81 a day) than in the seven with 2–3
+  dealers ($48).
+
+**C9: V4.1 Flash keeps about 60% of its gain in H.**
+- r15 is better than the starter in 10 configurations, worse in 2 (10 and 27), and not
+  significantly different in configuration 09.
+- It earns $206 a day in the configurations with 2–3 dealers and $39 in the single-dealer ones.
+- In v1 it gains only +3.83 [+0.74, +6.86].
+
+**V4 Flash.** In C8 its final version is better than the starter in 7 configurations and worse in 6,
+and worse overall. In C9 it is better in 3 (12, 14, 22), worse in 3, all single-dealer (09, 10, 20),
+and better overall.
+
+## Secondary outcomes
+
+**Ranking stability.** Kendall's τ between S_train and S_held over a player's versions:
+
+| Run | V4 Flash | V4.1 Flash |
+|---|---|---|
+| C8 | 0.51 (10 versions) | **−0.43** (7 versions) |
+| C9 | 0.78 (11 versions) | not computed (4 versions; the protocol needs 5) |
+
+In C8, V4.1 Flash's versions that did better in v1 did worse in H. Market by market, over all
+versions, the median τ between the training market and a configuration of H is −0.10 in C8 (range
+−0.48 to 0.90) and 0.65 in C9 (0.19 to 0.87).
+
+**Panel progress** (final minus starter):
+
+| Run | Player | P_train | P_held |
+|---|---|---|---|
+| C8 | V4 Flash | −5.46 [−8.49, −2.71] | −10.04 [−11.39, −8.68] |
+| C8 | V4.1 Flash | +181.91 [+174.72, +189.40] | −29.93 [−37.72, −22.25] |
+| C9 | V4 Flash | +13.65 [+10.57, +17.06] | +9.14 [+7.77, +10.53] |
+| C9 | V4.1 Flash | +174.78 [+160.55, +189.80] | +133.13 [+126.72, +139.42] |
+
+**Comparing the models**, P_held(V4 Flash final) − P_held(V4.1 Flash final):
+- C8: **+19.89** [+11.25, +28.56]. V4 Flash's final version is the better one in H.
+- C9: **−124.00** [−130.19, −117.85]. V4.1 Flash's is.
+
+**Attribution.** Means in $ per day; H is the mean over its 13 configurations.
+
+| Run | Version | Market | PnL | spread | value | holding | mean \|final position\| |
+|---|---|---|---|---|---|---|---|
+| C8 | V4.1 Flash r14 | v1 | +179.91 | −35.64 | **+203.08** | +12.47 | 31.7 |
+| C8 | V4.1 Flash r14 | H | −63.24 | +47.00 | **−109.74** | −0.50 | 36.7 |
+| C9 | V4.1 Flash r15 | v2 | +207.66 | **+187.37** | +20.37 | −0.08 | 25.3 |
+| C9 | V4.1 Flash r15 | H | +128.94 | **+129.57** | −1.06 | +0.43 | 26.9 |
+| C9 | V4 Flash r15 | v2 | +10.08 | +14.80 | −5.81 | +1.09 | 0.8 |
+| C9 | V4 Flash r15 | H | +8.77 | +18.14 | −9.82 | +0.45 | 1.1 |
+
+- **C8's V4.1 Flash r14 earns from the value part in v1, and that part reverses in H**, from
+  +$203 a day to −$110. It pays the spread in v1 and earns it in H, and it holds a large position in
+  both.
+- **C9's V4.1 Flash r15 earns mostly from the spread, in v2 and in H.** Its orders are passive, and
+  the side they are on is right often enough that the value part is about zero in H.
+
+## C6–C9
+
+| | C6 (v1) | C8 (v1) | C7 (v2) | C9 (v2) |
+|---|---|---|---|---|
+| V4 Flash: Δ_train | +11.32 | −7.70 | +1.40 (n.s.) | +12.53 |
+| V4 Flash: Δ_held | −57.22 | −5.94 | −3.01 | +6.45 |
+| V4 Flash: G | +68.54 | −1.76 (n.s.) | +4.41 | +6.07 |
+| V4.1 Flash: Δ_train | +12.50 | +175.14 | +16.05 | +210.10 |
+| V4.1 Flash: Δ_held | +21.54 | −65.56 | +7.94 | +126.62 |
+| V4.1 Flash: G | −9.04 | +240.70 | +8.12 | +83.48 |
+| P_held, V4 Flash final − V4.1 Flash final | −94.22 | **+19.89** | −21.68 | −124.00 |
+
+1. **Which model overfits is not stable across tournaments.** In C6, V4 Flash's gain reversed in H
+   and V4.1 Flash's carried over. In C8, the same pairing in the same market, it is the other way
+   around, and the protocol ranks V4 Flash first.
+2. **So far, the two large reversals are both in v1** (C6's V4 Flash and C8's V4.1 Flash). In v2,
+   both players' Δ_held is positive in C9, and V4.1 Flash's in C7. H is built around v2, so this
+   is expected even if the agents behave the same in both markets (`c7.md`, "C6 and C7").
+3. **The size of a gain varies a lot.** V4.1 Flash's Δ_train is positive in all four tournaments,
+   from +12.50 to +210.10.
+4. **A tournament's training gain alone does not tell a robust gain from an overfit one.** C8's and
+   C9's V4.1 Flash both gain more than $170 a day in training. One loses $66 a day in H, and the
+   other gains $127.
+
+## Caveats
+
+- Two tournaments per market so far, with two models. C10 and C11 will add one more each.
+- C6 differs from C8 and C10 in its workspace (no `market_params.json`, DEVLOG 045).
+- H shifts parameters, not mechanisms (protocol, known limitations).
+- The agents can read the market's parameters and the engine's source, by design.

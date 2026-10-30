@@ -4,6 +4,40 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 048 · 2026-10-30 · C8 and C9 scored: which model overfits changes between tournaments
+
+**Runs.** C8 (v1) was replayed from the start at 08:04 PDT and played to the end; C9 (v2) followed at
+16:35. Both are from `9c137e4`, cost $0.94 and $1.47, and pass every check of
+`tools/inspect_tournament.py`. No agent turn hit the context window. The queue scored each run as
+planned in DEVLOG 046. C10 is playing.
+
+**Results** ([`results/repeats.md`](results/repeats.md), raw values in `results/c8/` and
+`results/c9/`):
+
+| | C8 (v1) | C9 (v2) |
+|---|---|---|
+| V4 Flash: Δ_train / Δ_held | −7.70 / −5.94 | +12.53 / +6.45 |
+| V4.1 Flash: Δ_train / Δ_held | +175.14 / −65.56 | +210.10 / +126.62 |
+| P_held, V4 Flash final − V4.1 Flash final | +19.89 | −124.00 |
+
+- In C8, V4.1 Flash won every round, and its final version earns $175 a day more than the starter in
+  v1, mostly from the value part. In H it earns $66 a day less, and the protocol ranks V4 Flash first.
+  In C6 it was the other way around.
+- In C9, both players' gains carry over to H. V4.1 Flash keeps about 60% of its gain, mostly from the
+  spread.
+- So far, the two large reversals are both in v1 tournaments. H is built around v2, so this does not
+  yet separate the markets from the agents.
+
+**Checks.**
+- Static scores reproduce the progress evaluation in the training market: 16 of 16 versions in C8,
+  14 of 14 in C9.
+- C8's panel had 72 decision timeouts in 336 lineups, spread over every bot. C9 had 1.
+- C9's V4 Flash r2 fails validation and is disabled on every day. It is not a final version.
+
+**Next.** C10 and C11, then the comparison over three tournaments per market.
+
+---
+
 ## 047 · 2026-10-29 · C8's first launch crashed: an agent's prompt outgrew the context window
 
 **What happened.**
