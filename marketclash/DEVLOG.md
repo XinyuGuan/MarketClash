@@ -4,6 +4,34 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 049 · 2026-10-30 · C10 scored: a third v1 tournament, a third large reversal
+
+**Run.** C10 (v1) was played from 23:37 to 02:02 PDT, from `9c137e4`, for $0.68. It passes every
+check of `tools/inspect_tournament.py`, no agent turn hit the context window, and the queue scored it
+as planned in DEVLOG 046. C11 is playing.
+
+**Results** ([`results/repeats.md`](results/repeats.md), raw values in `results/c10/`):
+
+| | C10 (v1) |
+|---|---|
+| V4 Flash: Δ_train / Δ_held | +5.53 / −82.92 |
+| V4.1 Flash: Δ_train / Δ_held | +22.40 / +16.55 |
+| P_held, V4 Flash final − V4.1 Flash final | −101.11 |
+
+- V4.1 Flash won rounds 1–10 and V4 Flash rounds 11–15. V4 Flash's final version, r11, was built
+  on its opponent's quotes. In H it loses $83 a day against the starter, mostly on the value part.
+- In all three v1 tournaments, one player's final version is far worse than the starter in H: V4
+  Flash in C6 and C10, V4.1 Flash in C8. There is no such reversal in v2 so far.
+- C10's two final versions split their v1 PnL almost the same way between spread and value, and
+  only one of them carries over to H. The split of training PnL does not predict transfer here.
+
+**Checks.** Static scores reproduce the progress evaluation in v1 for 7 of 7 versions. C10's panel
+had 10 decision timeouts in 336 lineups, over five bots, and there were no other errors.
+
+**Next.** C11, then the comparison over three tournaments per market.
+
+---
+
 ## 048 · 2026-10-30 · C8 and C9 scored: which model overfits changes between tournaments
 
 **Runs.** C8 (v1) was replayed from the start at 08:04 PDT and played to the end; C9 (v2) followed at

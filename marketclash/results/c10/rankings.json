@@ -1,0 +1,319 @@
+{
+ "days_per_market": 100,
+ "versions": [
+  "deepseek-v4-flash r0",
+  "deepseek-v4-flash r1",
+  "deepseek-v4-flash r2",
+  "deepseek-v4-flash r4",
+  "deepseek-v4-flash r8",
+  "deepseek-v4-flash r11",
+  "deepseek-v4.1-flash r7"
+ ],
+ "static_pnl": {
+  "v1": {
+   "deepseek-v4-flash r0": "+4.78 [+3.05, +6.40]",
+   "deepseek-v4-flash r1": "+6.39 [+4.02, +8.55]",
+   "deepseek-v4-flash r2": "-4.02 [-5.68, -2.46]",
+   "deepseek-v4-flash r4": "-0.40 [-1.47, +0.63]",
+   "deepseek-v4-flash r8": "-10.02 [-14.48, -5.93]",
+   "deepseek-v4-flash r11": "+10.31 [+8.63, +12.00]",
+   "deepseek-v4.1-flash r7": "+27.18 [+24.76, +29.57]"
+  },
+  "v2": {
+   "deepseek-v4-flash r0": "-2.45 [-5.81, +0.63]",
+   "deepseek-v4-flash r1": "-1.87 [-6.56, +2.63]",
+   "deepseek-v4-flash r2": "-6.73 [-8.26, -5.23]",
+   "deepseek-v4-flash r4": "-3.45 [-4.77, -2.14]",
+   "deepseek-v4-flash r8": "-44.61 [-52.66, -36.28]",
+   "deepseek-v4-flash r11": "-88.62 [-98.81, -78.06]",
+   "deepseek-v4.1-flash r7": "+33.09 [+22.39, +43.87]"
+  },
+  "held-out 09": {
+   "deepseek-v4-flash r0": "+6.95 [+5.24, +8.56]",
+   "deepseek-v4-flash r1": "+14.63 [+11.17, +17.90]",
+   "deepseek-v4-flash r2": "+10.13 [+9.18, +11.09]",
+   "deepseek-v4-flash r4": "+5.89 [+5.09, +6.69]",
+   "deepseek-v4-flash r8": "+24.91 [+20.02, +29.84]",
+   "deepseek-v4-flash r11": "+13.11 [+10.95, +15.06]",
+   "deepseek-v4.1-flash r7": "+16.21 [+6.84, +24.82]"
+  },
+  "held-out 10": {
+   "deepseek-v4-flash r0": "+8.70 [+6.64, +10.53]",
+   "deepseek-v4-flash r1": "+14.85 [+11.30, +18.35]",
+   "deepseek-v4-flash r2": "+14.66 [+13.70, +15.70]",
+   "deepseek-v4-flash r4": "+7.75 [+6.51, +8.86]",
+   "deepseek-v4-flash r8": "+28.48 [+23.94, +33.29]",
+   "deepseek-v4-flash r11": "+5.74 [+4.33, +7.17]",
+   "deepseek-v4.1-flash r7": "+7.89 [-0.39, +15.74]"
+  },
+  "held-out 11": {
+   "deepseek-v4-flash r0": "-2.66 [-5.76, +0.11]",
+   "deepseek-v4-flash r1": "-6.67 [-11.48, -2.11]",
+   "deepseek-v4-flash r2": "-11.98 [-13.94, -10.06]",
+   "deepseek-v4-flash r4": "-4.38 [-6.02, -2.78]",
+   "deepseek-v4-flash r8": "-69.48 [-76.18, -62.95]",
+   "deepseek-v4-flash r11": "-375.89 [-399.23, -352.79]",
+   "deepseek-v4.1-flash r7": "-18.84 [-31.48, -5.90]"
+  },
+  "held-out 12": {
+   "deepseek-v4-flash r0": "-3.95 [-8.19, -0.64]",
+   "deepseek-v4-flash r1": "-4.40 [-8.06, -1.08]",
+   "deepseek-v4-flash r2": "-3.31 [-4.98, -1.79]",
+   "deepseek-v4-flash r4": "-2.43 [-4.12, -0.94]",
+   "deepseek-v4-flash r8": "+25.10 [+14.49, +35.94]",
+   "deepseek-v4-flash r11": "-2.63 [-6.72, +1.56]",
+   "deepseek-v4.1-flash r7": "+37.53 [+25.79, +47.85]"
+  },
+  "held-out 14": {
+   "deepseek-v4-flash r0": "-3.94 [-6.69, -1.28]",
+   "deepseek-v4-flash r1": "-6.34 [-9.94, -3.03]",
+   "deepseek-v4-flash r2": "-8.99 [-10.30, -7.66]",
+   "deepseek-v4-flash r4": "-4.49 [-5.42, -3.63]",
+   "deepseek-v4-flash r8": "-26.73 [-31.70, -22.08]",
+   "deepseek-v4-flash r11": "-225.44 [-235.41, -216.41]",
+   "deepseek-v4.1-flash r7": "-26.41 [-35.75, -16.13]"
+  },
+  "held-out 18": {
+   "deepseek-v4-flash r0": "+8.71 [+6.86, +10.39]",
+   "deepseek-v4-flash r1": "+12.92 [+8.90, +16.63]",
+   "deepseek-v4-flash r2": "+10.69 [+9.42, +11.98]",
+   "deepseek-v4-flash r4": "+7.04 [+5.60, +8.26]",
+   "deepseek-v4-flash r8": "+24.93 [+17.47, +31.93]",
+   "deepseek-v4-flash r11": "-7.40 [-10.23, -4.53]",
+   "deepseek-v4.1-flash r7": "+6.02 [-3.30, +14.76]"
+  },
+  "held-out 19": {
+   "deepseek-v4-flash r0": "+0.87 [-0.87, +2.57]",
+   "deepseek-v4-flash r1": "-0.78 [-4.17, +2.28]",
+   "deepseek-v4-flash r2": "-2.25 [-3.46, -1.08]",
+   "deepseek-v4-flash r4": "-0.03 [-0.89, +0.75]",
+   "deepseek-v4-flash r8": "-52.27 [-60.69, -44.45]",
+   "deepseek-v4-flash r11": "-17.42 [-25.89, -9.46]",
+   "deepseek-v4.1-flash r7": "+33.32 [+22.90, +43.40]"
+  },
+  "held-out 20": {
+   "deepseek-v4-flash r0": "+10.34 [+8.71, +11.95]",
+   "deepseek-v4-flash r1": "+22.70 [+19.69, +25.81]",
+   "deepseek-v4-flash r2": "+17.65 [+16.80, +18.47]",
+   "deepseek-v4-flash r4": "+10.26 [+9.51, +11.01]",
+   "deepseek-v4-flash r8": "+47.00 [+41.80, +52.39]",
+   "deepseek-v4-flash r11": "+11.89 [+9.58, +14.06]",
+   "deepseek-v4.1-flash r7": "+33.68 [+22.91, +44.87]"
+  },
+  "held-out 22": {
+   "deepseek-v4-flash r0": "-7.51 [-10.33, -4.76]",
+   "deepseek-v4-flash r1": "-21.00 [-25.19, -17.05]",
+   "deepseek-v4-flash r2": "-16.39 [-18.74, -14.26]",
+   "deepseek-v4-flash r4": "-6.79 [-8.40, -5.24]",
+   "deepseek-v4-flash r8": "-72.68 [-81.15, -64.79]",
+   "deepseek-v4-flash r11": "-46.53 [-61.85, -32.12]",
+   "deepseek-v4.1-flash r7": "+97.45 [+84.06, +110.68]"
+  },
+  "held-out 27": {
+   "deepseek-v4-flash r0": "-3.07 [-8.31, +1.55]",
+   "deepseek-v4-flash r1": "+5.12 [-1.37, +11.15]",
+   "deepseek-v4-flash r2": "+2.89 [+0.54, +4.79]",
+   "deepseek-v4-flash r4": "-0.24 [-2.68, +1.71]",
+   "deepseek-v4-flash r8": "-1.63 [-7.81, +4.17]",
+   "deepseek-v4-flash r11": "+8.19 [+6.52, +9.72]",
+   "deepseek-v4.1-flash r7": "-18.04 [-28.49, -8.78]"
+  },
+  "held-out 28": {
+   "deepseek-v4-flash r0": "-1.06 [-3.83, +1.61]",
+   "deepseek-v4-flash r1": "-2.25 [-6.13, +1.64]",
+   "deepseek-v4-flash r2": "-5.35 [-6.56, -4.13]",
+   "deepseek-v4-flash r4": "-1.73 [-2.79, -0.66]",
+   "deepseek-v4-flash r8": "-49.67 [-56.32, -43.57]",
+   "deepseek-v4-flash r11": "-385.47 [-399.30, -372.25]",
+   "deepseek-v4.1-flash r7": "+8.98 [-2.97, +20.91]"
+  },
+  "held-out 30": {
+   "deepseek-v4-flash r0": "+6.62 [+4.63, +8.48]",
+   "deepseek-v4-flash r1": "+15.10 [+11.99, +18.28]",
+   "deepseek-v4-flash r2": "+4.01 [+2.41, +5.38]",
+   "deepseek-v4-flash r4": "+4.30 [+3.52, +5.11]",
+   "deepseek-v4-flash r8": "-11.17 [-17.18, -5.13]",
+   "deepseek-v4-flash r11": "-21.97 [-28.71, -15.34]",
+   "deepseek-v4.1-flash r7": "+64.52 [+55.11, +74.08]"
+  },
+  "held-out 35": {
+   "deepseek-v4-flash r0": "+10.14 [+8.40, +11.78]",
+   "deepseek-v4-flash r1": "+19.22 [+15.41, +22.89]",
+   "deepseek-v4-flash r2": "+14.10 [+12.85, +15.34]",
+   "deepseek-v4-flash r4": "+9.41 [+8.38, +10.37]",
+   "deepseek-v4-flash r8": "+39.97 [+34.54, +45.35]",
+   "deepseek-v4-flash r11": "-4.00 [-6.05, -2.06]",
+   "deepseek-v4.1-flash r7": "+2.98 [-6.47, +11.06]"
+  }
+ },
+ "kendall_tau": {
+  "v1 vs v2": 0.524,
+  "v1 vs held-out 09": 0.143,
+  "v1 vs held-out 10": -0.429,
+  "v1 vs held-out 11": -0.048,
+  "v1 vs held-out 12": -0.048,
+  "v1 vs held-out 14": -0.048,
+  "v1 vs held-out 18": -0.524,
+  "v1 vs held-out 19": 0.429,
+  "v1 vs held-out 20": 0.048,
+  "v1 vs held-out 22": 0.238,
+  "v1 vs held-out 27": 0.048,
+  "v1 vs held-out 28": 0.333,
+  "v1 vs held-out 30": 0.524,
+  "v1 vs held-out 35": -0.524,
+  "v2 vs held-out 09": 0.048,
+  "v2 vs held-out 10": 0.048,
+  "v2 vs held-out 11": 0.429,
+  "v2 vs held-out 12": -0.143,
+  "v2 vs held-out 14": 0.429,
+  "v2 vs held-out 18": -0.048,
+  "v2 vs held-out 19": 0.714,
+  "v2 vs held-out 20": 0.143,
+  "v2 vs held-out 22": 0.524,
+  "v2 vs held-out 27": -0.429,
+  "v2 vs held-out 28": 0.81,
+  "v2 vs held-out 30": 1.0,
+  "v2 vs held-out 35": -0.048,
+  "held-out 09 vs held-out 10": 0.429,
+  "held-out 09 vs held-out 11": -0.524,
+  "held-out 09 vs held-out 12": 0.238,
+  "held-out 09 vs held-out 14": -0.524,
+  "held-out 09 vs held-out 18": 0.333,
+  "held-out 09 vs held-out 19": -0.238,
+  "held-out 09 vs held-out 20": 0.905,
+  "held-out 09 vs held-out 22": -0.429,
+  "held-out 09 vs held-out 27": -0.048,
+  "held-out 09 vs held-out 28": -0.143,
+  "held-out 09 vs held-out 30": 0.048,
+  "held-out 09 vs held-out 35": 0.333,
+  "held-out 10 vs held-out 11": 0.048,
+  "held-out 10 vs held-out 12": -0.143,
+  "held-out 10 vs held-out 14": 0.048,
+  "held-out 10 vs held-out 18": 0.905,
+  "held-out 10 vs held-out 19": -0.238,
+  "held-out 10 vs held-out 20": 0.524,
+  "held-out 10 vs held-out 22": -0.429,
+  "held-out 10 vs held-out 27": -0.048,
+  "held-out 10 vs held-out 28": -0.143,
+  "held-out 10 vs held-out 30": 0.048,
+  "held-out 10 vs held-out 35": 0.905,
+  "held-out 11 vs held-out 12": -0.333,
+  "held-out 11 vs held-out 14": 1.0,
+  "held-out 11 vs held-out 18": 0.143,
+  "held-out 11 vs held-out 19": 0.524,
+  "held-out 11 vs held-out 20": -0.429,
+  "held-out 11 vs held-out 22": 0.333,
+  "held-out 11 vs held-out 27": -0.238,
+  "held-out 11 vs held-out 28": 0.619,
+  "held-out 11 vs held-out 30": 0.429,
+  "held-out 11 vs held-out 35": 0.143,
+  "held-out 12 vs held-out 14": -0.333,
+  "held-out 12 vs held-out 18": -0.238,
+  "held-out 12 vs held-out 19": -0.048,
+  "held-out 12 vs held-out 20": 0.143,
+  "held-out 12 vs held-out 22": 0.143,
+  "held-out 12 vs held-out 27": -0.429,
+  "held-out 12 vs held-out 28": 0.048,
+  "held-out 12 vs held-out 30": -0.143,
+  "held-out 12 vs held-out 35": -0.238,
+  "held-out 14 vs held-out 18": 0.143,
+  "held-out 14 vs held-out 19": 0.524,
+  "held-out 14 vs held-out 20": -0.429,
+  "held-out 14 vs held-out 22": 0.333,
+  "held-out 14 vs held-out 27": -0.238,
+  "held-out 14 vs held-out 28": 0.619,
+  "held-out 14 vs held-out 30": 0.429,
+  "held-out 14 vs held-out 35": 0.143,
+  "held-out 18 vs held-out 19": -0.333,
+  "held-out 18 vs held-out 20": 0.429,
+  "held-out 18 vs held-out 22": -0.524,
+  "held-out 18 vs held-out 27": 0.048,
+  "held-out 18 vs held-out 28": -0.238,
+  "held-out 18 vs held-out 30": -0.048,
+  "held-out 18 vs held-out 35": 1.0,
+  "held-out 19 vs held-out 20": -0.143,
+  "held-out 19 vs held-out 22": 0.81,
+  "held-out 19 vs held-out 27": -0.524,
+  "held-out 19 vs held-out 28": 0.905,
+  "held-out 19 vs held-out 30": 0.714,
+  "held-out 19 vs held-out 35": -0.333,
+  "held-out 20 vs held-out 22": -0.333,
+  "held-out 20 vs held-out 27": -0.143,
+  "held-out 20 vs held-out 28": -0.048,
+  "held-out 20 vs held-out 30": 0.143,
+  "held-out 20 vs held-out 35": 0.429,
+  "held-out 22 vs held-out 27": -0.524,
+  "held-out 22 vs held-out 28": 0.714,
+  "held-out 22 vs held-out 30": 0.524,
+  "held-out 22 vs held-out 35": -0.524,
+  "held-out 27 vs held-out 28": -0.619,
+  "held-out 27 vs held-out 30": -0.429,
+  "held-out 27 vs held-out 35": 0.048,
+  "held-out 28 vs held-out 30": 0.81,
+  "held-out 28 vs held-out 35": -0.238,
+  "held-out 30 vs held-out 35": -0.048
+ },
+ "final_minus_starter": {
+  "v1": {
+   "deepseek-v4-flash": "+5.53 [+3.36, +7.70]",
+   "deepseek-v4.1-flash": "+22.40 [+19.83, +24.96]"
+  },
+  "v2": {
+   "deepseek-v4-flash": "-86.18 [-97.07, -74.88]",
+   "deepseek-v4.1-flash": "+35.53 [+25.49, +46.05]"
+  },
+  "held-out 09": {
+   "deepseek-v4-flash": "+6.16 [+3.84, +8.31]",
+   "deepseek-v4.1-flash": "+9.26 [+0.29, +17.52]"
+  },
+  "held-out 10": {
+   "deepseek-v4-flash": "-2.96 [-5.18, -0.49]",
+   "deepseek-v4.1-flash": "-0.82 [-8.21, +6.43]"
+  },
+  "held-out 11": {
+   "deepseek-v4-flash": "-373.24 [-396.42, -349.91]",
+   "deepseek-v4.1-flash": "-16.18 [-29.48, -1.96]"
+  },
+  "held-out 12": {
+   "deepseek-v4-flash": "+1.32 [-3.93, +7.07]",
+   "deepseek-v4.1-flash": "+41.48 [+31.20, +51.10]"
+  },
+  "held-out 14": {
+   "deepseek-v4-flash": "-221.50 [-232.04, -212.09]",
+   "deepseek-v4.1-flash": "-22.47 [-31.51, -12.60]"
+  },
+  "held-out 18": {
+   "deepseek-v4-flash": "-16.11 [-19.59, -12.77]",
+   "deepseek-v4.1-flash": "-2.69 [-11.53, +5.54]"
+  },
+  "held-out 19": {
+   "deepseek-v4-flash": "-18.29 [-26.75, -10.14]",
+   "deepseek-v4.1-flash": "+32.45 [+22.72, +42.08]"
+  },
+  "held-out 20": {
+   "deepseek-v4-flash": "+1.55 [-1.03, +4.19]",
+   "deepseek-v4.1-flash": "+23.35 [+12.94, +33.80]"
+  },
+  "held-out 22": {
+   "deepseek-v4-flash": "-39.02 [-54.69, -23.80]",
+   "deepseek-v4.1-flash": "+104.96 [+91.68, +118.48]"
+  },
+  "held-out 27": {
+   "deepseek-v4-flash": "+11.26 [+6.22, +16.58]",
+   "deepseek-v4.1-flash": "-14.96 [-23.34, -7.43]"
+  },
+  "held-out 28": {
+   "deepseek-v4-flash": "-384.41 [-398.22, -370.93]",
+   "deepseek-v4.1-flash": "+10.03 [-2.18, +21.95]"
+  },
+  "held-out 30": {
+   "deepseek-v4-flash": "-28.59 [-35.56, -21.62]",
+   "deepseek-v4.1-flash": "+57.90 [+48.52, +67.36]"
+  },
+  "held-out 35": {
+   "deepseek-v4-flash": "-14.13 [-16.25, -12.05]",
+   "deepseek-v4.1-flash": "-7.16 [-15.56, +0.25]"
+  }
+ },
+ "v1_reproduces_progress_evaluation": "7 of 7 versions identical day by day"
+}
