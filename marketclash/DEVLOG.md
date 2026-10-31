@@ -4,6 +4,35 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 054 · 2026-10-31 · Experiment report; pipeline scripts committed
+
+**Report.** [`doc/report/report.md`](doc/report/report.md), with `report.docx`, covers the project
+to `2169034`: background, motivation, the engine and markets, validation, the held-out families, the
+protocol, the run procedure, the results of C6–C11 in H and H_v1, analysis, threats to validity,
+timeline, incidents, and appendices with the codebase, reproduction steps, the changes to CodeClash
+core and the main source.
+- `make_figures.py` draws its two figures from `results/` only.
+- `build_report.py` fills in the source listings and core diffs and writes the Word file with pandoc.
+- A Chinese version is kept outside the repository.
+
+**Scripts.** The queue and scoring scripts that ran C7–C11, the C6 dry run and H_v1 had stayed
+outside the repository. They are now in [`scripts/`](scripts/), changed only to start from the
+repository root and to read `OPENROUTER_API_KEY` from the environment.
+
+**Found while writing it.**
+- **The game container is not cut off from the network.**
+  - CodeClash creates it with `--rm` only (`codeclash/arenas/arena.py`), so in the competition phase
+    the bots ran with network access.
+  - Agents' edit containers were offline, and every scoring container runs with `--network none`.
+  - None of the 4,719 Python files the agents wrote in C6–C11 imports a network module (socket,
+    urllib, requests, http, httpx, aiohttp).
+  - Not fixed yet.
+- **`results/repeats.md` swapped C8's and C9's per-call costs.** They are $0.94 and $0.62; the credits
+  match them in C8 and C10, not only in C10. Corrected there. DEVLOG 050 says the two differ in C8, C9
+  and C11; they differ in C9 and C11 only.
+
+---
+
 ## 053 · 2026-10-31 · H_v1 scored: held-out progress depends on the mechanisms
 
 **Run.** The scoring of DEVLOG 051 ran from 2026-10-30 15:58 to 2026-10-31 01:01 PDT, with no

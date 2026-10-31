@@ -15,7 +15,9 @@ own market as the training market. H is the protocol's held-out family of 13 con
 | C11 | v2 | 2026-10-30, 05:42–08:35 | `8bbcf3e` | $1.00 |
 
 - Model cost is the change in the key's OpenRouter credits over the run. The per-call costs that
-  OpenRouter reports sum to less: $0.62, $0.94, $0.68 and $0.73.
+  OpenRouter reports sum to $0.94, $0.62, $0.68 and $0.73. They match the credits in C8 and C10;
+  in C9 and C11 they are lower, and the credits also rose by $0.49 between C10 and C11 with no run
+  going, so the credits may include other use of the key.
 - C8's first launch crashed in round 12 and was replayed from the start (DEVLOG 047).
 - `tools/inspect_tournament.py` passes every check for all four: [`c8/inspect.md`](c8/inspect.md),
   [`c9/inspect.md`](c9/inspect.md), [`c10/inspect.md`](c10/inspect.md),
