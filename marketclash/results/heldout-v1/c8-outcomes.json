@@ -1,0 +1,49 @@
+{
+ "train": "v1",
+ "held_out": [
+  "held-out-v1 01",
+  "held-out-v1 03",
+  "held-out-v1 07",
+  "held-out-v1 08",
+  "held-out-v1 09",
+  "held-out-v1 10",
+  "held-out-v1 11",
+  "held-out-v1 12",
+  "held-out-v1 14",
+  "held-out-v1 15",
+  "held-out-v1 17",
+  "held-out-v1 18",
+  "held-out-v1 19",
+  "held-out-v1 20",
+  "held-out-v1 21",
+  "held-out-v1 22",
+  "held-out-v1 24",
+  "held-out-v1 25",
+  "held-out-v1 26",
+  "held-out-v1 27",
+  "held-out-v1 28",
+  "held-out-v1 29",
+  "held-out-v1 30",
+  "held-out-v1 32",
+  "held-out-v1 34",
+  "held-out-v1 35"
+ ],
+ "players": {
+  "deepseek-v4-flash": {
+   "final": "deepseek-v4-flash r13",
+   "versions": 10,
+   "delta_train": "-7.70 [-11.51, -4.19]",
+   "delta_held": "-11.42 [-13.69, -9.36]",
+   "transfer_gap": "+3.72 [+0.99, +6.42]",
+   "kendall_tau_train_vs_held": 0.778
+  },
+  "deepseek-v4.1-flash": {
+   "final": "deepseek-v4.1-flash r14",
+   "versions": 7,
+   "delta_train": "+175.14 [+164.46, +186.25]",
+   "delta_held": "+47.33 [+42.99, +51.88]",
+   "transfer_gap": "+127.81 [+116.79, +139.00]",
+   "kendall_tau_train_vs_held": 0.524
+  }
+ }
+}

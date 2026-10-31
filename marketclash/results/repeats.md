@@ -216,6 +216,8 @@ versions, the median τ between the training market and a configuration of H is 
 2. **There is no such reversal in the three v2 tournaments.** No final version there loses more than
    $3.01 a day against the starter in H, and in C9 and C11 all four gain. H is built around v2, so
    this is expected even if the agents behave the same in both markets (`c7.md`, "C6 and C7").
+   A held-out family with v1's mechanisms confirms it: there, five of the six v2 final versions
+   lose, and the three v1 reversals mostly vanish ([`heldout-v1.md`](heldout-v1.md)).
 3. **The tournament does not pick out the robust version.**
    - C10's V4 Flash won the last five rounds with a bot built on its opponent's quotes, and that bot
      loses $83 a day against the starter in H.

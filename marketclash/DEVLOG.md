@@ -4,6 +4,30 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 053 · 2026-10-31 · H_v1 scored: held-out progress depends on the mechanisms
+
+**Run.** The scoring of DEVLOG 051 ran from 2026-10-30 15:58 to 2026-10-31 01:01 PDT, with no
+errors and no model cost. `tools/compare_heldout.py` sets H against H_v1 per final version, also
+over the 13 matched configurations alone.
+
+**Results** ([`results/heldout-v1.md`](results/heldout-v1.md), raw values in
+`results/heldout-v1/`):
+- First reading of DEVLOG 051: it holds. Five of the six v2 final versions lose against the starter
+  in the matched configurations of H_v1, and four of six over all 26. The v1/v2 contrast of DEVLOG
+  050 is about the distance from the training market.
+- Second reading: it does not hold. In the matched configurations, the three v1 reversals become
+  −1.44, +0.35 (n.s.) and +19.86, against −57.22, −82.92 and −65.56 in H. Their losses in H come
+  from the mechanisms. Over all 26 configurations, C10's V4 Flash r11 still loses $9.79 a day.
+- Three of the 12 final versions are better than the starter in both families.
+- By rounds won, the tournament names the model with the larger Δ_held in H_v1 in 6 of 6.
+
+**Meaning.** Whether a version "really improved" depends on the held-out family. Held-out results
+should be reported over families at different distances from the training market.
+
+**Open.** H_v1 has no panel, and it does not require A2.
+
+---
+
 ## 052 · 2026-10-30 · H_v1 generated: 26 configurations
 
 **Run.** `tools/heldout_markets.py --family v1 --candidates 36` ran from 14:49 to 15:58 PDT, from
