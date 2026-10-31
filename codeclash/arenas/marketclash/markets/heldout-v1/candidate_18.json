@@ -1,0 +1,42 @@
+{
+ "background": "noise=9,mm=1,momentum=1,fundamental=3,informed=1",
+ "market_params": {
+  "fundamental": {
+   "kappa": 0.005,
+   "sigma": 1.829,
+   "jump_prob": 0.0035,
+   "jump_sd": 48.523
+  },
+  "traders": {
+   "noise": {
+    "rate": 0.283,
+    "max_offset": 24,
+    "max_qty": 4,
+    "market_prob": 0.099
+   },
+   "mm": {
+    "half_spread": 6,
+    "size": 7,
+    "requote_every": 8,
+    "skew": 0.103
+   },
+   "momentum": {
+    "window": 25,
+    "threshold": 8,
+    "rate": 0.159,
+    "qty": 3
+   },
+   "fundamental": {
+    "noise_sd": 31.286,
+    "margin": 8,
+    "rate": 0.21,
+    "qty": 2
+   },
+   "informed": {
+    "margin": 12,
+    "rate": 0.148,
+    "qty": 2
+   }
+  }
+ }
+}

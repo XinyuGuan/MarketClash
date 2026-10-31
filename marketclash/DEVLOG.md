@@ -4,6 +4,25 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 052 · 2026-10-30 · H_v1 generated: 26 configurations
+
+**Run.** `tools/heldout_markets.py --family v1 --candidates 36` ran from 14:49 to 15:58 PDT, from
+`0e0ab5a`, as fixed in DEVLOG 051. The accepted configurations and every candidate's checks are in
+`markets/heldout-v1/`.
+
+**Result.**
+- 26 of 36 candidates were accepted, against 13 for H.
+- Each of H's 13 configurations has its counterpart in H_v1 (candidates 09, 10, 11, 12, 14, 18, 19,
+  20, 22, 27, 28, 30 and 35). The other 13 in H_v1 have no counterpart in H.
+- Of the 10 rejected candidates, all fail A7 (two-sided book); 2 also fail A3 and A4, and 1 also
+  fails A5.
+- A2 is not required. 10 of the 26 accepted configurations pass it anyway.
+
+**Next.** The scoring of DEVLOG 051 started at 15:58 and runs through C6–C11 in turn. Since H_v1 has
+twice H's configurations, the analysis also reports Δ_held over the 13 matched pairs alone.
+
+---
+
 ## 051 · 2026-10-30 · Planned: a held-out family around v1
 
 **Why.** Every v1 tournament has a final version far worse than the starter in H, and no v2
