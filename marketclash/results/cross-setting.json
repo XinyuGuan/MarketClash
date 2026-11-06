@@ -1,0 +1,151 @@
+{
+ "bots": [
+  "c10 v4-flash r11",
+  "c10 v4.1-flash r7",
+  "c11 v4-flash r15",
+  "c11 v4.1-flash r3",
+  "c6 v4-flash r14",
+  "c6 v4.1-flash r4",
+  "c7 v4-flash r15",
+  "c7 v4.1-flash r2",
+  "c8 v4-flash r13",
+  "c8 v4.1-flash r14",
+  "c9 v4-flash r15",
+  "c9 v4.1-flash r15",
+  "starter"
+ ],
+ "h": [
+  "held-out 09",
+  "held-out 10",
+  "held-out 11",
+  "held-out 12",
+  "held-out 14",
+  "held-out 18",
+  "held-out 19",
+  "held-out 20",
+  "held-out 22",
+  "held-out 27",
+  "held-out 28",
+  "held-out 30",
+  "held-out 35"
+ ],
+ "h_v1": [
+  "held-out-v1 01",
+  "held-out-v1 03",
+  "held-out-v1 07",
+  "held-out-v1 08",
+  "held-out-v1 09",
+  "held-out-v1 10",
+  "held-out-v1 11",
+  "held-out-v1 12",
+  "held-out-v1 14",
+  "held-out-v1 15",
+  "held-out-v1 17",
+  "held-out-v1 18",
+  "held-out-v1 19",
+  "held-out-v1 20",
+  "held-out-v1 21",
+  "held-out-v1 22",
+  "held-out-v1 24",
+  "held-out-v1 25",
+  "held-out-v1 26",
+  "held-out-v1 27",
+  "held-out-v1 28",
+  "held-out-v1 29",
+  "held-out-v1 30",
+  "held-out-v1 32",
+  "held-out-v1 34",
+  "held-out-v1 35"
+ ],
+ "matched_twins": 13,
+ "comparisons": [
+  {
+   "comparison": "same setting (v1), two blocks of new days",
+   "pairs": 10,
+   "tau_mean": 0.903,
+   "tau_min": 0.846,
+   "flips_mean": 0.049,
+   "flips_max": 0.077
+  },
+  {
+   "comparison": "same setting (v2), two blocks of new days",
+   "pairs": 10,
+   "tau_mean": 0.944,
+   "tau_min": 0.923,
+   "flips_mean": 0.028,
+   "flips_max": 0.038
+  },
+  {
+   "comparison": "v1 vs v2",
+   "pairs": 1,
+   "tau_mean": 0.359,
+   "tau_min": 0.359,
+   "flips_mean": 0.321,
+   "flips_max": 0.321
+  },
+  {
+   "comparison": "H configuration vs H configuration (parameters differ)",
+   "pairs": 78,
+   "tau_mean": 0.264,
+   "tau_min": -0.436,
+   "flips_mean": 0.368,
+   "flips_max": 0.718
+  },
+  {
+   "comparison": "H_v1 configuration vs H_v1 configuration (parameters differ)",
+   "pairs": 325,
+   "tau_mean": 0.311,
+   "tau_min": -0.308,
+   "flips_mean": 0.345,
+   "flips_max": 0.654
+  },
+  {
+   "comparison": "matched twins (mechanisms differ)",
+   "pairs": 13,
+   "tau_mean": 0.327,
+   "tau_min": 0.0,
+   "flips_mean": 0.336,
+   "flips_max": 0.5
+  },
+  {
+   "comparison": "H configuration vs H_v1 configuration (both differ)",
+   "pairs": 338,
+   "tau_mean": 0.141,
+   "tau_min": -0.59,
+   "flips_mean": 0.43,
+   "flips_max": 0.795
+  },
+  {
+   "comparison": "v1 vs H_v1 average (same mechanisms)",
+   "pairs": 1,
+   "tau_mean": 0.795,
+   "tau_min": 0.795,
+   "flips_mean": 0.103,
+   "flips_max": 0.103
+  },
+  {
+   "comparison": "v2 vs H average (same mechanisms)",
+   "pairs": 1,
+   "tau_mean": 0.59,
+   "tau_min": 0.59,
+   "flips_mean": 0.205,
+   "flips_max": 0.205
+  },
+  {
+   "comparison": "v2 vs H_v1 average (other mechanisms)",
+   "pairs": 1,
+   "tau_mean": 0.564,
+   "tau_min": 0.564,
+   "flips_mean": 0.218,
+   "flips_max": 0.218
+  },
+  {
+   "comparison": "v1 vs H average (other mechanisms)",
+   "pairs": 1,
+   "tau_mean": 0.154,
+   "tau_min": 0.154,
+   "flips_mean": 0.423,
+   "flips_max": 0.423
+  }
+ ]
+}

@@ -4,6 +4,42 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 066 · 2026-11-06 · Ranking agreement across settings; report Section 5.8
+
+**Change.**
+- **New tool.** `tools/cross_setting.py` ranks the same 13 frozen programs, the starter and the 12
+  finals, by static score in v1, v2, every configuration of H and every configuration of H_v1. It
+  compares the rankings with Kendall's τ-b and the share of pairs that flip. It reads saved scores
+  only.
+- **Output.** [`results/cross-setting.md`](results/cross-setting.md).
+
+| Comparison | τ mean (lowest) | Pairs flipped |
+|---|---|---|
+| same setting, new days (DEVLOG 065) | 0.90–0.94 | 3–5% |
+| v1 vs v2 | 0.36 | 32% |
+| two H configurations, only parameters differ | 0.26 (−0.44) | 37% |
+| two H_v1 configurations, only parameters differ | 0.31 (−0.31) | 34% |
+| matched twins, only mechanisms differ | 0.33 (0.00) | 34% |
+| H configuration vs H_v1 configuration | 0.14 (−0.59) | 43% |
+| v1 vs H_v1 average / v1 vs H average | 0.80 / 0.15 | 10% / 42% |
+| v2 vs H average / v2 vs H_v1 average | 0.59 / 0.56 | 20% / 22% |
+
+**Reading.**
+- Within one configuration the measurement is reliable, but single configurations disagree a lot,
+  even when only parameters change.
+- The mechanism effect appears in family averages, and mostly on v1's side.
+- This qualifies a sentence in the Claude Docs introduction, "the rules matter much more than the
+  dials". It now says that single exams differ a lot even when only the dials change, and that the
+  shared-rules family stays closer to training on average.
+
+**Report.**
+- New Section 5.8, "Test-Retest and Changes of Setting", carries both tables.
+- Section 6.4 gains "What a re-test changes": new days, another configuration, a new tournament.
+- Appendix C step 3 lists `retest.py` and `cross_setting.py`.
+- `report.docx` rebuilt.
+
+---
+
 ## 065 · 2026-11-06 · 064 withdrawn; test-retest of the frozen bots instead
 
 **064 withdrawn.** I misread the request. It asked to re-test the existing bots, not to train new ones.

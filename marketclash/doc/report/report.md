@@ -1155,6 +1155,34 @@ What it targeted was "this opponent in v1".
 - This is exactly the weakness v1's A1 and A2 checks had flagged in advance.
 
 
+## 5.8 Test-Retest and Changes of Setting
+
+Two questions about the measurement itself, asked of the same 13 frozen programs, the starter and the 12 final versions: do they keep their order when re-tested on new days, and when the setting changes? No agent is called.
+
+- **New days.** `tools/retest.py` scores each program alone with the background in v1 and v2, in 5 independent blocks of 50 new days. The seeds start at 3,000,000, and the run had 130 lineups, no timeouts and no errors (`marketclash/results/retest.md`, DEVLOG 065).
+- **Other settings.** `tools/cross_setting.py` compares the rankings by static score on the evaluation days in v1, v2 and every configuration of H and H_v1 (`marketclash/results/cross-setting.md`).
+
+| Comparison | Kendall τ, mean (lowest) | Pairs whose order flips, mean (highest) |
+|---|---|---|
+| Same setting, new days: v1 (10 pairs of blocks) | 0.90 (0.85) | 5% (8%) |
+| Same setting, new days: v2 (10 pairs of blocks) | 0.94 (0.92) | 3% (4%) |
+| v1 vs v2 | 0.36 | 32% |
+| Two configurations of H: parameters differ (78 pairs) | 0.26 (−0.44) | 37% (72%) |
+| Two configurations of H_v1: parameters differ (325 pairs) | 0.31 (−0.31) | 34% (65%) |
+| Matched twins: mechanisms differ (13 pairs) | 0.33 (0.00) | 34% (50%) |
+| A configuration of H vs one of H_v1: both differ (338 pairs) | 0.14 (−0.59) | 43% (80%) |
+| v1 vs the H_v1 average (same mechanisms) | 0.80 | 10% |
+| v2 vs the H average (same mechanisms) | 0.59 | 20% |
+| v2 vs the H_v1 average (other mechanisms) | 0.56 | 22% |
+| v1 vs the H average (other mechanisms) | 0.15 | 42% |
+
+- **The scores are reliable.** On new days the programs keep almost their whole order.
+  - The flips are near-ties, such as the starter and C11 V4.1 r3 in v1: $4.32 against $4.09 a day.
+  - The new days also reproduce the original evaluation. Minus the starter, C11 V4's v2 score is +32.18 against its Δ_train of +32.65.
+- **A single configuration is a narrow test.** Changing only the parameters, within one family, reorders the programs about as much as changing only the mechanisms: τ 0.26 and 0.31 against 0.33. The noise floor, τ of at least 0.85, shows that these changes are real.
+- **Mechanisms show up in family averages, and mostly on v1's side.** v1's ranking agrees with the H_v1 average (0.80) far more than with the H average (0.15). For v2 the difference is small: 0.59 against 0.56.
+- **A program's rank belongs to the program and the setting together.** An evaluation should average over many configurations. The mechanism effect in the main results holds for families, not for single configurations.
+
 # 6. Analysis and Discussion
 
 ## 6.1 Main Findings
@@ -1206,6 +1234,7 @@ What it targeted was "this opponent in v1".
 - **Agent outputs are not reproducible.** No temperature or seed is set, and providers' default sampling can change. Tournament days come from a random tournament seed, so rerunning a config plays a different tournament. Scoring, however, is reproducible.
 - **C6 differs from the later runs.** Its workspace had no `market_params.json`, and it ran on the older image with a config that did not yet pin `market: v1`.
 - **The game container had network access** (Section 3.5). The scan found no network calls, but tournament logs cannot prove it.
+- **What a re-test changes.** On new days, rankings hold: τ is at least 0.85 (Section 5.8). In another configuration, they change a lot, even with the same mechanisms. In a new tournament, the agents write different programs: same-setting runs differ by tens of dollars a day (Section 5.3). Only the first is measurement noise.
 - **Many comparisons.** We looked at many outcomes, and H_v1 was designed after seeing H's results. H_v1 is therefore exploratory, and its design and readings were written down before its results, to limit post-hoc choice.
 
 ## 6.5 Limitations
@@ -1413,6 +1442,10 @@ uv run python $T/progress.py logs/c11/PvpTournament.* --out logs/c11/progress
 uv run python $T/rankings.py logs/c11/progress --out logs/c11/rankings
 #  expected: "v2_reproduces_progress_evaluation" is 13/13 in rankings.json
 #  then the commands of Section 4.5; the results should equal marketclash/results/c11/
+uv run python $T/retest.py logs/c6 logs/c7 logs/c8 logs/c9 logs/c10 logs/c11 --out logs/retest   # about 20 min
+uv run python $T/cross_setting.py logs/c6 logs/c7 logs/c8 logs/c9 logs/c10 logs/c11 \
+    --retest logs/retest/retest.json --out marketclash/results/cross-setting
+#  expected: marketclash/results/retest.md and cross-setting.md (Section 5.8)
 ```
 
 **4. Reproduce the figures only (no logs needed, seconds):**
