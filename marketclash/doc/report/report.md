@@ -173,7 +173,7 @@ Scoring after the run (driven from the host; agent code only runs in docker run 
 
 - **CodeClash core** (`codeclash/`): reads the config, builds containers, runs the agents and records each round. This fork changes it in two places (Appendix D).
 - **The arena** (`MC/marketclash.py`): tells CodeClash how to validate code, run a round and read the result.
-- **The engine** (`MC/runtime/`): order book, fundamental process, background traders, sandbox and command-line runner. It is also copied into every agent's workspace, so agents can simulate locally.
+- **The engine** (`MC/runtime/`): the market itself. It contains the order book that matches buyers and sellers, the fundamental process that generates the stock's true value, the background traders that stand in for other market participants, the sandbox that limits what a bot can do, and the command-line runner that plays one simulation. This code is copied unchanged into every agent's workspace, so an agent can run simulations locally and test its bot before submitting it.
 - **The scoring tools** (`MC/tools/`): run on the host after a tournament. They read the logs and rerun every version inside Docker.
 
 ## 3.2 The Engine
@@ -472,7 +472,7 @@ We ran ABIDES's standard RMSC04 configuration under MarketClash's checks: 200 se
 | A2 | fails: book imbalance and 50- and 100-step momentum earn |
 | A6 | fails: ABIDES has no self-trade prevention |
 | A3, A4, A7 | pass |
-| A5 | not measured: A5 compares runs of the same day with and without the metaorder, and in ABIDES an added agent changes the latency model, so the same seed no longer gives the same day |
+| A5 | not measured: A5 compares runs of the same day with and without the metaorder, and in ABIDES an added agent changes the latency model, so the same seed no longer gives the same day (Appendix G) |
 
 v2's A1 deviation (0.26) is comparable with this widely used simulator's (0.24). This is a comparison under a stated mapping, not a ranking.
 
@@ -1490,6 +1490,38 @@ The full source of the arena, the engine, the evaluation protocol, and market ge
 - The text says "the version in the last round", the code takes "the last distinct version". The two agree in all six tournaments.
 - The 0.5 s evaluation time limit is not in the text.
 - Secondary outcome 5 (tournament score against static score) uses the progress evaluation's 200-day static runs, not rankings' 100 days.
+
+# Appendix G: Why A5 Could Not Be Measured in ABIDES
+
+MarketClash's engine is our own (`MC/runtime/`, about 1,200 lines); it is not built on ABIDES. ABIDES is a separate simulator that we ran as a reference: its standard RMSC04 configuration went through the same checks A1–A7 (Section 3.6). The two have similar parts, an order book, background traders and a fundamental value, but they advance time differently, and that decides whether A5 can be measured.
+
+## G.1 How A5 is measured
+
+A5 runs the same seed twice, once with a metaorder (a large order executed in pieces over a period) and once without. The difference between the two mid-price paths is the metaorder's impact (`impact_day` in `MC/tools/diagnose_market.py`). This requires the two runs to be identical apart from the metaorder.
+
+## G.2 MarketClash: synchronous steps
+
+- At each step every participant decides on the same snapshot, and the actions are then applied in a random order (`MC/runtime/market/simulation.py:249-301`).
+- Each participant has its own random stream, and the order of execution comes from a priority each participant draws for itself. Adding or removing a participant does not reorder the others or change their random numbers (lines 106–108 of the same file: common random numbers).
+- The runs with and without the metaorder therefore see the same random draws for everyone else; the only difference is the metaorder.
+
+## G.3 ABIDES: a simulated clock with message delays
+
+- ABIDES is a discrete-event simulator with nanosecond time. Each agent wakes at random times and sends messages to the exchange; a message arrives after a delay, and the order that arrives first trades first.
+- The **latency model** sets the delay between every pair of agents. RMSC04 places each agent at a random point on a line from Seattle to New York, and the delay is the distance divided by the speed of light (`generate_latency_model` in `abides_markets/utils/__init__.py`).
+- The latency model is generated once for the whole set of agents, from a seed drawn from the global random state. Adding an agent means generating it again, which redraws every agent's position:
+  - ABIDES's own `config_add_agents` does this, with the comment "adding an agent to the config implies modifying the latency model";
+  - our reference script does the same (`MC/tools/abides_reference/run_rmsc04_strategies.py`, line 155), and its header states that its sessions are not paired.
+- With every delay changed, orders reach the exchange in a different sequence and the whole day's trading changes. The difference between the two runs then mostly reflects a different day, not the metaorder.
+
+## G.4 Why A2 can be measured but A5 cannot
+
+- A2 asks only whether a strategy earns on its own, from its daily PnL, so it needs no pairing. A4 was also run unpaired in ABIDES (`marketclash/results/abides-rmsc04.md`).
+- A5's effect is small. In v2, even with pairing, 16 shares over 100 steps move the mid by 1.72 ticks, while v2's fundamental has a standard deviation of 2 ticks per step, about 20 ticks over 100 steps. Without pairing, the effect is lost in that noise.
+
+## G.5 Could it be measured?
+
+In principle, yes: keep every original agent's position, add one only for the new agent, and then check that the two runs really pair. That needs a change to ABIDES's configuration, which we have not made, so ABIDES's A5 is reported as not measured.
 
 # References
 

@@ -4,6 +4,28 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 061 · 2026-11-06 · Report: Appendix G on ABIDES and A5; the engine described in full sentences
+
+**Change.**
+- New Appendix G explains why A5 could not be measured in ABIDES:
+  - A5 pairs runs of the same seed with and without a metaorder (`impact_day`).
+  - MarketClash keeps such runs paired: each participant draws its own execution priority and random
+    numbers, so adding one reorders no one else (`simulation.py:106-108`).
+  - ABIDES regenerates its latency model when an agent is added, which redraws every agent's position
+    on the Seattle–New York line, so every delay and the whole day change (`config_add_agents`,
+    `generate_latency_model`; our `run_rmsc04_strategies.py:155` does the same).
+  - A2 needs no pairing, but A5's effect (1.72 ticks for 16 shares over 100 steps in v2) is far below
+    the fundamental's roughly 20 ticks of drift over 100 steps.
+  - A fix that keeps the original positions is possible but has not been made.
+- Section 3.6's ABIDES table points to it.
+- Section 3.1's engine bullet is now written in full sentences, saying what each part is for.
+
+`report.docx` rebuilt.
+
+**Verified.** The source lines cited were read at `f9cbe51` (ABIDES) and in the current engine.
+
+---
+
 ## 060 · 2026-11-06 · Report: the scope of v2's A5 failure
 
 **Change.** After "Per the rules, A5's failure was reported" in Section 3.6, a paragraph states how far
