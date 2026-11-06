@@ -4,6 +4,44 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 065 · 2026-11-06 · 064 withdrawn; test-retest of the frozen bots instead
+
+**064 withdrawn.** I misread the request. It asked to re-test the existing bots, not to train new ones.
+- C12–C14 were stopped after 3 minutes, still in round 0 and before any agent edit. They cost about
+  $0.06, mostly endpoint probes.
+- Their logs moved to `logs/short-repeats-aborted/`, so the names C12–C23 stay free.
+- `run_short_repeats.sh` and the two `r5__s50__steps50` configs were removed.
+
+**Test-retest.** New tool: `tools/retest.py`.
+- **Bots.** The starter and the 12 final versions of C6–C11, frozen. No agent is called.
+- **Design.** Each bot is scored alone with the background in v1 and in v2, in 5 independent blocks
+  of 50 new days.
+- **Seeds.** They start at 3,000,000, disjoint from the evaluation seeds and from tournament seeds.
+- **Run.** Inside the arena image, with `--network none`: 130 lineups, 0 timeouts, 0 errors.
+
+Results are in [`results/retest.md`](results/retest.md).
+
+| Market | Kendall τ between blocks: mean (lowest) | Bot pairs whose order flips between two blocks: mean (highest) |
+|---|---|---|
+| v1 | 0.903 (0.846) | 4.9% (7.7%) |
+| v2 | 0.944 (0.923) | 2.8% (3.8%) |
+
+- **The flips are near-ties.** Examples: the starter against C11 V4.1 r3 in v1 ($4.32 against $4.09 a
+  day over the 250 days), and C11 V4 against C10 V4.1 in v2 ($31.02 against $29.24).
+- **The new days reproduce the original evaluation.** Minus the starter, the 250-day v2 scores give
+  Δ_train within its original interval:
+  - C11 V4: +32.18 against +32.65;
+  - C7 V4.1: +15.71 against +16.05;
+  - C9 V4.1: +188.56 against +210.10 [+175.17, +246.24].
+- **Within a market, rankings are stable.** Between v1 and v2 they are not. C6 V4 r14 earns +$14.76 a
+  day in v1 and −$22.59 in v2, and C10 V4 r11 earns +$8.76 and −$83.89.
+
+**Reading.** Re-tested on new days, the same frozen programs keep their scores and nearly all of their
+order. The scores therefore measure the programs reliably. What does not converge is the tournament,
+that is, which program the agents write (DEVLOG 061–063).
+
+---
+
 ## 064 · 2026-11-06 · Planned: six short repeats per market (C12–C23)
 
 **Why.** Same-setting tournaments differ far more than scoring noise allows. The spread of Δ_held
