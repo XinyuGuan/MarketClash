@@ -80,6 +80,8 @@ MarketClash simulates a stock exchange. These terms are enough to read the repor
 
 ## 1.3 MarketClash at a Glance
 
+![How MarketClash works. Step 1: two AI coding agents improve their trading bots over a 15-round CodeClash tournament in one training market, with 21 rule-based background traders and a hidden fundamental value. Step 2: after the tournament, every saved version is rescored in the training market, in the held-out families H and H_v1, and against a frozen panel of opponents the agents never saw.](figures/fig-cartoon.png){width=100%}
+
 - **The market.**
   - A trading day has 1,000 steps. At each step, every participant decides on the same snapshot of the book, and the decisions are applied in random order, so speed gives no edge.
   - There are 21 background traders: 2 market makers, 10 noise traders, 3 momentum traders, 5 fundamental traders and 1 informed trader.
@@ -841,6 +843,7 @@ uv run python $T/compare_heldout.py logs/c6:v1 logs/c8:v1 logs/c10:v1 logs/c7:v2
 
 ```bash
 uv run python marketclash/doc/report/make_figures.py        # reads marketclash/results/, writes figures/*.png
+uv run python marketclash/doc/report/make_cartoon.py        # the cartoon in Section 1.3; needs Chrome for the PNG
 uv run python marketclash/doc/report/build_report.py marketclash/doc/report/report.md \
     --docx marketclash/doc/report/report.docx                # needs pandoc
 ```
@@ -885,7 +888,7 @@ Version counts include the starter. Every tournament passes every check of `insp
 
 ![Static score of each round's version minus the starter, per tournament and player. Blue: the training market; orange: H (v2's mechanisms, 13 configurations); green: H_v1 (v1's mechanisms, 26 configurations). 100 evaluation days per version; y-axes differ between panels; the numbers on the right are the final version's values.](figures/fig-progress.png)
 
-**How to read Figure 1:**
+**How to read this figure:**
 
 - Each panel is one player in one tournament. The x-axis is the round, and the y-axis the round's version minus the starter, in dollars a day.
 - **The further the blue line is from the orange and green ones, the less of the progress carries over.**
@@ -1397,6 +1400,7 @@ uv run python $T/rankings.py logs/c11/progress --out logs/c11/rankings
 
 ```bash
 uv run python marketclash/doc/report/make_figures.py
+uv run python marketclash/doc/report/make_cartoon.py
 ```
 
 `compare_heldout.py` needs `logs/cN/rankings*/results.json`. Without the logs, `marketclash/results/heldout-v1/compare.json` is its output.

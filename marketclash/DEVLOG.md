@@ -4,6 +4,24 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 055 · 2026-11-06 · Architecture cartoon in the report
+
+**Change.** The report now opens Section 1.3 with a cartoon of the whole loop
+([`doc/report/figures/fig-cartoon.png`](doc/report/figures/fig-cartoon.png)): step 1, two agents
+improve their bots in a CodeClash tournament in one training market; step 2, every saved version is
+rescored in the training market, in H and H_v1, and against the panel. It is for readers without a
+finance or CodeClash background.
+- `make_cartoon.py` writes the SVG and renders the PNG with headless Chrome (`CHROME` overrides the
+  path). The labels use macOS fonts with generic fallbacks.
+- "How to read Figure 1" became "How to read this figure", since the progress figure is no longer the
+  first one. Section 4.7 and Appendix C list the new command.
+- `report.docx` rebuilt; all three figures fit the text width.
+
+**Verified.** The SVG the script writes is identical to the one reviewed as a rendered PNG; ruff
+passes.
+
+---
+
 ## 054 · 2026-10-31 · Experiment report; pipeline scripts committed
 
 **Report.** [`doc/report/report.md`](doc/report/report.md), with `report.docx`, covers the project
