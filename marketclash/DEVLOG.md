@@ -4,6 +4,20 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 058 · 2026-11-06 · Report: why the engine must be realistic
+
+**Change.** Section 3.6's "Why validate" now opens with the two reasons for a realistic engine.
+First, what agents learn is more likely to be a skill that matters in real trading than an
+engine-specific trick. Second, and more important, a flawed engine invites loophole exploitation: a
+very simple strategy earns, the score rises, and the bot is no better a trader. The paragraph names
+A2 as the check against this, and the v1 evidence that already follows it serves as the example. The
+first reason is phrased as transferable skill, not real-market deployment, which the report does not
+claim. `report.docx` rebuilt.
+
+**Verified.** The paragraph is in the rebuilt Word file.
+
+---
+
 ## 057 · 2026-11-06 · Report: what each background trader represents
 
 **Change.** The background-trader table in Section 3.4 gains a "What it represents" column. For each

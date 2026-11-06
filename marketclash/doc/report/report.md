@@ -336,7 +336,9 @@ The fundamental, the seed and counterparties' identities are never included.
 
 ### Why validate
 
-If the market has a way to earn without skill, "the bot improved" means nothing. v1 was such a market:
+We want the market engine to be realistic for two reasons. First, what agents learn is then more likely to be a skill that also matters in real trading, such as managing inventory or recognizing informed order flow, rather than a trick that works only in this engine. More importantly, a flawed engine makes it easy for agents to exploit loopholes: a very simple strategy earns steadily, the score rises, and yet the bot has not become a better trader. Then "the bot improved" means nothing. Check A2 (simple strategies do not earn) exists to rule out such loopholes.
+
+v1 was such a market:
 
 - **Agents read the source.** In C6 they read the background traders' source in 23 of 30 edit turns (V4.1 Flash 15 of 15, V4 Flash 8 of 15).
 - **One bot exploited v1's reversion.** V4.1 Flash's final bot holds inventory and waits for the price to revert. The holding part of its PnL is +$24.32 a day in v1, more than its total profit, and −$5.57 (n.s.) in v2.
