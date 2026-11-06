@@ -4,6 +4,19 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 060 · 2026-11-06 · Report: the scope of v2's A5 failure
+
+**Change.** After "Per the rules, A5's failure was reported" in Section 3.6, a paragraph states how far
+the failure reaches:
+- one of the 8 required cells fails, 16 shares over 100 steps, and it passed on development days;
+- A2 and A3 pass, so it opens no way to earn without skill;
+- its likely effect is that v2 understates the cost of building a position slowly.
+
+It is written as the failure's scope, not as a claim that A5 matters less. A5 was fixed as a required
+check in advance. The last point is an inference, not a measured result. `report.docx` rebuilt.
+
+---
+
 ## 059 · 2026-11-06 · Report: ABIDES's A5 is "not measured", not a pass
 
 **Change.** The report's ABIDES reference in Section 3.6 listed A1, A2 and A6 as failures and A3, A4

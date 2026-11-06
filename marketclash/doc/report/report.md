@@ -454,6 +454,8 @@ All were tested on development seeds, each against an adoption rule written in a
 
 Per the rules, A5's failure was reported and v2 was not changed.
 
+The failure is limited in scope. Of the 8 cells A5 requires to be significant (16 shares and up, over 25 or 100 steps), only one fails: 16 shares spread over 100 steps. That cell passed on development days. More importantly, it leaves no way to earn without skill: A2 (simple strategies do not earn) and A3 (pushing the price and trading back does not earn) both pass. Its likely effect is that v2 understates the cost of building a position slowly in small pieces.
+
 - **Where v2 falls short.** v2 is not perfect:
   - predictability moved from a short-term trend to a longer-term reversal rather than disappearing;
   - impact is not concave;
