@@ -26,6 +26,7 @@ toc-title: "Contents"
 **Main results.**
 
 1. **Whether a bot earns in unseen markets depends mostly on whether those markets share the training market's mechanisms.**
+   - Of the 12 final versions, 10 do worse in the held-out family whose mechanisms differ from the training market than in the one that shares them: all 6 trained in v2 and 4 of the 6 trained in v1. The exceptions are C6's V4.1 (H +21.5, H_v1 +15.8, overlapping intervals) and C8's V4, which loses to the starter in both. The size of the gain varies widely between tournaments; the direction of this drop does not.
    - Three final versions trained in v1 earn $57–83 a day less than the starter bot in H.
    - In the 13 configurations of H_v1 that share every parameter with H and differ only in mechanisms, these losses mostly vanish: −57 → −1.4, −83 → +0.4 (n.s.), −66 → +20.
    - Conversely, five of the six final versions trained in v2 lose to the starter in those 13 configurations.

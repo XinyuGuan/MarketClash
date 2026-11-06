@@ -4,6 +4,23 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 063 · 2026-11-06 · Summary: the direction of the transfer drop, 10 of 12
+
+**Change.** Main result 1 of the Summary now opens with a count. Of the 12 final versions, 10 have a
+lower Δ_held in the held-out family whose mechanisms differ from training than in the one that shares
+them: all 6 trained in v2 (H_v1 < H), and 4 of the 6 trained in v1 (H < H_v1).
+
+The counts are taken from `logs/c*/outcomes.json` (H) and `outcomes-heldout-v1.json` (all 26 H_v1
+configurations). The exceptions:
+- C6's V4.1: H +21.54 [+13.76, +29.04], H_v1 +15.80 [+14.09, +17.41], so the intervals overlap.
+- C8's V4: H −5.94, H_v1 −11.42; it loses to the starter in both.
+
+The size of the gain varies widely between same-setting tournaments, but this direction does not. The
+count is descriptive: the two players of a tournament are not independent, and H_v1 is exploratory
+(Section 6.4). `report.docx` rebuilt.
+
+---
+
 ## 062 · 2026-11-06 · Report: run names and settings under the tournament table
 
 **Change.** Section 5.1 explains, under the tournament table, why the runs are named C6–C11 and why
