@@ -4,6 +4,16 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 059 · 2026-11-06 · Report: ABIDES's A5 is "not measured", not a pass
+
+**Change.** The report's ABIDES reference in Section 3.6 listed A1, A2 and A6 as failures and A3, A4
+and A7 as passes, but left A5 out. Readers took that to mean ABIDES passed A5. It now says A5 was not
+measured, as `results/abides-rmsc04.md` already records. A5 compares runs of the same day with and
+without the metaorder, but an added agent changes ABIDES's latency model, so a seed no longer gives
+the same day. `report.docx` rebuilt.
+
+---
+
 ## 058 · 2026-11-06 · Report: why the engine must be realistic
 
 **Change.** Section 3.6's "Why validate" now opens with the two reasons for a realistic engine.

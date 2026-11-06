@@ -470,6 +470,7 @@ We ran ABIDES's standard RMSC04 configuration under MarketClash's checks: 200 se
 | A2 | fails: book imbalance and 50- and 100-step momentum earn |
 | A6 | fails: ABIDES has no self-trade prevention |
 | A3, A4, A7 | pass |
+| A5 | not measured: A5 compares runs of the same day with and without the metaorder, and in ABIDES an added agent changes the latency model, so the same seed no longer gives the same day |
 
 v2's A1 deviation (0.26) is comparable with this widely used simulator's (0.24). This is a comparison under a stated mapping, not a ranking.
 
