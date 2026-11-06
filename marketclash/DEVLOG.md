@@ -4,6 +4,42 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 064 · 2026-11-06 · Planned: six short repeats per market (C12–C23)
+
+**Why.** Same-setting tournaments differ far more than scoring noise allows. The spread of Δ_held
+between the three repeats is 7–16 times the scoring intervals' half-width. The cause is the agents'
+code writing, not the market. Three repeats per market are too few to say how large that spread is,
+or whether the model ranking holds.
+
+**Design** (written before any run):
+- **Runs.** The C6–C11 pairing, V4 Flash against V4.1 Flash, both from the starter bot.
+  - C12–C17 play v1 and C18–C23 play v2.
+  - Each run is 5 rounds of 50 trading days. Agents get 50 steps per round, instead of 30.
+  - Configs: `configs/pvp/MarketClash__deepseek-v4-flash__deepseek-v4.1-flash__r5__s50__steps50{,__v2}.yaml`.
+- **Play.** `marketclash/scripts/run_short_repeats.sh` plays three lanes in parallel, keeping the VM at
+  4 CPUs:
+  - `c12 c15 c18 c21`;
+  - `c13 c16 c19 c22`;
+  - `c14 c17 c20 c23`.
+- **Scoring.** It starts only after every lane has finished. It covers progress, rankings (v1, v2, H),
+  and outcomes in H and H_v1. The panel and the attribution are not run.
+
+**Analysis plan.**
+1. Per market, which model wins more rounds, counted over the six runs.
+2. The spread of each model's Δ_train and Δ_held over the six runs, against the scoring intervals.
+3. The direction check of DEVLOG 063, out of 24 final versions. A final version passes if its Δ_held
+   is lower in the family whose mechanisms differ from training than in the family that shares them.
+
+These runs are reported apart from C6–C11 and not pooled with them, because rounds and steps differ.
+
+**Known caveats.**
+- **CPU load.** Three tournaments at once on 4 CPUs raise the chance of bot timeouts under the
+  0.05 s limit, so timeouts per run are reported and compared with C6–C11.
+- **Network.** The game container is still not run with `--network none` (Section 3.5 of the report).
+  After the runs, the agents' Python files are scanned for network modules, as for C6–C11.
+
+---
+
 ## 063 · 2026-11-06 · Summary: the direction of the transfer drop, 10 of 12
 
 **Change.** Main result 1 of the Summary now opens with a count. Of the 12 final versions, 10 have a

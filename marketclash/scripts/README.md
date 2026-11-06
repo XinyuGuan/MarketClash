@@ -11,6 +11,7 @@ copies that ran are the paths: each script now starts from the repository root, 
 | `dry_run_c6.sh` | the protocol's dry run on C6 | 041 |
 | `run_queue.sh` | plays and scores C8–C11 one after another | 046 |
 | `heldout_v1.sh` | generates H_v1 and scores C6–C11 in it | 051–053 |
+| `run_short_repeats.sh` | plays C12–C23 in three parallel lanes, then scores them in H and H_v1 | 064 |
 | `seed_static.py` | copies static runs from `rankings.py` into `panel.py`'s results, which panel.py would otherwise rerun | 041 |
 
 Run them from anywhere in the repository, on power, under `caffeinate` on macOS, for example:
