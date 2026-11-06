@@ -884,6 +884,13 @@ uv run python marketclash/doc/report/build_report.py marketclash/doc/report/repo
 
 Version counts include the starter. Every tournament passes every check of `inspect_tournament.py`.
 
+**Run names and settings.**
+
+- **Names.** C0–C5 were the items of the pre-tournament checklist; for example, C4 measured the noise floor and C5 the order-spam and closing-price probes. Its last item, C6, was the first tournament with real models, and later tournaments continued the numbering.
+- **Order.** C6 is the only run from before v2 existed; C7 was the first run on v2. DEVLOG 046 then added two runs per market, queued alternately: C8 v1, C9 v2, C10 v1, C11 v2.
+- **Settings.** Tournaments in the same market use the same config and the same market parameters (Section 3.7): 15 rounds of 50 days, with the same two models and prompt. They differ only in the tournament seed, drawn at random, so each tournament trades different days, and in the models' own sampling.
+- **C6's config** predates the `market: v1` line, and its workspace had no `market_params.json`. v1 was then the engine's default, so its market is the same (Section 6.4).
+
 **The two models work very differently:**
 
 - **V4.1 Flash changes little, and slowly.** It often changes its bot once or twice in the first rounds and keeps that version, while its workspace fills with analysis scripts: 103 files in C11. In C8 it wrote its own simulator for parameter sweeps.

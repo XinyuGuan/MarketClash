@@ -4,6 +4,24 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 062 · 2026-11-06 · Report: run names and settings under the tournament table
+
+**Change.** Section 5.1 explains, under the tournament table, why the runs are named C6–C11 and why
+each market's runs are not consecutive:
+- C0–C5 were the pre-tournament checklist, and C6 its real-model item.
+- C7 was the first run on v2, and the repeats were queued alternately (DEVLOG 046).
+
+It also states that runs in the same market share their settings. The run manifests confirm this:
+- C8 and C10 used the v1 config (sha256 `460c2ab4…`), and C7, C9 and C11 the v2 config
+  (`13aa3c06…`).
+- The two configs differ only in the `market:` line.
+- C6's config (`a4af9264…`) predates that line, but v1 was then the default.
+
+Same-market runs therefore differ only in the random tournament seed and the models' sampling.
+`report.docx` rebuilt.
+
+---
+
 ## 061 · 2026-11-06 · Report: Appendix G on ABIDES and A5; the engine described in full sentences
 
 **Change.**
