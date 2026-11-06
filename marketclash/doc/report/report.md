@@ -260,13 +260,13 @@ F ← max(F, 1)
 
 The default population is `noise=10, mm=2, momentum=3, fundamental=5, informed=1`, 21 traders, the same in v1 and v2. Only the fundamental and informed traders see the fundamental F.
 
-| Type | Rule | Defaults |
-|---|---|---|
-| **Noise** | Acts with probability 0.3 per step. Picks a random side and 1–3 shares. With probability 0.1 sends a market order, otherwise a limit within ±20 ticks of the reference. Cancels its oldest order once it has 5 resting | rate 0.3, max_offset 20, max_qty 3, market_prob 0.1 |
-| **Market maker** (mm) | Requotes every 5 steps: cancels, then quotes 5 shares at center ± 4 ticks. The center leans against inventory (skew 0.2 ticks per share). In v1 the center is the mid, in v2 a belief about value (below) | half_spread 4, size 5, requote_every 5, skew 0.2 |
-| **Momentum** | After 20 steps of history, acts with probability 0.2: buys 2 shares after a rise of more than 8 ticks over 20 steps, sells 2 after a fall | window 20, threshold 8, rate 0.2, qty 2 |
-| **Fundamental** | Acts with probability 0.2. Sees F plus noise of sd 30 ticks as its estimate. Buys 2 if the ask is more than 6 ticks below it, sells 2 if the bid is more than 6 above, else rests an order at estimate ± 6 | noise_sd 30, margin 6, rate 0.2, qty 2 |
-| **Informed** | Acts with probability 0.1 and sees F exactly. Buys 3 with IOC if the ask is below F − 10, sells 3 if the bid is above F + 10 | margin 10, rate 0.1, qty 3 |
+| Type | What it represents | Rule | Defaults |
+|----|----------|----------|------|
+| **Noise** | People who trade for reasons unrelated to the stock's value, such as needing cash, rebalancing or casual retail trading. Their direction is random; most of their orders rest in the book and give it depth, and they are the main counterparties from whom liquidity providers earn the spread | Acts with probability 0.3 per step. Picks a random side and 1–3 shares. With probability 0.1 sends a market order, otherwise a limit within ±20 ticks of the reference. Cancels its oldest order once it has 5 resting | rate 0.3, max_offset 20, max_qty 3, market_prob 0.1 |
+| **Market maker** (mm) | Professional dealers who always quote both a buy and a sell price, earn the spread and carry the risk of the inventory they build up. They let others trade at any time at a narrow spread, and they are a bot's most direct competitor if it also makes markets | Requotes every 5 steps: cancels, then quotes 5 shares at center ± 4 ticks. The center leans against inventory (skew 0.2 ticks per share). In v1 the center is the mid, in v2 a belief about value (below) | half_spread 4, size 5, requote_every 5, skew 0.2 |
+| **Momentum** | Trend followers, such as chart-based traders, who buy after rises and sell after falls. They amplify short moves and create predictable order flow, which a bot can exploit or be hurt by | After 20 steps of history, acts with probability 0.2: buys 2 shares after a rise of more than 8 ticks over 20 steps, sells 2 after a fall | window 20, threshold 8, rate 0.2, qty 2 |
+| **Fundamental** | Value investors who estimate what the stock is worth, with error, and buy when it is cheap and sell when it is dear. They are the main force pulling the price back to value; because their estimates are noisy, the price tracks value only roughly | Acts with probability 0.2. Sees F plus noise of sd 30 ticks as its estimate. Buys 2 if the ask is more than 6 ticks below it, sells 2 if the bid is more than 6 above, else rests an order at estimate ± 6 | noise_sd 30, margin 6, rate 0.2, qty 2 |
+| **Informed** | Traders with accurate private information, such as insiders or those fastest to read the news. They trade only when the price is clearly wrong, which moves it toward value; whoever trades against them, a dealer or a bot, tends to lose (adverse selection) | Acts with probability 0.1 and sees F exactly. Buys 3 with IOC if the ask is below F − 10, sells 3 if the bid is above F + 10 | margin 10, rate 0.1, qty 3 |
 
 Background "market" orders are IOC limits 20 ticks through the reference, so that a single order cannot sweep the whole book.
 

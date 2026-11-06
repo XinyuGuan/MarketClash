@@ -4,6 +4,24 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 057 · 2026-11-06 · Report: what each background trader represents
+
+**Change.** The background-trader table in Section 3.4 gains a "What it represents" column. For each
+type it says, in one or two sentences, which real traders the type stands for and why it matters in
+the market:
+- noise traders supply random flow and depth;
+- dealers keep the spread narrow and compete with market-making bots;
+- momentum traders amplify short moves;
+- fundamental traders pull the price toward value;
+- informed traders move the price to value and impose adverse selection.
+
+The table's column widths are set in the Markdown (13/33/33/20 %) so that the two text columns get
+the room. `report.docx` rebuilt.
+
+**Verified.** The Word table has four columns with the intended grid widths.
+
+---
+
 ## 056 · 2026-11-06 · Report: days do not carry over, compared with other simulators
 
 **Change.** Section 6.5 of the report gains a limitation: each day starts with no position and no
