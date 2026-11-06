@@ -4,6 +4,34 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 056 · 2026-11-06 · Report: days do not carry over, compared with other simulators
+
+**Change.** Section 6.5 of the report gains a limitation: each day starts with no position and no
+cash, and the price level is redrawn, so there are no overnight gaps, overnight positions or
+multi-day trends. The entry compares this with other simulators:
+- ABIDES (`abides-jpmc-public` at `f9cbe51`, in `third_party/`):
+  - one run is one session, and the oracle starts at `r_bar` in every run;
+  - agents start with `starting_cash` and no shares;
+  - `TradingAgent.kernel_stopping` marks holdings to the last trade.
+  - The kernel's `num_simulations` loop is marked as never really used; runs are repeated from a
+    shell script instead.
+- Wah & Wellman (2013) use 200 independent runs of 15,000 steps with a fixed r̄ = 100,000.
+- PyMarketSim (Mascioli et al. 2024) sets f₀ = f̄ and values holdings at the final fundamental.
+- Kyle (1985) and Glosten & Milgrom (1985) value positions at the terminal asset value.
+- The Santa Fe artificial stock market carries wealth and prices across periods, but it studies
+  long-run dynamics.
+
+MarketClash differs in two ways: it redraws the level every day, and it marks at the fundamental,
+like PyMarketSim and unlike ABIDES. A carry-over held-out family is named as the test for this
+limitation. Section 1.3's "Every day starts from zero" read as if the price started at zero; it now
+reads "with no position and no cash". `report.docx` rebuilt. References gain Arthur et al., LeBaron,
+Mascioli et al. and Wah & Wellman.
+
+**Verified.** The ABIDES claims were read from the local source. The two Wellman-group claims were
+read from the papers' text, and the new paragraph is in the rebuilt Word file.
+
+---
+
 ## 055 · 2026-11-06 · Architecture cartoon in the report
 
 **Change.** The report now opens Section 1.3 with a cartoon of the whole loop

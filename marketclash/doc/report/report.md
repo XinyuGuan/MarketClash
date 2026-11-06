@@ -74,7 +74,7 @@ MarketClash simulates a stock exchange. These terms are enough to read the repor
 - **Makers and takers.** A resting order is a maker; an order that trades on arrival is a taker. Takers pay the spread (buy at the ask, sell at the bid); makers earn it.
 - **Market maker.** A trader who quotes both sides and lives off the spread. Its risk is **inventory**: if others sell it too much, it holds many shares and loses when the price falls.
 - **Fundamental value.** What the stock is "really" worth. Here it is a hidden random process. Prices move around it but are not equal to it.
-- **PnL.** At the end of a day, cash plus the position valued at the closing fundamental is the day's profit or loss. Every day starts from zero.
+- **PnL.** At the end of a day, cash plus the position valued at the closing fundamental is the day's profit or loss. Every day starts with no position and no cash.
 - **Market impact.** Buying a lot pushes the price up, so each further share costs more. In real markets impact grows roughly as the 0.4–0.7th power of order size.
 - **Free lunch.** If a simple rule, such as "buy after a 20-step rise", earns money without any skill, the market has a loophole. In such a market, "the bot improved" may only mean "the bot found the loophole".
 
@@ -1199,6 +1199,12 @@ What it targeted was "this opponent in v1".
 
 - **v2 is imperfect.** It fails A1 and A5, its impact is not concave, its order-sign memory comes from herding rather than splitting, and its dealers lose money.
 - **Days are short.** A day has 1,000 steps and one stock, so some real-market facts cannot appear.
+- **Nothing carries over from one day to the next.** Each day starts with no position and no cash, and the price level is drawn afresh (Section 3.3). There are therefore no overnight gaps, no positions held overnight and no trends that last several days. This is the usual design in comparable simulators:
+  - one ABIDES run is one trading session; the fundamental starts at the same mean r̄ in every run, agents start with cash and no shares, and holdings are marked to the last trade at the close (Byrd et al. 2020; in `abides-jpmc-public`, the oracle's start value and `TradingAgent.kernel_stopping`);
+  - Wellman's group runs independent simulations of a fixed number of steps; in PyMarketSim the fundamental starts at its mean and holdings are valued at the final fundamental (Wah & Wellman 2013; Mascioli et al. 2024);
+  - the classic models of Kyle (1985) and Glosten & Milgrom (1985) also value positions at the asset's value when trading ends.
+
+  MarketClash differs in two details. It redraws the price level every day, so agents cannot memorize it from the logs. Like PyMarketSim, and unlike ABIDES, it marks positions at the fundamental rather than the last trade. Simulators that carry wealth and prices across periods, such as the Santa Fe artificial stock market (Arthur et al. 1997; LeBaron 2002), study long-run price dynamics rather than trading within a day. A held-out family in which the fundamental and positions carry over between days would test this limitation. Its days would not be independent, so intervals would resample whole multi-day runs, which leaves fewer samples.
 - **The engine is a white box.** Agents can read the engine's source and parameters. This is a design choice, but it limits how far conclusions generalize.
 - **Agent budgets are small.** 30 model calls per round and 30 s per command limit how much local experimentation an agent can do.
 - **Time limits are wall-clock.** CPU load affects results; time is not yet charged as CPU time.
@@ -1482,15 +1488,19 @@ The full source of the arena, the engine, the evaluation protocol, and market ge
 
 # References
 
+- Arthur, W. B., Holland, J. H., LeBaron, B., Palmer, R., & Tayler, P. (1997). Asset pricing under endogenous expectations in an artificial stock market. In *The Economy as an Evolving Complex System II*.
 - Bailey, D. H., Borwein, J., López de Prado, M., & Zhu, Q. J. (2014). Pseudo-mathematics and financial charlatanism: The effects of backtest overfitting on out-of-sample performance. *Notices of the AMS*.
 - Byrd, D., Hybinette, M., & Balch, T. H. (2020). ABIDES: Towards high-fidelity multi-agent market simulation. *ACM SIGSIM PADS*.
 - Cont, R. (2001). Empirical properties of asset returns: stylized facts and statistical issues. *Quantitative Finance*.
 - Glosten, L. R., & Milgrom, P. R. (1985). Bid, ask and transaction prices in a specialist market with heterogeneously informed traders. *Journal of Financial Economics*.
 - Kyle, A. S. (1985). Continuous auctions and insider trading. *Econometrica*.
 - Lanctot, M., et al. (2017). A unified game-theoretic approach to multiagent reinforcement learning. *NeurIPS*.
+- LeBaron, B. (2002). Building the Santa Fe artificial stock market. Working paper, Brandeis University.
 - Lillo, F., & Farmer, J. D. (2004). The long memory of the efficient market. *Studies in Nonlinear Dynamics & Econometrics*.
 - Madhavan, A., Richardson, M., & Roomans, M. (1997). Why do security prices change? A transaction-level analysis of NYSE stocks. *Review of Financial Studies*.
+- Mascioli, C., Gu, A., Wang, Y., Chakraborty, M., & Wellman, M. P. (2024). A financial market simulation environment for trading agents using deep reinforcement learning. *ACM ICAIF*.
 - Samuelson, P. A. (1965). Proof that properly anticipated prices fluctuate randomly. *Industrial Management Review*.
 - Tóth, B., et al. (2011). Anomalous price impact and the critical nature of liquidity in financial markets. *Physical Review X*.
 - Tóth, B., Palit, I., Lillo, F., & Farmer, J. D. (2015). Why is equity order flow so persistent? *Journal of Economic Dynamics and Control*.
+- Wah, E., & Wellman, M. P. (2013). Latency arbitrage, market fragmentation, and efficiency: A two-market model. *ACM EC*.
 - Yang, J., et al. CodeClash (the CodeClash project).
