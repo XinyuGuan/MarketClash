@@ -20,7 +20,7 @@
 </defs>
 <rect width="1600" height="1130" fill="#ffffff"/>
 <text x="800" y="58" font-size="40" fill="#2b2d42" text-anchor="middle" font-weight="normal" font-family="'Arial Rounded MT Bold', 'Avenir Next', Arial, sans-serif" >How MarketClash works</text>
-<text x="800" y="94" font-size="19" fill="#475569" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >AI agents improve trading bots in one market; then every version sits an exam in markets and against opponents it has never seen</text>
+<text x="800" y="94" font-size="19" fill="#475569" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >AI agents improve trading bots in one market; then every version sits an exam in markets it has never seen</text>
 <rect x="40" y="140" width="1520" height="520" rx="30" fill="#eaf2ff" stroke="#2b2d42" stroke-width="4"/>
 <path d="M1365 258 V214 Q1365 196 1347 196 H288 Q270 196 270 214 V244" fill="none" stroke="#2b2d42" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <text x="820" y="184" font-size="15" fill="#334155" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-style="italic">next round: logs and scores go back to the agents</text>
@@ -83,7 +83,7 @@
 <polyline points="956,368 970,360 984,366 996,354 1008,360 1020,352 1026,326 1038,332 1052,322 1066,330 1082,320" fill="none" stroke="#6c63ff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="984" y="336" font-size="34" fill="#6c63ff" text-anchor="middle" font-weight="normal" font-family="'Arial Rounded MT Bold', 'Avenir Next', Arial, sans-serif" >?</text>
 <text x="1025" y="424" font-size="15" fill="#2b2d42" text-anchor="middle" font-weight="normal" font-family="'Arial Rounded MT Bold', 'Avenir Next', Arial, sans-serif" >hidden true value</text>
-<text x="1025" y="444" font-size="13" fill="#475569" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >random walk + sudden jumps</text>
+<text x="1025" y="444" font-size="13" fill="#475569" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >random process + sudden jumps</text>
 <path d="M600 527 Q598 500 620 498 Q642 500 640 527 Z" fill="#c3aed6" stroke="#2b2d42" stroke-width="3.5" stroke-linejoin="round"/>
 <circle cx="620" cy="486" r="15" fill="#ffe8d6" stroke="#2b2d42" stroke-width="3.5"/>
 <circle cx="615.0" cy="485" r="2.2" fill="#2b2d42"/><circle cx="625.0" cy="485" r="2.2" fill="#2b2d42"/>
@@ -193,8 +193,8 @@
 <rect x="994" y="760" width="180" height="240" rx="18" fill="#ffffff" stroke="#2b2d42" stroke-width="3.5"/>
 <text x="1084" y="890" font-size="18" fill="#2b2d42" text-anchor="middle" font-weight="normal" font-family="'Arial Rounded MT Bold', 'Avenir Next', Arial, sans-serif" >Sparring panel</text>
 <text x="1084" y="915" font-size="15" fill="#334155" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >7 frozen opponents</text>
-<text x="1084" y="936" font-size="15" fill="#334155" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >hidden from</text>
-<text x="1084" y="957" font-size="15" fill="#334155" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >the agents</text>
+<text x="1084" y="936" font-size="15" fill="#334155" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >outside the tournament</text>
+<text x="1084" y="957" font-size="15" fill="#334155" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >(final versions)</text>
 <polygon points="446,816 490,788 534,816" fill="#ffe3a3" stroke="#2b2d42" stroke-width="3" stroke-linejoin="round"/>
 <rect x="452" y="816" width="76" height="46" fill="#fffaf0" stroke="#2b2d42" stroke-width="3"/>
 <rect x="480" y="834" width="20" height="28" rx="3" fill="#c08552" stroke="#2b2d42" stroke-width="2.5"/>
@@ -280,5 +280,5 @@
 <text x="1384" y="988" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-style="italic">each compared with the starter bot</text>
 </g>
 <text x="1384" y="1052" font-size="17" fill="#2b2d42" text-anchor="middle" font-weight="normal" font-family="'Arial Rounded MT Bold', 'Avenir Next', Arial, sans-serif" >Did the bot really get better?</text>
-<text x="800" y="1114" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >MarketClash: a market arena for the CodeClash benchmark (Yang et al., 2026)</text>
+<text x="800" y="1114" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" >MarketClash: a market arena for the CodeClash benchmark (Yang et al., 2025)</text>
 </svg>

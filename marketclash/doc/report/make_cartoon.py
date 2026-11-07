@@ -101,7 +101,7 @@ text(
     800,
     94,
     "AI agents improve trading bots in one market; then every version sits an exam "
-    "in markets and against opponents it has never seen",
+    "in markets it has never seen",
     19,
     fill="#475569",
     anchor="middle",
@@ -185,7 +185,7 @@ add(
 )
 text(984, 336, "?", 34, fill="#6c63ff", anchor="middle", font=HEAD)
 text(1025, 424, "hidden true value", 15, anchor="middle", font=HEAD)
-text(1025, 444, "random walk + sudden jumps", 13, fill="#475569", anchor="middle")
+text(1025, 444, "random process + sudden jumps", 13, fill="#475569", anchor="middle")
 
 # Background traders
 traders = [
@@ -279,7 +279,7 @@ cards = [
     (400, "Home market", ["the training market", "100 fixed days"]),
     (598, "Exam set H", ["13 new markets", "same rules as v2", "new settings"]),
     (796, "Exam set H_v1", ["26 new markets", "same rules as v1", "new settings"]),
-    (994, "Sparring panel", ["7 frozen opponents", "hidden from", "the agents"]),
+    (994, "Sparring panel", ["7 frozen opponents", "outside the tournament", "(final versions)"]),
 ]
 for x, title, lines in cards:
     card_shadow(x, 760, 180, 240, 18)
@@ -368,7 +368,7 @@ text(1384, 1052, "Did the bot really get better?", 17, anchor="middle", font=HEA
 text(
     800,
     1114,
-    "MarketClash: a market arena for the CodeClash benchmark (Yang et al., 2026)",
+    "MarketClash: a market arena for the CodeClash benchmark (Yang et al., 2025)",
     13,
     fill="#64748b",
     anchor="middle",

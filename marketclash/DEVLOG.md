@@ -4,6 +4,31 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 068 · 2026-11-06 · Three wrong labels in the architecture cartoon
+
+**Why.** A check of the midterm slides, which reuse `figures/fig-cartoon.png`, found three labels
+that are wrong:
+- **The CodeClash citation.** It said "Yang et al., 2026"; the paper is from 2025 (arXiv
+  2511.00839).
+- **The true value.** It said "random walk + sudden jumps", which holds only for v2; v1 reverts to
+  the day's mean.
+- **The panel.**
+  - It said "7 frozen opponents hidden from the agents". The panel includes the starter, and three
+    members are C6's own bots.
+  - The panel scores only the starter and the final versions.
+  - The subtitle's "against opponents it has never seen" had the same problem.
+
+**Change.** `make_cartoon.py` now says:
+- "(Yang et al., 2025)";
+- "random process + sudden jumps";
+- for the panel, "7 frozen opponents / outside the tournament / (final versions)";
+- in the subtitle, "every version sits an exam in markets it has never seen".
+
+The figure was regenerated and `report.docx` rebuilt. The layout is unchanged; the new panel line fits
+its card.
+
+---
+
 ## 067 · 2026-11-06 · Test-retest rerun on fresh seeds; ranking-agreement figure
 
 **Why.** The test-retest of DEVLOG 065 used seeds from 3,000,000. Those are also the calibration days
