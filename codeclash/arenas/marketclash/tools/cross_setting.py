@@ -64,8 +64,10 @@ def compare(name: str, pairs: list[tuple[list[float], list[float]]]) -> dict:
         "pairs": len(pairs),
         "tau_mean": round(statistics.fmean(taus), 3),
         "tau_min": round(min(taus), 3),
+        "tau_max": round(max(taus), 3),
         "flips_mean": round(statistics.fmean(shares), 3),
         "flips_max": round(max(shares), 3),
+        "taus": [round(t, 3) for t in taus],
     }
 
 
@@ -98,8 +100,10 @@ def main(argv: list[str] | None = None) -> int:
                     "pairs": retest["blocks"] * (retest["blocks"] - 1) // 2,
                     "tau_mean": m["kendall_tau_between_blocks"]["mean"],
                     "tau_min": m["kendall_tau_between_blocks"]["min"],
+                    "tau_max": m["kendall_tau_between_blocks"]["max"],
                     "flips_mean": m["share_of_pairs_flipped"]["mean"],
                     "flips_max": m["share_of_pairs_flipped"]["max"],
+                    "taus": m["kendall_tau_between_blocks"]["all"],
                 }
             )
     rows += [

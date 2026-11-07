@@ -3,7 +3,7 @@
 Takes the starter and every player's final version from finished tournaments, and scores each alone
 with the background (the static score) in v1 and in v2, in BLOCKS blocks of BLOCK_DAYS new days.
 Block b trades the days RETEST_SEED + b * BLOCK_DAYS onwards, so the blocks are independent tests:
-they share no day with each other, with the evaluation seeds (EVAL_SEED) or with tournament seeds.
+they share no day with each other or with any other seed set (see RETEST_SEED).
 No agent is called; the bots are the saved versions, unchanged.
 
 Reports, per market:
@@ -33,8 +33,11 @@ from evaluate import Scenario, estimate, market_json, series  # noqa: E402
 from progress import run_in_docker  # noqa: E402
 from rankings import kendall_tau  # noqa: E402
 
-RETEST_SEED = 3_000_000
-"""Disjoint from EVAL_SEED's days (1,000,000 onwards) and from tournament seeds in [1e9, 2e9)."""
+RETEST_SEED = 30_000_000
+"""Disjoint from every other seed set: evaluation (1,000,000), checkpoint set B (2,000,000), calibration
+(3,000,000), validation (4,000,000 and 10,000,000), development (5,000,000), the flow fit (5,500,000),
+ABIDES (20,000,000) and tournaments [1e9, 2e9). It started at 3,000,000 at first, which overlapped
+the calibration days (DEVLOG 067)."""
 BLOCKS = 5
 BLOCK_DAYS = 50
 CONTAINER_JOBS = 8
@@ -80,7 +83,12 @@ def report(labels: list[str], scores: dict[str, dict[str, list[list[float]]]]) -
                 }
                 for label in labels
             },
-            "kendall_tau_between_blocks": {"mean": round(statistics.fmean(taus), 3), "min": round(min(taus), 3)},
+            "kendall_tau_between_blocks": {
+                "mean": round(statistics.fmean(taus), 3),
+                "min": round(min(taus), 3),
+                "max": round(max(taus), 3),
+                "all": [round(t, 3) for t in taus],
+            },
             "share_of_pairs_flipped": {"mean": round(statistics.fmean(flips), 3), "max": round(max(flips), 3)},
         }
     return out

@@ -7,6 +7,7 @@ Writes PNGs next to this file, in figures/.
 
 import json
 import re
+import statistics
 from pathlib import Path
 
 import matplotlib
@@ -151,10 +152,95 @@ def heldout_figure() -> None:
     plt.close(fig)
 
 
+AGREEMENT = [
+    (
+        "Same setting, new days",
+        [
+            ("same setting (v1), two blocks of new days", "v1"),
+            ("same setting (v2), two blocks of new days", "v2"),
+        ],
+    ),
+    (
+        "One setting against another",
+        [
+            ("v1 vs v2", "v1 vs v2"),
+            ("H configuration vs H configuration (parameters differ)", "two H configs: parameters differ"),
+            ("H_v1 configuration vs H_v1 configuration (parameters differ)", "two H_v1 configs: parameters differ"),
+            ("matched twins (mechanisms differ)", "matched twins: mechanisms differ"),
+            ("H configuration vs H_v1 configuration (both differ)", "an H vs an H_v1 config: both differ"),
+        ],
+    ),
+    (
+        "A market against a family's average",
+        [
+            ("v1 vs H_v1 average (same mechanisms)", "v1 vs H_v1 average: same mechanisms"),
+            ("v2 vs H average (same mechanisms)", "v2 vs H average: same mechanisms"),
+            ("v2 vs H_v1 average (other mechanisms)", "v2 vs H_v1 average: other mechanisms"),
+            ("v1 vs H average (other mechanisms)", "v1 vs H average: other mechanisms"),
+        ],
+    ),
+]
+
+
+def agreement_figure() -> None:
+    rows = {r["comparison"]: r for r in json.loads((RESULTS / "cross-setting.json").read_text())["comparisons"]}
+    retest = [t for name, _ in AGREEMENT[0][1] for t in rows[name]["taus"]]
+    fig, ax = plt.subplots(figsize=(7.2, 4.4))
+    ticks, labels, headers, y = [], [], [], 0
+    for header, members in AGREEMENT:
+        ticks.append(y)
+        labels.append(header)
+        headers.append(y)
+        y += 1
+        for name, label in members:
+            taus = rows[name]["taus"]
+            mean = statistics.fmean(taus)
+            if len(taus) > 1:
+                q1, _, q3 = statistics.quantiles(taus, n=4, method="inclusive")
+                ax.plot([min(taus), max(taus)], [y, y], color=AXIS, linewidth=1.2, zorder=1)
+                ax.plot([q1, q3], [y, y], color=INK_2, linewidth=3.5, solid_capstyle="butt", zorder=2)
+            ax.plot(mean, y, marker="o", markersize=6, color=INK, markeredgecolor="white", zorder=3)
+            ax.text(1.03, y, f"{mean:.2f}", va="center", fontsize=7.5, color=INK_2)
+            ticks.append(y)
+            labels.append(label if len(taus) == 1 else f"{label} ({len(taus)} pairs)")
+            y += 1
+        y += 0.4
+    ax.axvspan(min(retest), max(retest), color=GRID, alpha=0.6, linewidth=0, zorder=0)
+    ax.axvline(0, color=INK_2, linewidth=0.9, zorder=0)
+    ax.set_xlim(-0.7, 1.0)
+    ax.set_ylim(y - 0.6, -0.6)
+    ax.set_yticks(ticks)
+    ax.set_yticklabels(labels)
+    for tick, label in zip(ticks, ax.get_yticklabels(), strict=True):
+        label.set_color(INK if tick in headers else INK_2)
+        if tick in headers:
+            label.set_fontweight("bold")
+    ax.tick_params(axis="y", length=0)
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Kendall's τ between two rankings of the same 13 programs")
+    handles = [
+        plt.Line2D([], [], color=INK, marker="o", linestyle="", markersize=6, markeredgecolor="white"),
+        plt.Line2D([], [], color=INK_2, linewidth=3.5, solid_capstyle="butt"),
+        plt.Line2D([], [], color=AXIS, linewidth=1.2),
+        plt.Rectangle((0, 0), 1, 1, color=GRID, alpha=0.6, linewidth=0),
+    ]
+    ax.legend(
+        handles,
+        ["mean", "middle half of the pairs", "lowest to highest", "range of the re-test"],
+        loc="lower left",
+        frameon=False,
+        fontsize=7.5,
+    )
+    fig.tight_layout()
+    fig.savefig(OUT / "fig-agreement.png", dpi=200)
+    plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     progress_figure()
     heldout_figure()
+    agreement_figure()
 
 
 if __name__ == "__main__":

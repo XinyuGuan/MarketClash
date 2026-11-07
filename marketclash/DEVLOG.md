@@ -4,6 +4,44 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 067 · 2026-11-06 · Test-retest rerun on fresh seeds; ranking-agreement figure
+
+**Why.** The test-retest of DEVLOG 065 used seeds from 3,000,000. Those are also the calibration days
+of `tools/stylized_facts.py` (DEVLOG 011). The bots never saw them, but a retest should use days that
+no other measurement used.
+
+**Change.**
+- **Seeds.** `RETEST_SEED` is now 30,000,000. That is disjoint from every other seed set: evaluation,
+  checkpoint set B, calibration, validation (both sets), development, the flow fit, ABIDES and
+  tournaments.
+- **Rerun.** Same 13 bots, 5 blocks of 50 days in v1 and v2, inside the arena image with
+  `--network none`. 130 lineups, 0 timeouts, 0 errors, about 12 minutes. The first run's output is in
+  `logs/retest-seed3m/`.
+- **Outputs.** `retest.py` and `cross_setting.py` now also save every pairwise τ and the highest τ.
+  `results/retest.md`, `retest.json`, `cross-setting.md` and `cross-setting.json` were regenerated.
+
+| Market | τ between blocks, seeds from 3,000,000: mean (lowest) | τ, seeds from 30,000,000: mean (lowest) | Pairs flipped, new seeds: mean (highest) |
+|---|---|---|---|
+| v1 | 0.903 (0.846) | 0.923 (0.872) | 3.8% (6.4%) |
+| v2 | 0.944 (0.923) | 0.928 (0.846) | 3.6% (7.7%) |
+
+- **The picture is unchanged.**
+  - The flips are near-ties, such as C7 V4.1 r2 and C11 V4.1 r3 in v1: $4.29 against $4.09 a day.
+  - Minus the starter, C11 V4's v2 score is +31.28, inside its Δ_train of +32.65 [+28.88, +36.63].
+  - The cross-setting rows do not use the retest, so they are unchanged.
+
+**Figure.** `make_figures.py` draws `figures/fig-agreement.png`. Each row is one kind of comparison:
+the dot is the mean τ, the dark bar the middle half of the pairs, the thin line lowest to highest,
+and the gray band the retest range.
+
+**Report.**
+- Section 5.8 gains the figure under its table, the new retest rows and the new examples.
+- Sections 5.8 and 6.4 give the noise floor as τ 0.85 to 1.00.
+- Appendix C lists the retest as about 15 minutes.
+- `report.docx` was rebuilt.
+
+---
+
 ## 066 · 2026-11-06 · Ranking agreement across settings; report Section 5.8
 
 **Change.**
