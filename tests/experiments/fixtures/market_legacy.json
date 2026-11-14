@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 1,
+    "bots": [],
+    "sha256": "ecc4a56ce97de2f401059c2c76213b11dd73cf406bbc81e9e849b891e72bd638"
+  },
+  {
+    "seed": 1,
+    "bots": [
+      "slot0"
+    ],
+    "sha256": "8c37d208928e017e11d83e9dfdf9c48ad802f35166f9dd01f45d38b337a217e8"
+  },
+  {
+    "seed": 41,
+    "bots": [],
+    "sha256": "b6488c7446eb6d6fa08abaeb62d7e510c734732ad244b0936e547f2830e33bfc"
+  },
+  {
+    "seed": 41,
+    "bots": [
+      "slot0"
+    ],
+    "sha256": "2978e527456f39f4e8a96f1ba4cda6378baf81743d9574afa6fcbcfc7f4e660b"
+  },
+  {
+    "seed": 1000000,
+    "bots": [],
+    "sha256": "e58140ac06025ec5631bba8f68fa0f7d71817be7a0b7e61e1e51f7b994e46e05"
+  },
+  {
+    "seed": 1000000,
+    "bots": [
+      "slot0"
+    ],
+    "sha256": "d6cda983e436dc64c37d48a0fd88a367004101ba847bd234da212b68e1628499"
+  }
+]

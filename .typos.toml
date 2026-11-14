@@ -1,0 +1,3 @@
+[default.extend-words]
+# The checker splits the profit-and-loss abbreviation PnL into Pn and L.
+Pn = "Pn"

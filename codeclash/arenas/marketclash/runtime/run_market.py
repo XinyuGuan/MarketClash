@@ -76,6 +76,9 @@ def main(argv: list[str] | None = None) -> int:
     seed_group = parser.add_mutually_exclusive_group()
     seed_group.add_argument("--seed", type=int, default=0, help="Seed of day 0; day i uses seed + i")
     seed_group.add_argument("--seed-file", help="Read --seed from this file (keeps it off the command line)")
+    seed_group.add_argument("--day-seeds-file", help="JSON list of explicit day seeds (trusted caller only)")
+    parser.add_argument("--rng-mode", choices=("legacy", "keyed_v1"), default="legacy")
+    parser.add_argument("--audit", action="store_true", help="Include host-side integer account audit")
     parser.add_argument(
         "--isolate-bots",
         action="store_true",
@@ -103,6 +106,16 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("at least one --agent is required")
     if args.seed_file:
         args.seed = int(Path(args.seed_file).read_text().strip())
+    args.day_seeds = None
+    if args.day_seeds_file:
+        args.day_seeds = json.loads(Path(args.day_seeds_file).read_text())
+        if (
+            not isinstance(args.day_seeds, list)
+            or not args.day_seeds
+            or any(type(s) is not int for s in args.day_seeds)
+        ):
+            parser.error("day-seeds-file must contain a nonempty list of integers")
+        args.sims = len(args.day_seeds)
     market_params = args.market_params
     if market_params is None:
         market_params = f"@{DEFAULT_MARKET_PARAMS}" if DEFAULT_MARKET_PARAMS.exists() else "{}"
@@ -170,7 +183,7 @@ def bot_seed(day_seed: int) -> int:
 def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir: Path, uids: dict[str, int]) -> int:
     days_by_player: dict[str, list[dict]] = {name: [] for name in agents}
     for day_idx in range(args.sims):
-        seed = args.seed + day_idx
+        seed = args.day_seeds[day_idx] if args.day_seeds is not None else args.seed + day_idx
         # Bot processes start one after another and the day begins once the last one is ready; under CPU
         # load the newest process is the most likely to miss early deadlines, so the start order varies.
         spawn_order = sorted(agents)
@@ -197,6 +210,8 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
                 mark=args.mark,
                 reveal_fundamental=args.reveal_fundamental,
                 market_params=args.market_params,
+                rng_mode=args.rng_mode,
+                audit=args.audit,
             ).run()
         finally:
             for controller in controllers.values():
@@ -228,6 +243,8 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
         "average_scores": {name: summary["mean_pnl"] for name, summary in players.items()},
         "details": details,
     }
+    if args.rng_mode != "legacy" or args.audit or args.day_seeds is not None:
+        result["config"].update(rng_mode=args.rng_mode, audit=args.audit, day_seeds=args.day_seeds)
     output.write_text(json.dumps(result, indent=2))
     print("FINAL_RESULTS")
     for name, summary in sorted(players.items(), key=lambda kv: -kv[1]["mean_pnl"]):
