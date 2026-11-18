@@ -1,0 +1,123 @@
+{
+  "old_commit": "211d8a2",
+  "steps": 1000,
+  "bots": [
+    "noop",
+    "naive_mm",
+    "inventory_mm",
+    "momentum",
+    "mean_reversion",
+    "cancel",
+    "closing"
+  ],
+  "days": [
+    {
+      "market": "v1",
+      "mark": "fundamental",
+      "seed": 81000000,
+      "byte_identical": true
+    },
+    {
+      "market": "v1",
+      "mark": "fundamental",
+      "seed": 81000001,
+      "byte_identical": true
+    },
+    {
+      "market": "v1",
+      "mark": "fundamental",
+      "seed": 81000002,
+      "byte_identical": true
+    },
+    {
+      "market": "v1",
+      "mark": "last",
+      "seed": 81000000,
+      "byte_identical": true
+    },
+    {
+      "market": "v1",
+      "mark": "last",
+      "seed": 81000001,
+      "byte_identical": true
+    },
+    {
+      "market": "v1",
+      "mark": "last",
+      "seed": 81000002,
+      "byte_identical": true
+    },
+    {
+      "market": "v2",
+      "mark": "fundamental",
+      "seed": 81000000,
+      "byte_identical": true
+    },
+    {
+      "market": "v2",
+      "mark": "fundamental",
+      "seed": 81000001,
+      "byte_identical": true
+    },
+    {
+      "market": "v2",
+      "mark": "fundamental",
+      "seed": 81000002,
+      "byte_identical": true
+    },
+    {
+      "market": "v2",
+      "mark": "last",
+      "seed": 81000000,
+      "byte_identical": true
+    },
+    {
+      "market": "v2",
+      "mark": "last",
+      "seed": 81000001,
+      "byte_identical": true
+    },
+    {
+      "market": "v2",
+      "mark": "last",
+      "seed": 81000002,
+      "byte_identical": true
+    },
+    {
+      "market": "heldout09",
+      "mark": "fundamental",
+      "seed": 81000000,
+      "byte_identical": true
+    },
+    {
+      "market": "heldout09",
+      "mark": "fundamental",
+      "seed": 81000001,
+      "byte_identical": true
+    },
+    {
+      "market": "heldout09",
+      "mark": "fundamental",
+      "seed": 81000002,
+      "byte_identical": true
+    },
+    {
+      "market": "heldout09",
+      "mark": "last",
+      "seed": 81000000,
+      "byte_identical": true
+    },
+    {
+      "market": "heldout09",
+      "mark": "last",
+      "seed": 81000001,
+      "byte_identical": true
+    },
+    {
+      "market": "heldout09",
+      "mark": "last",
+      "seed": 81000002,
+      "byte_identical": true
+    }
+  ]
+}

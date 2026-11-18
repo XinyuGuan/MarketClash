@@ -102,8 +102,9 @@ def rebuild_versions(tournament: Path, out: Path) -> list[dict]:
             tar.extractall(out / "archive", filter="data")
         shutil.move(out / "archive" / "codeclash/arenas/marketclash/runtime", base)
         shutil.rmtree(out / "archive")
-        # The archive has the default market's file; the arena commits the tournament's before any turn.
-        configure_starting_workspace(base, tournament)
+    # Also complete configuration after an interrupted reconstruction left a base directory.
+    # The archive has the default market's file; the arena commits the tournament's before any turn.
+    configure_starting_workspace(base, tournament)
 
     versions = []
     for player in players:
@@ -142,7 +143,7 @@ def configure_starting_workspace(base: Path, tournament: Path):
 def round0_config(tournament: Path) -> dict:
     """The runner's config in round 0's results, which records the market played."""
     with tarfile.open(tournament / "rounds" / "round_0.tar.gz") as tar:
-        member = next(m for m in tar.getmembers() if m.name.endswith("market_results.json"))
+        member = next(m for m in tar.getmembers() if m.isfile() and Path(m.name).name == "market_results.json")
         return json.load(tar.extractfile(member))["config"]
 
 

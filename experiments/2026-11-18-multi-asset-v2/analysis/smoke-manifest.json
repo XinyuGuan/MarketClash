@@ -1,0 +1,9 @@
+{
+  "runtime_source_commit": "c5f6a137ca1773ce542185cb645c3581528f0fae",
+  "source_status": "Runtime source committed after the run; tested runtime and config bytes unchanged.",
+  "command": ".venv/bin/codeclash run configs/test/marketclash_multi.yaml --cleanup --output-dir experiments/2026-11-18-multi-asset-v2/artifacts/tournament-smoke",
+  "config_sha256": "01eb082bd25c17e74a51b3e11f71bd77c06c4eccdc60faf4a9f13befdb2d2b95",
+  "image_id": "sha256:2b3a3a6719756fbc50f0fbe975bc0f0bb037647870567670d2bb827ec989400d",
+  "run": "experiments/2026-11-18-multi-asset-v2/artifacts/tournament-smoke/PvpTournament.MarketClash.r2.s2.p2.p1.p2.261118141711",
+  "model_calls": 0
+}

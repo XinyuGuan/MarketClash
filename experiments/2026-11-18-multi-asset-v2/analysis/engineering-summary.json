@@ -1,0 +1,163 @@
+{
+  "pytest": "195 passed, 6 skipped",
+  "legacy_byte_identical_days": 18,
+  "smoke_rounds": [
+    {
+      "round": "round_0.tar",
+      "details": [
+        {
+          "conversion_fees": 0.0,
+          "conversions": 0,
+          "days_disabled": 0,
+          "decisions": 200,
+          "errors": 0,
+          "fills": 0,
+          "mean_abs_final_position": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "mean_max_drawdown": 0.0,
+          "mean_pnl": 0.0,
+          "orders": 0,
+          "player": "p1",
+          "rejected": 0,
+          "sharpe": 0.0,
+          "skipped_steps": 0,
+          "std_pnl": 0.0,
+          "stp_intercepts": 0,
+          "timeouts": 0,
+          "volume": 0
+        },
+        {
+          "conversion_fees": 0.0,
+          "conversions": 0,
+          "days_disabled": 0,
+          "decisions": 200,
+          "errors": 0,
+          "fills": 0,
+          "mean_abs_final_position": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "mean_max_drawdown": 0.0,
+          "mean_pnl": 0.0,
+          "orders": 0,
+          "player": "p2",
+          "rejected": 0,
+          "sharpe": 0.0,
+          "skipped_steps": 0,
+          "std_pnl": 0.0,
+          "stp_intercepts": 0,
+          "timeouts": 0,
+          "volume": 0
+        }
+      ]
+    },
+    {
+      "round": "round_1.tar",
+      "details": [
+        {
+          "conversion_fees": 0.0,
+          "conversions": 0,
+          "days_disabled": 0,
+          "decisions": 200,
+          "errors": 0,
+          "fills": 0,
+          "mean_abs_final_position": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "mean_max_drawdown": 0.0,
+          "mean_pnl": 0.0,
+          "orders": 0,
+          "player": "p1",
+          "rejected": 0,
+          "sharpe": 0.0,
+          "skipped_steps": 0,
+          "std_pnl": 0.0,
+          "stp_intercepts": 0,
+          "timeouts": 0,
+          "volume": 0
+        },
+        {
+          "conversion_fees": 0.0,
+          "conversions": 0,
+          "days_disabled": 0,
+          "decisions": 200,
+          "errors": 0,
+          "fills": 0,
+          "mean_abs_final_position": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "mean_max_drawdown": 0.0,
+          "mean_pnl": 0.0,
+          "orders": 0,
+          "player": "p2",
+          "rejected": 0,
+          "sharpe": 0.0,
+          "skipped_steps": 0,
+          "std_pnl": 0.0,
+          "stp_intercepts": 0,
+          "timeouts": 0,
+          "volume": 0
+        }
+      ]
+    },
+    {
+      "round": "round_2.tar",
+      "details": [
+        {
+          "conversion_fees": 0.0,
+          "conversions": 0,
+          "days_disabled": 0,
+          "decisions": 200,
+          "errors": 0,
+          "fills": 0,
+          "mean_abs_final_position": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "mean_max_drawdown": 0.0,
+          "mean_pnl": 0.0,
+          "orders": 0,
+          "player": "p1",
+          "rejected": 0,
+          "sharpe": 0.0,
+          "skipped_steps": 0,
+          "std_pnl": 0.0,
+          "stp_intercepts": 0,
+          "timeouts": 0,
+          "volume": 0
+        },
+        {
+          "conversion_fees": 0.0,
+          "conversions": 0,
+          "days_disabled": 0,
+          "decisions": 200,
+          "errors": 0,
+          "fills": 0,
+          "mean_abs_final_position": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "mean_max_drawdown": 0.0,
+          "mean_pnl": 0.0,
+          "orders": 0,
+          "player": "p2",
+          "rejected": 0,
+          "sharpe": 0.0,
+          "skipped_steps": 0,
+          "std_pnl": 0.0,
+          "stp_intercepts": 0,
+          "timeouts": 0,
+          "volume": 0
+        }
+      ]
+    }
+  ],
+  "retest_lineups": 12,
+  "retest_simulated_days": 24,
+  "private_evaluation_simulated_days": 12,
+  "api_calls": 0
+}

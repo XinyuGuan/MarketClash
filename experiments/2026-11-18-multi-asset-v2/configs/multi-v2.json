@@ -1,0 +1,44 @@
+{
+  "version": "multi-v2",
+  "members": [
+    {
+      "name": "idle",
+      "file": "../multi_baselines/idle.py",
+      "sha256": "ca3cfa35434f0de24c099c8f8dec3ef81831f5e85387d354be68b00f6318feae",
+      "dependencies": {}
+    },
+    {
+      "name": "market_maker",
+      "file": "../multi_baselines/market_maker.py",
+      "sha256": "bd7257219e297c99fbf90f50be7c7a5239c383dce41e89f088fdc5503032bfdc",
+      "dependencies": {
+        "multi_asset_strategy.py": {
+          "file": "../multi_baselines/multi_asset_strategy.py",
+          "sha256": "5960c670122140a389ba03ecf023b38df947af243824bc5541853bd22a71a570"
+        }
+      }
+    },
+    {
+      "name": "arbitrage",
+      "file": "../multi_baselines/arbitrage.py",
+      "sha256": "4b3ee7f2225684413447f38d5225e63261e4f66dd056148a61f30c338004babc",
+      "dependencies": {
+        "multi_asset_strategy.py": {
+          "file": "../multi_baselines/multi_asset_strategy.py",
+          "sha256": "5960c670122140a389ba03ecf023b38df947af243824bc5541853bd22a71a570"
+        }
+      }
+    },
+    {
+      "name": "momentum",
+      "file": "../multi_baselines/momentum.py",
+      "sha256": "c5d94362a479858adca84c522271303ef5860657bf1048f59fb40af216ee8166",
+      "dependencies": {
+        "multi_asset_strategy.py": {
+          "file": "../multi_baselines/multi_asset_strategy.py",
+          "sha256": "5960c670122140a389ba03ecf023b38df947af243824bc5541853bd22a71a570"
+        }
+      }
+    }
+  ]
+}

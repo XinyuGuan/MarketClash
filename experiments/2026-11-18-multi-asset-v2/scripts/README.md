@@ -28,6 +28,7 @@ OUT=logs/multi-v2-replay
 .venv/bin/python "$EXP/scripts/check_image.py"
 .venv/bin/python "$EXP/scripts/check_private_evaluation.py" --out "$OUT/private-evaluation"
 .venv/bin/codeclash run configs/test/marketclash_multi.yaml --cleanup --output-dir "$OUT/tournament-smoke"
+git log -1 --format='commit: %H' > "$OUT/tournament-smoke/run_manifest.txt"
 ```
 
 后续真实开发实验使用 `configs/pvp/MarketClashMulti__deepseek.yaml`，200 天/轮、5 轮；
@@ -35,6 +36,9 @@ OUT=logs/multi-v2-replay
 切换 ETF 时只改 `game.market: multi-basket-v2`，另存配置和输出目录。
 
 分析入口示例（`RUN` 为实际锦标赛目录）：
+
+`progress.py` 需要锦标赛父目录中的 `run_manifest.txt` 记录本次运行的源码提交。
+从干净源码副本运行并在启动时保存上述清单；不要事后填入另一个源码版本。
 
 ```bash
 .venv/bin/python "$ARENA/tools/progress.py" "$RUN" --out "$RUN/progress"
@@ -47,3 +51,5 @@ OUT=logs/multi-v2-replay
 原始逐日日志是 `artifacts/validate-*/days/**/*.json.gz`；`records.jsonl` 为逐日评分摘要。
 `scorecard.json` 的 `selected_days` 指原 $10 精度目标所需样本量，实际开发配置采用 200 天；
 修订时间和理由见 [protocol.md](../protocol.md)。
+完整验证输出恢复后，运行 `.venv/bin/python "$EXP/scripts/summarize.py"` 可重新核验所有
+逐日文件并生成汇总和图表；此命令不会重跑模拟或修改原始数据。

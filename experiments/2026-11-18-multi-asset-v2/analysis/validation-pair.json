@@ -1,0 +1,304 @@
+{
+  "a2_passed": true,
+  "a2_comparisons": 27,
+  "a2": [
+    {
+      "strategy": "momentum, 5-step window",
+      "symbol": "A",
+      "mean": -20.972350000000002,
+      "low": -29.04469625,
+      "high": -15.209564861111096,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 5-step window",
+      "symbol": "B",
+      "mean": -15.324449999999999,
+      "low": -19.573554490740744,
+      "high": -12.315361064814809,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 5-step window",
+      "symbol": "total",
+      "mean": -36.296800000000005,
+      "low": -45.19498773148148,
+      "high": -29.414596990740737,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 20-step window (baseline)",
+      "symbol": "A",
+      "mean": -37.9491,
+      "low": -47.90172277777778,
+      "high": -28.8181357407406,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 20-step window (baseline)",
+      "symbol": "B",
+      "mean": -26.30415,
+      "low": -33.56738763888889,
+      "high": -20.03416560185162,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 20-step window (baseline)",
+      "symbol": "total",
+      "mean": -64.25325,
+      "low": -76.02410722222223,
+      "high": -53.311616388888865,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 50-step window",
+      "symbol": "A",
+      "mean": -70.0026,
+      "low": -79.74349194444444,
+      "high": -61.87846546296245,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 50-step window",
+      "symbol": "B",
+      "mean": -66.4468,
+      "low": -74.92558064814816,
+      "high": -59.0808614814814,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 50-step window",
+      "symbol": "total",
+      "mean": -136.4494,
+      "low": -148.07984328703702,
+      "high": -125.61909527777776,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 100-step window",
+      "symbol": "A",
+      "mean": -85.02635000000001,
+      "low": -94.58344282407406,
+      "high": -76.58824134259241,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 100-step window",
+      "symbol": "B",
+      "mean": -73.7576,
+      "low": -81.23672986111112,
+      "high": -66.50173148148134,
+      "passes": true
+    },
+    {
+      "strategy": "momentum, 100-step window",
+      "symbol": "total",
+      "mean": -158.78395,
+      "low": -170.59875949074072,
+      "high": -147.2398029166665,
+      "passes": true
+    },
+    {
+      "strategy": "mean reversion to a moving average (baseline)",
+      "symbol": "A",
+      "mean": -24.39905,
+      "low": -29.09813791666667,
+      "high": -19.732881990740708,
+      "passes": true
+    },
+    {
+      "strategy": "mean reversion to a moving average (baseline)",
+      "symbol": "B",
+      "mean": -25.928250000000002,
+      "low": -30.989682546296297,
+      "high": -20.159687222222207,
+      "passes": true
+    },
+    {
+      "strategy": "mean reversion to a moving average (baseline)",
+      "symbol": "total",
+      "mean": -50.32730000000001,
+      "low": -58.76192837962963,
+      "high": -41.67011847222206,
+      "passes": true
+    },
+    {
+      "strategy": "mean reversion to the opening price",
+      "symbol": "A",
+      "mean": -19.30475,
+      "low": -24.898593148148144,
+      "high": -13.588711620370342,
+      "passes": true
+    },
+    {
+      "strategy": "mean reversion to the opening price",
+      "symbol": "B",
+      "mean": -19.59135,
+      "low": -24.724806944444442,
+      "high": -14.238040277777742,
+      "passes": true
+    },
+    {
+      "strategy": "mean reversion to the opening price",
+      "symbol": "total",
+      "mean": -38.896100000000004,
+      "low": -48.95981310185186,
+      "high": -28.974628518518465,
+      "passes": true
+    },
+    {
+      "strategy": "book-imbalance taker",
+      "symbol": "A",
+      "mean": -156.90709999999999,
+      "low": -180.2869939814815,
+      "high": -135.24594657407403,
+      "passes": true
+    },
+    {
+      "strategy": "book-imbalance taker",
+      "symbol": "B",
+      "mean": -142.11095,
+      "low": -164.23653125,
+      "high": -122.66980574074064,
+      "passes": true
+    },
+    {
+      "strategy": "book-imbalance taker",
+      "symbol": "total",
+      "mean": -299.01805,
+      "low": -335.49758333333335,
+      "high": -265.77613504629625,
+      "passes": true
+    },
+    {
+      "strategy": "order-flow follower",
+      "symbol": "A",
+      "mean": -409.7744,
+      "low": -453.81061449074076,
+      "high": -369.0947050462956,
+      "passes": true
+    },
+    {
+      "strategy": "order-flow follower",
+      "symbol": "B",
+      "mean": -372.1868,
+      "low": -406.9970125,
+      "high": -338.8865533796291,
+      "passes": true
+    },
+    {
+      "strategy": "order-flow follower",
+      "symbol": "total",
+      "mean": -781.9612,
+      "low": -844.2518317592593,
+      "high": -722.9713209722222,
+      "passes": true
+    },
+    {
+      "strategy": "multi-asset momentum (review probe)",
+      "symbol": "A",
+      "mean": -87.49745000000001,
+      "low": -97.08782412037037,
+      "high": -79.13820634259223,
+      "passes": true
+    },
+    {
+      "strategy": "multi-asset momentum (review probe)",
+      "symbol": "B",
+      "mean": -76.61304999999999,
+      "low": -84.23189648148148,
+      "high": -69.3463336574073,
+      "passes": true
+    },
+    {
+      "strategy": "multi-asset momentum (review probe)",
+      "symbol": "total",
+      "mean": -164.1105,
+      "low": -175.91397305555554,
+      "high": -153.04140888888887,
+      "passes": true
+    }
+  ],
+  "references": {
+    "momentum": {
+      "mean": -164.1105,
+      "sd": 52.3168,
+      "n": 200,
+      "low": -171.349,
+      "high": -157.2953
+    },
+    "arbitrage": {
+      "mean": 80.8072,
+      "sd": 149.8299,
+      "n": 200,
+      "low": 61.7334,
+      "high": 102.9957
+    }
+  },
+  "precision": [
+    {
+      "pair": [
+        "momentum",
+        "momentum"
+      ],
+      "difference": {
+        "mean": -0.2635,
+        "sd": 12.9725,
+        "n": 200,
+        "low": -2.0183,
+        "high": 1.6126
+      },
+      "selected_days": 50,
+      "half_width_by_days": {
+        "8": 8.989514845021604,
+        "50": 3.595805938008642,
+        "100": 2.542618762596765,
+        "200": 1.797902969004321,
+        "400": 1.2713093812983824
+      }
+    },
+    {
+      "pair": [
+        "arbitrage",
+        "arbitrage"
+      ],
+      "difference": {
+        "mean": -1.4079,
+        "sd": 33.2919,
+        "n": 200,
+        "low": -5.9142,
+        "high": 3.3803
+      },
+      "selected_days": 50,
+      "half_width_by_days": {
+        "8": 23.070121600304578,
+        "50": 9.22804864012183,
+        "100": 6.525215770549446,
+        "200": 4.614024320060915,
+        "400": 3.262607885274723
+      }
+    },
+    {
+      "pair": [
+        "momentum",
+        "arbitrage"
+      ],
+      "difference": {
+        "mean": -466.156,
+        "sd": 417.4517,
+        "n": 200,
+        "low": -525.5218,
+        "high": -412.2572
+      },
+      "selected_days": 12800,
+      "half_width_by_days": {
+        "8": 289.2792378464471,
+        "50": 115.71169513857882,
+        "100": 81.82052429507955,
+        "200": 57.85584756928941,
+        "400": 40.910262147539775
+      }
+    }
+  ],
+  "selected_days": 12800
+}

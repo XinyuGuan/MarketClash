@@ -126,6 +126,25 @@ def test_cross_setting_compares_multi_markets_without_legacy_heldout_files(tmp_p
     assert len(comparisons) == 1 and comparisons[0]["tau_mean"] == 1.0
 
 
+def test_round_zero_ignores_macos_metadata_in_real_tournament_archives(tmp_path):
+    import io
+    import tarfile
+
+    import progress
+
+    (tmp_path / "rounds").mkdir()
+    expected = {"steps": 100, "market_params": {"symbols": {"A": {}}}}
+    with tarfile.open(tmp_path / "rounds/round_0.tar.gz", "w:gz") as archive:
+        for name, data in [
+            ("0/game/._market_results.json", b"\x00\x05\x16\x07macOS resource fork"),
+            ("0/game/market_results.json", json.dumps({"config": expected}).encode()),
+        ]:
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            archive.addfile(info, io.BytesIO(data))
+    assert progress.round0_config(tmp_path) == expected
+
+
 def test_audit_without_strategy_dependency_and_optional_trusted_probe():
     params = pair()
     plain = MultiAssetTradingDay({}, seed=7, n_steps=3, market_params=params, background_spec="", audit=True).run()

@@ -14,9 +14,12 @@ memorized market history.
 
 ## Multi-asset markets
 
-The default single-asset markets remain available. Opt-in `multi-pair-v1` and `multi-basket-v1`
+The default single-asset markets remain available. Opt-in `multi-pair-v2` and `multi-basket-v2`
 add interchangeable assets and an ETF basket, fixed-fee conversions, per-symbol position limits,
-and audited clearing. See the [multi-asset implementation and test report](docs/reports/market-multi-asset-20261118/README.md).
+and audited clearing. They use calibrated flow-learning dealers; reference strategies are kept
+outside the coding agents' image. The development configuration uses 200 simulated days per round.
+See the [v2 validation and reproducibility record](experiments/2026-11-18-multi-asset-v2/README.md).
+The original multi-v1 markets and their archived image remain available for historical replay.
 
 ## How it works
 

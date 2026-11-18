@@ -1,0 +1,495 @@
+{
+  "method": "per-symbol background-only P1 vector bisection",
+  "days": 64,
+  "seeds": [
+    65000000,
+    65000063
+  ],
+  "steps": 1000,
+  "tolerance": 0.1,
+  "base": {
+    "symbols": {
+      "A": {
+        "fundamental": {
+          "kappa": 0.0
+        },
+        "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1"
+      },
+      "B": {
+        "fundamental": {
+          "kappa": 0.0
+        },
+        "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1"
+      },
+      "F": {
+        "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1"
+      }
+    },
+    "conversions": [
+      {
+        "symbol": "F",
+        "basket": {
+          "A": 1,
+          "B": 1
+        },
+        "unit": 1,
+        "fee": 10
+      }
+    ],
+    "limits": {
+      "max_position": {
+        "A": 30,
+        "B": 30,
+        "F": 30
+      }
+    },
+    "engine_version": "multi-v2"
+  },
+  "theta": {
+    "A": 0.8136,
+    "B": 0.7984,
+    "F": 1.074
+  },
+  "rho": {
+    "A": 0.1305,
+    "B": 0.1337,
+    "F": 0.1615
+  },
+  "iterations": [
+    {
+      "theta": {
+        "A": 0.0,
+        "B": 0.0,
+        "F": 0.0
+      },
+      "rho": {
+        "A": 0.0,
+        "B": 0.0,
+        "F": 0.0
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.0839,
+          "theta": 1.1865,
+          "rms_error_ticks": 19.96
+        },
+        "B": {
+          "rho": 0.0863,
+          "theta": 1.2183,
+          "rms_error_ticks": 20.43
+        },
+        "F": {
+          "rho": 0.1215,
+          "theta": 1.9224,
+          "rms_error_ticks": 28.16
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.05,
+        "B": 0.05,
+        "F": 0.05
+      },
+      "rho": {
+        "A": 0.0839,
+        "B": 0.0863,
+        "F": 0.1215
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.0836,
+          "theta": 3.5583,
+          "rms_error_ticks": 61.8
+        },
+        "B": {
+          "rho": 0.0793,
+          "theta": 3.6959,
+          "rms_error_ticks": 68.46
+        },
+        "F": {
+          "rho": 0.1062,
+          "theta": 5.1906,
+          "rms_error_ticks": 91.99
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.05,
+        "B": 0.05,
+        "F": 0.05
+      },
+      "rho": {
+        "A": 0.0836,
+        "B": 0.0793,
+        "F": 0.1062
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.0829,
+          "theta": 3.5588,
+          "rms_error_ticks": 61.77
+        },
+        "B": {
+          "rho": 0.0816,
+          "theta": 3.7503,
+          "rms_error_ticks": 68.26
+        },
+        "F": {
+          "rho": 0.108,
+          "theta": 5.2748,
+          "rms_error_ticks": 91.52
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 1.1865,
+        "B": 1.2183,
+        "F": 1.9224
+      },
+      "rho": {
+        "A": 0.0829,
+        "B": 0.0816,
+        "F": 0.108
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1593,
+          "theta": -0.0826,
+          "rms_error_ticks": 126.86
+        },
+        "B": {
+          "rho": 0.1586,
+          "theta": 0.2935,
+          "rms_error_ticks": 109.11
+        },
+        "F": {
+          "rho": 0.1279,
+          "theta": -3.1277,
+          "rms_error_ticks": 314.6
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 1.1865,
+        "B": 1.2183,
+        "F": 1.9224
+      },
+      "rho": {
+        "A": 0.1593,
+        "B": 0.1586,
+        "F": 0.1279
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1601,
+          "theta": 0.5191,
+          "rms_error_ticks": 90.78
+        },
+        "B": {
+          "rho": 0.1686,
+          "theta": 0.4292,
+          "rms_error_ticks": 96.1
+        },
+        "F": {
+          "rho": 0.1345,
+          "theta": -2.8007,
+          "rms_error_ticks": 286.22
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.6182500000000001,
+        "B": 0.63415,
+        "F": 0.9862000000000001
+      },
+      "rho": {
+        "A": 0.1601,
+        "B": 0.1686,
+        "F": 0.1345
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1005,
+          "theta": 1.0479,
+          "rms_error_ticks": 31.04
+        },
+        "B": {
+          "rho": 0.1013,
+          "theta": 1.1234,
+          "rms_error_ticks": 30.22
+        },
+        "F": {
+          "rho": 0.1631,
+          "theta": 1.1534,
+          "rms_error_ticks": 52.33
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.6182500000000001,
+        "B": 0.63415,
+        "F": 0.9862000000000001
+      },
+      "rho": {
+        "A": 0.1005,
+        "B": 0.1013,
+        "F": 0.1631
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1076,
+          "theta": 1.0326,
+          "rms_error_ticks": 29.05
+        },
+        "B": {
+          "rho": 0.1072,
+          "theta": 1.0544,
+          "rms_error_ticks": 37.54
+        },
+        "F": {
+          "rho": 0.1609,
+          "theta": 1.0331,
+          "rms_error_ticks": 58.54
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.9023750000000001,
+        "B": 0.926225,
+        "F": 1.4543000000000001
+      },
+      "rho": {
+        "A": 0.1076,
+        "B": 0.1072,
+        "F": 0.1609
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1495,
+          "theta": 0.8183,
+          "rms_error_ticks": 49.33
+        },
+        "B": {
+          "rho": 0.1554,
+          "theta": 0.8104,
+          "rms_error_ticks": 61.3
+        },
+        "F": {
+          "rho": 0.1723,
+          "theta": 0.2443,
+          "rms_error_ticks": 126.63
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.9023750000000001,
+        "B": 0.926225,
+        "F": 1.4543000000000001
+      },
+      "rho": {
+        "A": 0.1495,
+        "B": 0.1554,
+        "F": 0.1723
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1414,
+          "theta": 0.807,
+          "rms_error_ticks": 45.53
+        },
+        "B": {
+          "rho": 0.1491,
+          "theta": 0.7522,
+          "rms_error_ticks": 52.98
+        },
+        "F": {
+          "rho": 0.1635,
+          "theta": -0.4829,
+          "rms_error_ticks": 152.23
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.7603125000000002,
+        "B": 0.7801875,
+        "F": 1.22025
+      },
+      "rho": {
+        "A": 0.1414,
+        "B": 0.1491,
+        "F": 0.1635
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1195,
+          "theta": 0.9051,
+          "rms_error_ticks": 35.89
+        },
+        "B": {
+          "rho": 0.1234,
+          "theta": 0.928,
+          "rms_error_ticks": 38.95
+        },
+        "F": {
+          "rho": 0.1615,
+          "theta": 0.4073,
+          "rms_error_ticks": 109.74
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.7603125000000002,
+        "B": 0.7801875,
+        "F": 1.22025
+      },
+      "rho": {
+        "A": 0.1195,
+        "B": 0.1234,
+        "F": 0.1615
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1263,
+          "theta": 0.952,
+          "rms_error_ticks": 36.33
+        },
+        "B": {
+          "rho": 0.1347,
+          "theta": 0.9619,
+          "rms_error_ticks": 34.14
+        },
+        "F": {
+          "rho": 0.1728,
+          "theta": 0.5491,
+          "rms_error_ticks": 89.68
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.8313437500000002,
+        "B": 0.8532062499999999,
+        "F": 1.1032250000000001
+      },
+      "rho": {
+        "A": 0.1263,
+        "B": 0.1347,
+        "F": 0.1728
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1404,
+          "theta": 0.8588,
+          "rms_error_ticks": 41.37
+        },
+        "B": {
+          "rho": 0.1441,
+          "theta": 0.9198,
+          "rms_error_ticks": 43.73
+        },
+        "F": {
+          "rho": 0.1665,
+          "theta": 0.7474,
+          "rms_error_ticks": 71.7
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.8313437500000002,
+        "B": 0.8532062499999999,
+        "F": 1.1032250000000001
+      },
+      "rho": {
+        "A": 0.1404,
+        "B": 0.1441,
+        "F": 0.1665
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1395,
+          "theta": 0.7954,
+          "rms_error_ticks": 41.49
+        },
+        "B": {
+          "rho": 0.1359,
+          "theta": 0.8201,
+          "rms_error_ticks": 45.93
+        },
+        "F": {
+          "rho": 0.1664,
+          "theta": 0.8103,
+          "rms_error_ticks": 79.58
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.7958281250000001,
+        "B": 0.816696875,
+        "F": 1.0447125000000002
+      },
+      "rho": {
+        "A": 0.1395,
+        "B": 0.1359,
+        "F": 0.1664
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1319,
+          "theta": 0.8317,
+          "rms_error_ticks": 37.65
+        },
+        "B": {
+          "rho": 0.137,
+          "theta": 0.8138,
+          "rms_error_ticks": 47.19
+        },
+        "F": {
+          "rho": 0.1627,
+          "theta": 1.1027,
+          "rms_error_ticks": 51.84
+        }
+      }
+    },
+    {
+      "theta": {
+        "A": 0.8136,
+        "B": 0.7984,
+        "F": 1.074
+      },
+      "rho": {
+        "A": 0.1319,
+        "B": 0.137,
+        "F": 0.1627
+      },
+      "estimated": {
+        "A": {
+          "rho": 0.1305,
+          "theta": 0.8749,
+          "rms_error_ticks": 37.51
+        },
+        "B": {
+          "rho": 0.1337,
+          "theta": 0.876,
+          "rms_error_ticks": 46.0
+        },
+        "F": {
+          "rho": 0.1615,
+          "theta": 0.5045,
+          "rms_error_ticks": 91.02
+        }
+      }
+    }
+  ]
+}

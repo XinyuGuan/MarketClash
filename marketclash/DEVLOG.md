@@ -4,6 +4,38 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 071 · 2026-11-18 · Calibrated multi-asset v2 and private reference evaluation
+
+Added `multi-pair-v2` and `multi-basket-v2` without changing the old market configurations,
+single-asset engine or social experiment. Every symbol now uses the single-asset v2 population,
+including informed traders and P1 dealers. Per-symbol dealer parameters are fitted on 64
+background-only days; strategy PnL is not a fitting objective. The nine public-strategy checks
+and three paired-precision lineups use separate 200-day samples. Full results, commands and
+artifacts are in `experiments/2026-11-18-multi-asset-v2/`.
+
+Moved reference policies and the opportunity scanner out of the agent runtime. Built a separate
+multi-v2 image from a runtime-only context, excluding references, caches and experiment data.
+Trusted evaluation files are mounted under `/root`; per-chunk policy copies run with separate
+permissions. The reference panel freezes both entry points and helper hashes. Actual Docker
+probes check the agent workspace, Git history, import path and private evaluation files.
+
+Updated retest and cross-setting tools to accept named multi-asset markets without requiring
+legacy held-out reports. Real tournament reconstruction uncovered macOS `._market_results.json`
+metadata being mistaken for the score file; exact filename selection and a regression test fix it.
+
+Validation: 195 tests passed, six opt-in tests skipped; 18 complete single-asset days are byte-identical
+to `211d8a2` across v1/v2/held-out, fundamental/last, and seven programs. Both markets have completed
+conversion cycles with exact account conservation. A two-round dummy tournament and a 24-day
+dual-market retest verify the full runtime path. No model calls were made.
+
+Development rounds now use 200 days. The initial absolute $10 precision target would require
+12,800 days for pair momentum/arbitrage, so it is retained as a reported measurement rather than
+an impractical development default. The protocol records this data-informed budget amendment;
+it does not claim that 200 days meets that original target. Market parameters were not retuned.
+Old images/releases remain immutable; the new archive includes source, daily data and the new image.
+
+---
+
 ## 070 · 2026-11-18 · Experiment records and recoverable archives
 
 Added a top-level `experiments/` index and three study folders: C11, cooperation/competition,

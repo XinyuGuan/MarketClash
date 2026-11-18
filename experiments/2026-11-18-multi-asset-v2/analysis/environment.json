@@ -1,0 +1,13 @@
+{
+  "python": "3.11.9",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "logical_cpus": 10,
+  "packages": {
+    "numpy": "2.3.5",
+    "pytest": "9.0.2",
+    "matplotlib": "3.11.0"
+  },
+  "calibration_workers_per_market": 4,
+  "validation_workers_per_market": 4,
+  "llm_calls": 0
+}
