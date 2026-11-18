@@ -30,5 +30,8 @@
     "sha256": "ea8836950d826f13953accb544d4a9f6ac50778b368867f53341260e38279d79",
     "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-multi-v2-20261118/2026-11-18-multi-asset-v2-images.tar.gz"
   },
-  "stored_data_scope": "Frozen final programs, planned jobs, seeds, daily scores/activity and baseline source records. No new API calls or full order-book trace collection."
+  "stored_data_scope": "Frozen final programs, planned jobs, seeds, daily scores/activity and baseline source records. No new API calls or full order-book trace collection.",
+  "experiment_scripts_commit": "9c6a02e079e80a74b048b81e69a2132c6ee0566d",
+  "download_verified_on": "2026-11-18",
+  "download_verification": "GitHub Release download matched archive size and SHA-256; all 10 inventoried files verified."
 }
