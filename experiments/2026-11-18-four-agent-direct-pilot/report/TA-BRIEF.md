@@ -1,6 +1,6 @@
 # Four coding agents, three competitive development rounds
 
-**Main finding: profit in the training market did not transfer to the ETF market. The Pair-market winner stopped trading when the asset structure changed.**
+**Correction: the ETF results expose an implementation bug involving unsupported asset/basket counts. For market-regime stability, use the [same-contract retest](../../2026-11-18-pair-regime-retest/report/TA-BRIEF.md).**
 
 Two DeepSeek v4 Flash agents and two v4.1 Flash agents started with the same no-op program. Each received public rules, its own code and the previous round's scores. Each round they returned complete Python programs, then competed together for 16 simulated days. All 12 submissions produced new runnable code. No model weights were updated.
 
@@ -19,7 +19,7 @@ After three rounds, we froze the programs and tested each independently against 
 
 The two zero-return ETF programs placed no orders: v4-2 explicitly returns an empty action list unless there are exactly two symbols; v41-2 skips conversions with more than one basket component. Thus a high rank against losing programs can hide complete inactivity.
 
-This demonstrates why evaluating a family of markets is useful: changing assets reveals a failure that the original market's leaderboard does not show. The other two programs traded in ETF and lost money.
+These ETF runs are retained as a compatibility diagnostic. The corrected comparison keeps two interchangeable assets and varies volatility or background order frequency.
 
 Training: 2m 4s. Training plus primary evaluation: 9m 26s. 12 successful model requests; $0.0100 API-reported cost for this run. All development and test runs had zero runtime errors and timeouts. Earlier failed terminal-agent attempts are recorded separately.
 

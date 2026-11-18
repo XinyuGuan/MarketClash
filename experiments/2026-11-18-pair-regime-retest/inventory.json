@@ -1,0 +1,52 @@
+[
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/baseline-results.json",
+    "bytes": 218708,
+    "sha256": "5e63a5f1948dfa411394028ecdfc248b02e71ed9f0a7817e7dd6d49ad078a3c3"
+  },
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/console.txt",
+    "bytes": 1234,
+    "sha256": "49a81fc01fbe0f820921197d0b87fa16f4b8a93dd9ccde63114ade0afe18513d"
+  },
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/evaluation/jobs.json",
+    "bytes": 13111,
+    "sha256": "f95f332e998b9d09bf41abc6066fec356a10ab719745a33220da17736827b4bf"
+  },
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/evaluation/results.json",
+    "bytes": 334365,
+    "sha256": "469d0d353534b8ea5666e763b900859e9cce347023c5c9db4c2dbf9a996ce16c"
+  },
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/evaluation/versions/v4-1/r3/trader.py",
+    "bytes": 4806,
+    "sha256": "da502e7c6e49081f2c5f3b9d3982056e8baa429b6a22730527c4e28edaa81d97"
+  },
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/evaluation/versions/v4-2/r3/trader.py",
+    "bytes": 3355,
+    "sha256": "6f71f08fdd92514435e7bf92d3a5707691dc6deebe82e096e315d6e6ab7d3bae"
+  },
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/evaluation/versions/v41-1/r3/trader.py",
+    "bytes": 7127,
+    "sha256": "7c0c6fa7ee37f4a6d345c2b588fed12b467346607d6d54596aaa3ec5cac1d076"
+  },
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/evaluation/versions/v41-2/r3/trader.py",
+    "bytes": 2428,
+    "sha256": "ad579b116b4e17f497a0d7881b0bd3679765a212454ed666b80edcd4ecea2fe1"
+  },
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/finished.json",
+    "bytes": 44,
+    "sha256": "9b7ed036b42f0213ef7801bae6055a0d4ad3ec3a7d9496b16caec62de607d19b"
+  },
+  {
+    "path": "experiments/2026-11-18-pair-regime-retest/artifacts/start.json",
+    "bytes": 574,
+    "sha256": "8b7b5dd2de380e62f8d0523e5a0b82b5d1fffcf9dd8f5eca7c5370198013dd28"
+  }
+]

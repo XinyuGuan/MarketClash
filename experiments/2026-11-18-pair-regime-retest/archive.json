@@ -1,0 +1,34 @@
+{
+  "experiment": "2026-11-18-pair-regime-retest",
+  "archived_on": "2026-11-18",
+  "source_commit": "9aee79cca61e2c9abbb99a93340d1f7396c5bdb0",
+  "release_tag": "experiment-pair-regime-retest-20261118",
+  "repository": "XinyuGuan/MarketClash",
+  "raw_paths": [
+    "experiments/2026-11-18-pair-regime-retest/artifacts"
+  ],
+  "missing": [],
+  "inventory": {
+    "path": "experiments/2026-11-18-pair-regime-retest/inventory.json",
+    "sha256": "a9723eada5981275b1c619b3ac958b796cd71487981833cc6795d164f3744b5a",
+    "files": 10,
+    "bytes": 585752
+  },
+  "assets": [
+    {
+      "name": "2026-11-18-pair-regime-retest-data.tar.gz",
+      "kind": "data",
+      "bytes": 66903,
+      "sha256": "3c5e003039813a5c3aaac5b9dbcb7468c37e430b8c080aaf3dafb770755fc0fa",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-pair-regime-retest-20261118/2026-11-18-pair-regime-retest-data.tar.gz"
+    }
+  ],
+  "runtime_archive": {
+    "name": "2026-11-18-multi-asset-v2-images.tar.gz",
+    "kind": "images",
+    "bytes": 99339801,
+    "sha256": "ea8836950d826f13953accb544d4a9f6ac50778b368867f53341260e38279d79",
+    "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-multi-v2-20261118/2026-11-18-multi-asset-v2-images.tar.gz"
+  },
+  "stored_data_scope": "Frozen final programs, planned jobs, seeds, daily scores/activity and baseline source records. No new API calls or full order-book trace collection."
+}

@@ -2,6 +2,8 @@
 
 **实际运行：DeepSeek v4 Flash、v4.1 Flash 各两个独立 agent，直接提交完整交易程序，三轮同场竞争。**
 
+**更正：ETF 零交易源于代码不支持该资产结构。汇报行情稳定性时，请使用[同一双资产规则下的复测](../2026-11-18-pair-regime-retest/README.md)。**
+
 - [给助教看的结果和图表](report/README.md)
 - [英文简报](report/TA-BRIEF.md)
 - [固定流程和评测设置](protocol.md)

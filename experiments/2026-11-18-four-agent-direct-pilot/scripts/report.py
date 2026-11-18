@@ -203,7 +203,7 @@ def main():
     lines = [
         "# 四智能体竞争开发：跨市场稳定性小实验",
         "",
-        "**结论：原市场的盈利没有迁移到 ETF 市场。原市场冠军在 ETF 中停止交易，另外两个活跃程序亏损。**",
+        "**更正：ETF 部分暴露的是程序不支持三品种/多成分篮子的实现缺陷。行情稳定性请使用[同一双资产规则下的复测](../../2026-11-18-pair-regime-retest/report/README.md)。**",
         "",
         f"两个模型各 2 个独立 agent，在 pair 市场同场竞争开发 **{last} 轮**，每轮 16 天；随后冻结全部四个程序，",
         "分别在 pair/ETF × 500/1000 步的四个环境中独立评测，每环境 32 天，分成两个 16 天区组。",
@@ -286,7 +286,7 @@ def main():
     brief = [
         "# Four coding agents, three competitive development rounds",
         "",
-        "**Main finding: profit in the training market did not transfer to the ETF market. The Pair-market winner stopped trading when the asset structure changed.**",
+        "**Correction: the ETF results expose an implementation bug involving unsupported asset/basket counts. For market-regime stability, use the [same-contract retest](../../2026-11-18-pair-regime-retest/report/TA-BRIEF.md).**",
         "",
         "Two DeepSeek v4 Flash agents and two v4.1 Flash agents started with the same no-op program. Each received public rules, its own code and the previous round's scores. Each round they returned complete Python programs, then competed together for 16 simulated days. All 12 submissions produced new runnable code. No model weights were updated.",
         "",
@@ -305,7 +305,7 @@ def main():
         "",
         "The two zero-return ETF programs placed no orders: v4-2 explicitly returns an empty action list unless there are exactly two symbols; v41-2 skips conversions with more than one basket component. Thus a high rank against losing programs can hide complete inactivity.",
         "",
-        "This demonstrates why evaluating a family of markets is useful: changing assets reveals a failure that the original market's leaderboard does not show. The other two programs traded in ETF and lost money.",
+        "These ETF runs are retained as a compatibility diagnostic. The corrected comparison keeps two interchangeable assets and varies volatility or background order frequency.",
         "",
         f"Training: 2m 4s. Training plus primary evaluation: 9m 26s. {queries} successful model requests; ${cost:.4f} API-reported cost for this run. All development and test runs had zero runtime errors and timeouts. Earlier failed terminal-agent attempts are recorded separately.",
         "",

@@ -1,0 +1,437 @@
+{
+  "scores": {
+    "baseline": {
+      "v4-1": {
+        "mean": -29.9541,
+        "sd": 24.1843,
+        "n": 32,
+        "low": -38.1412,
+        "high": -21.8025
+      },
+      "v4-2": {
+        "mean": 1532.2819,
+        "sd": 696.9195,
+        "n": 32,
+        "low": 1307.3363,
+        "high": 1779.5456
+      },
+      "v41-1": {
+        "mean": 28.2722,
+        "sd": 185.8662,
+        "n": 32,
+        "low": -33.2966,
+        "high": 90.505
+      },
+      "v41-2": {
+        "mean": 8.76,
+        "sd": 17.6374,
+        "n": 32,
+        "low": 3.3484,
+        "high": 15.0388
+      }
+    },
+    "low-vol": {
+      "v4-1": {
+        "mean": -26.1709,
+        "sd": 12.4277,
+        "n": 32,
+        "low": -30.1037,
+        "high": -21.8347
+      },
+      "v4-2": {
+        "mean": 1587.9197,
+        "sd": 509.1462,
+        "n": 32,
+        "low": 1401.5944,
+        "high": 1760.3809
+      },
+      "v41-1": {
+        "mean": 106.9631,
+        "sd": 170.9268,
+        "n": 32,
+        "low": 47.5813,
+        "high": 163.4403
+      },
+      "v41-2": {
+        "mean": 7.0419,
+        "sd": 10.2995,
+        "n": 32,
+        "low": 3.9081,
+        "high": 11.0884
+      }
+    },
+    "high-vol": {
+      "v4-1": {
+        "mean": -45.8256,
+        "sd": 54.2563,
+        "n": 32,
+        "low": -63.9081,
+        "high": -28.6647
+      },
+      "v4-2": {
+        "mean": 1510.4075,
+        "sd": 485.4899,
+        "n": 32,
+        "low": 1345.8544,
+        "high": 1675.9938
+      },
+      "v41-1": {
+        "mean": -134.465,
+        "sd": 168.2664,
+        "n": 32,
+        "low": -194.4741,
+        "high": -80.2153
+      },
+      "v41-2": {
+        "mean": 20.66,
+        "sd": 56.0903,
+        "n": 32,
+        "low": 4.0144,
+        "high": 41.3025
+      }
+    },
+    "less-noise": {
+      "v4-1": {
+        "mean": -23.5584,
+        "sd": 38.9777,
+        "n": 32,
+        "low": -36.0978,
+        "high": -9.6281
+      },
+      "v4-2": {
+        "mean": 1292.4953,
+        "sd": 619.2244,
+        "n": 32,
+        "low": 1079.5319,
+        "high": 1508.9131
+      },
+      "v41-1": {
+        "mean": -122.4412,
+        "sd": 164.8697,
+        "n": 32,
+        "low": -178.0597,
+        "high": -68.7275
+      },
+      "v41-2": {
+        "mean": 4.7653,
+        "sd": 11.2919,
+        "n": 32,
+        "low": 0.8347,
+        "high": 8.6609
+      }
+    }
+  },
+  "ranks": {
+    "baseline": {
+      "v4-1": 4,
+      "v4-2": 1,
+      "v41-1": 2,
+      "v41-2": 3
+    },
+    "low-vol": {
+      "v4-1": 4,
+      "v4-2": 1,
+      "v41-1": 2,
+      "v41-2": 3
+    },
+    "high-vol": {
+      "v4-1": 3,
+      "v4-2": 1,
+      "v41-1": 4,
+      "v41-2": 2
+    },
+    "less-noise": {
+      "v4-1": 3,
+      "v4-2": 1,
+      "v41-1": 4,
+      "v41-2": 2
+    }
+  },
+  "winners": {
+    "baseline": [
+      "v4-2"
+    ],
+    "low-vol": [
+      "v4-2"
+    ],
+    "high-vol": [
+      "v4-2"
+    ],
+    "less-noise": [
+      "v4-2"
+    ]
+  },
+  "same_winner": true,
+  "paired_change_from_original": {
+    "low-vol": {
+      "v4-1": {
+        "mean": 3.7831,
+        "sd": 22.3034,
+        "n": 32,
+        "low": -3.4906,
+        "high": 11.1894
+      },
+      "v4-2": {
+        "mean": 55.6378,
+        "sd": 762.9421,
+        "n": 32,
+        "low": -196.2003,
+        "high": 307.6187
+      },
+      "v41-1": {
+        "mean": 78.6909,
+        "sd": 242.5681,
+        "n": 32,
+        "low": 0.0525,
+        "high": 159.4703
+      },
+      "v41-2": {
+        "mean": -1.7181,
+        "sd": 19.8375,
+        "n": 32,
+        "low": -8.2856,
+        "high": 5.0038
+      }
+    },
+    "high-vol": {
+      "v4-1": {
+        "mean": -15.8716,
+        "sd": 36.0585,
+        "n": 32,
+        "low": -28.2034,
+        "high": -4.6584
+      },
+      "v4-2": {
+        "mean": -21.8744,
+        "sd": 889.2401,
+        "n": 32,
+        "low": -331.4609,
+        "high": 261.4525
+      },
+      "v41-1": {
+        "mean": -162.7372,
+        "sd": 242.7748,
+        "n": 32,
+        "low": -244.2931,
+        "high": -78.1747
+      },
+      "v41-2": {
+        "mean": 11.9,
+        "sd": 60.2489,
+        "n": 32,
+        "low": -6.5341,
+        "high": 33.9588
+      }
+    },
+    "less-noise": {
+      "v4-1": {
+        "mean": 6.3956,
+        "sd": 23.7465,
+        "n": 32,
+        "low": -1.2825,
+        "high": 14.8106
+      },
+      "v4-2": {
+        "mean": -239.7866,
+        "sd": 923.4677,
+        "n": 32,
+        "low": -561.7569,
+        "high": 51.9325
+      },
+      "v41-1": {
+        "mean": -150.7134,
+        "sd": 232.2585,
+        "n": 32,
+        "low": -228.6166,
+        "high": -74.8741
+      },
+      "v41-2": {
+        "mean": -3.9947,
+        "sd": 21.5816,
+        "n": 32,
+        "low": -11.3672,
+        "high": 2.7963
+      }
+    }
+  },
+  "cross_market_tau": {
+    "baseline vs low-vol": 1.0,
+    "baseline vs high-vol": 0.3333333333333333,
+    "baseline vs less-noise": 0.3333333333333333,
+    "low-vol vs high-vol": 0.3333333333333333,
+    "low-vol vs less-noise": 0.3333333333333333,
+    "high-vol vs less-noise": 1.0
+  },
+  "split_half_tau": {
+    "baseline": 0.6666666666666666,
+    "low-vol": 1.0,
+    "high-vol": 1.0,
+    "less-noise": 1.0
+  },
+  "activity": {
+    "baseline": {
+      "v4-1": {
+        "orders": 29498,
+        "fills": 28764,
+        "conversions": 6221,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 10895
+      },
+      "v4-2": {
+        "orders": 41055,
+        "fills": 46672,
+        "conversions": 17997,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 7681
+      },
+      "v41-1": {
+        "orders": 161686,
+        "fills": 175185,
+        "conversions": 3518,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 36479
+      },
+      "v41-2": {
+        "orders": 2563,
+        "fills": 2347,
+        "conversions": 783,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 512
+      }
+    },
+    "low-vol": {
+      "v4-1": {
+        "orders": 29774,
+        "fills": 29117,
+        "conversions": 6486,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 9664
+      },
+      "v4-2": {
+        "orders": 42579,
+        "fills": 48465,
+        "conversions": 18973,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 7971
+      },
+      "v41-1": {
+        "orders": 163841,
+        "fills": 175652,
+        "conversions": 3706,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 34983
+      },
+      "v41-2": {
+        "orders": 1939,
+        "fills": 1828,
+        "conversions": 620,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 399
+      }
+    },
+    "high-vol": {
+      "v4-1": {
+        "orders": 24469,
+        "fills": 23804,
+        "conversions": 5578,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 16559
+      },
+      "v4-2": {
+        "orders": 41477,
+        "fills": 47352,
+        "conversions": 17905,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 7807
+      },
+      "v41-1": {
+        "orders": 157403,
+        "fills": 173683,
+        "conversions": 3122,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 37381
+      },
+      "v41-2": {
+        "orders": 2476,
+        "fills": 2309,
+        "conversions": 677,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 723
+      }
+    },
+    "less-noise": {
+      "v4-1": {
+        "orders": 24897,
+        "fills": 23768,
+        "conversions": 3763,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 18225
+      },
+      "v4-2": {
+        "orders": 42722,
+        "fills": 40741,
+        "conversions": 19347,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 7317
+      },
+      "v41-1": {
+        "orders": 158563,
+        "fills": 131630,
+        "conversions": 3247,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 36815
+      },
+      "v41-2": {
+        "orders": 2143,
+        "fills": 2059,
+        "conversions": 769,
+        "decisions": 32000,
+        "errors": 0,
+        "timeouts": 0,
+        "rejected": 319
+      }
+    }
+  },
+  "health": {
+    "errors": 0,
+    "timeouts": 0,
+    "decisions": 512000
+  },
+  "all_programs_traded_in_all_markets": true,
+  "code_hashes_verified": {
+    "v4-1": "da502e7c6e49081f2c5f3b9d3982056e8baa429b6a22730527c4e28edaa81d97",
+    "v4-2": "6f71f08fdd92514435e7bf92d3a5707691dc6deebe82e096e315d6e6ab7d3bae",
+    "v41-1": "7c0c6fa7ee37f4a6d345c2b588fed12b467346607d6d54596aaa3ec5cac1d076",
+    "v41-2": "ad579b116b4e17f497a0d7881b0bd3679765a212454ed666b80edcd4ecea2fe1"
+  }
+}
