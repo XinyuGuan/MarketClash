@@ -1,0 +1,35 @@
+{
+  "experiment": "2026-11-13-cooperation-competition",
+  "archived_on": "2026-11-18",
+  "source_commit": "92bb46e368ab778fc93c78a6a63f6f4dcf5035c8",
+  "release_tag": "experiment-archives-20261118",
+  "repository": "XinyuGuan/MarketClash",
+  "raw_paths": [
+    "logs/market-social-formal-parallel-20261113",
+    "logs/market-social-live-pilot-20261113"
+  ],
+  "missing": [],
+  "inventory": {
+    "path": "experiments/2026-11-13-cooperation-competition/inventory.json",
+    "sha256": "fa23a5bfc02d94b1b9d377b18fac7f217c10efd4628a793482aa213adcb2cbe5",
+    "files": 15588,
+    "bytes": 997574222
+  },
+  "credential_scan": "No matches for configured API credentials or common token/private-key patterns in payloads, including nested archives. Environment files were not included.",
+  "assets": [
+    {
+      "name": "2026-11-13-cooperation-competition-data.tar.gz",
+      "kind": "data",
+      "bytes": 169806150,
+      "sha256": "8c3f7d3aa35a8ef68d58a08fec0e043dc88fa1100516c6441359e8e8e0a58908",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-archives-20261118/2026-11-13-cooperation-competition-data.tar.gz"
+    },
+    {
+      "name": "2026-11-13-cooperation-competition-images.tar.gz",
+      "kind": "images",
+      "bytes": 84147072,
+      "sha256": "48ab64c251ce5dfd0ab18ee71f21b89f5eb6caf34ad1f9b3103edbbb42c9618e",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-archives-20261118/2026-11-13-cooperation-competition-images.tar.gz"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "platform": "linux/arm64",
+  "images": {
+    "codeclash/market-social-editor:v1": "sha256:06e4c9e139028312e2ade6de3694aa78f9bf6b5b712dd0848bfd8b349beaa1c3",
+    "codeclash/market-social-runner:v1": "sha256:e7eb490953e97987db8a66735e3303f9eae8f980160fc83c772d2e3a06c769c8"
+  },
+  "format": "docker save (gzip)"
+}

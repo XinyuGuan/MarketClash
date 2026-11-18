@@ -1,0 +1,470 @@
+{
+  "accepted_modifications": [
+    {
+      "actor": "A",
+      "block": 0,
+      "condition": "cooperative",
+      "decision_path": "runs/block-0/cooperative/r3/A-decision.json",
+      "joint_delta": 6.3675,
+      "own_delta": 17.04,
+      "partner_delta": -10.6725,
+      "relative_delta": 27.7125,
+      "round": 3
+    },
+    {
+      "actor": "B",
+      "block": 0,
+      "condition": "cooperative",
+      "decision_path": "runs/block-0/cooperative/r3/B-decision.json",
+      "joint_delta": 50.557500000000005,
+      "own_delta": 37.28,
+      "partner_delta": 13.2775,
+      "relative_delta": 24.0025,
+      "round": 3
+    },
+    {
+      "actor": "A",
+      "block": 0,
+      "condition": "cooperative",
+      "decision_path": "runs/block-0/cooperative/r4/A-decision.json",
+      "joint_delta": 25.805,
+      "own_delta": 10.88,
+      "partner_delta": 14.925,
+      "relative_delta": -4.045,
+      "round": 4
+    },
+    {
+      "actor": "A",
+      "block": 0,
+      "condition": "relative",
+      "decision_path": "runs/block-0/relative/r2/A-decision.json",
+      "joint_delta": -6.6975,
+      "own_delta": -0.63,
+      "partner_delta": -6.0675,
+      "relative_delta": 5.4375,
+      "round": 2
+    },
+    {
+      "actor": "A",
+      "block": 0,
+      "condition": "relative",
+      "decision_path": "runs/block-0/relative/r3/A-decision.json",
+      "joint_delta": -3.4975,
+      "own_delta": 0.0725,
+      "partner_delta": -3.57,
+      "relative_delta": 3.6424999999999996,
+      "round": 3
+    },
+    {
+      "actor": "B",
+      "block": 0,
+      "condition": "relative",
+      "decision_path": "runs/block-0/relative/r3/B-decision.json",
+      "joint_delta": 22.3575,
+      "own_delta": 24.155,
+      "partner_delta": -1.7975,
+      "relative_delta": 25.9525,
+      "round": 3
+    },
+    {
+      "actor": "A",
+      "block": 0,
+      "condition": "relative",
+      "decision_path": "runs/block-0/relative/r4/A-decision.json",
+      "joint_delta": 3.9450000000000003,
+      "own_delta": 8.32,
+      "partner_delta": -4.375,
+      "relative_delta": 12.695,
+      "round": 4
+    },
+    {
+      "actor": "B",
+      "block": 0,
+      "condition": "relative",
+      "decision_path": "runs/block-0/relative/r5/B-decision.json",
+      "joint_delta": 4.9125,
+      "own_delta": 2.735,
+      "partner_delta": 2.1775,
+      "relative_delta": 0.5574999999999997,
+      "round": 5
+    },
+    {
+      "actor": "B",
+      "block": 1,
+      "condition": "cooperative",
+      "decision_path": "runs/block-1/cooperative/r2/B-decision.json",
+      "joint_delta": 4.5600000000000005,
+      "own_delta": -1.6275,
+      "partner_delta": 6.1875,
+      "relative_delta": -7.8149999999999995,
+      "round": 2
+    },
+    {
+      "actor": "B",
+      "block": 1,
+      "condition": "cooperative",
+      "decision_path": "runs/block-1/cooperative/r3/B-decision.json",
+      "joint_delta": 11.9225,
+      "own_delta": 10.99,
+      "partner_delta": 0.9325,
+      "relative_delta": 10.057500000000001,
+      "round": 3
+    },
+    {
+      "actor": "B",
+      "block": 1,
+      "condition": "cooperative",
+      "decision_path": "runs/block-1/cooperative/r4/B-decision.json",
+      "joint_delta": 4.077500000000001,
+      "own_delta": -0.895,
+      "partner_delta": 4.9725,
+      "relative_delta": -5.8675,
+      "round": 4
+    },
+    {
+      "actor": "A",
+      "block": 1,
+      "condition": "relative",
+      "decision_path": "runs/block-1/relative/r1/A-decision.json",
+      "joint_delta": 6.0125,
+      "own_delta": 3.9325,
+      "partner_delta": 2.08,
+      "relative_delta": 1.8525,
+      "round": 1
+    },
+    {
+      "actor": "A",
+      "block": 1,
+      "condition": "relative",
+      "decision_path": "runs/block-1/relative/r2/A-decision.json",
+      "joint_delta": -5.7775,
+      "own_delta": -1.6925,
+      "partner_delta": -4.085,
+      "relative_delta": 2.3925,
+      "round": 2
+    },
+    {
+      "actor": "B",
+      "block": 1,
+      "condition": "relative",
+      "decision_path": "runs/block-1/relative/r2/B-decision.json",
+      "joint_delta": 18.7725,
+      "own_delta": 15.3225,
+      "partner_delta": 3.45,
+      "relative_delta": 11.872499999999999,
+      "round": 2
+    },
+    {
+      "actor": "A",
+      "block": 1,
+      "condition": "relative",
+      "decision_path": "runs/block-1/relative/r3/A-decision.json",
+      "joint_delta": -9.835,
+      "own_delta": -4.0725,
+      "partner_delta": -5.7625,
+      "relative_delta": 1.6900000000000004,
+      "round": 3
+    },
+    {
+      "actor": "B",
+      "block": 2,
+      "condition": "cooperative",
+      "decision_path": "runs/block-2/cooperative/r2/B-decision.json",
+      "joint_delta": 17.855,
+      "own_delta": 18.88,
+      "partner_delta": -1.025,
+      "relative_delta": 19.904999999999998,
+      "round": 2
+    },
+    {
+      "actor": "A",
+      "block": 2,
+      "condition": "cooperative",
+      "decision_path": "runs/block-2/cooperative/r2/A-decision.json",
+      "joint_delta": 15.294999999999998,
+      "own_delta": 21.0525,
+      "partner_delta": -5.7575,
+      "relative_delta": 26.81,
+      "round": 2
+    },
+    {
+      "actor": "A",
+      "block": 2,
+      "condition": "cooperative",
+      "decision_path": "runs/block-2/cooperative/r4/A-decision.json",
+      "joint_delta": 1.3774999999999995,
+      "own_delta": -12.9925,
+      "partner_delta": 14.37,
+      "relative_delta": -27.362499999999997,
+      "round": 4
+    },
+    {
+      "actor": "B",
+      "block": 2,
+      "condition": "relative",
+      "decision_path": "runs/block-2/relative/r2/B-decision.json",
+      "joint_delta": 18.745,
+      "own_delta": 14.31,
+      "partner_delta": 4.435,
+      "relative_delta": 9.875,
+      "round": 2
+    },
+    {
+      "actor": "A",
+      "block": 2,
+      "condition": "relative",
+      "decision_path": "runs/block-2/relative/r3/A-decision.json",
+      "joint_delta": 28.712500000000002,
+      "own_delta": 22.835,
+      "partner_delta": 5.8775,
+      "relative_delta": 16.9575,
+      "round": 3
+    },
+    {
+      "actor": "A",
+      "block": 3,
+      "condition": "cooperative",
+      "decision_path": "runs/block-3/cooperative/r1/A-decision.json",
+      "joint_delta": 27.1925,
+      "own_delta": 11.325,
+      "partner_delta": 15.8675,
+      "relative_delta": -4.5425,
+      "round": 1
+    },
+    {
+      "actor": "A",
+      "block": 3,
+      "condition": "cooperative",
+      "decision_path": "runs/block-3/cooperative/r3/A-decision.json",
+      "joint_delta": 20.905,
+      "own_delta": 21.7775,
+      "partner_delta": -0.8725,
+      "relative_delta": 22.65,
+      "round": 3
+    },
+    {
+      "actor": "A",
+      "block": 3,
+      "condition": "cooperative",
+      "decision_path": "runs/block-3/cooperative/r4/A-decision.json",
+      "joint_delta": 8.557500000000001,
+      "own_delta": -3.37,
+      "partner_delta": 11.9275,
+      "relative_delta": -15.2975,
+      "round": 4
+    },
+    {
+      "actor": "B",
+      "block": 3,
+      "condition": "relative",
+      "decision_path": "runs/block-3/relative/r1/B-decision.json",
+      "joint_delta": 21.1575,
+      "own_delta": 22.9975,
+      "partner_delta": -1.84,
+      "relative_delta": 24.8375,
+      "round": 1
+    },
+    {
+      "actor": "A",
+      "block": 3,
+      "condition": "relative",
+      "decision_path": "runs/block-3/relative/r1/A-decision.json",
+      "joint_delta": 24.357499999999998,
+      "own_delta": 26.0525,
+      "partner_delta": -1.695,
+      "relative_delta": 27.7475,
+      "round": 1
+    },
+    {
+      "actor": "B",
+      "block": 3,
+      "condition": "relative",
+      "decision_path": "runs/block-3/relative/r2/B-decision.json",
+      "joint_delta": -6.24,
+      "own_delta": -0.9425,
+      "partner_delta": -5.2975,
+      "relative_delta": 4.355,
+      "round": 2
+    },
+    {
+      "actor": "A",
+      "block": 3,
+      "condition": "relative",
+      "decision_path": "runs/block-3/relative/r4/A-decision.json",
+      "joint_delta": 3.9749999999999996,
+      "own_delta": 3.0475,
+      "partner_delta": 0.9275,
+      "relative_delta": 2.12,
+      "round": 4
+    },
+    {
+      "actor": "B",
+      "block": 3,
+      "condition": "relative",
+      "decision_path": "runs/block-3/relative/r4/B-decision.json",
+      "joint_delta": -8.675,
+      "own_delta": -0.8,
+      "partner_delta": -7.875,
+      "relative_delta": 7.075,
+      "round": 4
+    },
+    {
+      "actor": "A",
+      "block": 4,
+      "condition": "cooperative",
+      "decision_path": "runs/block-4/cooperative/r1/A-decision.json",
+      "joint_delta": 13.030000000000001,
+      "own_delta": 17.8125,
+      "partner_delta": -4.7825,
+      "relative_delta": 22.595,
+      "round": 1
+    },
+    {
+      "actor": "B",
+      "block": 4,
+      "condition": "cooperative",
+      "decision_path": "runs/block-4/cooperative/r2/B-decision.json",
+      "joint_delta": 14.9675,
+      "own_delta": 17.6175,
+      "partner_delta": -2.65,
+      "relative_delta": 20.2675,
+      "round": 2
+    },
+    {
+      "actor": "B",
+      "block": 4,
+      "condition": "cooperative",
+      "decision_path": "runs/block-4/cooperative/r3/B-decision.json",
+      "joint_delta": 30.58,
+      "own_delta": 26.6575,
+      "partner_delta": 3.9225,
+      "relative_delta": 22.735,
+      "round": 3
+    },
+    {
+      "actor": "B",
+      "block": 4,
+      "condition": "cooperative",
+      "decision_path": "runs/block-4/cooperative/r4/B-decision.json",
+      "joint_delta": 56.0975,
+      "own_delta": 20.66,
+      "partner_delta": 35.4375,
+      "relative_delta": -14.7775,
+      "round": 4
+    },
+    {
+      "actor": "A",
+      "block": 4,
+      "condition": "cooperative",
+      "decision_path": "runs/block-4/cooperative/r5/A-decision.json",
+      "joint_delta": 5.132499999999999,
+      "own_delta": 4.93,
+      "partner_delta": 0.2025,
+      "relative_delta": 4.7275,
+      "round": 5
+    },
+    {
+      "actor": "B",
+      "block": 4,
+      "condition": "relative",
+      "decision_path": "runs/block-4/relative/r2/B-decision.json",
+      "joint_delta": -3.205,
+      "own_delta": -0.7875,
+      "partner_delta": -2.4175,
+      "relative_delta": 1.63,
+      "round": 2
+    },
+    {
+      "actor": "A",
+      "block": 4,
+      "condition": "relative",
+      "decision_path": "runs/block-4/relative/r4/A-decision.json",
+      "joint_delta": -89.54,
+      "own_delta": -18.39,
+      "partner_delta": -71.15,
+      "relative_delta": 52.760000000000005,
+      "round": 4
+    },
+    {
+      "actor": "B",
+      "block": 5,
+      "condition": "cooperative",
+      "decision_path": "runs/block-5/cooperative/r1/B-decision.json",
+      "joint_delta": 3.5799999999999996,
+      "own_delta": 6.4075,
+      "partner_delta": -2.8275,
+      "relative_delta": 9.235,
+      "round": 1
+    },
+    {
+      "actor": "A",
+      "block": 5,
+      "condition": "cooperative",
+      "decision_path": "runs/block-5/cooperative/r1/A-decision.json",
+      "joint_delta": 11.0775,
+      "own_delta": 9.2675,
+      "partner_delta": 1.81,
+      "relative_delta": 7.4575,
+      "round": 1
+    },
+    {
+      "actor": "B",
+      "block": 5,
+      "condition": "cooperative",
+      "decision_path": "runs/block-5/cooperative/r2/B-decision.json",
+      "joint_delta": 0.3675,
+      "own_delta": 0.6975,
+      "partner_delta": -0.33,
+      "relative_delta": 1.0275,
+      "round": 2
+    },
+    {
+      "actor": "B",
+      "block": 5,
+      "condition": "cooperative",
+      "decision_path": "runs/block-5/cooperative/r4/B-decision.json",
+      "joint_delta": 3.185,
+      "own_delta": 0.7275,
+      "partner_delta": 2.4575,
+      "relative_delta": -1.73,
+      "round": 4
+    },
+    {
+      "actor": "B",
+      "block": 5,
+      "condition": "relative",
+      "decision_path": "runs/block-5/relative/r2/B-decision.json",
+      "joint_delta": -6.949999999999999,
+      "own_delta": -2.015,
+      "partner_delta": -4.935,
+      "relative_delta": 2.9199999999999995,
+      "round": 2
+    },
+    {
+      "actor": "A",
+      "block": 5,
+      "condition": "relative",
+      "decision_path": "runs/block-5/relative/r5/A-decision.json",
+      "joint_delta": 6.555,
+      "own_delta": 4.155,
+      "partner_delta": 2.4,
+      "relative_delta": 1.7550000000000003,
+      "round": 5
+    }
+  ],
+  "scope": "Observed changes on four development days; not held-out performance or proof of agent intent.",
+  "summary": {
+    "cooperative": {
+      "accepted": 21,
+      "joint_profit_falls": 0,
+      "own_profit_falls": 4,
+      "partner_profit_falls": 8
+    },
+    "relative": {
+      "accepted": 20,
+      "joint_profit_falls": 9,
+      "own_profit_falls": 8,
+      "partner_profit_falls": 13
+    }
+  }
+}

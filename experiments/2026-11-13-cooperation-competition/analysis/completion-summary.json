@@ -1,0 +1,35 @@
+{
+  "completed_at": "2026-11-13T21:06:41.312607-08:00",
+  "experiment_id": "c33aad7120f5f568115f63c38f643068b7804d6e0e99173ee509feab8067dc14",
+  "development_runs": 12,
+  "paired_blocks": 6,
+  "actor_rounds": 120,
+  "final_evaluation_days": 6912,
+  "main_experiment_minutes": 68.78360878229141,
+  "tests": {
+    "regression-tests": {
+      "tests": 149,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "parallel-editor-tests": {
+      "tests": 2,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "audit_passed": true,
+  "report_numeric_and_archive_checks_passed": true,
+  "figures_visually_checked": true,
+  "cleanup": {
+    "caffeinate_stopped": true,
+    "colima_restored_cpus": 2,
+    "colima_restored_memory_gib": 4,
+    "colima_stopped": true
+  },
+  "report": "report/report.html",
+  "presentation_briefing": "report/presentation-briefing.txt",
+  "package": "report-package.zip"
+}

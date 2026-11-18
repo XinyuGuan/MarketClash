@@ -1,0 +1,36 @@
+{
+  "experiment": "2026-10-30-c11",
+  "archived_on": "2026-11-18",
+  "source_commit": "8bbcf3ea5cbcd07e37ad8a89be4e02cbb885c302",
+  "release_tag": "experiment-archives-20261118",
+  "repository": "XinyuGuan/MarketClash",
+  "raw_paths": [],
+  "missing": [
+    "original C11 tournament logs",
+    "per-round bot snapshots",
+    "raw per-day progress/rankings evaluations"
+  ],
+  "inventory": {
+    "path": "experiments/2026-10-30-c11/inventory.json",
+    "sha256": "829315090e43f54be8b2e60fb07536c7ff20d4fdac1597bab4ce2b701a169bd7",
+    "files": 16,
+    "bytes": 2373640
+  },
+  "credential_scan": "No matches for configured API credentials or common token/private-key patterns in payloads, including nested archives. Environment files were not included.",
+  "assets": [
+    {
+      "name": "2026-10-30-c11-data.tar.gz",
+      "kind": "data",
+      "bytes": 2288487,
+      "sha256": "370a661612cb79e58c298f06a4fd100a781420249950f6444c0d9e1240a0b3c3",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-archives-20261118/2026-10-30-c11-data.tar.gz"
+    },
+    {
+      "name": "2026-10-30-c11-images.tar.gz",
+      "kind": "images",
+      "bytes": 99350183,
+      "sha256": "5389c8982f34ddba333e346f96c743ecef0230bd70bd4aac5cff8d2bb8442dd8",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-archives-20261118/2026-10-30-c11-images.tar.gz"
+    }
+  ]
+}

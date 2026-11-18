@@ -1,0 +1,7 @@
+{
+  "platform": "linux/arm64",
+  "images": {
+    "codeclash/marketclash:latest": "sha256:e9a49df9301984806ade7c8754057e4123aea7fab2e851f4aea5640ad9a7cc8b"
+  },
+  "format": "docker save (gzip)"
+}

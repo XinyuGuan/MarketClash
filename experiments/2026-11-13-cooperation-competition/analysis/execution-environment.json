@@ -1,0 +1,21 @@
+{
+  "docker_cpus": 4,
+  "docker_memory_bytes": 6197440512,
+  "editor_container_cpu_limit": 1,
+  "editor_container_memory_bytes": 1073741824,
+  "host_arch": "arm64",
+  "host_system": "Darwin",
+  "market_container_cpu_limit": 1,
+  "market_container_memory_bytes": 2147483648,
+  "network_in_containers": "none",
+  "observed_at": 1794631662.176511,
+  "original_colima_configuration": {
+    "cpus": 2,
+    "memory_gib": 4
+  },
+  "temporary_colima_configuration": {
+    "cpus": 4,
+    "memory_gib": 6
+  },
+  "worker_limit": 4
+}

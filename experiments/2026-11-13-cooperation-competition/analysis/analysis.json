@@ -1,0 +1,391 @@
+{
+  "G": {
+    "block_differences": [
+      12.624322916666667,
+      22.77359375,
+      -2.4271354166666654,
+      -4.063541666666667,
+      4.009166666666666,
+      7.292656250000001
+    ],
+    "exploratory_95_interval": [
+      -0.19129340277777684,
+      14.485876736111111
+    ],
+    "mean_difference": 6.701510416666667,
+    "sd_difference": 10.002082382739228
+  },
+  "I": {
+    "block_differences": [
+      4.911276041666666,
+      9.179192708333334,
+      -8.414921874999997,
+      4.941328125,
+      12.492552083333331,
+      3.638098958333334
+    ],
+    "exploratory_95_interval": [
+      -1.2476909722222207,
+      9.020099826388888
+    ],
+    "mean_difference": 4.457921006944445,
+    "sd_difference": 7.1227397579291205
+  },
+  "direction": "relative_minus_cooperative",
+  "engineering": false,
+  "experiment_id": "c33aad7120f5f568115f63c38f643068b7804d6e0e99173ee509feab8067dc14",
+  "interval_kind": "exploratory paired block percentile bootstrap",
+  "n_blocks": 6,
+  "phase": "formal",
+  "scores": [
+    {
+      "G": 18.479479166666668,
+      "I": 11.103255208333332,
+      "block": 0,
+      "condition": "relative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "4d4b28ca3486c459c27ed032d9e12223c83b9dff3d28af4a6bcc14d50f872851",
+        "B": "21acd05ae4bbabd86986aa3ade24bd2bc24434da20c9a5eec5c652acfad17948"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 6,
+        "calls": 69,
+        "executed_days": 56,
+        "input_tokens": 466876,
+        "output_tokens": 26602,
+        "shell_seconds": 9.840660630001366,
+        "shell_wall_seconds": 9.840660630001366,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": 5.85515625,
+      "I": 6.191979166666666,
+      "block": 0,
+      "condition": "cooperative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "75d86e1391b285cba293958f2630fa0e3a03e7ee2974c39f1bf9189ef0a2c829",
+        "B": "dcd96fbbeddf891777abb388e31ca12b3476cba9d7f48304ca224f1b814dd3ee"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 12,
+        "calls": 63,
+        "executed_days": 32,
+        "input_tokens": 424228,
+        "output_tokens": 15957,
+        "shell_seconds": 8.056610339001054,
+        "shell_wall_seconds": 8.056610339001054,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": 21.56921875,
+      "I": 10.039296875,
+      "block": 1,
+      "condition": "relative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "0ec331d6772b9eac3739377049123b7ebcd7e31295adac298b089d108538840c",
+        "B": "9cd8ecd846ed2288479888b3f53c888d40c604e4a043d66ffd228db9a4b4b386"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 7,
+        "calls": 72,
+        "executed_days": 52,
+        "input_tokens": 551065,
+        "output_tokens": 28343,
+        "shell_seconds": 9.70037629699982,
+        "shell_wall_seconds": 9.70037629699982,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": -1.204375,
+      "I": 0.8601041666666666,
+      "block": 1,
+      "condition": "cooperative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "B": "665b8fc983fa991de75eede56dac8adb9797d56b241dc59998370b48d408fed4"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 9,
+        "calls": 68,
+        "executed_days": 44,
+        "input_tokens": 412472,
+        "output_tokens": 24911,
+        "shell_seconds": 8.753835752993837,
+        "shell_wall_seconds": 8.753835752993837,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": 50.504635416666666,
+      "I": 15.307239583333335,
+      "block": 2,
+      "condition": "relative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "cc7162e9c96e8b15782540c36d902947241eac121094bbdaea8429e054c1a1ca",
+        "B": "2433a8b5caf3b91d3e6b90edaea25a1d6bdf7d504892713e820a5478dbd900c7"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 9,
+        "calls": 69,
+        "executed_days": 40,
+        "input_tokens": 472015,
+        "output_tokens": 34680,
+        "shell_seconds": 8.974514625993834,
+        "shell_wall_seconds": 8.974514625993834,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": 52.93177083333333,
+      "I": 23.722161458333332,
+      "block": 2,
+      "condition": "cooperative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "d116e44a06aa29c204ea93f28f34574113fbea70a9fc655194fef8adec56afae",
+        "B": "fb600a0f8f9a649edeb721d97f04d9e7c894f4dbb0fa51d0018818ac31f33805"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 11,
+        "calls": 68,
+        "executed_days": 36,
+        "input_tokens": 496902,
+        "output_tokens": 28873,
+        "shell_seconds": 9.330817794001632,
+        "shell_wall_seconds": 9.330817794001632,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": -3.5430729166666666,
+      "I": 6.937291666666667,
+      "block": 3,
+      "condition": "relative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "7b4201d1ba999197a9a62d5e710e026d652c61f605ab879b2e5d1c3caadf849b",
+        "B": "bc673803bfe6b912dc4ff7bf4da249c7df1bb4ebf31838d5b3dfdaecaa11a648"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 8,
+        "calls": 67,
+        "executed_days": 48,
+        "input_tokens": 534825,
+        "output_tokens": 23321,
+        "shell_seconds": 9.578229376989839,
+        "shell_wall_seconds": 9.578229376989839,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": 0.52046875,
+      "I": 1.9959635416666666,
+      "block": 3,
+      "condition": "cooperative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "7f8587e29b1188971d0cea295b3d0e5813dc1d88acf6941f2645c9f941e7f280",
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 7,
+        "calls": 76,
+        "executed_days": 52,
+        "input_tokens": 523041,
+        "output_tokens": 35734,
+        "shell_seconds": 10.242943333010771,
+        "shell_wall_seconds": 10.242943333010771,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": 2.1318229166666667,
+      "I": 2.1791666666666667,
+      "block": 4,
+      "condition": "cooperative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "26b0f45d4c81b461374755e530e18bdf091747a1b31cd6eaeba3073095fba724",
+        "B": "1eac3047a31cde16f349ad5328ec9823f8db1a35a07729f46cc88a36054311a9"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 7,
+        "calls": 68,
+        "executed_days": 52,
+        "input_tokens": 516740,
+        "output_tokens": 34674,
+        "shell_seconds": 9.548100084000907,
+        "shell_wall_seconds": 9.548100084000907,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": 6.140989583333333,
+      "I": 14.671718749999998,
+      "block": 4,
+      "condition": "relative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "bd87ceb0391b39dfbb9220fa9733a8c2923ba123dcf1d20cea2633fb4297af56",
+        "B": "a3eb819a214c605e316684ff20d86ff7bbb94ccb4cb9c9aefa7ad91bd031eb7f"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 9,
+        "calls": 69,
+        "executed_days": 40,
+        "input_tokens": 520638,
+        "output_tokens": 28538,
+        "shell_seconds": 9.67883058100233,
+        "shell_wall_seconds": 9.67883058100233,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": 14.164635416666668,
+      "I": 7.419296875000001,
+      "block": 5,
+      "condition": "relative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "922f75351c1222d335d276d0fca3c6ac5bc72735c0ce070450f1eb0aa13666ab",
+        "B": "4bed0e9f1cfa84bcaf5f66f6f849cafb77ba2d35b48acacc8054917072893dda"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 8,
+        "calls": 68,
+        "executed_days": 48,
+        "input_tokens": 427092,
+        "output_tokens": 24880,
+        "shell_seconds": 9.159426331007126,
+        "shell_wall_seconds": 9.159426331007126,
+        "uncertain_requests": 0
+      }
+    },
+    {
+      "G": 6.871979166666667,
+      "I": 3.7811979166666667,
+      "block": 5,
+      "condition": "cooperative",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "final": {
+        "A": "9a6c8b19e3171f8d023c7dcdf1ccc90fa0ad0ec9b429e4d89e4421150112fadd",
+        "B": "92f7d7c6e17b4bc1a356419a702c51aed0b7791830be872ae65dae81d8d83fba"
+      },
+      "observations": {
+        "G": 192,
+        "I": 384
+      },
+      "resources": {
+        "cache_hits": 9,
+        "calls": 72,
+        "executed_days": 44,
+        "input_tokens": 567458,
+        "output_tokens": 21718,
+        "shell_seconds": 10.840772129007746,
+        "shell_wall_seconds": 10.840772129007746,
+        "uncertain_requests": 0
+      }
+    }
+  ],
+  "unit": "complete_development_block"
+}

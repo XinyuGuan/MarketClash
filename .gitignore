@@ -7,6 +7,15 @@
 *.ipynb
 *.traj.json
 logs/**
+# Experiment payloads are backed up as checksum-verified release assets.
+experiments/*/archives/
+experiments/*/source/
+experiments/*/artifacts/**
+!experiments/*/artifacts/README.md
+!experiments/*/artifacts/formal
+!experiments/*/artifacts/pilot
+!experiments/*/artifacts/market-check
+!experiments/*/artifacts/tournament-smoke
 *.pdf
 
 # Kilian's specific ignores

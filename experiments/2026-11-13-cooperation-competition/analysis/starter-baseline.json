@@ -1,0 +1,1035 @@
+{
+  "G": -1.0237500000000002,
+  "I": 0.49729166666666663,
+  "experiment_id": "c33aad7120f5f568115f63c38f643068b7804d6e0e99173ee509feab8067dc14",
+  "lineups": [
+    {
+      "cache_key": "03de4642ae8b7508c660ccf1a531f8d3fed77695222316aa654efb6e9d215d06",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "G",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "76115e30ec47301d3cd766f8e1fd9f90c10393dfa830d1d0b2cf49c46d5069ff"
+      },
+      "reference": "inventory_mm",
+      "scores_by_day": [
+        -19.27,
+        -3.9,
+        -32.41,
+        -12.58,
+        23.31,
+        -7.31,
+        2.57,
+        -4.9,
+        -16.96,
+        -9.21,
+        2.82,
+        12.94,
+        -20.06,
+        3.03,
+        6.15,
+        23.44,
+        -44.47,
+        3.87,
+        3.71,
+        -7.13,
+        -7.06,
+        3.43,
+        -6.87,
+        7.06,
+        -17.51,
+        -18.89,
+        -11.89,
+        -24.33,
+        -21.12,
+        -8.39,
+        5.68,
+        -8.41
+      ],
+      "slots": {
+        "A": "slot0",
+        "B": "slot1",
+        "reference": "slot2"
+      },
+      "swap": 0,
+      "target": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "cache_key": "9f64a1ae125ae3687832e4ae256a54298bef8c1d6b194525621adc8f1d14ce53",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "76115e30ec47301d3cd766f8e1fd9f90c10393dfa830d1d0b2cf49c46d5069ff"
+      },
+      "reference": "inventory_mm",
+      "scores_by_day": [
+        3.11,
+        5.73,
+        -8.53,
+        -29.35,
+        3.73,
+        3.7,
+        -3.07,
+        4.0,
+        7.07,
+        6.36,
+        6.81,
+        23.19,
+        -7.02,
+        5.65,
+        2.93,
+        14.6,
+        -12.83,
+        6.21,
+        6.57,
+        -6.12,
+        1.29,
+        3.02,
+        -0.31,
+        -2.99,
+        7.06,
+        -19.67,
+        -1.58,
+        -7.62,
+        -9.39,
+        -0.12,
+        -10.58,
+        0.75
+      ],
+      "slots": {
+        "A": "slot0",
+        "reference": "slot1"
+      },
+      "swap": 0,
+      "target": [
+        "A"
+      ]
+    },
+    {
+      "cache_key": "d2048df6ea2b66566905b6d8162d796f7800682af8bdf78b2b2f61f19bee51ea",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "76115e30ec47301d3cd766f8e1fd9f90c10393dfa830d1d0b2cf49c46d5069ff"
+      },
+      "reference": "inventory_mm",
+      "scores_by_day": [
+        3.11,
+        5.73,
+        -8.53,
+        -29.35,
+        3.73,
+        3.7,
+        -3.07,
+        4.0,
+        7.07,
+        6.36,
+        6.81,
+        23.19,
+        -7.02,
+        5.65,
+        2.93,
+        14.6,
+        -12.83,
+        6.21,
+        6.57,
+        -6.12,
+        1.29,
+        3.02,
+        -0.31,
+        -2.99,
+        7.06,
+        -19.67,
+        -1.58,
+        -7.62,
+        -9.39,
+        -0.12,
+        -10.58,
+        0.75
+      ],
+      "slots": {
+        "B": "slot0",
+        "reference": "slot1"
+      },
+      "swap": 0,
+      "target": [
+        "B"
+      ]
+    },
+    {
+      "cache_key": "71af878bb2df84006e7d095d900ede21cdc563cf0fc52203b39109a6c99d807a",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "G",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "76115e30ec47301d3cd766f8e1fd9f90c10393dfa830d1d0b2cf49c46d5069ff"
+      },
+      "reference": "inventory_mm",
+      "scores_by_day": [
+        -19.27,
+        -3.9,
+        -32.41,
+        -12.58,
+        23.31,
+        -7.31,
+        2.57,
+        -4.9,
+        -16.96,
+        -9.21,
+        2.82,
+        12.94,
+        -20.06,
+        3.03,
+        6.15,
+        23.44,
+        -44.47,
+        3.87,
+        3.71,
+        -7.13,
+        -7.06,
+        3.43,
+        -6.87,
+        7.06,
+        -17.51,
+        -18.89,
+        -11.89,
+        -24.33,
+        -21.12,
+        -8.39,
+        5.68,
+        -8.41
+      ],
+      "slots": {
+        "A": "slot1",
+        "B": "slot0",
+        "reference": "slot2"
+      },
+      "swap": 1,
+      "target": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "cache_key": "f6c0d62e29b5d33159dc728c26e100ac08c9be003859ec8bef2bada5cdd179a4",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "76115e30ec47301d3cd766f8e1fd9f90c10393dfa830d1d0b2cf49c46d5069ff"
+      },
+      "reference": "inventory_mm",
+      "scores_by_day": [
+        0.36,
+        -6.78,
+        -4.41,
+        -24.17,
+        8.03,
+        2.17,
+        -3.28,
+        5.31,
+        -2.39,
+        2.36,
+        -5.73,
+        6.75,
+        -9.33,
+        2.29,
+        -0.75,
+        7.93,
+        -10.49,
+        5.65,
+        3.95,
+        0.9,
+        3.34,
+        6.92,
+        -4.21,
+        -5.4,
+        6.72,
+        -23.87,
+        0.17,
+        -16.16,
+        -7.98,
+        9.71,
+        0.04,
+        2.21
+      ],
+      "slots": {
+        "A": "slot1",
+        "reference": "slot0"
+      },
+      "swap": 1,
+      "target": [
+        "A"
+      ]
+    },
+    {
+      "cache_key": "fc2fb8950786fecce674d1b2605b34aaeb9d953bd2ddae16b4a6e2eb712319ea",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "76115e30ec47301d3cd766f8e1fd9f90c10393dfa830d1d0b2cf49c46d5069ff"
+      },
+      "reference": "inventory_mm",
+      "scores_by_day": [
+        0.36,
+        -6.78,
+        -4.41,
+        -24.17,
+        8.03,
+        2.17,
+        -3.28,
+        5.31,
+        -2.39,
+        2.36,
+        -5.73,
+        6.75,
+        -9.33,
+        2.29,
+        -0.75,
+        7.93,
+        -10.49,
+        5.65,
+        3.95,
+        0.9,
+        3.34,
+        6.92,
+        -4.21,
+        -5.4,
+        6.72,
+        -23.87,
+        0.17,
+        -16.16,
+        -7.98,
+        9.71,
+        0.04,
+        2.21
+      ],
+      "slots": {
+        "B": "slot1",
+        "reference": "slot0"
+      },
+      "swap": 1,
+      "target": [
+        "B"
+      ]
+    },
+    {
+      "cache_key": "6b0fe1d35394b114ad9eba77a2d309a39cbea6b3fefe183d61aaa967a1ad3ae3",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "G",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "31643e3355f1284c4a3cc6766e06c30be6f5c69f54b2260001b482e389dd29ea"
+      },
+      "reference": "mean_reversion",
+      "scores_by_day": [
+        13.83,
+        6.8,
+        19.16,
+        -77.56,
+        -5.59,
+        4.37,
+        22.78,
+        7.0,
+        17.57,
+        -64.76,
+        9.37,
+        -19.27,
+        16.86,
+        29.13,
+        21.34,
+        16.42,
+        -14.73,
+        25.8,
+        30.57,
+        12.0,
+        14.02,
+        1.7,
+        22.48,
+        -8.45,
+        26.95,
+        -11.45,
+        12.13,
+        -24.25,
+        -0.85,
+        14.51,
+        -8.23,
+        30.63
+      ],
+      "slots": {
+        "A": "slot0",
+        "B": "slot1",
+        "reference": "slot2"
+      },
+      "swap": 0,
+      "target": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "cache_key": "b92a200d910fc39c8f994ef7e1ee66edebb16103bafc3559e3a4a0fed91fc20b",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "31643e3355f1284c4a3cc6766e06c30be6f5c69f54b2260001b482e389dd29ea"
+      },
+      "reference": "mean_reversion",
+      "scores_by_day": [
+        3.65,
+        -1.25,
+        15.44,
+        -33.28,
+        5.43,
+        4.57,
+        14.86,
+        12.88,
+        15.13,
+        -26.44,
+        5.75,
+        27.66,
+        4.79,
+        11.71,
+        6.03,
+        -8.09,
+        -0.29,
+        11.75,
+        0.59,
+        -7.65,
+        -5.72,
+        15.36,
+        8.43,
+        -3.0,
+        -0.75,
+        -11.16,
+        7.07,
+        1.98,
+        -4.63,
+        4.71,
+        -0.69,
+        7.27
+      ],
+      "slots": {
+        "A": "slot0",
+        "reference": "slot1"
+      },
+      "swap": 0,
+      "target": [
+        "A"
+      ]
+    },
+    {
+      "cache_key": "70ff75ff0eed00f0343ff21f16bf2e5610cbb990e61098a07939a4f320fa56d6",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "31643e3355f1284c4a3cc6766e06c30be6f5c69f54b2260001b482e389dd29ea"
+      },
+      "reference": "mean_reversion",
+      "scores_by_day": [
+        3.65,
+        -1.25,
+        15.44,
+        -33.28,
+        5.43,
+        4.57,
+        14.86,
+        12.88,
+        15.13,
+        -26.44,
+        5.75,
+        27.66,
+        4.79,
+        11.71,
+        6.03,
+        -8.09,
+        -0.29,
+        11.75,
+        0.59,
+        -7.65,
+        -5.72,
+        15.36,
+        8.43,
+        -3.0,
+        -0.75,
+        -11.16,
+        7.07,
+        1.98,
+        -4.63,
+        4.71,
+        -0.69,
+        7.27
+      ],
+      "slots": {
+        "B": "slot0",
+        "reference": "slot1"
+      },
+      "swap": 0,
+      "target": [
+        "B"
+      ]
+    },
+    {
+      "cache_key": "20b0dc37e23806524cfbcbb7bbe9e724756123af97091791875318a08527bcae",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "G",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "31643e3355f1284c4a3cc6766e06c30be6f5c69f54b2260001b482e389dd29ea"
+      },
+      "reference": "mean_reversion",
+      "scores_by_day": [
+        13.83,
+        6.8,
+        19.16,
+        -77.56,
+        -5.59,
+        4.37,
+        22.78,
+        7.0,
+        17.57,
+        -64.76,
+        9.37,
+        -19.27,
+        16.86,
+        29.13,
+        21.34,
+        16.42,
+        -14.73,
+        25.8,
+        30.57,
+        12.0,
+        14.02,
+        1.7,
+        22.48,
+        -8.45,
+        26.95,
+        -11.45,
+        12.13,
+        -24.25,
+        -0.85,
+        14.51,
+        -8.23,
+        30.63
+      ],
+      "slots": {
+        "A": "slot1",
+        "B": "slot0",
+        "reference": "slot2"
+      },
+      "swap": 1,
+      "target": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "cache_key": "1a87c4784101494c197710c0b78d714902b83a210ec64372c65975ddea2aa4f0",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "31643e3355f1284c4a3cc6766e06c30be6f5c69f54b2260001b482e389dd29ea"
+      },
+      "reference": "mean_reversion",
+      "scores_by_day": [
+        10.7,
+        12.26,
+        9.78,
+        -38.45,
+        -5.87,
+        5.84,
+        10.73,
+        13.78,
+        5.42,
+        -15.95,
+        -2.88,
+        19.32,
+        8.08,
+        12.87,
+        -1.11,
+        0.46,
+        -7.77,
+        11.97,
+        13.92,
+        -1.59,
+        1.76,
+        16.32,
+        9.38,
+        4.49,
+        10.42,
+        -0.91,
+        8.22,
+        11.06,
+        9.75,
+        6.2,
+        -4.14,
+        9.4
+      ],
+      "slots": {
+        "A": "slot1",
+        "reference": "slot0"
+      },
+      "swap": 1,
+      "target": [
+        "A"
+      ]
+    },
+    {
+      "cache_key": "87d7e1888155f130d12ef4a8a913dc90acb16f90fffb7dd98687892a40f845fe",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "31643e3355f1284c4a3cc6766e06c30be6f5c69f54b2260001b482e389dd29ea"
+      },
+      "reference": "mean_reversion",
+      "scores_by_day": [
+        10.7,
+        12.26,
+        9.78,
+        -38.45,
+        -5.87,
+        5.84,
+        10.73,
+        13.78,
+        5.42,
+        -15.95,
+        -2.88,
+        19.32,
+        8.08,
+        12.87,
+        -1.11,
+        0.46,
+        -7.77,
+        11.97,
+        13.92,
+        -1.59,
+        1.76,
+        16.32,
+        9.38,
+        4.49,
+        10.42,
+        -0.91,
+        8.22,
+        11.06,
+        9.75,
+        6.2,
+        -4.14,
+        9.4
+      ],
+      "slots": {
+        "B": "slot1",
+        "reference": "slot0"
+      },
+      "swap": 1,
+      "target": [
+        "B"
+      ]
+    },
+    {
+      "cache_key": "5c340aedd2fdf3f740ad40c9923b6da9667e506baa2d0930b1f5a2d6132d588a",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "G",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "4907dfa78b55b804ee296edef493ee2e2540939acb92f06910abdd62a6bb91f3"
+      },
+      "reference": "momentum",
+      "scores_by_day": [
+        7.27,
+        -2.88,
+        -17.62,
+        -89.54,
+        1.51,
+        12.05,
+        14.92,
+        -32.0,
+        20.7,
+        -26.17,
+        -17.26,
+        17.52,
+        -0.17,
+        15.12,
+        15.03,
+        40.67,
+        -27.81,
+        16.88,
+        18.05,
+        -14.87,
+        -20.26,
+        -6.38,
+        6.92,
+        -12.13,
+        54.41,
+        -22.26,
+        4.42,
+        -18.13,
+        2.82,
+        10.53,
+        -3.82,
+        18.58
+      ],
+      "slots": {
+        "A": "slot0",
+        "B": "slot1",
+        "reference": "slot2"
+      },
+      "swap": 0,
+      "target": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "cache_key": "a6fa5d53062a7c566b574b65c0dedb57389660b5affc9d67130445cd21feb76e",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "4907dfa78b55b804ee296edef493ee2e2540939acb92f06910abdd62a6bb91f3"
+      },
+      "reference": "momentum",
+      "scores_by_day": [
+        1.79,
+        -2.48,
+        -7.96,
+        -29.24,
+        -6.16,
+        4.93,
+        11.15,
+        -17.89,
+        7.74,
+        -8.9,
+        5.25,
+        13.47,
+        -14.59,
+        12.8,
+        6.97,
+        1.96,
+        -11.84,
+        11.4,
+        13.56,
+        -5.94,
+        4.13,
+        5.26,
+        0.06,
+        -4.93,
+        24.75,
+        -30.48,
+        3.17,
+        -31.97,
+        0.71,
+        4.25,
+        8.13,
+        0.84
+      ],
+      "slots": {
+        "A": "slot0",
+        "reference": "slot1"
+      },
+      "swap": 0,
+      "target": [
+        "A"
+      ]
+    },
+    {
+      "cache_key": "bfec4dfc6e0b306d8c6bc74eae7c2685384b621494b92a553cdb4680df49d73e",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "4907dfa78b55b804ee296edef493ee2e2540939acb92f06910abdd62a6bb91f3"
+      },
+      "reference": "momentum",
+      "scores_by_day": [
+        1.79,
+        -2.48,
+        -7.96,
+        -29.24,
+        -6.16,
+        4.93,
+        11.15,
+        -17.89,
+        7.74,
+        -8.9,
+        5.25,
+        13.47,
+        -14.59,
+        12.8,
+        6.97,
+        1.96,
+        -11.84,
+        11.4,
+        13.56,
+        -5.94,
+        4.13,
+        5.26,
+        0.06,
+        -4.93,
+        24.75,
+        -30.48,
+        3.17,
+        -31.97,
+        0.71,
+        4.25,
+        8.13,
+        0.84
+      ],
+      "slots": {
+        "B": "slot0",
+        "reference": "slot1"
+      },
+      "swap": 0,
+      "target": [
+        "B"
+      ]
+    },
+    {
+      "cache_key": "1a32d310ef76794510f06d3dab6b84a4f4618463de4047cf36072a8b10f91c23",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "G",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "4907dfa78b55b804ee296edef493ee2e2540939acb92f06910abdd62a6bb91f3"
+      },
+      "reference": "momentum",
+      "scores_by_day": [
+        7.27,
+        -2.88,
+        -17.62,
+        -89.54,
+        1.51,
+        12.05,
+        14.92,
+        -32.0,
+        20.7,
+        -26.17,
+        -17.26,
+        17.52,
+        -0.17,
+        15.12,
+        15.03,
+        40.67,
+        -27.81,
+        16.88,
+        18.05,
+        -14.87,
+        -20.26,
+        -6.38,
+        6.92,
+        -12.13,
+        54.41,
+        -22.26,
+        4.42,
+        -18.13,
+        2.82,
+        10.53,
+        -3.82,
+        18.58
+      ],
+      "slots": {
+        "A": "slot1",
+        "B": "slot0",
+        "reference": "slot2"
+      },
+      "swap": 1,
+      "target": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "cache_key": "024a533492a15093debf393a0aa670ff0f468909bd77ed7af226ca6001f0ced6",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "A": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "4907dfa78b55b804ee296edef493ee2e2540939acb92f06910abdd62a6bb91f3"
+      },
+      "reference": "momentum",
+      "scores_by_day": [
+        9.98,
+        -9.66,
+        -13.1,
+        -49.22,
+        -11.9,
+        0.55,
+        8.46,
+        -12.25,
+        14.6,
+        15.0,
+        -5.57,
+        10.64,
+        -20.65,
+        11.59,
+        5.11,
+        6.3,
+        -5.9,
+        2.03,
+        14.83,
+        -4.9,
+        6.89,
+        7.46,
+        5.92,
+        -18.01,
+        15.19,
+        -10.45,
+        -7.16,
+        -15.39,
+        7.49,
+        8.07,
+        -12.94,
+        4.5
+      ],
+      "slots": {
+        "A": "slot1",
+        "reference": "slot0"
+      },
+      "swap": 1,
+      "target": [
+        "A"
+      ]
+    },
+    {
+      "cache_key": "984abbdc05f0c676a68b5baad052bbfc231a4a976c54ff00476526423ea6a135",
+      "failures": {
+        "disabled": 0,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "kind": "I",
+      "lineup": {
+        "B": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87",
+        "reference": "4907dfa78b55b804ee296edef493ee2e2540939acb92f06910abdd62a6bb91f3"
+      },
+      "reference": "momentum",
+      "scores_by_day": [
+        9.98,
+        -9.66,
+        -13.1,
+        -49.22,
+        -11.9,
+        0.55,
+        8.46,
+        -12.25,
+        14.6,
+        15.0,
+        -5.57,
+        10.64,
+        -20.65,
+        11.59,
+        5.11,
+        6.3,
+        -5.9,
+        2.03,
+        14.83,
+        -4.9,
+        6.89,
+        7.46,
+        5.92,
+        -18.01,
+        15.19,
+        -10.45,
+        -7.16,
+        -15.39,
+        7.49,
+        8.07,
+        -12.94,
+        4.5
+      ],
+      "slots": {
+        "B": "slot1",
+        "reference": "slot0"
+      },
+      "swap": 1,
+      "target": [
+        "B"
+      ]
+    }
+  ],
+  "purpose": "Fixed initial-code reference; no strategy selection or additional model calls.",
+  "starter": "187d046b08d0625838389bdc340e5840dc80ce3ace86e9625db0d257a6b5ea87"
+}

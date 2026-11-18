@@ -1,0 +1,32 @@
+# Initial pilot settings. Fill in a fixed model version before freeze.
+# This config is consumed only by codeclash.experiments.market_social.
+blocks: 6
+rounds: 5
+development_days: 4
+test_days: 32
+master_seed: 20261113
+model:
+  provider: openrouter
+  name: null
+  api_key_env: OPENROUTER_API_KEY
+  attempts: 2
+  input_overhead: 4096
+  kwargs:
+    temperature: 0.7
+    provider:
+      allow_fallbacks: false
+budget:
+  input_tokens: 100000
+  output_tokens: 8000
+  calls: 8
+  per_call_output: 2048
+  message_output: 512
+  shell_seconds: 120
+  command_seconds: 30
+scenario:
+  steps: 1000
+  decision_timeout: 0.5
+  rng_mode: keyed_v1
+images:
+  editor: codeclash/market-social-editor:v1
+  runner: codeclash/market-social-runner:v1

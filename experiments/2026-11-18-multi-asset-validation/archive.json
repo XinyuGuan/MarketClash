@@ -1,0 +1,37 @@
+{
+  "experiment": "2026-11-18-multi-asset-validation",
+  "archived_on": "2026-11-18",
+  "source_commit": "f54e78a9ec0243238fccc42e8da8da42e2f0955f",
+  "release_tag": "experiment-archives-20261118",
+  "repository": "XinyuGuan/MarketClash",
+  "raw_paths": [
+    "logs/market-multi-check",
+    "logs/market-multi-docker-smoke"
+  ],
+  "missing": [
+    "C11 historical replay not executed because original logs are unavailable"
+  ],
+  "inventory": {
+    "path": "experiments/2026-11-18-multi-asset-validation/inventory.json",
+    "sha256": "b474688cc9257a572c141e5940a205a8e237828f092856716c681d9f8e62765c",
+    "files": 82,
+    "bytes": 12851993
+  },
+  "credential_scan": "No matches for configured API credentials or common token/private-key patterns in payloads, including nested archives. Environment files were not included.",
+  "assets": [
+    {
+      "name": "2026-11-18-multi-asset-validation-data.tar.gz",
+      "kind": "data",
+      "bytes": 8623387,
+      "sha256": "b737f8be434eef3400a5ac55583219fc152711e6cb422386e77efd46dd101500",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-archives-20261118/2026-11-18-multi-asset-validation-data.tar.gz"
+    },
+    {
+      "name": "2026-11-18-multi-asset-validation-images.tar.gz",
+      "kind": "images",
+      "bytes": 99344661,
+      "sha256": "79c4852ea8edb5b0f1b1c36b46fd048150becdd15d24c293386fadb6629545e6",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-archives-20261118/2026-11-18-multi-asset-validation-images.tar.gz"
+    }
+  ]
+}

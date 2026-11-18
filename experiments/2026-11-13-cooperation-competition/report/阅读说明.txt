@@ -1,0 +1,11 @@
+MarketClash 合作与相对竞争实验
+
+主文档：MarketClash合作与竞争实验报告.docx，共 12 页。
+figures/：7 组图表，每组包含 PNG 和 SVG，可直接用于演示。
+experiment-data.json：完整配置、最终统计、60 个逐轮状态、120 个候选及动态指标定义。
+
+原始实验目录：logs/market-social-formal-parallel-20261113
+图表重建：.venv/bin/python logs/market-social-formal-parallel-20261113/detailed-report/analyze.py
+文档重建：使用 Codex 文档运行时执行同目录 build_doc.py。具体实验启动与恢复命令见正文第 4 节。
+
+动态曲线由已有开发日志还原，没有新增模型调用或改变最终程序。

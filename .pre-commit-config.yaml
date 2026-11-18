@@ -10,10 +10,12 @@ repos:
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
+        # Preserve byte-identical copies of historical generated results.
+        exclude: '^experiments/2026-10-30-c11/analysis/.*\.json$'
       # - id: check-yaml
       - id: check-added-large-files
         # Keep the generated experiment report and its downloadable bundle in Git.
-        exclude: '^docs/reports/market-social-20261113(?:/.*\.docx|-report\.zip)$'
+        exclude: '^(docs/reports/market-social-20261113(?:/.*\.docx|-report\.zip)|experiments/2026-11-13-cooperation-competition/report/.*\.docx)$'
       - id: check-merge-conflict
       - id: debug-statements
 

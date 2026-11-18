@@ -1,0 +1,2942 @@
+{
+  "actual_response_usage": {
+    "completion_tokens": 328231,
+    "cost": 0.35725538799999995,
+    "prompt_tokens": 5913352
+  },
+  "candidate_statuses": {
+    "LimitsExceeded": 98,
+    "Submitted": 9,
+    "interrupted_no_regeneration": 13
+  },
+  "checks_passed": [
+    "frozen source and manifest",
+    "all final submissions sealed before final evaluation",
+    "120 agent-round opportunities",
+    "per-agent per-round budgets",
+    "configured model and route",
+    "correct actor objective",
+    "accepted code visibility",
+    "simultaneous message delivery protocol",
+    "current pair feedback",
+    "read-only opponent copy identity",
+    "integer acceptance decisions",
+    "no hidden day literals in prompts",
+    "no credential in outbound content"
+  ],
+  "complete_agent_rounds": 120,
+  "empty_provider_responses": 13,
+  "experiment_id": "c33aad7120f5f568115f63c38f643068b7804d6e0e99173ee509feab8067dc14",
+  "final_evaluation_complete": true,
+  "final_failures": {
+    "cooperative": {
+      "disabled": 0,
+      "errors": 0,
+      "timeouts": 0
+    },
+    "relative": {
+      "disabled": 0,
+      "errors": 0,
+      "timeouts": 0
+    }
+  },
+  "maximum_visible_tree_bytes": 8152,
+  "messages": {
+    "cooperative": {
+      "nonempty": 60,
+      "sent": 60
+    },
+    "relative": {
+      "nonempty": 60,
+      "sent": 60
+    }
+  },
+  "providers": [
+    "DeepInfra"
+  ],
+  "received_responses": 829,
+  "request_attempts": 829,
+  "rows": [
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 2,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 3,
+        "input_tokens": 6839,
+        "output_tokens": 1326,
+        "shell_seconds": 0.16327545800049847
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 33324,
+        "output_tokens": 2600,
+        "shell_seconds": 1.2507148750028136
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 34241,
+        "output_tokens": 1158,
+        "shell_seconds": 0.9943438349982898
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 37319,
+        "output_tokens": 4501,
+        "shell_seconds": 1.37113654300083
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 52517,
+        "output_tokens": 2891,
+        "shell_seconds": 1.2614471679989947
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 60671,
+        "output_tokens": 3423,
+        "shell_seconds": 1.2334827909980959
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 56411,
+        "output_tokens": 3579,
+        "shell_seconds": 0.6253991670018877
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 59754,
+        "output_tokens": 2258,
+        "shell_seconds": 1.132611041997734
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 68444,
+        "output_tokens": 2409,
+        "shell_seconds": 1.0171169990007911
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 57356,
+        "output_tokens": 2457,
+        "shell_seconds": 0.7911327520014311
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 29303,
+        "output_tokens": 2300,
+        "shell_seconds": 1.1324945849992218
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 2,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 3,
+        "input_tokens": 7641,
+        "output_tokens": 167,
+        "shell_seconds": 0.14269716699891433
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 2,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 3,
+        "input_tokens": 8852,
+        "output_tokens": 167,
+        "shell_seconds": 0.1528188330012199
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 49086,
+        "output_tokens": 2065,
+        "shell_seconds": 0.9773559999994177
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 56843,
+        "output_tokens": 3606,
+        "shell_seconds": 1.2706183770023927
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "Submitted",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 49213,
+        "output_tokens": 1258,
+        "shell_seconds": 1.0401907920004305
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 33986,
+        "output_tokens": 801,
+        "shell_seconds": 0.43688091700096265
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 66697,
+        "output_tokens": 2734,
+        "shell_seconds": 1.091241500000251
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 67301,
+        "output_tokens": 610,
+        "shell_seconds": 0.9536328349986434
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 0,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 55306,
+        "output_tokens": 2249,
+        "shell_seconds": 0.8586793329995999
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 27742,
+        "output_tokens": 2498,
+        "shell_seconds": 1.1588606660025107
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 35860,
+        "output_tokens": 2361,
+        "shell_seconds": 1.114207793996684
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 46442,
+        "output_tokens": 2927,
+        "shell_seconds": 1.1655225840022467
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 60727,
+        "output_tokens": 3593,
+        "shell_seconds": 1.2224726240001473
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 60719,
+        "output_tokens": 2378,
+        "shell_seconds": 0.904555209002865
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 70043,
+        "output_tokens": 2911,
+        "shell_seconds": 1.1195284989953507
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 56994,
+        "output_tokens": 2967,
+        "shell_seconds": 0.6827301679986704
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 59490,
+        "output_tokens": 6161,
+        "shell_seconds": 0.4440887090004253
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 67613,
+        "output_tokens": 2317,
+        "shell_seconds": 1.156675375001214
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 65435,
+        "output_tokens": 230,
+        "shell_seconds": 0.7317346689997066
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 25981,
+        "output_tokens": 2588,
+        "shell_seconds": 1.3967558339991228
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "Submitted",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 32754,
+        "output_tokens": 2424,
+        "shell_seconds": 1.1841958739987604
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 3,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 4,
+        "input_tokens": 13202,
+        "output_tokens": 167,
+        "shell_seconds": 0.29879770899970026
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "Submitted",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 37756,
+        "output_tokens": 1412,
+        "shell_seconds": 0.9521559159966273
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 51913,
+        "output_tokens": 2303,
+        "shell_seconds": 1.3210276260015235
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "Submitted",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 52443,
+        "output_tokens": 2190,
+        "shell_seconds": 1.0024189589985326
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 3,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 4,
+        "input_tokens": 24708,
+        "output_tokens": 1171,
+        "shell_seconds": 0.2846148339995125
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 63331,
+        "output_tokens": 2782,
+        "shell_seconds": 1.3384860830010439
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 64533,
+        "output_tokens": 1874,
+        "shell_seconds": 0.9753829179990134
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 1,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 45851,
+        "output_tokens": 8000,
+        "shell_seconds": 0
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 32094,
+        "output_tokens": 3192,
+        "shell_seconds": 1.3123824570011493
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 27794,
+        "output_tokens": 1219,
+        "shell_seconds": 1.2882305829971301
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 39423,
+        "output_tokens": 7876,
+        "shell_seconds": 0.6500592079992202
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 55573,
+        "output_tokens": 4078,
+        "shell_seconds": 1.304505877002157
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 55139,
+        "output_tokens": 3017,
+        "shell_seconds": 1.208905125999081
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 2,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 3,
+        "input_tokens": 17506,
+        "output_tokens": 123,
+        "shell_seconds": 0.1710831659984251
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 63110,
+        "output_tokens": 4919,
+        "shell_seconds": 0.6544121250008175
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 64704,
+        "output_tokens": 2580,
+        "shell_seconds": 0.98856450099629
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 65590,
+        "output_tokens": 3294,
+        "shell_seconds": 1.0750019990009605
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 51082,
+        "output_tokens": 4382,
+        "shell_seconds": 0.32136958399860305
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "Submitted",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 24510,
+        "output_tokens": 1556,
+        "shell_seconds": 0.8017688350009848
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 21680,
+        "output_tokens": 1848,
+        "shell_seconds": 0.61560025000108
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 47838,
+        "output_tokens": 4721,
+        "shell_seconds": 1.2726998740017734
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 51101,
+        "output_tokens": 5311,
+        "shell_seconds": 1.3173156670036406
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 62301,
+        "output_tokens": 5867,
+        "shell_seconds": 1.2234924999975192
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 63304,
+        "output_tokens": 3562,
+        "shell_seconds": 0.809593958001642
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 62998,
+        "output_tokens": 2671,
+        "shell_seconds": 0.9033142929984024
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 63140,
+        "output_tokens": 2350,
+        "shell_seconds": 1.0547743329989316
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 2,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 42089,
+        "output_tokens": 574,
+        "shell_seconds": 0.5136895429986907
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 2,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 57941,
+        "output_tokens": 413,
+        "shell_seconds": 0.8185685409989674
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 31835,
+        "output_tokens": 2903,
+        "shell_seconds": 1.281297915000323
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 40019,
+        "output_tokens": 2328,
+        "shell_seconds": 1.2178660429981392
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 59790,
+        "output_tokens": 2100,
+        "shell_seconds": 1.3216368749963294
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 67427,
+        "output_tokens": 2423,
+        "shell_seconds": 1.3091600429979735
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 59339,
+        "output_tokens": 2209,
+        "shell_seconds": 0.9974415000015142
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 56290,
+        "output_tokens": 6336,
+        "shell_seconds": 0.49678154199864366
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 49453,
+        "output_tokens": 2168,
+        "shell_seconds": 0.6792162510027993
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 57987,
+        "output_tokens": 2284,
+        "shell_seconds": 1.0075716659976024
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 49149,
+        "output_tokens": 359,
+        "shell_seconds": 0.49377670899957593
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 63536,
+        "output_tokens": 211,
+        "shell_seconds": 0.7734808329969383
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 27569,
+        "output_tokens": 1358,
+        "shell_seconds": 1.0965940420028346
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 37621,
+        "output_tokens": 2978,
+        "shell_seconds": 1.0016310409992002
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 59034,
+        "output_tokens": 7998,
+        "shell_seconds": 0.5804846250011906
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "Submitted",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 50099,
+        "output_tokens": 2701,
+        "shell_seconds": 0.9435030010008632
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 53499,
+        "output_tokens": 2983,
+        "shell_seconds": 1.2458746659995086
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 53145,
+        "output_tokens": 4098,
+        "shell_seconds": 1.1961223340022116
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 66367,
+        "output_tokens": 4844,
+        "shell_seconds": 1.0945410410040495
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 58309,
+        "output_tokens": 2870,
+        "shell_seconds": 1.0747171250004612
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 54508,
+        "output_tokens": 3076,
+        "shell_seconds": 1.0021986670017213
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 3,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 62890,
+        "output_tokens": 2828,
+        "shell_seconds": 1.0072767909987306
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "Submitted",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 24223,
+        "output_tokens": 1774,
+        "shell_seconds": 0.8980762510000204
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 38486,
+        "output_tokens": 2869,
+        "shell_seconds": 1.253378833998795
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 50132,
+        "output_tokens": 3201,
+        "shell_seconds": 1.2936052929999278
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 49583,
+        "output_tokens": 8000,
+        "shell_seconds": 0
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 64132,
+        "output_tokens": 6101,
+        "shell_seconds": 1.4282531640001253
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 60814,
+        "output_tokens": 2875,
+        "shell_seconds": 1.0430148340019514
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 54166,
+        "output_tokens": 3964,
+        "shell_seconds": 1.079040624001209
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 63923,
+        "output_tokens": 2195,
+        "shell_seconds": 0.9401940839998133
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 57870,
+        "output_tokens": 2147,
+        "shell_seconds": 0.9235854170019593
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 53411,
+        "output_tokens": 1548,
+        "shell_seconds": 0.688951582997106
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "Submitted",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 28942,
+        "output_tokens": 2243,
+        "shell_seconds": 1.0950262489986926
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 35390,
+        "output_tokens": 3560,
+        "shell_seconds": 1.434074705999592
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 45616,
+        "output_tokens": 3585,
+        "shell_seconds": 1.278377165001075
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 65552,
+        "output_tokens": 4608,
+        "shell_seconds": 1.1913535839994438
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 57268,
+        "output_tokens": 2340,
+        "shell_seconds": 0.9306687510033953
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 62251,
+        "output_tokens": 4958,
+        "shell_seconds": 0.7565716249991965
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 59575,
+        "output_tokens": 1064,
+        "shell_seconds": 0.886304043000564
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 53678,
+        "output_tokens": 2993,
+        "shell_seconds": 1.0010253759992338
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 54596,
+        "output_tokens": 654,
+        "shell_seconds": 0.6492542900014087
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 4,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 57770,
+        "output_tokens": 2533,
+        "shell_seconds": 0.45617479199972877
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "Submitted",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 35433,
+        "output_tokens": 2332,
+        "shell_seconds": 1.035049540001637
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 33098,
+        "output_tokens": 3570,
+        "shell_seconds": 1.2066216670045833
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 39110,
+        "output_tokens": 2741,
+        "shell_seconds": 1.143833791000361
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 44926,
+        "output_tokens": 4342,
+        "shell_seconds": 1.4737108330027695
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 52629,
+        "output_tokens": 2647,
+        "shell_seconds": 1.2154397509966657
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 61614,
+        "output_tokens": 3234,
+        "shell_seconds": 1.1829069979994529
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 3,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 4,
+        "input_tokens": 26732,
+        "output_tokens": 1347,
+        "shell_seconds": 0.29656845800127485
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 2,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 3,
+        "input_tokens": 19807,
+        "output_tokens": 125,
+        "shell_seconds": 0.14285841600030835
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "interrupted_no_regeneration",
+      "changed": false,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 51904,
+        "output_tokens": 875,
+        "shell_seconds": 0.5874247509982524
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "relative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 61839,
+        "output_tokens": 3667,
+        "shell_seconds": 0.8750121260018204
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 26369,
+        "output_tokens": 2403,
+        "shell_seconds": 1.2996741679980914
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 1,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 43808,
+        "output_tokens": 2657,
+        "shell_seconds": 1.338162125000963
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 66538,
+        "output_tokens": 3610,
+        "shell_seconds": 1.3825052089996461
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 2,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 62491,
+        "output_tokens": 2870,
+        "shell_seconds": 1.0237783740012674
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 62722,
+        "output_tokens": 2745,
+        "shell_seconds": 1.258925251004257
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 6,
+        "message": 1
+      },
+      "round": 3,
+      "usage": {
+        "calls": 7,
+        "input_tokens": 62736,
+        "output_tokens": 865,
+        "shell_seconds": 0.9594134999970265
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 56261,
+        "output_tokens": 2214,
+        "shell_seconds": 0.9365778339997632
+      }
+    },
+    {
+      "accepted": true,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": true,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 7,
+        "message": 1
+      },
+      "round": 4,
+      "usage": {
+        "calls": 8,
+        "input_tokens": 70275,
+        "output_tokens": 3204,
+        "shell_seconds": 1.1936311250028666
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "B",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 5,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 6,
+        "input_tokens": 62402,
+        "output_tokens": 695,
+        "shell_seconds": 0.8412125850009033
+      }
+    },
+    {
+      "accepted": false,
+      "actor": "A",
+      "block": 5,
+      "candidate_status": "LimitsExceeded",
+      "changed": false,
+      "condition": "cooperative",
+      "contexts_verified": [
+        "message",
+        "edit"
+      ],
+      "objective_code_messages_feedback_and_acceptance_verified": true,
+      "phase_calls": {
+        "edit": 4,
+        "message": 1
+      },
+      "round": 5,
+      "usage": {
+        "calls": 5,
+        "input_tokens": 53856,
+        "output_tokens": 455,
+        "shell_seconds": 0.6068919580029615
+      }
+    }
+  ],
+  "zero_edit_api_opportunities": 0
+}
