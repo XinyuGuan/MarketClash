@@ -1,0 +1,28 @@
+{
+  "experiment": "2026-11-18-six-agent-transfer-pilot",
+  "archived_on": "2026-11-18",
+  "source_commit": "22d10173763cfc72b45021c372653ea9244bad8f",
+  "release_tag": "experiment-four-agent-pilot-20261118",
+  "repository": "XinyuGuan/MarketClash",
+  "raw_paths": [
+    "experiments/2026-11-18-six-agent-transfer-pilot/artifacts"
+  ],
+  "missing": [],
+  "credential_scan": "Payloads checked against locally configured credentials and private-key markers; no matches. No environment configuration included.",
+  "inventory": {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/inventory.json",
+    "sha256": "a8247da6560efadfa817afd7e5d5433d38dac8aabaed6b724f8ab7633fafd8b8",
+    "files": 54,
+    "bytes": 48889134
+  },
+  "assets": [
+    {
+      "name": "2026-11-18-six-agent-transfer-pilot-data.tar.gz",
+      "kind": "data",
+      "bytes": 7782404,
+      "sha256": "033122c7ba17a9c65f12b7539793893cc72dd783f29091d345b13422369fb41d",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-four-agent-pilot-20261118/2026-11-18-six-agent-transfer-pilot-data.tar.gz"
+    }
+  ],
+  "status": "Two aborted terminal-agent attempts; no completed competitive-development rounds."
+}

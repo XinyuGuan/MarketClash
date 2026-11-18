@@ -1,0 +1,35 @@
+{
+  "destination": "https://openrouter.ai/api/v1/chat/completions",
+  "provider": "deepinfra/fp8 only",
+  "models": [
+    "deepseek/deepseek-v4-flash",
+    "deepseek/deepseek-v4.1-flash"
+  ],
+  "agents": 6,
+  "rounds": 3,
+  "tool_calls_per_agent_round": 8,
+  "max_http_attempts_per_call": 2,
+  "maximum_model_queries": 144,
+  "maximum_http_attempts": 288,
+  "cost_limit_per_agent_round_usd": 0.5,
+  "cost_cap_sum_usd": 9.0,
+  "sent_content": [
+    "public runtime rules and code from clean multi-v2 image",
+    "own generated program and own notes",
+    "previous-round public game logs and scores",
+    "shell output from isolated agent workspace"
+  ],
+  "not_sent": [
+    "API credentials (authentication only)",
+    "host filesystem",
+    "frozen reference algorithms",
+    "held-out evaluation seeds or outcomes"
+  ],
+  "source_commit": "22d10173763cfc72b45021c372653ea9244bad8f",
+  "restart_reason": "One agent read a large raw log and exceeded context; prior attempt preserved. Same rules for all restarted agents.",
+  "queries_per_agent_round": 5,
+  "maximum_queries_restart": 90,
+  "maximum_queries_including_initial_attempt": 138,
+  "cost_cap_restart_usd": 5.4,
+  "tool_output_limit_characters": 12000
+}

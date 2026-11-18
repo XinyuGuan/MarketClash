@@ -1,0 +1,272 @@
+[
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/evaluation-console.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/start.json",
+    "bytes": 98,
+    "sha256": "e9469934d6677c3f8745a3e45424935ac6c0396c623e9b53047af59b9146e019"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/everything.log",
+    "bytes": 16410197,
+    "sha256": "e88cc220eccbef28e91e1412c358358e0f6a60d5aa30df5d95f48850f35e0fba"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/game.log",
+    "bytes": 4443,
+    "sha256": "dcd9c193c2faf5e3700c0ad608a42a356c61127f6bf432b2378e76ae47ebb04b"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/metadata.json",
+    "bytes": 27384,
+    "sha256": "62a5e815b13a1d1295710886c78e763abdf20d4f23631a5b61224609dc183af3"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v4-1/changes_r1.json",
+    "bytes": 16307,
+    "sha256": "861bc494073f555a8a22fd3c9edafc82d13c93b83fd6c00d7d41d841eac7df1a"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v4-1/player.log",
+    "bytes": 252854,
+    "sha256": "1670714239a3e4885509e9911b5ff9cebf15861194988efbec3c5bc76addafdf"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v4-1/v4-1_r1.traj.json",
+    "bytes": 213741,
+    "sha256": "c95ba00c1fd4aed4dba14eaf84caaea197f317a9646699e78f2fb74d8c5a45a6"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v4-2/changes_r1.json",
+    "bytes": 112,
+    "sha256": "685239e66ad3b470596333352796770b097914b49c475c63b804818f21909d2f"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v4-2/player.log",
+    "bytes": 151034,
+    "sha256": "6a2155e4b2ac89158503c41b7ead19093e4bcb8cfee39f0fa4bcecd3ec4d005d"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v4-2/v4-2_r1.traj.json",
+    "bytes": 137141,
+    "sha256": "b07f81c8a027ab0eecf011bc7edd7b5d1250adc2a2d3ca7d6cc206ea558f2fc6"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v4-3/changes_r1.json",
+    "bytes": 112,
+    "sha256": "461262b1647fc7f00c0a33ccbe6940abb33f2000180f2f4d8ff0cf41825fc654"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v4-3/player.log",
+    "bytes": 14787402,
+    "sha256": "7de7a7d0ec0311673bc371477cb30255877aa8db42245437f096fe2eeac73534"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v4-3/v4-3_r1.traj.json",
+    "bytes": 10517126,
+    "sha256": "99739bbde289bcb38ee32bf7313e3a9024a96e48ebdc51efa8cbcf8416eb0968"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v41-1/changes_r1.json",
+    "bytes": 112,
+    "sha256": "a36dad88f0f0ece0234810fb4ae7974477a66e228b5932c2ecf72c4e7134e3c3"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v41-1/player.log",
+    "bytes": 453033,
+    "sha256": "6e2f35380c2cc360746c6bb6c833d5e29c42dd8588d2ddd6320a03932a026f1e"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v41-1/v41-1_r1.traj.json",
+    "bytes": 399107,
+    "sha256": "9d0e2d79335f7c4584f921822d6879cd89cd8b7a28ce1f4cb8cdf3b017bbc0c2"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v41-2/changes_r1.json",
+    "bytes": 112,
+    "sha256": "12b13443d320896a76a9b4dd77da9cfbd62400df5bb225c51b5d229fdb49aff4"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v41-2/player.log",
+    "bytes": 394296,
+    "sha256": "effba6233ba9a8d28c7eb3e9e8510fffd64ec6fdfe680e0da455bad417eb968b"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v41-2/v41-2_r1.traj.json",
+    "bytes": 327741,
+    "sha256": "d197ade21a3997c6606e49318be4fdf8e11cebc49ef02e8da5b240df1f733100"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v41-3/changes_r1.json",
+    "bytes": 112,
+    "sha256": "1fde1108683978d4e2ed1d1fb2ed7f0ed083df56ca58f4e92d1ed391196273cc"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v41-3/player.log",
+    "bytes": 361801,
+    "sha256": "287de83681cb2947267267e3691285f27c2670dc3926b147dfaf2046341c5888"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/players/v41-3/v41-3_r1.traj.json",
+    "bytes": 314593,
+    "sha256": "d468b8d3d6c28accd0cefb066470f32e06223666a236c77fb38b5dd96ad5867d"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/rounds/round_0.tar.gz",
+    "bytes": 704589,
+    "sha256": "b0057e571151fa8f01701f8e786909c69a7f74183a96d3f8f2e33396781026d6"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run/tournament.log",
+    "bytes": 3954,
+    "sha256": "fbccce019038de7df68317cc8c9e8a8656c3c867df6e7406ccfdf3adb1df0bea"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/tournament/run_manifest.txt",
+    "bytes": 148,
+    "sha256": "bc7cf064722dbb40f65ab53728bfa25d149f61b373d97236498c33a3406941ca"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/attempt-1/training-console.txt",
+    "bytes": 14631,
+    "sha256": "4cbad26925f3a5ade26ad999f25015da3662e8d78db8e04997efbad0167cecf3"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/evaluation-console.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/start.json",
+    "bytes": 98,
+    "sha256": "99d80506934d12cf2985c7ad7c8321af83541ddbeaff1ba79ed811bcfee07378"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/everything.log",
+    "bytes": 936118,
+    "sha256": "8409aadf546377a89c494dd50551451ee0f12a663d72f37aef42bbdef693e834"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/game.log",
+    "bytes": 6412,
+    "sha256": "c0ec2490db6467d45f484eb4ebd2cfe2f75335a5036c9dcc2d7e96a2736de029"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/metadata.json",
+    "bytes": 36742,
+    "sha256": "0df3ec40d8a901c4294caf20874dc30bd548f29e10f9593214a0e8355ea2475c"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v4-1/changes_r1.json",
+    "bytes": 112,
+    "sha256": "06faef3566729203500e113f1685c362ace97fbe47f97404a5781014a32939d2"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v4-1/player.log",
+    "bytes": 193673,
+    "sha256": "9f9f4486825aad3409c90cb65197d662500be8f16b15736bfee71fad62247eeb"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v4-1/v4-1_r1.traj.json",
+    "bytes": 152330,
+    "sha256": "7c510d4c6710cf3de039c1cc5d68713ca2928bdc34e15955ecb30f398dff949b"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v4-2/changes_r1.json",
+    "bytes": 112,
+    "sha256": "bdd474d0b99a6fe32fec0f27feffc90c7fe0fe61a764aa0b52a92a62f6a432f0"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v4-2/player.log",
+    "bytes": 197770,
+    "sha256": "622c5ab8a59482c7ad3774cc98b06c1d7cdf2f147b519d6156893b7ae9d37edc"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v4-2/v4-2_r1.traj.json",
+    "bytes": 153287,
+    "sha256": "6c5b6a4800cee03619252d7094fb1314434e33d9dbd877327dea0908604f838f"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v4-3/changes_r1.json",
+    "bytes": 25756,
+    "sha256": "8facc8def1ddb67749c6c6490cd25bd67a03ace8327cfe12084c4d424c46a9c5"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v4-3/player.log",
+    "bytes": 97286,
+    "sha256": "ba57a54e66e7a63fac0c4b5afc3b9a191f0c8cc1531406213e1ee9c1a4e797ad"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v4-3/v4-3_r1.traj.json",
+    "bytes": 92257,
+    "sha256": "59c126fffd1e474b5d5a16eb34aaef75343490c5506dd2d5991b92d9992b5d20"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v41-1/changes_r1.json",
+    "bytes": 112,
+    "sha256": "9dc44550cbec1693deda458e178d82472d5d55bebc25aa37fe98452c4d34c88c"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v41-1/player.log",
+    "bytes": 150808,
+    "sha256": "7fe81adeca3d7bd99b8de1ef4930c75946531ba5cccf7037cadcabb44c8afc96"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v41-1/v41-1_r1.traj.json",
+    "bytes": 115373,
+    "sha256": "a0ef38705dbd02533f7873a44e63c993660cde945cd8e6768f7c48347fdd8b78"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v41-2/changes_r1.json",
+    "bytes": 112,
+    "sha256": "d1d9cc0d7f6dcaca70150d9d5d63b7e049ac42f4577850701e76e2c4f51594c8"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v41-2/player.log",
+    "bytes": 192783,
+    "sha256": "811ae5d04cd24358fc93c6fc3cffb8b6c5b88c698bfcc02e2af44a3003a3b7cb"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v41-2/v41-2_r1.traj.json",
+    "bytes": 151924,
+    "sha256": "3f4ce28127caa7458ad646bf8336721cf5566b8c20d4969d1b2b445d1e7bb3cf"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v41-3/changes_r1.json",
+    "bytes": 112,
+    "sha256": "23370694ccc797f8550e4a4e1de8bfeed7d83b49f2c8c7087a5a00c40cd2c14a"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v41-3/player.log",
+    "bytes": 91665,
+    "sha256": "c714e09252fd8e1f6d6874db9a30846f8e1fa9aa095783225c454ebe2d6b7e5b"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/players/v41-3/v41-3_r1.traj.json",
+    "bytes": 72942,
+    "sha256": "7cc5db73ed316ac7bd104a1851d784e331c301fef3726f3d8a74e41203c93a26"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/rounds/round_0.tar.gz",
+    "bytes": 706647,
+    "sha256": "d6ed499825c263ee673ae9984052ece9027348f19b3427aab7894072f06388b6"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run/tournament.log",
+    "bytes": 4183,
+    "sha256": "8f20751fa30f37196770e2aaca35988298166d20e0145a1f1bcd7d65f37c5b2a"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/tournament/run_manifest.txt",
+    "bytes": 148,
+    "sha256": "bc7cf064722dbb40f65ab53728bfa25d149f61b373d97236498c33a3406941ca"
+  },
+  {
+    "path": "experiments/2026-11-18-six-agent-transfer-pilot/artifacts/training-console.txt",
+    "bytes": 18192,
+    "sha256": "cbfa090fab6fb4150b328af50766214a41f881a1b74573aed08c77a568f9ac22"
+  }
+]

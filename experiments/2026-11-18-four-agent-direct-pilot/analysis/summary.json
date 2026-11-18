@@ -1,0 +1,550 @@
+{
+  "rounds": 3,
+  "successful_model_queries": 12,
+  "cost_usd": 0.01000995,
+  "statuses": {
+    "v4-2_r1.traj": "submitted",
+    "v4-2_r2.traj": "submitted",
+    "v4-2_r3.traj": "submitted",
+    "v41-1_r1.traj": "submitted",
+    "v41-1_r2.traj": "submitted",
+    "v41-1_r3.traj": "submitted",
+    "v4-1_r3.traj": "submitted",
+    "v4-1_r2.traj": "submitted",
+    "v4-1_r1.traj": "submitted",
+    "v41-2_r3.traj": "submitted",
+    "v41-2_r2.traj": "submitted",
+    "v41-2_r1.traj": "submitted"
+  },
+  "development": {
+    "1": {
+      "v4-1": {
+        "player": "v4-1",
+        "mean_pnl": -21.372500000000002,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 6766,
+        "fills": 6631,
+        "conversions": 1454,
+        "rejected": 9882,
+        "decisions": 16000
+      },
+      "v4-2": {
+        "player": "v4-2",
+        "mean_pnl": 199.254375,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 11691,
+        "fills": 8632,
+        "conversions": 5425,
+        "rejected": 5576,
+        "decisions": 16000
+      },
+      "v41-1": {
+        "player": "v41-1",
+        "mean_pnl": -243.13125000000002,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 76769,
+        "fills": 79273,
+        "conversions": 7469,
+        "rejected": 5582,
+        "decisions": 16000
+      },
+      "v41-2": {
+        "player": "v41-2",
+        "mean_pnl": 50.094375,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 3119,
+        "fills": 3139,
+        "conversions": 1474,
+        "rejected": 87,
+        "decisions": 16000
+      }
+    },
+    "2": {
+      "v4-1": {
+        "player": "v4-1",
+        "mean_pnl": -20.435,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 5658,
+        "fills": 5396,
+        "conversions": 608,
+        "rejected": 12022,
+        "decisions": 16000
+      },
+      "v4-2": {
+        "player": "v4-2",
+        "mean_pnl": 146.4325,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 8043,
+        "fills": 5886,
+        "conversions": 3531,
+        "rejected": 4153,
+        "decisions": 16000
+      },
+      "v41-1": {
+        "player": "v41-1",
+        "mean_pnl": -183.435625,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 73741,
+        "fills": 87894,
+        "conversions": 1364,
+        "rejected": 13977,
+        "decisions": 16000
+      },
+      "v41-2": {
+        "player": "v41-2",
+        "mean_pnl": 44.189375,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 3403,
+        "fills": 3233,
+        "conversions": 1453,
+        "rejected": 358,
+        "decisions": 16000
+      }
+    },
+    "3": {
+      "v4-1": {
+        "player": "v4-1",
+        "mean_pnl": -25.9325,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 4337,
+        "fills": 4107,
+        "conversions": 450,
+        "rejected": 12764,
+        "decisions": 16000
+      },
+      "v4-2": {
+        "player": "v4-2",
+        "mean_pnl": 397.6975,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 8618,
+        "fills": 7157,
+        "conversions": 3482,
+        "rejected": 3350,
+        "decisions": 16000
+      },
+      "v41-1": {
+        "player": "v41-1",
+        "mean_pnl": -171.13687499999997,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 77351,
+        "fills": 85333,
+        "conversions": 1583,
+        "rejected": 15203,
+        "decisions": 16000
+      },
+      "v41-2": {
+        "player": "v41-2",
+        "mean_pnl": 13.9275,
+        "errors": 0,
+        "timeouts": 0,
+        "orders": 784,
+        "fills": 784,
+        "conversions": 354,
+        "rejected": 50,
+        "decisions": 16000
+      }
+    }
+  },
+  "fingerprints": {
+    "v4-1": {
+      "0": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9",
+      "1": "955ca17f9613862c7a5023cfa696006598dc855b25db19c70474adb78c22dabc",
+      "2": "1c1e02c4a7881cfc3e69a8ed8e559e7a34b7ff131fdb3667f1c88f22cf37233d",
+      "3": "da502e7c6e49081f2c5f3b9d3982056e8baa429b6a22730527c4e28edaa81d97"
+    },
+    "v4-2": {
+      "0": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9",
+      "1": "79e4c9c5ed8e07d9ec8303af4a5e5afb20a41256794f781983f0303a327ccecf",
+      "2": "fde67c1b53ce0940fbbf8b0fc7bba5ce8c8425b653ed239081a0a627690b4087",
+      "3": "6f71f08fdd92514435e7bf92d3a5707691dc6deebe82e096e315d6e6ab7d3bae"
+    },
+    "v41-1": {
+      "0": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9",
+      "1": "85ad19f69c3516b49b5c03eeed5b427c3a1747f6984eb68a1e8090b5dde4e67f",
+      "2": "9a61e3c0b5ce9052fa2e5ad326990b05c54fa960436e757aae7cfd995df7e7e6",
+      "3": "7c0c6fa7ee37f4a6d345c2b588fed12b467346607d6d54596aaa3ec5cac1d076"
+    },
+    "v41-2": {
+      "0": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9",
+      "1": "e74dd6d9ec150955d25e14cd46768662c68e0d58bf809478686282aeaaf0e56e",
+      "2": "b6f8e662068dcffa28974d6f47ea4918922fcd364f0b3033195fa343630d6921",
+      "3": "ad579b116b4e17f497a0d7881b0bd3679765a212454ed666b80edcd4ecea2fe1"
+    }
+  },
+  "scores": {
+    "multi-pair-v2-500": {
+      "v4-1": {
+        "mean": -15.0237,
+        "sd": 10.6768,
+        "n": 32,
+        "low": -18.7022,
+        "high": -11.4969
+      },
+      "v4-2": {
+        "mean": 258.1641,
+        "sd": 156.2454,
+        "n": 32,
+        "low": 207.3819,
+        "high": 314.5884
+      },
+      "v41-1": {
+        "mean": -24.4894,
+        "sd": 104.1432,
+        "n": 32,
+        "low": -58.8841,
+        "high": 9.4284
+      },
+      "v41-2": {
+        "mean": 6.0656,
+        "sd": 13.2713,
+        "n": 32,
+        "low": 1.9384,
+        "high": 10.73
+      }
+    },
+    "multi-pair-v2-1000": {
+      "v4-1": {
+        "mean": -29.9541,
+        "sd": 24.1843,
+        "n": 32,
+        "low": -38.1412,
+        "high": -21.8025
+      },
+      "v4-2": {
+        "mean": 1532.2819,
+        "sd": 696.9195,
+        "n": 32,
+        "low": 1307.3363,
+        "high": 1779.5456
+      },
+      "v41-1": {
+        "mean": 28.2722,
+        "sd": 185.8662,
+        "n": 32,
+        "low": -33.2966,
+        "high": 90.505
+      },
+      "v41-2": {
+        "mean": 8.76,
+        "sd": 17.6374,
+        "n": 32,
+        "low": 3.3484,
+        "high": 15.0388
+      }
+    },
+    "multi-basket-v2-500": {
+      "v4-1": {
+        "mean": -16.0341,
+        "sd": 5.4858,
+        "n": 32,
+        "low": -18.0213,
+        "high": -14.2347
+      },
+      "v4-2": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "n": 32,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "v41-1": {
+        "mean": -253.2166,
+        "sd": 58.9703,
+        "n": 32,
+        "low": -272.0553,
+        "high": -233.1266
+      },
+      "v41-2": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "n": 32,
+        "low": 0.0,
+        "high": 0.0
+      }
+    },
+    "multi-basket-v2-1000": {
+      "v4-1": {
+        "mean": -30.7237,
+        "sd": 11.9225,
+        "n": 32,
+        "low": -34.7425,
+        "high": -26.5622
+      },
+      "v4-2": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "n": 32,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "v41-1": {
+        "mean": -504.6734,
+        "sd": 94.5258,
+        "n": 32,
+        "low": -535.9344,
+        "high": -470.2481
+      },
+      "v41-2": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "n": 32,
+        "low": 0.0,
+        "high": 0.0
+      }
+    }
+  },
+  "cross_market": [
+    {
+      "a": "multi-pair-v2-500",
+      "b": "multi-pair-v2-1000",
+      "tau": 0.3333333333333333,
+      "interval": [
+        0.3333333333333333,
+        1.0
+      ]
+    },
+    {
+      "a": "multi-pair-v2-500",
+      "b": "multi-basket-v2-500",
+      "tau": 0.9128709291752769,
+      "interval": [
+        0.18257418583505536,
+        0.9128709291752769
+      ]
+    },
+    {
+      "a": "multi-pair-v2-500",
+      "b": "multi-basket-v2-1000",
+      "tau": 0.9128709291752769,
+      "interval": [
+        0.18257418583505536,
+        0.9128709291752769
+      ]
+    },
+    {
+      "a": "multi-pair-v2-1000",
+      "b": "multi-basket-v2-500",
+      "tau": 0.18257418583505536,
+      "interval": [
+        0.18257418583505536,
+        0.9128709291752769
+      ]
+    },
+    {
+      "a": "multi-pair-v2-1000",
+      "b": "multi-basket-v2-1000",
+      "tau": 0.18257418583505536,
+      "interval": [
+        0.18257418583505536,
+        0.9128709291752769
+      ]
+    },
+    {
+      "a": "multi-basket-v2-500",
+      "b": "multi-basket-v2-1000",
+      "tau": 1.0,
+      "interval": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "retest": [
+    {
+      "market": "multi-pair-v2-500",
+      "tau": 1.0,
+      "interval": [
+        0.3333333333333333,
+        1.0
+      ]
+    },
+    {
+      "market": "multi-pair-v2-1000",
+      "tau": 0.6666666666666666,
+      "interval": [
+        0.3333333333333333,
+        1.0
+      ]
+    },
+    {
+      "market": "multi-basket-v2-500",
+      "tau": 1.0,
+      "interval": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "market": "multi-basket-v2-1000",
+      "tau": 1.0,
+      "interval": [
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "health": {
+    "errors": 0,
+    "timeouts": 0,
+    "rejected": 106220
+  },
+  "activity": {
+    "multi-pair-v2-500": {
+      "v4-1": {
+        "orders": 15626,
+        "fills": 15127,
+        "conversions": 3535,
+        "decisions": 16000,
+        "rejected": 4240
+      },
+      "v4-2": {
+        "orders": 16954,
+        "fills": 19057,
+        "conversions": 6791,
+        "decisions": 16000,
+        "rejected": 3718
+      },
+      "v41-1": {
+        "orders": 78139,
+        "fills": 86147,
+        "conversions": 1668,
+        "decisions": 16000,
+        "rejected": 16896
+      },
+      "v41-2": {
+        "orders": 1786,
+        "fills": 1644,
+        "conversions": 579,
+        "decisions": 16000,
+        "rejected": 323
+      }
+    },
+    "multi-pair-v2-1000": {
+      "v4-1": {
+        "orders": 29498,
+        "fills": 28764,
+        "conversions": 6221,
+        "decisions": 32000,
+        "rejected": 10895
+      },
+      "v4-2": {
+        "orders": 41055,
+        "fills": 46672,
+        "conversions": 17997,
+        "decisions": 32000,
+        "rejected": 7681
+      },
+      "v41-1": {
+        "orders": 161686,
+        "fills": 175185,
+        "conversions": 3518,
+        "decisions": 32000,
+        "rejected": 36479
+      },
+      "v41-2": {
+        "orders": 2563,
+        "fills": 2347,
+        "conversions": 783,
+        "decisions": 32000,
+        "rejected": 512
+      }
+    },
+    "multi-basket-v2-500": {
+      "v4-1": {
+        "orders": 16010,
+        "fills": 15627,
+        "conversions": 4575,
+        "decisions": 16000,
+        "rejected": 3530
+      },
+      "v4-2": {
+        "orders": 0,
+        "fills": 0,
+        "conversions": 0,
+        "decisions": 16000,
+        "rejected": 0
+      },
+      "v41-1": {
+        "orders": 57201,
+        "fills": 77081,
+        "conversions": 0,
+        "decisions": 16000,
+        "rejected": 3824
+      },
+      "v41-2": {
+        "orders": 0,
+        "fills": 0,
+        "conversions": 0,
+        "decisions": 16000,
+        "rejected": 0
+      }
+    },
+    "multi-basket-v2-1000": {
+      "v4-1": {
+        "orders": 28389,
+        "fills": 27929,
+        "conversions": 8141,
+        "decisions": 32000,
+        "rejected": 10608
+      },
+      "v4-2": {
+        "orders": 0,
+        "fills": 0,
+        "conversions": 0,
+        "decisions": 32000,
+        "rejected": 0
+      },
+      "v41-1": {
+        "orders": 114750,
+        "fills": 154810,
+        "conversions": 0,
+        "decisions": 32000,
+        "rejected": 7514
+      },
+      "v41-2": {
+        "orders": 0,
+        "fills": 0,
+        "conversions": 0,
+        "decisions": 32000,
+        "rejected": 0
+      }
+    }
+  },
+  "ranks": {
+    "v4-1": {
+      "multi-pair-v2-500": 3.0,
+      "multi-pair-v2-1000": 4.0,
+      "multi-basket-v2-500": 3.0,
+      "multi-basket-v2-1000": 3.0
+    },
+    "v4-2": {
+      "multi-pair-v2-500": 1.0,
+      "multi-pair-v2-1000": 1.0,
+      "multi-basket-v2-500": 1.5,
+      "multi-basket-v2-1000": 1.5
+    },
+    "v41-1": {
+      "multi-pair-v2-500": 4.0,
+      "multi-pair-v2-1000": 2.0,
+      "multi-basket-v2-500": 4.0,
+      "multi-basket-v2-1000": 4.0
+    },
+    "v41-2": {
+      "multi-pair-v2-500": 2.0,
+      "multi-pair-v2-1000": 3.0,
+      "multi-basket-v2-500": 1.5,
+      "multi-basket-v2-1000": 1.5
+    }
+  }
+}

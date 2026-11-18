@@ -1,0 +1,23 @@
+{
+  "simulation_days": {
+    "development": 48,
+    "final": 512,
+    "intermediate": 128
+  },
+  "health_all_phases": {
+    "errors": 0,
+    "timeouts": 0,
+    "decisions": 704000
+  },
+  "model_calls": 12,
+  "input_tokens": 33711,
+  "output_tokens": 19250,
+  "api_reported_cost_usd": 0.01000995,
+  "verified_code_hashes": 16,
+  "identical_starting_code": true,
+  "all_saved_codes_match_evaluated_copies": true,
+  "program_zip_verified": true,
+  "core_commit": "22d10173763cfc72b45021c372653ea9244bad8f",
+  "runtime_image": "codeclash/marketclash:multi-v2",
+  "runtime_image_id": "sha256:2b3a3a6719756fbc50f0fbe975bc0f0bb037647870567670d2bb827ec989400d"
+}

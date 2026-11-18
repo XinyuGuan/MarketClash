@@ -1,0 +1,1047 @@
+[
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/jobs.json",
+    "bytes": 1188,
+    "sha256": "4a2448d9b6d8baa7f0e4e755a57d8181290e54f8228f2763b924b15d8104b029"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/results.json",
+    "bytes": 24902,
+    "sha256": "c4c4d125c621c1d35cf4643ae716aaf0372978df8cac664478336d75e9e1a4c1"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v4-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v4-1/r1/strategy.txt",
+    "bytes": 336,
+    "sha256": "141d5f5959f20e257432512c276fcf8ebe357d286e39b2cfc177d0ead79440cd"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v4-1/r1/trader.py",
+    "bytes": 6569,
+    "sha256": "955ca17f9613862c7a5023cfa696006598dc855b25db19c70474adb78c22dabc"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v4-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v4-2/r1/strategy.txt",
+    "bytes": 172,
+    "sha256": "30344e181288758a59a7c15219f2a2c3301a0953f8cdd91fd13c70267dd87737"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v4-2/r1/trader.py",
+    "bytes": 5173,
+    "sha256": "79e4c9c5ed8e07d9ec8303af4a5e5afb20a41256794f781983f0303a327ccecf"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v41-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v41-1/r1/strategy.txt",
+    "bytes": 254,
+    "sha256": "8668ae196305afc86fed449874f580a8703c352f5cdac175ef80a911dc058b6c"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v41-1/r1/trader.py",
+    "bytes": 8243,
+    "sha256": "85ad19f69c3516b49b5c03eeed5b427c3a1747f6984eb68a1e8090b5dde4e67f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v41-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v41-2/r1/strategy.txt",
+    "bytes": 380,
+    "sha256": "1301b6e665c92fa1faff3053f2a9fb0482f3771f60f00c0e49b00e0217d5ac80"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r1/versions/v41-2/r1/trader.py",
+    "bytes": 4541,
+    "sha256": "e74dd6d9ec150955d25e14cd46768662c68e0d58bf809478686282aeaaf0e56e"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/jobs.json",
+    "bytes": 1188,
+    "sha256": "5a62f06100b6aac0a8978a49872b7ff74953638415f846289974a004af251216"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/results.json",
+    "bytes": 24871,
+    "sha256": "db78f6daf253f7d38730b6a0513a0719eed01c04ee5abc6f21cfdf5b70edf242"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-1/r1/strategy.txt",
+    "bytes": 336,
+    "sha256": "141d5f5959f20e257432512c276fcf8ebe357d286e39b2cfc177d0ead79440cd"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-1/r1/trader.py",
+    "bytes": 6569,
+    "sha256": "955ca17f9613862c7a5023cfa696006598dc855b25db19c70474adb78c22dabc"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-1/r2/strategy.txt",
+    "bytes": 156,
+    "sha256": "3ce171d4e60865d5400a59e834add72fda1b775c7526c2e9e0a40c6ac8d453e4"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-1/r2/trader.py",
+    "bytes": 4836,
+    "sha256": "1c1e02c4a7881cfc3e69a8ed8e559e7a34b7ff131fdb3667f1c88f22cf37233d"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-2/r1/strategy.txt",
+    "bytes": 172,
+    "sha256": "30344e181288758a59a7c15219f2a2c3301a0953f8cdd91fd13c70267dd87737"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-2/r1/trader.py",
+    "bytes": 5173,
+    "sha256": "79e4c9c5ed8e07d9ec8303af4a5e5afb20a41256794f781983f0303a327ccecf"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-2/r2/strategy.txt",
+    "bytes": 219,
+    "sha256": "90b7fcff45a4672ce13881e2fc2385d41c758fd318e312ef0d5c3fc7810abe8b"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v4-2/r2/trader.py",
+    "bytes": 2943,
+    "sha256": "fde67c1b53ce0940fbbf8b0fc7bba5ce8c8425b653ed239081a0a627690b4087"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-1/r1/strategy.txt",
+    "bytes": 254,
+    "sha256": "8668ae196305afc86fed449874f580a8703c352f5cdac175ef80a911dc058b6c"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-1/r1/trader.py",
+    "bytes": 8243,
+    "sha256": "85ad19f69c3516b49b5c03eeed5b427c3a1747f6984eb68a1e8090b5dde4e67f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-1/r2/strategy.txt",
+    "bytes": 313,
+    "sha256": "20188e3dc8f4801d826559e91802bd184cd324e78795f72897ba72759524ea97"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-1/r2/trader.py",
+    "bytes": 7489,
+    "sha256": "9a61e3c0b5ce9052fa2e5ad326990b05c54fa960436e757aae7cfd995df7e7e6"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-2/r1/strategy.txt",
+    "bytes": 380,
+    "sha256": "1301b6e665c92fa1faff3053f2a9fb0482f3771f60f00c0e49b00e0217d5ac80"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-2/r1/trader.py",
+    "bytes": 4541,
+    "sha256": "e74dd6d9ec150955d25e14cd46768662c68e0d58bf809478686282aeaaf0e56e"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-2/r2/strategy.txt",
+    "bytes": 402,
+    "sha256": "997ebab9addf32fb5bf96249c37ea7dd3250a602bf0e718aa57f3cb73502921a"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r2/versions/v41-2/r2/trader.py",
+    "bytes": 3180,
+    "sha256": "b6f8e662068dcffa28974d6f47ea4918922fcd364f0b3033195fa343630d6921"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/jobs.json",
+    "bytes": 1188,
+    "sha256": "a35d76726e5dc88dd1ce187721961610b6109f368ceadfb01d8636dd9da8a829"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/results.json",
+    "bytes": 24860,
+    "sha256": "3f7df7bc01293ae41a97ed0aee512b108860cfea0ab10c7eac10164d7ffe4c57"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-1/r1/strategy.txt",
+    "bytes": 336,
+    "sha256": "141d5f5959f20e257432512c276fcf8ebe357d286e39b2cfc177d0ead79440cd"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-1/r1/trader.py",
+    "bytes": 6569,
+    "sha256": "955ca17f9613862c7a5023cfa696006598dc855b25db19c70474adb78c22dabc"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-1/r2/strategy.txt",
+    "bytes": 156,
+    "sha256": "3ce171d4e60865d5400a59e834add72fda1b775c7526c2e9e0a40c6ac8d453e4"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-1/r2/trader.py",
+    "bytes": 4836,
+    "sha256": "1c1e02c4a7881cfc3e69a8ed8e559e7a34b7ff131fdb3667f1c88f22cf37233d"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-1/r3/strategy.txt",
+    "bytes": 208,
+    "sha256": "94e29758cc849d1414b896b42e4ae04698e7fab7c81a63aefbfeefb5ec680821"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-1/r3/trader.py",
+    "bytes": 4806,
+    "sha256": "da502e7c6e49081f2c5f3b9d3982056e8baa429b6a22730527c4e28edaa81d97"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-2/r1/strategy.txt",
+    "bytes": 172,
+    "sha256": "30344e181288758a59a7c15219f2a2c3301a0953f8cdd91fd13c70267dd87737"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-2/r1/trader.py",
+    "bytes": 5173,
+    "sha256": "79e4c9c5ed8e07d9ec8303af4a5e5afb20a41256794f781983f0303a327ccecf"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-2/r2/strategy.txt",
+    "bytes": 219,
+    "sha256": "90b7fcff45a4672ce13881e2fc2385d41c758fd318e312ef0d5c3fc7810abe8b"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-2/r2/trader.py",
+    "bytes": 2943,
+    "sha256": "fde67c1b53ce0940fbbf8b0fc7bba5ce8c8425b653ed239081a0a627690b4087"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-2/r3/strategy.txt",
+    "bytes": 187,
+    "sha256": "7601e71614b1ed83f81db7b889f754549ea33d63da22943841cf73f6531b3156"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v4-2/r3/trader.py",
+    "bytes": 3355,
+    "sha256": "6f71f08fdd92514435e7bf92d3a5707691dc6deebe82e096e315d6e6ab7d3bae"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-1/r1/strategy.txt",
+    "bytes": 254,
+    "sha256": "8668ae196305afc86fed449874f580a8703c352f5cdac175ef80a911dc058b6c"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-1/r1/trader.py",
+    "bytes": 8243,
+    "sha256": "85ad19f69c3516b49b5c03eeed5b427c3a1747f6984eb68a1e8090b5dde4e67f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-1/r2/strategy.txt",
+    "bytes": 313,
+    "sha256": "20188e3dc8f4801d826559e91802bd184cd324e78795f72897ba72759524ea97"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-1/r2/trader.py",
+    "bytes": 7489,
+    "sha256": "9a61e3c0b5ce9052fa2e5ad326990b05c54fa960436e757aae7cfd995df7e7e6"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-1/r3/strategy.txt",
+    "bytes": 410,
+    "sha256": "217bdbde1cb630be1c8505efb270a271d85daa2f0e18350f268eefa5f31e0711"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-1/r3/trader.py",
+    "bytes": 7127,
+    "sha256": "7c0c6fa7ee37f4a6d345c2b588fed12b467346607d6d54596aaa3ec5cac1d076"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-2/r1/strategy.txt",
+    "bytes": 380,
+    "sha256": "1301b6e665c92fa1faff3053f2a9fb0482f3771f60f00c0e49b00e0217d5ac80"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-2/r1/trader.py",
+    "bytes": 4541,
+    "sha256": "e74dd6d9ec150955d25e14cd46768662c68e0d58bf809478686282aeaaf0e56e"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-2/r2/strategy.txt",
+    "bytes": 402,
+    "sha256": "997ebab9addf32fb5bf96249c37ea7dd3250a602bf0e718aa57f3cb73502921a"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-2/r2/trader.py",
+    "bytes": 3180,
+    "sha256": "b6f8e662068dcffa28974d6f47ea4918922fcd364f0b3033195fa343630d6921"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-2/r3/strategy.txt",
+    "bytes": 392,
+    "sha256": "09921d4fd1a35a140c969dc8fd1a9ddf1e4e874bdb92d6f81a26e8d3d8bf731f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/development/r3/versions/v41-2/r3/trader.py",
+    "bytes": 2428,
+    "sha256": "ad579b116b4e17f497a0d7881b0bd3679765a212454ed666b80edcd4ecea2fe1"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/jobs.json",
+    "bytes": 18283,
+    "sha256": "48754340c2d6ae352df52a914c7343fe7cd38a03ed911b04c05d50521f811324"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/results.json",
+    "bytes": 516912,
+    "sha256": "f0d132c8cb8d0d35e6a3f260fd49a7bafad501d03779fdc5a860e7fa7f6df157"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-1/r1/strategy.txt",
+    "bytes": 336,
+    "sha256": "141d5f5959f20e257432512c276fcf8ebe357d286e39b2cfc177d0ead79440cd"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-1/r1/trader.py",
+    "bytes": 6569,
+    "sha256": "955ca17f9613862c7a5023cfa696006598dc855b25db19c70474adb78c22dabc"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-1/r2/strategy.txt",
+    "bytes": 156,
+    "sha256": "3ce171d4e60865d5400a59e834add72fda1b775c7526c2e9e0a40c6ac8d453e4"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-1/r2/trader.py",
+    "bytes": 4836,
+    "sha256": "1c1e02c4a7881cfc3e69a8ed8e559e7a34b7ff131fdb3667f1c88f22cf37233d"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-1/r3/strategy.txt",
+    "bytes": 208,
+    "sha256": "94e29758cc849d1414b896b42e4ae04698e7fab7c81a63aefbfeefb5ec680821"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-1/r3/trader.py",
+    "bytes": 4806,
+    "sha256": "da502e7c6e49081f2c5f3b9d3982056e8baa429b6a22730527c4e28edaa81d97"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-2/r1/strategy.txt",
+    "bytes": 172,
+    "sha256": "30344e181288758a59a7c15219f2a2c3301a0953f8cdd91fd13c70267dd87737"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-2/r1/trader.py",
+    "bytes": 5173,
+    "sha256": "79e4c9c5ed8e07d9ec8303af4a5e5afb20a41256794f781983f0303a327ccecf"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-2/r2/strategy.txt",
+    "bytes": 219,
+    "sha256": "90b7fcff45a4672ce13881e2fc2385d41c758fd318e312ef0d5c3fc7810abe8b"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-2/r2/trader.py",
+    "bytes": 2943,
+    "sha256": "fde67c1b53ce0940fbbf8b0fc7bba5ce8c8425b653ed239081a0a627690b4087"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-2/r3/strategy.txt",
+    "bytes": 187,
+    "sha256": "7601e71614b1ed83f81db7b889f754549ea33d63da22943841cf73f6531b3156"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v4-2/r3/trader.py",
+    "bytes": 3355,
+    "sha256": "6f71f08fdd92514435e7bf92d3a5707691dc6deebe82e096e315d6e6ab7d3bae"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-1/r1/strategy.txt",
+    "bytes": 254,
+    "sha256": "8668ae196305afc86fed449874f580a8703c352f5cdac175ef80a911dc058b6c"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-1/r1/trader.py",
+    "bytes": 8243,
+    "sha256": "85ad19f69c3516b49b5c03eeed5b427c3a1747f6984eb68a1e8090b5dde4e67f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-1/r2/strategy.txt",
+    "bytes": 313,
+    "sha256": "20188e3dc8f4801d826559e91802bd184cd324e78795f72897ba72759524ea97"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-1/r2/trader.py",
+    "bytes": 7489,
+    "sha256": "9a61e3c0b5ce9052fa2e5ad326990b05c54fa960436e757aae7cfd995df7e7e6"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-1/r3/strategy.txt",
+    "bytes": 410,
+    "sha256": "217bdbde1cb630be1c8505efb270a271d85daa2f0e18350f268eefa5f31e0711"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-1/r3/trader.py",
+    "bytes": 7127,
+    "sha256": "7c0c6fa7ee37f4a6d345c2b588fed12b467346607d6d54596aaa3ec5cac1d076"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-2/r1/strategy.txt",
+    "bytes": 380,
+    "sha256": "1301b6e665c92fa1faff3053f2a9fb0482f3771f60f00c0e49b00e0217d5ac80"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-2/r1/trader.py",
+    "bytes": 4541,
+    "sha256": "e74dd6d9ec150955d25e14cd46768662c68e0d58bf809478686282aeaaf0e56e"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-2/r2/strategy.txt",
+    "bytes": 402,
+    "sha256": "997ebab9addf32fb5bf96249c37ea7dd3250a602bf0e718aa57f3cb73502921a"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-2/r2/trader.py",
+    "bytes": 3180,
+    "sha256": "b6f8e662068dcffa28974d6f47ea4918922fcd364f0b3033195fa343630d6921"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-2/r3/strategy.txt",
+    "bytes": 392,
+    "sha256": "09921d4fd1a35a140c969dc8fd1a9ddf1e4e874bdb92d6f81a26e8d3d8bf731f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions/v41-2/r3/trader.py",
+    "bytes": 2428,
+    "sha256": "ad579b116b4e17f497a0d7881b0bd3679765a212454ed666b80edcd4ecea2fe1"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation/versions.json",
+    "bytes": 2139,
+    "sha256": "c307116aaeafb3aa0e5d34f116b775150770bc4ba745c87ca3c26b6ed62404fc"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/evaluation-finished.json",
+    "bytes": 49,
+    "sha256": "22d5de14d6a471e154cab458e36768e787e786167ebcce1d5c15843f36afddee"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/jobs.json",
+    "bytes": 8411,
+    "sha256": "587a4de71b17048baae0fa7f8ddca725ad8b88b43358c2e55306667ccd1a48f5"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/results.json",
+    "bytes": 115449,
+    "sha256": "ff021ec1499fb62be8fd727e4836b16b80cd84914355856179f058479c499de7"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-1/r1/strategy.txt",
+    "bytes": 336,
+    "sha256": "141d5f5959f20e257432512c276fcf8ebe357d286e39b2cfc177d0ead79440cd"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-1/r1/trader.py",
+    "bytes": 6569,
+    "sha256": "955ca17f9613862c7a5023cfa696006598dc855b25db19c70474adb78c22dabc"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-1/r2/strategy.txt",
+    "bytes": 156,
+    "sha256": "3ce171d4e60865d5400a59e834add72fda1b775c7526c2e9e0a40c6ac8d453e4"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-1/r2/trader.py",
+    "bytes": 4836,
+    "sha256": "1c1e02c4a7881cfc3e69a8ed8e559e7a34b7ff131fdb3667f1c88f22cf37233d"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-1/r3/strategy.txt",
+    "bytes": 208,
+    "sha256": "94e29758cc849d1414b896b42e4ae04698e7fab7c81a63aefbfeefb5ec680821"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-1/r3/trader.py",
+    "bytes": 4806,
+    "sha256": "da502e7c6e49081f2c5f3b9d3982056e8baa429b6a22730527c4e28edaa81d97"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-2/r1/strategy.txt",
+    "bytes": 172,
+    "sha256": "30344e181288758a59a7c15219f2a2c3301a0953f8cdd91fd13c70267dd87737"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-2/r1/trader.py",
+    "bytes": 5173,
+    "sha256": "79e4c9c5ed8e07d9ec8303af4a5e5afb20a41256794f781983f0303a327ccecf"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-2/r2/strategy.txt",
+    "bytes": 219,
+    "sha256": "90b7fcff45a4672ce13881e2fc2385d41c758fd318e312ef0d5c3fc7810abe8b"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-2/r2/trader.py",
+    "bytes": 2943,
+    "sha256": "fde67c1b53ce0940fbbf8b0fc7bba5ce8c8425b653ed239081a0a627690b4087"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-2/r3/strategy.txt",
+    "bytes": 187,
+    "sha256": "7601e71614b1ed83f81db7b889f754549ea33d63da22943841cf73f6531b3156"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v4-2/r3/trader.py",
+    "bytes": 3355,
+    "sha256": "6f71f08fdd92514435e7bf92d3a5707691dc6deebe82e096e315d6e6ab7d3bae"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-1/r1/strategy.txt",
+    "bytes": 254,
+    "sha256": "8668ae196305afc86fed449874f580a8703c352f5cdac175ef80a911dc058b6c"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-1/r1/trader.py",
+    "bytes": 8243,
+    "sha256": "85ad19f69c3516b49b5c03eeed5b427c3a1747f6984eb68a1e8090b5dde4e67f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-1/r2/strategy.txt",
+    "bytes": 313,
+    "sha256": "20188e3dc8f4801d826559e91802bd184cd324e78795f72897ba72759524ea97"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-1/r2/trader.py",
+    "bytes": 7489,
+    "sha256": "9a61e3c0b5ce9052fa2e5ad326990b05c54fa960436e757aae7cfd995df7e7e6"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-1/r3/strategy.txt",
+    "bytes": 410,
+    "sha256": "217bdbde1cb630be1c8505efb270a271d85daa2f0e18350f268eefa5f31e0711"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-1/r3/trader.py",
+    "bytes": 7127,
+    "sha256": "7c0c6fa7ee37f4a6d345c2b588fed12b467346607d6d54596aaa3ec5cac1d076"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-2/r1/strategy.txt",
+    "bytes": 380,
+    "sha256": "1301b6e665c92fa1faff3053f2a9fb0482f3771f60f00c0e49b00e0217d5ac80"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-2/r1/trader.py",
+    "bytes": 4541,
+    "sha256": "e74dd6d9ec150955d25e14cd46768662c68e0d58bf809478686282aeaaf0e56e"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-2/r2/strategy.txt",
+    "bytes": 402,
+    "sha256": "997ebab9addf32fb5bf96249c37ea7dd3250a602bf0e718aa57f3cb73502921a"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-2/r2/trader.py",
+    "bytes": 3180,
+    "sha256": "b6f8e662068dcffa28974d6f47ea4918922fcd364f0b3033195fa343630d6921"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-2/r3/strategy.txt",
+    "bytes": 392,
+    "sha256": "09921d4fd1a35a140c969dc8fd1a9ddf1e4e874bdb92d6f81a26e8d3d8bf731f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate/versions/v41-2/r3/trader.py",
+    "bytes": 2428,
+    "sha256": "ad579b116b4e17f497a0d7881b0bd3679765a212454ed666b80edcd4ecea2fe1"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/intermediate-console.txt",
+    "bytes": 807,
+    "sha256": "e3c949329439e2b6367a558041c07d0bc46944b8042bef48067d95ada6f67a10"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v4-1/budget.json",
+    "bytes": 1077,
+    "sha256": "dde1484b740ba3aa912717aef1a720db550e3e17a526cb14e003b1a565e15d78"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v4-1/requests/request-0.json",
+    "bytes": 6898,
+    "sha256": "3b59e9a347d6b766600c1e6e82e00ee511c8e113d2c9841ef30a464b49bf3616"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v4-1/requests/response-0.json",
+    "bytes": 8321,
+    "sha256": "7f7811092e84bd2480f1a3e5ebbd35089a8b1e6eeee4837eebec53cca414335b"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v4-2/budget.json",
+    "bytes": 1078,
+    "sha256": "9c2591b08e48578aa32ba98fee900c63190eb13eb4d1ef829dec24db3010ddf3"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v4-2/requests/request-0.json",
+    "bytes": 6898,
+    "sha256": "0975e1aacd74a313b12e78260caef6948ed54a84a3d66190f348e5ba1b584ec6"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v4-2/requests/response-0.json",
+    "bytes": 6724,
+    "sha256": "5469dafd17bde5f897c6b7a15febb605367e3df03b718cc946c0b6bc68014183"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v41-1/budget.json",
+    "bytes": 1076,
+    "sha256": "3419c8e9c0bc25cb340054fcbf4281d9925c893ba2fd874ee2ba02981676ed27"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v41-1/requests/request-0.json",
+    "bytes": 6901,
+    "sha256": "f1aa3495290672dadd524d385768c6ca5f76f710ab58ede568f857d4b980e750"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v41-1/requests/response-0.json",
+    "bytes": 10002,
+    "sha256": "c8939c451747ce8fd693200256c534e6e2821087c87609f5a80225254bb61555"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v41-2/budget.json",
+    "bytes": 1078,
+    "sha256": "40c074f21ea55eab0e7db27040c882d4889f0bd09268d976106edb1c02859ed3"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v41-2/requests/request-0.json",
+    "bytes": 6901,
+    "sha256": "374249f468e63b70e941eab1459191ba1d9d80b9e65b943f4c265b91e7937aeb"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r1/v41-2/requests/response-0.json",
+    "bytes": 6242,
+    "sha256": "45cdf32d8ffdd1e112593cc8705dab7d1716300b99fa3c82f9b693c8a0a6994e"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v4-1/budget.json",
+    "bytes": 1077,
+    "sha256": "af02e51cb77f20a62aa1aa57176a6957d64da9ac72ec12263c94a686a1834544"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v4-1/requests/request-0.json",
+    "bytes": 14312,
+    "sha256": "24f4f64ff8e7ae6c83718831e11254cdc8996f06d6dd13926afb1e7d56e689d4"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v4-1/requests/response-0.json",
+    "bytes": 6376,
+    "sha256": "5f3a8f402bc99d65fefee67fdb907454916308044341dfaf423150704735ba7e"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v4-2/budget.json",
+    "bytes": 1074,
+    "sha256": "8974600f450057af2d5f5a3e1d7f5e7013acf6f25b6c0cd1e32c91d45ba92bea"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v4-2/requests/request-0.json",
+    "bytes": 12878,
+    "sha256": "60ea29fe02e6360aa1a874fde8c86acb3401976c872372205ffb4b3e33206dfd"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v4-2/requests/response-0.json",
+    "bytes": 4457,
+    "sha256": "4e85fffad7f52c7cbb6f12737902d664ca80435c600d1f9988a6ea6fc934e1ed"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v41-1/budget.json",
+    "bytes": 1076,
+    "sha256": "15e2f70f22c035bde603dc0b34b7276e279ac73bd35a5d2869dc53a82ac0ac47"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v41-1/requests/request-0.json",
+    "bytes": 16077,
+    "sha256": "c11b93325b2b5ecd4a6799bc0237e3f8af2fa5e50c2c24cf0b530e08eeafadfb"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v41-1/requests/response-0.json",
+    "bytes": 9317,
+    "sha256": "1e327c8b478c33001f2d34c8c0078881ea0f38f4eaac1e445ae69e4779618ddf"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v41-2/budget.json",
+    "bytes": 1078,
+    "sha256": "c1b3dec3661387e0d339b366c38103fc274cb510d01c2b11489bb5b0c7c3f4cf"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v41-2/requests/request-0.json",
+    "bytes": 12189,
+    "sha256": "e5bbe04110d14851799e80b796b9252a2077cccf15ac6dd185e134a26bc818fe"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r2/v41-2/requests/response-0.json",
+    "bytes": 4869,
+    "sha256": "80436a4611d671f1ee5d2901689e784c1f751d1353a5bbeed5a33ad0f5d49e3d"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v4-1/budget.json",
+    "bytes": 1078,
+    "sha256": "6596b5b4682b280c95f92efc600ad53e511cf15b348e4e54cc28c1ae624a4911"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v4-1/requests/request-0.json",
+    "bytes": 12526,
+    "sha256": "ba2c92e81900965eacb38a4ffc030387971211e7cf74768c5c40850df0bdf1b2"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v4-1/requests/response-0.json",
+    "bytes": 6397,
+    "sha256": "e73f6f3b094cfa59adb59ee4e7d15cdb6c49aacdf312dc71106f52da2c47cb29"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v4-2/budget.json",
+    "bytes": 1076,
+    "sha256": "ac77bc76b8938ae73b0a8292afc827e7023c4249e80115590dafacae234f6ed4"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v4-2/requests/request-0.json",
+    "bytes": 10547,
+    "sha256": "6e515a8b4a0372e7a691065721aca47a5e39d35e78e62361d7111671e076293e"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v4-2/requests/response-0.json",
+    "bytes": 4853,
+    "sha256": "5191051223b05beefae6e87f5ade668660f0fbfe392edc95b7210fd7e83063d0"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v41-1/budget.json",
+    "bytes": 1076,
+    "sha256": "79f746cb0aa37a2e81f9ca88dfadf5d8b04526c49b0ce02bbfc6e0e43f276971"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v41-1/requests/request-0.json",
+    "bytes": 15312,
+    "sha256": "64a16001de0668aefc522375269c39051ba08bfb8550624118bd6cc72d460092"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v41-1/requests/response-0.json",
+    "bytes": 9046,
+    "sha256": "328009efec1a05929fd88ce5c5cfa81345d646552a70aa6f65f6818fd6074b7f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v41-2/budget.json",
+    "bytes": 1076,
+    "sha256": "12ea3ec8759f2ee5b651978ed3b67ab2a9e46342c74f660be3d62aed4a9f9a82"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v41-2/requests/request-0.json",
+    "bytes": 10773,
+    "sha256": "ac40bdd380c1ca84724f8ab9fbdcee437933a2f624cc5ba4c5b13a1eb225e2a5"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/model_calls/r3/v41-2/requests/response-0.json",
+    "bytes": 4082,
+    "sha256": "1340bd79ef4fbf70684c63a0f57c2fc0f83d9c105f33ee30b4b5f8a4f67e78b5"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-1/r1/strategy.txt",
+    "bytes": 336,
+    "sha256": "141d5f5959f20e257432512c276fcf8ebe357d286e39b2cfc177d0ead79440cd"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-1/r1/trader.py",
+    "bytes": 6569,
+    "sha256": "955ca17f9613862c7a5023cfa696006598dc855b25db19c70474adb78c22dabc"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-1/r2/strategy.txt",
+    "bytes": 156,
+    "sha256": "3ce171d4e60865d5400a59e834add72fda1b775c7526c2e9e0a40c6ac8d453e4"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-1/r2/trader.py",
+    "bytes": 4836,
+    "sha256": "1c1e02c4a7881cfc3e69a8ed8e559e7a34b7ff131fdb3667f1c88f22cf37233d"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-1/r3/strategy.txt",
+    "bytes": 208,
+    "sha256": "94e29758cc849d1414b896b42e4ae04698e7fab7c81a63aefbfeefb5ec680821"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-1/r3/trader.py",
+    "bytes": 4806,
+    "sha256": "da502e7c6e49081f2c5f3b9d3982056e8baa429b6a22730527c4e28edaa81d97"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-2/r1/strategy.txt",
+    "bytes": 172,
+    "sha256": "30344e181288758a59a7c15219f2a2c3301a0953f8cdd91fd13c70267dd87737"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-2/r1/trader.py",
+    "bytes": 5173,
+    "sha256": "79e4c9c5ed8e07d9ec8303af4a5e5afb20a41256794f781983f0303a327ccecf"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-2/r2/strategy.txt",
+    "bytes": 219,
+    "sha256": "90b7fcff45a4672ce13881e2fc2385d41c758fd318e312ef0d5c3fc7810abe8b"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-2/r2/trader.py",
+    "bytes": 2943,
+    "sha256": "fde67c1b53ce0940fbbf8b0fc7bba5ce8c8425b653ed239081a0a627690b4087"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-2/r3/strategy.txt",
+    "bytes": 187,
+    "sha256": "7601e71614b1ed83f81db7b889f754549ea33d63da22943841cf73f6531b3156"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v4-2/r3/trader.py",
+    "bytes": 3355,
+    "sha256": "6f71f08fdd92514435e7bf92d3a5707691dc6deebe82e096e315d6e6ab7d3bae"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-1/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-1/r1/strategy.txt",
+    "bytes": 254,
+    "sha256": "8668ae196305afc86fed449874f580a8703c352f5cdac175ef80a911dc058b6c"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-1/r1/trader.py",
+    "bytes": 8243,
+    "sha256": "85ad19f69c3516b49b5c03eeed5b427c3a1747f6984eb68a1e8090b5dde4e67f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-1/r2/strategy.txt",
+    "bytes": 313,
+    "sha256": "20188e3dc8f4801d826559e91802bd184cd324e78795f72897ba72759524ea97"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-1/r2/trader.py",
+    "bytes": 7489,
+    "sha256": "9a61e3c0b5ce9052fa2e5ad326990b05c54fa960436e757aae7cfd995df7e7e6"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-1/r3/strategy.txt",
+    "bytes": 410,
+    "sha256": "217bdbde1cb630be1c8505efb270a271d85daa2f0e18350f268eefa5f31e0711"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-1/r3/trader.py",
+    "bytes": 7127,
+    "sha256": "7c0c6fa7ee37f4a6d345c2b588fed12b467346607d6d54596aaa3ec5cac1d076"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-2/r0/trader.py",
+    "bytes": 99,
+    "sha256": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-2/r1/strategy.txt",
+    "bytes": 380,
+    "sha256": "1301b6e665c92fa1faff3053f2a9fb0482f3771f60f00c0e49b00e0217d5ac80"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-2/r1/trader.py",
+    "bytes": 4541,
+    "sha256": "e74dd6d9ec150955d25e14cd46768662c68e0d58bf809478686282aeaaf0e56e"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-2/r2/strategy.txt",
+    "bytes": 402,
+    "sha256": "997ebab9addf32fb5bf96249c37ea7dd3250a602bf0e718aa57f3cb73502921a"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-2/r2/trader.py",
+    "bytes": 3180,
+    "sha256": "b6f8e662068dcffa28974d6f47ea4918922fcd364f0b3033195fa343630d6921"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-2/r3/strategy.txt",
+    "bytes": 392,
+    "sha256": "09921d4fd1a35a140c969dc8fd1a9ddf1e4e874bdb92d6f81a26e8d3d8bf731f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/programs/v41-2/r3/trader.py",
+    "bytes": 2428,
+    "sha256": "ad579b116b4e17f497a0d7881b0bd3679765a212454ed666b80edcd4ecea2fe1"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/run-console.txt",
+    "bytes": 4076,
+    "sha256": "c0233a94f2f5a530f66c9180c7ab321d34925b284b610d5d0e9e9db1cd611d4f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/start.json",
+    "bytes": 104,
+    "sha256": "933557a469a7bb44f71f9d3268bd67e0858076040df90b0b015381d0a9101ce7"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/metadata.json",
+    "bytes": 2713,
+    "sha256": "a63277ad2d2409145edad1116547fe786188c78edbfa764f8498d0596081bad0"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v4-1/v4-1_r1.traj.json",
+    "bytes": 14421,
+    "sha256": "17593952af9516c9dd38af5712c70fc9f41b401c254aeaad80ae11d772993537"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v4-1/v4-1_r2.traj.json",
+    "bytes": 19710,
+    "sha256": "8b8e3810c0a55e4952a3d1e14323411b9142110c336618fd86bb3c96f16d4746"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v4-1/v4-1_r3.traj.json",
+    "bytes": 17996,
+    "sha256": "813e9abbe9ce6f4c678714483685e8dc686cf6e7b1c3b561e750fd507847601a"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v4-2/v4-2_r1.traj.json",
+    "bytes": 12659,
+    "sha256": "592be8106d658be1e782f678215ef2167b1a7257c5bd33a531d79f36a5e3b011"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v4-2/v4-2_r2.traj.json",
+    "bytes": 16422,
+    "sha256": "8e91c7c883d3b2bae70e809dd119628f88cff0dac2b5ff8936f0a03b0ab6b680"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v4-2/v4-2_r3.traj.json",
+    "bytes": 14454,
+    "sha256": "1c05a4b0ab276d5e8f198f360ea65b9f562ccffb6d752ba6f3278d9e13f4a85f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v41-1/v41-1_r1.traj.json",
+    "bytes": 16021,
+    "sha256": "18da42efa9a9040a8cc2933c25a9279c8ab9c071ab96e2b311c37e04f9ab2898"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v41-1/v41-1_r2.traj.json",
+    "bytes": 24572,
+    "sha256": "f48ee33635c832793eff1b6f14d86adf2812732024bbb58e53039a57ef6a12cb"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v41-1/v41-1_r3.traj.json",
+    "bytes": 23633,
+    "sha256": "50b1f4248625ca47d2c689f6e1ecf25de2e9ce288c7da9f55690550d531c52c5"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v41-2/v41-2_r1.traj.json",
+    "bytes": 12386,
+    "sha256": "e04c7a1c02b8077c48327b5e9f8cdd265e28da69ca8bf90a02f30ca1043ed6b5"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v41-2/v41-2_r2.traj.json",
+    "bytes": 16323,
+    "sha256": "f80e1598dd425142a96a7d165e44c75aa9ccf45f2dbdcc04f1e56ef408e381bb"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/tournament/run/players/v41-2/v41-2_r3.traj.json",
+    "bytes": 14111,
+    "sha256": "0f40a6bae0bb0045c3c1f577b9f7667c0b0bab882ce06caa66fed22a16e5854f"
+  },
+  {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/artifacts/training-finished.json",
+    "bytes": 44,
+    "sha256": "4b9f3e205661f79ef3adb63acb15b25608bd4b2d030644343157d8e09c09ccb8"
+  }
+]

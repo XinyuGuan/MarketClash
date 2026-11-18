@@ -1,0 +1,5 @@
+{
+  "reason": "unbounded raw log output caused one context overflow; uniform restart before completing first competitive round",
+  "included_in_primary_results": false,
+  "query_upper_bound": 48
+}

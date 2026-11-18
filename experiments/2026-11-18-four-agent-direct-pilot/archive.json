@@ -1,0 +1,35 @@
+{
+  "experiment": "2026-11-18-four-agent-direct-pilot",
+  "archived_on": "2026-11-18",
+  "source_commit": "22d10173763cfc72b45021c372653ea9244bad8f",
+  "release_tag": "experiment-four-agent-pilot-20261118",
+  "repository": "XinyuGuan/MarketClash",
+  "raw_paths": [
+    "experiments/2026-11-18-four-agent-direct-pilot/artifacts"
+  ],
+  "missing": [],
+  "credential_scan": "Payloads checked against locally configured credentials and private-key markers; no matches. No environment configuration included.",
+  "inventory": {
+    "path": "experiments/2026-11-18-four-agent-direct-pilot/inventory.json",
+    "sha256": "8966394795aa483a990f7361f0e1a132042de661a139e47e5e7a53ba41874c41",
+    "files": 209,
+    "bytes": 1505436
+  },
+  "assets": [
+    {
+      "name": "2026-11-18-four-agent-direct-pilot-data.tar.gz",
+      "kind": "data",
+      "bytes": 208453,
+      "sha256": "c046849bf7816f5a15ae6e6eb640f8a491a9723a45cd21d14b076f2d809060d3",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-four-agent-pilot-20261118/2026-11-18-four-agent-direct-pilot-data.tar.gz"
+    }
+  ],
+  "runtime_archive": {
+    "name": "2026-11-18-multi-asset-v2-images.tar.gz",
+    "kind": "images",
+    "bytes": 99339801,
+    "sha256": "ea8836950d826f13953accb544d4a9f6ac50778b368867f53341260e38279d79",
+    "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-multi-v2-20261118/2026-11-18-multi-asset-v2-images.tar.gz"
+  },
+  "stored_data_scope": "All requests, responses, budgets, code versions, per-day aggregate scores and activity. Full exchange order-book traces were not collected by this evaluation runner."
+}

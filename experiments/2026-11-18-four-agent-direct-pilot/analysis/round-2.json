@@ -1,0 +1,42 @@
+{
+  "v4-1": {
+    "mean_pnl": -20.435,
+    "errors": 0,
+    "timeouts": 0,
+    "orders": 5658,
+    "fills": 5396,
+    "conversions": 608,
+    "rejected": 12022,
+    "decisions": 16000
+  },
+  "v4-2": {
+    "mean_pnl": 146.4325,
+    "errors": 0,
+    "timeouts": 0,
+    "orders": 8043,
+    "fills": 5886,
+    "conversions": 3531,
+    "rejected": 4153,
+    "decisions": 16000
+  },
+  "v41-1": {
+    "mean_pnl": -183.435625,
+    "errors": 0,
+    "timeouts": 0,
+    "orders": 73741,
+    "fills": 87894,
+    "conversions": 1364,
+    "rejected": 13977,
+    "decisions": 16000
+  },
+  "v41-2": {
+    "mean_pnl": 44.189375,
+    "errors": 0,
+    "timeouts": 0,
+    "orders": 3403,
+    "fills": 3233,
+    "conversions": 1453,
+    "rejected": 358,
+    "decisions": 16000
+  }
+}
