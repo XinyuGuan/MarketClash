@@ -103,6 +103,8 @@ Everything else is upstream CodeClash (other arenas, agents, tournaments, analys
 - [Feedback on the proposal](marketclash/doc/proposal-feedback.md) from John Yang.
 - [Office hour notes, 2026-10-26](marketclash/doc/office-hour-2026-10-26.md): how the project direction
   was chosen.
+- [Project follow-up transcript, 2026-11-11](marketclash/doc/project-follow-up-2026-11-11.md): guidance
+  after the midterm report on market extensions, model comparisons, and agent adaptation.
 - [Engine survey summary](marketclash/doc/engine-survey.md): open-source market simulators compared, and
   why MarketClash keeps its own engine.
 - [v1 checkpoint](marketclash/doc/v1-checkpoint.md): testable criteria for "agents compete in a meaningful
