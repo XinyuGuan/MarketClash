@@ -2,9 +2,10 @@ tournament:
   rounds: 2
 game:
   name: MarketClash
-  market: multi-pair-v1
+  market: multi-pair-v2
   sims_per_round: 2
   n_steps: 100
+  decision_timeout: 0.5
 players:
 - agent: dummy
   name: p1

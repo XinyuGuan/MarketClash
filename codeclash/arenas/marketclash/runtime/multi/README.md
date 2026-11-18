@@ -1,8 +1,10 @@
 # MarketClash multi-asset workspace
 
 Edit `trader.py`, implementing `on_step(obs) -> list[dict]`. Read `market_params.json` for this
-market's symbols, conversion baskets, fees and limits. `multi-pair-v1` has two interchangeable
-assets; `multi-basket-v1` has two independent assets and an ETF worth their sum.
+market's symbols, conversion baskets, fees and limits. The `multi-pair` markets have two interchangeable
+assets; the `multi-basket` markets have two independent assets and an ETF worth their sum.
+Version 2 uses dealers calibrated to learn from order flow. Write your own trading program;
+the workspace provides rules and a simulator, without complete reference trading strategies.
 
 Prices, cash and conversion fees are integer ticks (100 ticks = one dollar). Quantities are
 positive integers. Each asset has its own price-time-priority order book. Independent hidden
@@ -52,7 +54,8 @@ own price and need not preserve the fundamental conversion valuation relationshi
 
 Day logs have schema `market-multi-v1`, per-symbol `prices`, `trades`, `mark_price`, per-bot
 `final_position` and `fill_log`, plus conversion and rejection events and clearing balances.
-`--audit` adds integer account checks and snapshot opportunity diagnostics; `--reveal-fundamental`
+`--audit` adds integer account checks; the separate trusted engineering tools record snapshot
+opportunities. `--reveal-fundamental`
 adds hidden value paths to post-game logs only. Standard rounds do not reveal those paths.
 
 ```bash

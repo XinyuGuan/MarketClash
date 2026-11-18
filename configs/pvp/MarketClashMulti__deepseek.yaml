@@ -2,9 +2,10 @@ tournament:
   rounds: 5
 game:
   name: MarketClash
-  sims_per_round: 8
-  market: multi-pair-v1
-  timeout: 1800  # eight simulated days per development round
+  sims_per_round: 200
+  market: multi-pair-v2
+  decision_timeout: 0.5
+  timeout: 1800  # 200 simulated days; precision measurements are in experiments/2026-11-18-multi-asset-v2
 players:
 - agent: mini
   name: deepseek-v4-flash

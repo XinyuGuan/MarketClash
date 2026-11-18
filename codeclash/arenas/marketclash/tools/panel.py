@@ -39,16 +39,16 @@ HELD_OUT_MEAN = "held-out mean"
 
 
 def panel_members(multi=False) -> list[dict]:
-    if multi:
-        return [
-            {"name": n, "file": f"../multi_baselines/{n}.py"} for n in ("idle", "market_maker", "arbitrage", "momentum")
-        ]
-    """The frozen members, each checked against its recorded hash."""
-    members = json.loads((PANEL_DIR / "panel.json").read_text())["members"]
+    """Frozen references, including every helper module used by multi-asset policies."""
+    manifest = PANEL_DIR / ("multi-v2.json" if multi else "panel.json")
+    members = json.loads(manifest.read_text())["members"]
     for m in members:
-        digest = hashlib.sha256((PANEL_DIR / m["file"]).read_bytes()).hexdigest()
-        if digest != m["sha256"]:
-            raise SystemExit(f"panel member {m['name']} changed: {m['file']} no longer matches panel.json")
+        files = [(m["file"], m["sha256"])]
+        files.extend((v["file"], v["sha256"]) for v in m.get("dependencies", {}).values())
+        for filename, expected in files:
+            digest = hashlib.sha256((PANEL_DIR / filename).read_bytes()).hexdigest()
+            if digest != expected:
+                raise SystemExit(f"panel member {m['name']} changed: {filename} no longer matches {manifest.name}")
     return members
 
 
@@ -168,6 +168,8 @@ def main(argv: list[str] | None = None) -> int:
         target = args.out / "versions" / "_panel" / m["name"] / "trader.py"
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(PANEL_DIR / m["file"], target)
+        for name, dependency in m.get("dependencies", {}).items():
+            shutil.copyfile(PANEL_DIR / dependency["file"], target.parent / name)
     jobs = plan(versions, plan_markets, members, args.days)
     (args.out / "jobs.json").write_text(json.dumps(jobs, indent=1))
     print(

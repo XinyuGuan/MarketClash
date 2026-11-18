@@ -38,11 +38,17 @@ def table(runs: list[Path]) -> dict[str, dict[str, float]]:
     """Bot label -> market -> mean daily static PnL, for the starter and each run's final versions."""
     out: dict[str, dict[str, float]] = {}
     for run in runs:
-        means = static_means(run / "rankings" / "results.json") | static_means(
-            run / "rankings-heldout-v1" / "results.json"
-        )
-        players = json.loads((run / "outcomes.json").read_text())["players"]
-        finals = {p: int(row["final"].rsplit(" r", 1)[1]) for p, row in players.items()}
+        means = static_means(run / "rankings" / "results.json")
+        heldout = run / "rankings-heldout-v1" / "results.json"
+        if heldout.exists():
+            means |= static_means(heldout)
+        outcomes = run / "outcomes.json"
+        if outcomes.exists():
+            players = json.loads(outcomes.read_text())["players"]
+            finals = {p: int(row["final"].rsplit(" r", 1)[1]) for p, row in players.items()}
+        else:
+            # rankings.py evaluates distinct versions; use the last scored version per player.
+            finals = {p: max(r for player, r, _ in means if player == p) for p, _, _ in means}
         for (player, rnd, market), x in means.items():
             if rnd == 0:
                 out.setdefault("starter", {})[market] = x
@@ -76,6 +82,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("runs", type=Path, nargs="+", help="Scored tournament directories, such as logs/c6")
     parser.add_argument("--retest", type=Path, help="retest.json from retest.py, for the noise floor and v1 vs v2")
     parser.add_argument("--out", type=Path, required=True, help="Output path without extension (.json and .md)")
+    parser.add_argument("--markets", help="Compare every pair of these named markets; use for multi-asset runs")
     args = parser.parse_args(argv)
     scores = table(args.runs)
     bots = sorted(scores)
@@ -106,29 +113,43 @@ def main(argv: list[str] | None = None) -> int:
                     "taus": m["kendall_tau_between_blocks"]["all"],
                 }
             )
-    rows += [
-        compare("v1 vs v2", [(col("v1"), col("v2"))]),
-        compare("H configuration vs H configuration (parameters differ)", list(itertools.combinations(map(col, h), 2))),
-        compare(
-            "H_v1 configuration vs H_v1 configuration (parameters differ)",
-            list(itertools.combinations(map(col, hv1), 2)),
-        ),
-        compare("matched twins (mechanisms differ)", [(col(a), col(b)) for a, b in twins]),
-        compare("H configuration vs H_v1 configuration (both differ)", [(col(a), col(b)) for a in h for b in hv1]),
-        compare("v1 vs H_v1 average (same mechanisms)", [(col("v1"), avg(hv1))]),
-        compare("v2 vs H average (same mechanisms)", [(col("v2"), avg(h))]),
-        compare("v2 vs H_v1 average (other mechanisms)", [(col("v2"), avg(hv1))]),
-        compare("v1 vs H average (other mechanisms)", [(col("v1"), avg(h))]),
-    ]
+    if args.markets:
+        chosen = args.markets.split(",")
+        if len(set(chosen)) < 2 or any(m not in markets for m in chosen):
+            parser.error("Choose at least two distinct markets scored for every program")
+        rows += [compare(f"{a} vs {b}", [(col(a), col(b))]) for a, b in itertools.combinations(chosen, 2)]
+    else:
+        if not {"v1", "v2"}.issubset(markets) or not h or not hv1:
+            parser.error("Use --markets to compare non-legacy market sets")
+        rows += [
+            compare("v1 vs v2", [(col("v1"), col("v2"))]),
+            compare(
+                "H configuration vs H configuration (parameters differ)", list(itertools.combinations(map(col, h), 2))
+            ),
+            compare(
+                "H_v1 configuration vs H_v1 configuration (parameters differ)",
+                list(itertools.combinations(map(col, hv1), 2)),
+            ),
+            compare("matched twins (mechanisms differ)", [(col(a), col(b)) for a, b in twins]),
+            compare("H configuration vs H_v1 configuration (both differ)", [(col(a), col(b)) for a in h for b in hv1]),
+            compare("v1 vs H_v1 average (same mechanisms)", [(col("v1"), avg(hv1))]),
+            compare("v2 vs H average (same mechanisms)", [(col("v2"), avg(h))]),
+            compare("v2 vs H_v1 average (other mechanisms)", [(col("v2"), avg(hv1))]),
+            compare("v1 vs H average (other mechanisms)", [(col("v1"), avg(h))]),
+        ]
     result = {"bots": bots, "h": h, "h_v1": hv1, "matched_twins": len(twins), "comparisons": rows}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.with_suffix(".json").write_text(json.dumps(result, indent=1))
     lines = [
         "# Ranking Agreement Across Settings",
         "",
-        f"The starter and {len(bots) - 1} final versions, ranked by static score. H has {len(h)} configurations, "
-        f"H_v1 {len(hv1)}, of which {len(twins)} are matched twins of H's. Kendall's tau-b between two rankings, "
-        "and the share of bot pairs whose order flips.",
+        f"The starter and {len(bots) - 1} final versions, ranked by static score. "
+        + (
+            f"Selected markets: {args.markets}. "
+            if args.markets
+            else f"H has {len(h)} configurations, H_v1 {len(hv1)}, of which {len(twins)} are matched twins of H's. "
+        )
+        + "Kendall's tau-b between two rankings, and the share of bot pairs whose order flips.",
         "",
         "| Comparison | Pairs of rankings | τ mean (lowest) | Pairs flipped, mean (highest) |",
         "|---|---|---|---|",

@@ -24,7 +24,16 @@ Opt-in markets use an independent engine and `keyed_v1`; v1/v2 are unchanged.
 |---|---|---|
 | `multi-pair-v1` | A and equivalent B | 1 A ↔ 1 B, 10 ticks per batch |
 | `multi-basket-v1` | independent A, B and basket F | 1 A + 1 B ↔ 1 F, 10 ticks per batch |
+| `multi-pair-v2` | same contract; v2 background and per-symbol P1 dealers | 1 A ↔ 1 B, 10 ticks per batch |
+| `multi-basket-v2` | same ETF contract; v2 background and per-symbol P1 dealers | 1 A + 1 B ↔ 1 F, 10 ticks per batch |
 
 Each symbol has a position limit of 30, counting outstanding orders. All values are synthetic.
 The multi-asset rules are in `runtime/multi/README.md`; task validation is documented in
 `marketclash/doc/multi-asset-validation-v1.md` from the repository root.
+
+Multi-v2 has its own [fixed calibration and validation protocol](../../../../experiments/2026-11-18-multi-asset-v2/protocol.md)
+and [verification record](../../../../experiments/2026-11-18-multi-asset-v2/README.md).
+`engine_version: multi-v2` selects `codeclash/marketclash:multi-v2`; a missing version means the historical
+multi-v1 image. Restore old images from the archives instead of rebuilding their tags with new code.
+Build the new image using `python -m codeclash.arenas.marketclash.images`, which sends only the runtime
+to Docker. Reference implementations and experiment artifacts are excluded from the build context.

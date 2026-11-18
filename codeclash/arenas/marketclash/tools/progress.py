@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "runtime"))
 
 from evaluate import EVAL_SEED, Estimate, Scenario, estimate, market_json, paired, run_lineup, series  # noqa: E402
 from market.background import DEFAULT_BACKGROUND  # noqa: E402
+from multi_asset_spec import MULTI_IMAGE, image_for_params  # noqa: E402
 
 ARENA_DIR = Path(__file__).resolve().parents[1]
 IMAGE = "codeclash/marketclash"
@@ -240,29 +241,53 @@ def plan_jobs(versions: list[dict], market: tuple[str, dict] | None = None) -> l
 
 def run_in_docker(out: Path, jobs: int = CONTAINER_JOBS) -> None:
     planned = json.loads((out / "jobs.json").read_text())
-    multi = any("symbols" in json.loads(j.get("scenario", {}).get("market_params") or "{}") for j in planned)
-    image = "codeclash/marketclash:multi-v1" if multi else IMAGE
-    subprocess.run(
-        [
-            "docker", "run", "--rm", "--network", "none",
-            "-v", f"{ARENA_DIR}:/mc:ro",
-            "-v", f"{out.resolve()}:/out",
-            image, "python", "/mc/tools/progress.py", "--worker", "/out", "--jobs", str(jobs),
-        ],
-        check=True,
-    )  # fmt: skip
+    params = [json.loads(j.get("scenario", {}).get("market_params") or "{}") for j in planned]
+    images = {image_for_params(p) if "symbols" in p else IMAGE for p in params}
+    if len(images) != 1:
+        raise ValueError("Evaluate different engine images in separate output directories")
+    image = images.pop()
+    # New multi-asset evaluations keep trusted tools/references below /root. Policies
+    # receive only their own source tree and the clean simulator from the image.
+    private_tools = image == MULTI_IMAGE
+    mount = "/root/marketclash" if private_tools else "/mc"
+    output_mount = "/root/evaluation" if private_tools else "/out"
+    cmd = [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "-v",
+        f"{ARENA_DIR}:{mount}:ro",
+        "-v",
+        f"{out.resolve()}:{output_mount}",
+        image,
+        "python",
+        f"{mount}/tools/progress.py",
+        "--worker",
+        output_mount,
+        "--jobs",
+        str(jobs),
+    ]
+    if private_tools:
+        cmd += ["--runtime", "/workspace"]
+    subprocess.run(cmd, check=True)
 
 
 # --- Worker (inside the container) ---
 
 
-def worker(out: Path, n_jobs: int = CONTAINER_JOBS) -> None:
+def worker(out: Path, n_jobs: int = CONTAINER_JOBS, runtime: Path | None = None) -> None:
     """Run every planned lineup that has no result yet; results are saved after each lineup.
 
     A job may name a market (`scenario`: Scenario fields, `market`: its label) and a base `seed`;
     without them it runs the default scenario on the evaluation seeds.
     """
-    sandbox = Path("/tmp/versions")
+    if runtime is not None:
+        import evaluate
+
+        evaluate.RUNTIME_DIR = runtime
+    sandbox = Path("/root/versions" if runtime is not None else "/tmp/versions")
     if not sandbox.exists():
         shutil.copytree(out / "versions", sandbox)
         subprocess.run(["chmod", "-R", "a+rwX", str(sandbox)], check=True)
@@ -434,6 +459,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, help="Working and output directory")
     parser.add_argument("--worker", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--jobs", type=int, default=CONTAINER_JOBS, help=argparse.SUPPRESS)
+    parser.add_argument("--runtime", type=Path, help=argparse.SUPPRESS)
     parser.add_argument(
         "--decision-timeout",
         type=float,
@@ -443,7 +469,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--plan-only", action="store_true", help="Rebuild versions and plan jobs, do not run")
     args = parser.parse_args(argv)
     if args.worker:
-        worker(args.worker, args.jobs)
+        worker(args.worker, args.jobs, args.runtime)
         return 0
     args.out.mkdir(parents=True, exist_ok=True)
     versions = rebuild_versions(args.tournament, args.out)

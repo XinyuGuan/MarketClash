@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from evaluate import Scenario, estimate, market_json, series  # noqa: E402
 from progress import run_in_docker  # noqa: E402
-from rankings import kendall_tau  # noqa: E402
+from rankings import kendall_tau, select_markets  # noqa: E402
 
 RETEST_SEED = 30_000_000
 """Disjoint from every other seed set: evaluation (1,000,000), checkpoint set B (2,000,000), calibration
@@ -48,7 +48,15 @@ def bots(runs: list[Path]) -> list[dict]:
     """The common starter, then each run's final versions, labelled `<run> <player> r<round>`."""
     out = []
     for run in runs:
-        players = json.loads((run / "outcomes.json").read_text())["players"]
+        outcomes = run / "outcomes.json"
+        if outcomes.exists():
+            players = json.loads(outcomes.read_text())["players"]
+        else:
+            # Multi-asset runs need not have the single-asset held-out outcome report.
+            players = {}
+            for version in sorted(json.loads((run / "progress/versions.json").read_text()), key=lambda v: v["round"]):
+                player = version["player"]
+                players[player] = {"final": f"{player} r{version['round']}"}
         if not out:
             first = next(iter(players))
             out.append({"label": "starter", "src": run / "progress" / "versions" / first / "r0" / "trader.py"})
@@ -65,12 +73,15 @@ def bots(runs: list[Path]) -> list[dict]:
     return out
 
 
-def report(labels: list[str], scores: dict[str, dict[str, list[list[float]]]]) -> dict:
-    out = {"blocks": BLOCKS, "block_days": BLOCK_DAYS, "seed": RETEST_SEED, "markets": {}}
+def report(
+    labels: list[str], scores: dict[str, dict[str, list[list[float]]]], block_days=BLOCK_DAYS, seed=RETEST_SEED
+) -> dict:
+    blocks = len(next(iter(scores.values()))[labels[0]])
+    out = {"blocks": blocks, "block_days": block_days, "seed": seed, "markets": {}}
     for market, by_bot in scores.items():
         means = {label: [statistics.fmean(block) for block in by_bot[label]] for label in labels}
         taus, flips = [], []
-        for a, b in itertools.combinations(range(BLOCKS), 2):
+        for a, b in itertools.combinations(range(blocks), 2):
             xa, xb = [means[label][a] for label in labels], [means[label][b] for label in labels]
             taus.append(kendall_tau(xa, xb))
             pairs = list(itertools.combinations(range(len(labels)), 2))
@@ -127,37 +138,48 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("runs", type=Path, nargs="+", help="Scored tournament directories, such as logs/c6")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--plan-only", action="store_true")
+    parser.add_argument("--markets", default="v1,v2", help="Named markets, including multi-pair-v2 and multi-basket-v2")
+    parser.add_argument("--blocks", type=int, default=BLOCKS)
+    parser.add_argument("--block-days", type=int, default=BLOCK_DAYS)
+    parser.add_argument("--seed", type=int, default=RETEST_SEED)
     args = parser.parse_args(argv)
+    if args.blocks < 2 or args.block_days < 2:
+        parser.error("Use at least two blocks of two days")
+    selected = select_markets(args.markets.split(","))
+    kinds = {"symbols" in json.loads(s["market_params"] or "{}") for s in selected.values()}
+    if len(kinds) != 1:
+        parser.error("Retest single-asset and multi-asset policies separately")
     lineup = bots(args.runs)
     args.out.mkdir(parents=True, exist_ok=True)
     for b in lineup:
         dest = args.out / b["path"]
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(b["src"], dest)
+        shutil.copytree(b["src"].parent, dest.parent, dirs_exist_ok=True, symlinks=True)
     jobs = [
-        {"kind": "static", "player": b["label"], "round": block, "market": market, "days": BLOCK_DAYS,
-         "seed": RETEST_SEED + block * BLOCK_DAYS, "scenario": scenario, "agents": {"bot": b["path"]}}
-        for market, scenario in MARKETS.items()
-        for block in range(BLOCKS)
+        {"kind": "static", "player": b["label"], "round": block, "market": market, "days": args.block_days,
+         "seed": args.seed + block * args.block_days, "scenario": scenario, "agents": {"bot": b["path"]}}
+        for market, scenario in selected.items()
+        for block in range(args.blocks)
         for b in lineup
     ]  # fmt: skip
     (args.out / "jobs.json").write_text(json.dumps(jobs, indent=1))
     (args.out / "bots.json").write_text(json.dumps([{**b, "src": str(b["src"])} for b in lineup], indent=1))
-    print(f"{len(lineup)} bots x {len(MARKETS)} markets x {BLOCKS} blocks, {len(jobs)} lineups of {BLOCK_DAYS} days")
+    print(
+        f"{len(lineup)} bots x {len(selected)} markets x {args.blocks} blocks, {len(jobs)} lineups of {args.block_days} days"
+    )
     if args.plan_only:
         return 0
     run_in_docker(args.out, jobs=CONTAINER_JOBS)
 
     results = json.loads((args.out / "results.json").read_text())
-    scores = {market: {b["label"]: [] for b in lineup} for market in MARKETS}
-    for market in MARKETS:
-        for block in range(BLOCKS):
+    scores = {market: {b["label"]: [] for b in lineup} for market in selected}
+    for market in selected:
+        for block in range(args.blocks):
             for b in lineup:
                 key = json.dumps(
                     {"kind": "static", "player": b["label"], "round": block, "market": market}, sort_keys=True
                 )
                 scores[market][b["label"]].append(series(results[key]["days"], "bot"))
-    result = report([b["label"] for b in lineup], scores)
+    result = report([b["label"] for b in lineup], scores, args.block_days, args.seed)
     (args.out / "retest.json").write_text(json.dumps(result, indent=1))
     (args.out / "retest.md").write_text(markdown(result))
     print(markdown(result))

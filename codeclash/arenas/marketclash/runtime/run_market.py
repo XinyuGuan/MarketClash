@@ -79,7 +79,7 @@ def summarize(days: list[dict]) -> dict:
     return summary
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, *, opportunity_probe=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--agent", action="append", default=[], help="NAME=PATH to a trader.py (repeatable)")
     parser.add_argument("--sims", type=int, default=3, help="Number of simulated trading days")
@@ -151,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
     uids = bot_uids(agents)
     try:
         with private_bot_dirs(agents, uids) if args.isolate_bots else contextlib.nullcontext():
-            return _run(args, agents, output, log_dir, uids)
+            return _run(args, agents, output, log_dir, uids, opportunity_probe=opportunity_probe)
     finally:
         for d, mode in private.items():
             d.chmod(mode)
@@ -197,7 +197,15 @@ def bot_seed(day_seed: int) -> int:
     return int.from_bytes(hashlib.sha256(f"{day_seed}:bot".encode()).digest()[:4], "big")
 
 
-def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir: Path, uids: dict[str, int]) -> int:
+def _run(
+    args: argparse.Namespace,
+    agents: dict[str, str],
+    output: Path,
+    log_dir: Path,
+    uids: dict[str, int],
+    *,
+    opportunity_probe=None,
+) -> int:
     days_by_player: dict[str, list[dict]] = {name: [] for name in agents}
     for day_idx in range(args.sims):
         seed = args.day_seeds[day_idx] if args.day_seeds is not None else args.seed + day_idx
@@ -220,6 +228,7 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
         }
         try:
             day_type = MultiAssetTradingDay if "symbols" in args.market_params else TradingDay
+            extra = {"opportunity_probe": opportunity_probe} if day_type is MultiAssetTradingDay else {}
             day = day_type(
                 controllers,
                 seed=seed,
@@ -230,6 +239,7 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
                 market_params=args.market_params,
                 rng_mode=args.rng_mode,
                 audit=args.audit,
+                **extra,
             ).run()
         finally:
             for controller in controllers.values():

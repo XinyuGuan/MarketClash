@@ -18,6 +18,7 @@ import json
 import math
 import os
 import random
+import shutil
 import statistics
 import subprocess
 import sys
@@ -116,7 +117,23 @@ def series(days: list[dict], bot: str, field: str = "pnl") -> list[float]:
 
 
 def _run_chunk(agents: dict[str, Path], seed: int, n_days: int, scenario: Scenario, workdir: Path) -> list[dict]:
+    private = json.loads(scenario.market_params or "{}").get("engine_version") == "multi-v2"
+    output_dir = workdir
+    if private:
+        # Each concurrent chunk gets its own copies: uid/chmod changes cannot race.
+        workdir.mkdir(parents=True, exist_ok=True)
+        workdir.parent.chmod(0o755)
+        workdir.chmod(0o755)
+        copied = {}
+        for i, (name, path) in enumerate(agents.items()):
+            target = workdir / "policies" / str(i)
+            shutil.copytree(Path(path).parent, target, symlinks=True)
+            copied[name] = target / Path(path).name
+        agents = copied
+        output_dir = workdir / "results"
     cmd = [sys.executable, "run_market.py", "--sims", str(n_days), "--seed", str(seed)]
+    if private:
+        cmd.append("--isolate-bots")
     cmd += [
         "--steps",
         str(scenario.steps),
@@ -125,7 +142,7 @@ def _run_chunk(agents: dict[str, Path], seed: int, n_days: int, scenario: Scenar
         "--decision-timeout",
         str(scenario.decision_timeout),
     ]
-    cmd += ["--output", str(workdir / "results.json")]
+    cmd += ["--output", str(output_dir / "results.json")]
     if scenario.background is not None:
         cmd += ["--background", scenario.background]
     cmd += ["--market-params", scenario.market_params or "{}"]  # explicit: the runner's own default is v2
@@ -142,7 +159,7 @@ def _run_chunk(agents: dict[str, Path], seed: int, n_days: int, scenario: Scenar
         raise RuntimeError(f"runner failed (seed {seed}): {proc.stderr[-2000:]}")
     days = []
     for i in range(n_days):
-        log = json.loads((workdir / "days" / f"day_{i}.json").read_text())
+        log = json.loads((output_dir / "days" / f"day_{i}.json").read_text())
         bots = {name: {k: stats[k] for k in BOT_FIELDS} for name, stats in log["bots"].items()}
         if scenario.attribution:
             for name, stats in log["bots"].items():

@@ -11,11 +11,12 @@ import pytest
 ARENA = Path(__file__).resolve().parents[2] / "codeclash/arenas/marketclash"
 sys.path.insert(0, str(ARENA / "runtime"))
 sys.path.insert(0, str(ARENA / "tools"))
+sys.path.insert(0, str(ARENA / "multi_baselines"))
 
 import run_market
 from market.multi_asset import CLEARING, MultiAssetTradingDay
 from market.orderbook import OrderBook
-from multi_asset_spec import MULTI_IMAGE, MarketSpec
+from multi_asset_spec import LEGACY_MULTI_IMAGE, MULTI_IMAGE, MarketSpec
 from multi_asset_strategy import Arbitrage, opportunities
 
 
@@ -57,6 +58,7 @@ def day(params=None, bots=None, steps=10, background="", **kwargs):
         market_params=params or pair(),
         background_spec=background,
         audit=True,
+        opportunity_probe=opportunities,
         **kwargs,
     )
 
@@ -304,7 +306,8 @@ def test_arena_workspace_image_validation_and_legacy_defaults(monkeypatch):
     from tests.arenas.test_marketclash import make_arena, trader_outputs
 
     arena = make_arena({"market": "multi-pair-v1"})
-    assert arena.image_name == MULTI_IMAGE
+    assert arena.image_name == LEGACY_MULTI_IMAGE
+    assert make_arena({"market": "multi-pair-v2"}).image_name == MULTI_IMAGE
     assert make_arena().image_name == "codeclash/marketclash"
     monkeypatch.setattr(CodeArena, "get_environment", lambda *args: MockEnvironment())
     command = arena.get_environment()._executed_commands[0]

@@ -13,7 +13,7 @@ from pathlib import Path
 
 from codeclash.agents.player import Player
 from codeclash.arenas.arena import CodeArena, RoundStats
-from codeclash.arenas.marketclash.runtime.multi_asset_spec import MULTI_IMAGE, MarketSpec
+from codeclash.arenas.marketclash.runtime.multi_asset_spec import LEGACY_MULTI_IMAGE, MarketSpec, image_for_params
 from codeclash.constants import RESULT_TIE
 from codeclash.utils.environment import assert_zero_exit_code
 
@@ -126,7 +126,24 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
 
     @property
     def image_name(self):
-        return MULTI_IMAGE if self._multi_spec() else super().image_name
+        spec = self._multi_spec()
+        return image_for_params(spec.params) if spec else super().image_name
+
+    def build_image(self):
+        if self.image_name == LEGACY_MULTI_IMAGE:
+            result = subprocess.run(["docker", "image", "inspect", LEGACY_MULTI_IMAGE], capture_output=True)
+            if result.returncode:
+                raise RuntimeError(
+                    "Restore the frozen multi-v1 image from experiment archives; do not rebuild it with new source"
+                )
+            return
+        if self._multi_spec():
+            from codeclash.arenas.marketclash.images import build_multi_image
+
+            with CodeArena._build_lock:
+                build_multi_image()
+            return
+        super().build_image()
 
     def __init__(self, config, **kwargs):
         params = market_params(config["game"].get("market", "v2"), config["game"].get("market_params"))

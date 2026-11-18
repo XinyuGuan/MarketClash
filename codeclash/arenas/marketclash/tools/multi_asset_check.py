@@ -5,13 +5,17 @@ No LLM calls. Criteria are documented in marketclash/doc/multi-asset-validation-
 
 import argparse
 import json
-import subprocess
 import sys
 from pathlib import Path
 
 from evaluate import estimate
 
 ARENA = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ARENA / "runtime"))
+sys.path.insert(0, str(ARENA / "multi_baselines"))
+
+import run_market  # noqa: E402
+from multi_asset_strategy import opportunities  # noqa: E402
 
 
 def completed_cycles(day, name):
@@ -64,7 +68,9 @@ def scorecard(days):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--market", choices=("multi-pair-v1", "multi-basket-v1"), required=True)
+    parser.add_argument(
+        "--market", choices=("multi-pair-v1", "multi-basket-v1", "multi-pair-v2", "multi-basket-v2"), required=True
+    )
     parser.add_argument("--days", type=int, default=8)
     parser.add_argument("--steps", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=5_000_000)
@@ -72,8 +78,6 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     cmd = [
-        sys.executable,
-        str(ARENA / "runtime/run_market.py"),
         "--sims",
         str(args.days),
         "--steps",
@@ -90,7 +94,7 @@ def main():
     ]
     for name in ("idle", "market_maker", "arbitrage", "momentum"):
         cmd.extend(["--agent", f"{name}={ARENA / 'multi_baselines' / (name + '.py')}"])
-    subprocess.run(cmd, check=True)
+    run_market.main(cmd, opportunity_probe=opportunities)
     days = [json.loads((args.out / "days" / f"day_{i}.json").read_text()) for i in range(args.days)]
     report = scorecard(days)
     report["market"] = args.market

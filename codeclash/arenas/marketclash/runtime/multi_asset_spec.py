@@ -3,14 +3,21 @@
 import copy
 import re
 
-MULTI_IMAGE = "codeclash/marketclash:multi-v1"
+LEGACY_MULTI_IMAGE = "codeclash/marketclash:multi-v1"
+MULTI_IMAGE = "codeclash/marketclash:multi-v2"
+
+
+def image_for_params(params):
+    return MULTI_IMAGE if params.get("engine_version", "multi-v1") == "multi-v2" else LEGACY_MULTI_IMAGE
 
 
 class MarketSpec:
     def __init__(self, params):
         self.params = copy.deepcopy(params)
-        if not isinstance(params, dict) or set(params) - {"symbols", "conversions", "limits"}:
+        if not isinstance(params, dict) or set(params) - {"symbols", "conversions", "limits", "engine_version"}:
             raise ValueError("multi-asset parameters require symbols, conversions and optional limits")
+        if params.get("engine_version", "multi-v1") not in ("multi-v1", "multi-v2"):
+            raise ValueError("unknown multi-asset engine_version")
         symbols = params.get("symbols")
         if not isinstance(symbols, dict) or not symbols:
             raise ValueError("symbols must be a nonempty object")

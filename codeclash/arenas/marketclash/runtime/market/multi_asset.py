@@ -6,7 +6,6 @@ import time
 from dataclasses import dataclass, field
 
 from multi_asset_spec import MarketSpec
-from multi_asset_strategy import opportunities
 
 from market.background import DEFAULT_BACKGROUND, TRADER_TYPES, MarketState, parse_background_spec
 from market.fundamental import Activity, FundamentalValue
@@ -49,6 +48,7 @@ class MultiAssetTradingDay:
         reveal_fundamental=False,
         rng_mode="keyed_v1",
         audit=False,
+        opportunity_probe=None,
     ):
         self.spec = MarketSpec(market_params)
         if mark not in MARK_MODES or n_steps <= 0:
@@ -58,6 +58,7 @@ class MultiAssetTradingDay:
         self.bots = dict(sorted(bots.items()))
         self.seed, self.n_steps, self.mark = seed, n_steps, mark
         self.reveal_fundamental, self.audit = reveal_fundamental, audit
+        self.opportunity_probe = opportunity_probe
         self.symbols, self.limits = self.spec.symbols, self.spec.limits
         ids = itertools.count(1)
         self.books = {s: OrderBook(lambda: next(ids)) for s in self.symbols}
@@ -305,13 +306,13 @@ class MultiAssetTradingDay:
                 )
                 for s, b in self.books.items()
             }
-            if self.audit:
+            if self.audit and self.opportunity_probe is not None:
                 snapshot = self.spec.validation_observation(self.n_steps)
                 for symbol, book in self.books.items():
                     snapshot["symbols"][symbol].update(
                         bids=book.depth(BUY, DEPTH_LEVELS), asks=book.depth(SELL, DEPTH_LEVELS)
                     )
-                candidates = opportunities(snapshot)
+                candidates = self.opportunity_probe(snapshot)
                 self.opportunity_log.append({"step": step, "best": candidates[0] if candidates else None})
             for name, controller in self.bots.items():
                 controller.send(self.observation(name, previous), step)
