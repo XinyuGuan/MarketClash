@@ -32,8 +32,9 @@ YYYY-MM-DD-experiment-name/
 
 ## 备份与恢复
 
-文档、配置、结果摘要和图表由 Git 保存。大文件存放在本仓库的
-[实验归档 Release](https://github.com/XinyuGuan/MarketClash/releases/tag/experiment-archives-20261118)，
+文档、配置、结果摘要和图表由 Git 保存。大文件存放在本仓库各实验对应的 Release：
+[历史实验归档](https://github.com/XinyuGuan/MarketClash/releases/tag/experiment-archives-20261118) 和
+[多资产 v2 归档](https://github.com/XinyuGuan/MarketClash/releases/tag/experiment-multi-v2-20261118)，
 与代码版本发布分开；仓库为私有，下载需要访问权限。每项实验的 `archive.json` 列出对应资产及校验值。
 数据包保留仓库相对路径，并包含逐文件 SHA-256 清单；容器镜像另外保存为可 `docker load` 的包。
 源码包包含当时版本的代码和依赖锁文件，不包含 `.env` 或认证信息。

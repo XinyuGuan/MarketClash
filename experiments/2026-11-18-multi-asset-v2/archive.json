@@ -1,0 +1,34 @@
+{
+  "experiment": "2026-11-18-multi-asset-v2",
+  "archived_on": "2026-11-18",
+  "source_commit": "4db378ab4ac166848b88aed39623b9c3a8c3214f",
+  "release_tag": "experiment-multi-v2-20261118",
+  "repository": "XinyuGuan/MarketClash",
+  "raw_paths": [
+    "experiments/2026-11-18-multi-asset-v2/artifacts"
+  ],
+  "missing": [],
+  "inventory": {
+    "path": "experiments/2026-11-18-multi-asset-v2/inventory.json",
+    "sha256": "b73c2e41c952e0222a2a97d0828e8ae5a37e2f7bd13567fab84933a6fe2bcd8f",
+    "files": 5858,
+    "bytes": 404455319
+  },
+  "credential_scan": "Source/data payloads, including nested archives, checked against locally configured credentials and common token/private-key patterns; no matches. Environment files excluded. Image built from runtime-only context.",
+  "assets": [
+    {
+      "name": "2026-11-18-multi-asset-v2-data.tar.gz",
+      "kind": "data",
+      "bytes": 369649076,
+      "sha256": "1dc058f24bf7026d029d0fcd5d902b2b7613c3beff6385ff552369140815bff8",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-multi-v2-20261118/2026-11-18-multi-asset-v2-data.tar.gz"
+    },
+    {
+      "name": "2026-11-18-multi-asset-v2-images.tar.gz",
+      "kind": "images",
+      "bytes": 99339801,
+      "sha256": "ea8836950d826f13953accb544d4a9f6ac50778b368867f53341260e38279d79",
+      "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-multi-v2-20261118/2026-11-18-multi-asset-v2-images.tar.gz"
+    }
+  ]
+}
