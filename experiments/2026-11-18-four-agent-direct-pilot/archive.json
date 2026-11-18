@@ -31,5 +31,8 @@
     "sha256": "ea8836950d826f13953accb544d4a9f6ac50778b368867f53341260e38279d79",
     "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-multi-v2-20261118/2026-11-18-multi-asset-v2-images.tar.gz"
   },
-  "stored_data_scope": "All requests, responses, budgets, code versions, per-day aggregate scores and activity. Full exchange order-book traces were not collected by this evaluation runner."
+  "stored_data_scope": "All requests, responses, budgets, code versions, per-day aggregate scores and activity. Full exchange order-book traces were not collected by this evaluation runner.",
+  "experiment_scripts_commit": "76e128be51efd8b95e63745b3ac02b0e34900208",
+  "download_verified_on": "2026-11-18",
+  "download_verification": "Downloaded from GitHub Release; archive size, SHA-256 and every inventory file hash match."
 }

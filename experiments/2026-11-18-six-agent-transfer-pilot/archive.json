@@ -24,5 +24,8 @@
       "url": "https://github.com/XinyuGuan/MarketClash/releases/download/experiment-four-agent-pilot-20261118/2026-11-18-six-agent-transfer-pilot-data.tar.gz"
     }
   ],
-  "status": "Two aborted terminal-agent attempts; no completed competitive-development rounds."
+  "status": "Two aborted terminal-agent attempts; no completed competitive-development rounds.",
+  "experiment_scripts_commit": "76e128be51efd8b95e63745b3ac02b0e34900208",
+  "download_verified_on": "2026-11-18",
+  "download_verification": "Downloaded from GitHub Release; archive size, SHA-256 and every inventory file hash match."
 }

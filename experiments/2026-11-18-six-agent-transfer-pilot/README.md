@@ -8,3 +8,6 @@
 
 所有现存配置、轨迹和日志均保留。当前有效实验是
 [四 agent 直接代码提交实验](../2026-11-18-four-agent-direct-pilot/README.md)。
+
+原始记录备份在[实验 Release](https://github.com/XinyuGuan/MarketClash/releases/tag/experiment-four-agent-pilot-20261118)，
+文件名、大小和校验值见 `archive.json`。解压数据包后恢复 `artifacts/`；这些失败尝试没有有效的最终评分。
