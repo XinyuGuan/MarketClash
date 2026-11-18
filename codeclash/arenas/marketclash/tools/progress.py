@@ -102,8 +102,7 @@ def rebuild_versions(tournament: Path, out: Path) -> list[dict]:
         shutil.move(out / "archive" / "codeclash/arenas/marketclash/runtime", base)
         shutil.rmtree(out / "archive")
         # The archive has the default market's file; the arena commits the tournament's before any turn.
-        if (base / "market_params.json").exists():
-            (base / "market_params.json").write_text(starting_market_file(tournament))
+        configure_starting_workspace(base, tournament)
 
     versions = []
     for player in players:
@@ -130,6 +129,15 @@ def rebuild_versions(tournament: Path, out: Path) -> list[dict]:
     return versions
 
 
+def configure_starting_workspace(base: Path, tournament: Path):
+    if (base / "market_params.json").exists():
+        params = starting_market_file(tournament)
+        (base / "market_params.json").write_text(params)
+        if "symbols" in json.loads(params):
+            for name in ("README.md", "trader.py"):
+                shutil.copyfile(base / "multi" / name, base / name)
+
+
 def round0_config(tournament: Path) -> dict:
     """The runner's config in round 0's results, which records the market played."""
     with tarfile.open(tournament / "rounds" / "round_0.tar.gz") as tar:
@@ -142,15 +150,32 @@ def starting_market_file(tournament: Path) -> str:
     return json.dumps(round0_config(tournament).get("market_params") or {}, indent=1, sort_keys=True) + "\n"
 
 
-def tournament_market(tournament: Path) -> tuple[str, dict] | None:
-    """(label, Scenario fields) of the market round 0 was played in; None for the engine's defaults."""
+def tournament_market(tournament: Path, *, decision_timeout: float = 0.5) -> tuple[str, dict] | None:
+    """Preserve market semantics; keep the established, separately configured evaluation timeout."""
     config = round0_config(tournament)
     params = config.get("market_params") or {}
-    if not params and config["background"] == DEFAULT_BACKGROUND:
-        return None
     text = json.dumps(params, sort_keys=True) if params else None
+    scenario = Scenario(
+        background=config["background"],
+        market_params=text,
+        steps=config.get("steps", 1000),
+        mark=config.get("mark", "fundamental"),
+        decision_timeout=decision_timeout,
+        rng_mode=config.get("rng_mode"),
+        evaluation_source_timeout=config.get("decision_timeout"),
+    )
+    # Keep historical default-v1 job identities. The original config remains in round 0.
+    if (
+        not params
+        and config["background"] == DEFAULT_BACKGROUND
+        and scenario.steps == 1000
+        and scenario.mark == "fundamental"
+        and decision_timeout == 0.5
+        and scenario.rng_mode in (None, "legacy")
+    ):
+        return None
     label = "v2" if text == market_json("v2") and config["background"] == DEFAULT_BACKGROUND else "tournament"
-    return label, asdict(Scenario(background=config["background"], market_params=text))
+    return label, asdict(scenario)
 
 
 def plan_jobs(versions: list[dict], market: tuple[str, dict] | None = None) -> list[dict]:
@@ -214,12 +239,15 @@ def plan_jobs(versions: list[dict], market: tuple[str, dict] | None = None) -> l
 
 
 def run_in_docker(out: Path, jobs: int = CONTAINER_JOBS) -> None:
+    planned = json.loads((out / "jobs.json").read_text())
+    multi = any("symbols" in json.loads(j.get("scenario", {}).get("market_params") or "{}") for j in planned)
+    image = "codeclash/marketclash:multi-v1" if multi else IMAGE
     subprocess.run(
         [
             "docker", "run", "--rm", "--network", "none",
             "-v", f"{ARENA_DIR}:/mc:ro",
             "-v", f"{out.resolve()}:/out",
-            IMAGE, "python", "/mc/tools/progress.py", "--worker", "/out", "--jobs", str(jobs),
+            image, "python", "/mc/tools/progress.py", "--worker", "/out", "--jobs", str(jobs),
         ],
         check=True,
     )  # fmt: skip
@@ -406,6 +434,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, help="Working and output directory")
     parser.add_argument("--worker", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--jobs", type=int, default=CONTAINER_JOBS, help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--decision-timeout",
+        type=float,
+        default=0.5,
+        help="Evaluation timeout; recorded separately from tournament timeout",
+    )
     parser.add_argument("--plan-only", action="store_true", help="Rebuild versions and plan jobs, do not run")
     args = parser.parse_args(argv)
     if args.worker:
@@ -414,7 +448,7 @@ def main(argv: list[str] | None = None) -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     versions = rebuild_versions(args.tournament, args.out)
     (args.out / "versions.json").write_text(json.dumps(versions, indent=1))
-    market = tournament_market(args.tournament)
+    market = tournament_market(args.tournament, decision_timeout=args.decision_timeout)
     jobs = plan_jobs(versions, market)
     (args.out / "jobs.json").write_text(json.dumps(jobs, indent=1))
     days = sum(job["days"] for job in jobs)

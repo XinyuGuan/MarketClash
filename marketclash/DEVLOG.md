@@ -4,6 +4,25 @@ One entry per update: what changed, why, how it was verified, and what is still 
 
 ---
 
+## 069 · 2026-11-18 · Independent multi-asset markets
+
+Added `multi-pair-v1` and `multi-basket-v1` with an independent engine, fixed-fee atomic conversions,
+per-symbol pending-order limits, clearing, linked values and keyed randomness. Reused order books
+with an optional ID allocator; left legacy TradingDay/Account and social experiment code untouched.
+Updated workspace selection, validation, reconstruction, panel selection and evaluation config
+inheritance. Evaluation still defaults to 0.5s; original tournament timeout is recorded separately.
+
+Multi-asset task criteria are separately versioned in `doc/multi-asset-validation-v1.md`, fixed before
+LLM development. No arbitrary profit cap, significance threshold or changed-winner requirement.
+The single-asset validation protocol is unchanged. Validation: 177 tests passed, six opt-in social
+Docker tests skipped; three legacy days byte-identical; two-round dummy Docker tournament completed;
+four references ran in both markets, including an additional container ETF check. Eight 1,000-step
+days per market produced 413 pair and 407 ETF conversion-containing flat-inventory cycles, with no
+policy errors/timeouts/rejections and exact account conservation. See
+`docs/reports/market-multi-asset-20261118/README.md` for commands and results. C11 raw logs are absent.
+
+---
+
 ## 068 · 2026-11-06 · Three wrong labels in the architecture cartoon
 
 **Why.** A check of the midterm slides, which reuse `figures/fig-cartoon.png`, found three labels

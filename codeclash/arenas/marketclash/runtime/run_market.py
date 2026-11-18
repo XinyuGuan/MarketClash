@@ -16,8 +16,10 @@ import sys
 from pathlib import Path
 
 from market.background import DEFAULT_BACKGROUND
+from market.multi_asset import MultiAssetTradingDay
 from market.sandbox import PolicyController
 from market.simulation import DEFAULT_LIMITS, MARK_MODES, TradingDay
+from multi_asset_spec import MarketSpec
 
 SUMMARY_SAMPLE_LIMIT = 5
 DEFAULT_MARKET_PARAMS = Path(__file__).resolve().parent / "market_params.json"
@@ -39,6 +41,15 @@ def parse_agents(values: list[str]) -> dict[str, str]:
 
 
 def summarize(days: list[dict]) -> dict:
+    if days and isinstance(days[0]["final_position"], dict):
+        symbols = days[0]["final_position"]
+        summary = summarize([{**d, "final_position": 0} for d in days])
+        summary["mean_abs_final_position"] = {
+            s: round(statistics.fmean(abs(d["final_position"][s]) for d in days), 2) for s in symbols
+        }
+        summary["conversions"] = sum(d["conversions"] for d in days)
+        summary["conversion_fees"] = round(sum(d["conversion_fees"] for d in days), 2)
+        return summary
     pnls = [d["pnl"] for d in days]
     mean = statistics.fmean(pnls) if pnls else 0.0
     std = statistics.pstdev(pnls) if len(pnls) > 1 else 0.0
@@ -77,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     seed_group.add_argument("--seed", type=int, default=0, help="Seed of day 0; day i uses seed + i")
     seed_group.add_argument("--seed-file", help="Read --seed from this file (keeps it off the command line)")
     seed_group.add_argument("--day-seeds-file", help="JSON list of explicit day seeds (trusted caller only)")
-    parser.add_argument("--rng-mode", choices=("legacy", "keyed_v1"), default="legacy")
+    parser.add_argument("--rng-mode", choices=("legacy", "keyed_v1"), default=None)
     parser.add_argument("--audit", action="store_true", help="Include host-side integer account audit")
     parser.add_argument(
         "--isolate-bots",
@@ -122,6 +133,12 @@ def main(argv: list[str] | None = None) -> int:
     args.market_params = json.loads(
         Path(market_params[1:]).read_text() if market_params.startswith("@") else market_params
     )
+    multi = "symbols" in args.market_params
+    if multi:
+        MarketSpec(args.market_params)
+    args.rng_mode = args.rng_mode or ("keyed_v1" if multi else "legacy")
+    if multi and args.rng_mode != "keyed_v1":
+        parser.error("multi-asset markets require --rng-mode keyed_v1")
     output = Path(args.output)
     log_dir = Path(args.log_dir) if args.log_dir else output.parent / "days"
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -202,7 +219,8 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
             for name in spawn_order
         }
         try:
-            day = TradingDay(
+            day_type = MultiAssetTradingDay if "symbols" in args.market_params else TradingDay
+            day = day_type(
                 controllers,
                 seed=seed,
                 n_steps=args.steps,
@@ -237,7 +255,7 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
             "background": args.background,
             "mark": args.mark,
             "market_params": args.market_params,
-            "limits": DEFAULT_LIMITS,
+            "limits": MarketSpec(args.market_params).limits if "symbols" in args.market_params else DEFAULT_LIMITS,
         },
         "players": players,
         "average_scores": {name: summary["mean_pnl"] for name, summary in players.items()},

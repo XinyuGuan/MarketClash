@@ -13,6 +13,7 @@ from pathlib import Path
 
 from codeclash.agents.player import Player
 from codeclash.arenas.arena import CodeArena, RoundStats
+from codeclash.arenas.marketclash.runtime.multi_asset_spec import MULTI_IMAGE, MarketSpec
 from codeclash.constants import RESULT_TIE
 from codeclash.utils.environment import assert_zero_exit_code
 
@@ -119,6 +120,21 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
     _rounds_executed: int = 0
     _tournament_seed: str | None = None
 
+    def _multi_spec(self):
+        params = market_params(self._game_arg("market"), self._game_arg("market_params"))
+        return MarketSpec(params) if "symbols" in params else None
+
+    @property
+    def image_name(self):
+        return MULTI_IMAGE if self._multi_spec() else super().image_name
+
+    def __init__(self, config, **kwargs):
+        params = market_params(config["game"].get("market", "v2"), config["game"].get("market_params"))
+        if "symbols" in params:
+            MarketSpec(params)
+            self.description = (Path(__file__).parent / "runtime/multi/README.md").read_text()
+        super().__init__(config, **kwargs)
+
     def _game_arg(self, key: str):
         return getattr(self, "game_config", {}).get(key, self.default_args[key])
 
@@ -132,6 +148,11 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
             f"printf '%s' {shlex.quote(market_file(params))} > {MARKET_FILE} && git add {MARKET_FILE}"
             " && (git diff --cached --quiet || git commit -q -m 'Tournament market')"
         )
+        if "symbols" in params:
+            cmd += (
+                " && cp multi/README.md README.md && cp multi/trader.py trader.py"
+                " && git add README.md trader.py && git commit -q -m 'Multi-asset workspace'"
+            )
         assert_zero_exit_code(environment.execute(cmd), logger=self.logger)
         return environment
 
@@ -156,6 +177,8 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
         if syntax_check["returncode"] != 0:
             return False, f"Python syntax error in `{self.submission}`:\n{syntax_check['output']}"
 
+        spec = self._multi_spec()
+        observation = spec.validation_observation(self._game_arg("n_steps")) if spec else VALIDATION_OBSERVATION
         validation_timeout = int(self._game_arg("validation_timeout"))
         try:
             import_check = agent.environment.execute(
@@ -166,7 +189,7 @@ fundamental value at the close. The round score is your mean daily PnL. See READ
                 "spec.loader.exec_module(module)\n"
                 "assert hasattr(module, 'on_step'), 'on_step function not found'\n"
                 "assert callable(module.on_step), 'on_step must be callable'\n"
-                f"result = module.on_step({VALIDATION_OBSERVATION!r})\n"
+                f"result = module.on_step({observation!r})\n"
                 "assert result is None or isinstance(result, (list, dict)), "
                 "'on_step must return a list of actions, a dict or None'\n"
                 "PY",

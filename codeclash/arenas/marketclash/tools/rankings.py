@@ -58,6 +58,8 @@ def distinct_versions(progress: Path) -> list[dict]:
 
 def markets() -> dict[str, dict]:
     out = {"v1": asdict(Scenario()), "v2": asdict(Scenario(market_params=market_json("v2")))}
+    for name in ("multi-pair-v1", "multi-basket-v1"):
+        out[name] = asdict(Scenario(market_params=market_json(name), rng_mode="keyed_v1"))
     for family, directory in HELD_OUT_FAMILIES.items():
         for path in sorted((MARKETS_DIR / directory).glob("candidate_*.json")):
             config = json.loads(path.read_text())

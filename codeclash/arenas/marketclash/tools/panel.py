@@ -38,7 +38,11 @@ HELD_OUT = "held-out"
 HELD_OUT_MEAN = "held-out mean"
 
 
-def panel_members() -> list[dict]:
+def panel_members(multi=False) -> list[dict]:
+    if multi:
+        return [
+            {"name": n, "file": f"../multi_baselines/{n}.py"} for n in ("idle", "market_maker", "arbitrage", "momentum")
+        ]
     """The frozen members, each checked against its recorded hash."""
     members = json.loads((PANEL_DIR / "panel.json").read_text())["members"]
     for m in members:
@@ -152,8 +156,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.versions:
         wanted = args.versions.split(";")
         versions = [v for v in versions if v["label"] in wanted]
-    members = panel_members()
     plan_markets = select_markets(args.markets.split(","))
+    kinds = {"symbols" in json.loads(s["market_params"] or "{}") for s in plan_markets.values()}
+    if len(kinds) != 1:
+        parser.error("Use separate panel evaluations for single-asset and multi-asset markets")
+    members = panel_members(multi=kinds == {True})
     args.out.mkdir(parents=True, exist_ok=True)
     if not (args.out / "versions").exists():
         shutil.copytree(args.progress / "versions", args.out / "versions")

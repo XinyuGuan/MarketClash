@@ -3,14 +3,20 @@
 **A competitive arena for evaluating LLM coding agents in a synthetic equity market.**
 
 MarketClash is built on [CodeClash](https://github.com/CodeClash-ai/CodeClash). Coding agents iteratively
-write and improve trading bots; each round, the bots trade one synthetic asset in a limit order book
+write and improve trading bots; each round, the bots trade synthetic assets in limit order books
 alongside a population of background traders, and are scored by profit. The evaluation is objective
-(PnL computed by the simulator, no LLM judge), and because the asset is synthetic, models cannot rely on
+(PnL computed by the simulator, no LLM judge), and because the assets are synthetic, models cannot rely on
 memorized market history.
 
 > **Status: v1 (meaningful competition).** The arena runs end to end with real models; all checkpoint
 > criteria pass, and a first 15-round tournament and its progress evaluation are in `marketclash/results/`.
 > The default market is not calibrated yet. See the [release notes](marketclash/RELEASE_NOTES.md).
+
+## Multi-asset markets
+
+The default single-asset markets remain available. Opt-in `multi-pair-v1` and `multi-basket-v1`
+add interchangeable assets and an ETF basket, fixed-fee conversions, per-symbol position limits,
+and audited clearing. See the [multi-asset implementation and test report](docs/reports/market-multi-asset-20261118/README.md).
 
 ## How it works
 

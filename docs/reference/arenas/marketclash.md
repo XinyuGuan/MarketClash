@@ -1,6 +1,6 @@
 # MarketClash
 
-Synthetic equity-market arena: submitted bots trade one asset in a limit order book alongside a
+Synthetic equity-market arena: submitted bots trade one asset by default, or a configured multi-asset market, alongside a
 population of background traders, and are scored by profit.
 
 ## Overview
@@ -77,3 +77,13 @@ the image. The image is cached, so remove it (`docker rmi codeclash/marketclash`
 runtime.
 
 --8<-- "docs/_footer.md"
+
+## Multi-asset markets
+
+Set `game.market: multi-pair-v1` or `multi-basket-v1`. The arena selects the independent multi-asset
+engine, versioned `codeclash/marketclash:multi-v1` image and matching workspace/validation schema.
+Rules: `codeclash/arenas/marketclash/runtime/multi/README.md`. Test config:
+`configs/test/marketclash_multi.yaml`; two-model, five-round config:
+`configs/pvp/MarketClashMulti__deepseek.yaml`.
+
+Use `multi_baselines/` rather than the frozen single-asset panel for these markets.

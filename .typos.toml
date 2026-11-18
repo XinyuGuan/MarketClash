@@ -1,3 +1,5 @@
 [default.extend-words]
 # The checker splits the profit-and-loss abbreviation PnL into Pn and L.
 Pn = "Pn"
+# Bristol Stock Exchange simulator name in the development log.
+BSE = "BSE"

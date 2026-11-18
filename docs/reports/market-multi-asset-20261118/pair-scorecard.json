@@ -1,0 +1,66 @@
+{
+  "days": 8,
+  "steps_with_opportunity": 810,
+  "max_snapshot_quantity": 10,
+  "opportunity_note": "Per-step capacities are not summed; the same liquidity may persist across steps.",
+  "accounting_ok": true,
+  "bots": {
+    "arbitrage": {
+      "pnl": {
+        "mean": 4.1338,
+        "sd": 2.0528,
+        "n": 8,
+        "low": 2.9425,
+        "high": 5.6175
+      },
+      "errors": 0,
+      "timeouts": 0,
+      "rejected": 0,
+      "conversion_requests": 413,
+      "flat_inventory_cycles": 413
+    },
+    "idle": {
+      "pnl": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "n": 8,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "errors": 0,
+      "timeouts": 0,
+      "rejected": 0,
+      "conversion_requests": 0,
+      "flat_inventory_cycles": 0
+    },
+    "market_maker": {
+      "pnl": {
+        "mean": -2.4475,
+        "sd": 9.4662,
+        "n": 8,
+        "low": -8.4713,
+        "high": 3.7675
+      },
+      "errors": 0,
+      "timeouts": 0,
+      "rejected": 0,
+      "conversion_requests": 0,
+      "flat_inventory_cycles": 0
+    },
+    "momentum": {
+      "pnl": {
+        "mean": 4.0788,
+        "sd": 27.7477,
+        "n": 8,
+        "low": -14.0612,
+        "high": 22.8413
+      },
+      "errors": 0,
+      "timeouts": 0,
+      "rejected": 0,
+      "conversion_requests": 0,
+      "flat_inventory_cycles": 0
+    }
+  },
+  "market": "multi-pair-v1"
+}

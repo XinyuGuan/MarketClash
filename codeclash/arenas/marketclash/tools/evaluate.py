@@ -55,6 +55,9 @@ class Scenario:
     occasionally not scheduled in time, which says nothing about the bot and would add noise."""
     market_params: str | None = None
     """JSON overrides of the market model (see run_market.py --market-params); None is v1, the engine's defaults."""
+    rng_mode: str | None = None
+    evaluation_source_timeout: float | None = None
+    """Original tournament timeout for provenance; evaluation uses decision_timeout (default 0.5s)."""
     attribution: bool = False
     """Also split each bot's daily PnL into spread, value and holding parts (attribution.py)."""
 
@@ -126,6 +129,10 @@ def _run_chunk(agents: dict[str, Path], seed: int, n_days: int, scenario: Scenar
     if scenario.background is not None:
         cmd += ["--background", scenario.background]
     cmd += ["--market-params", scenario.market_params or "{}"]  # explicit: the runner's own default is v2
+    if scenario.rng_mode:
+        cmd += ["--rng-mode", scenario.rng_mode]
+    if scenario.attribution and "symbols" in json.loads(scenario.market_params or "{}"):
+        raise ValueError("Multi-asset attribution is not implemented; evaluate with attribution=False")
     if scenario.attribution:
         cmd.append("--reveal-fundamental")
     for name, path in agents.items():
