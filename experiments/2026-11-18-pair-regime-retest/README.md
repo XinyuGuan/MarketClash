@@ -5,6 +5,7 @@
 
 - [结果和图表](report/README.md)
 - [英文简报](report/TA-BRIEF.md)
+- [五页英文 PowerPoint：市场、实验设置与排名稳定性](report/MarketClash_Experiment.pptx)
 - [固定方案](protocol.md)
 - [参数快照](configs/)
 - [结果摘要](analysis/summary.json)
