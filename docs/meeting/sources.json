@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "organized_on": "2026-11-28",
+  "source_repository_commit": "aaafa2cb1af1b5c8f63692bfe16623f644c915bf",
+  "paths_relative_to": "docs/meeting",
+  "records": [
+    {
+      "id": "2026-07-01-abides-pr-104",
+      "event_date": "2026-07-01",
+      "date_status": "github_created_at",
+      "kind": "external_github_discussion",
+      "original_file": "2026-07-01-abides-pr-104/original.json",
+      "summary_file": "2026-07-01-abides-pr-104/summary.md",
+      "source_urls": [
+        "https://github.com/CodeClash-ai/CodeClash/pull/104#issuecomment-4858140961",
+        "https://github.com/CodeClash-ai/CodeClash/pull/104#issuecomment-4858648177"
+      ],
+      "source_api": "https://api.github.com/repos/CodeClash-ai/CodeClash/issues/104/comments",
+      "preservation": "API response copied byte for byte; two complete comment records",
+      "sha256": "9f8b81b0d46c3873800f659e3cd545a971e43d3ebe2b9e28d3c9bf7045a8bc08",
+      "bytes": 5772
+    },
+    {
+      "id": "2026-10-26-office-hour",
+      "event_date": "2026-10-26",
+      "date_status": "existing_note_title",
+      "kind": "summary_notes_only",
+      "original_file": "2026-10-26-office-hour/original-notes.md",
+      "summary_file": "2026-10-26-office-hour/summary.md",
+      "previous_path": "marketclash/doc/office-hour-2026-10-26.md",
+      "preservation": "Existing note retained; relative links updated and unavailable proposal link rendered as filename",
+      "missing": [
+        "verbatim transcript",
+        "audio recording",
+        "referenced cs329z_proposal_v2.pdf"
+      ],
+      "sha256": "3fe4c909164f4ef9aa55fc281c5cceeb69a3a83b8bae6e4ec2dfe45942a750a0",
+      "bytes": 2709
+    },
+    {
+      "id": "2026-11-11-project-follow-up",
+      "event_date": "2026-11-11",
+      "date_status": "confirmed_by_user",
+      "kind": "user_provided_transcript_excerpt",
+      "original_file": "2026-11-11-project-follow-up/original.md",
+      "summary_file": "2026-11-11-project-follow-up/summary.md",
+      "previous_path": "marketclash/doc/project-follow-up-2026-11-11.md",
+      "preservation": "All supplied transcript text retained; related-note links updated only",
+      "sha256": "f2c1160a61db11119901929e562bbdaeed46b654a3e1d2f67a9b6f692ec95207",
+      "bytes": 5093
+    },
+    {
+      "id": "undated-proposal-feedback",
+      "event_date": null,
+      "date_status": "unconfirmed",
+      "kind": "written_feedback_with_existing_summary",
+      "known_in_repository_by": "2026-10-27",
+      "first_known_commit": "077ac1c",
+      "original_file": "undated-proposal-feedback/original.md",
+      "summary_file": "undated-proposal-feedback/summary.md",
+      "previous_path": "marketclash/doc/proposal-feedback.md",
+      "preservation": "Original message and existing summary retained; unavailable proposal link rendered as filename",
+      "sha256": "83037b27e10f0b38acad210646713de45b11450bb767fbb1b578de3246e0e5df",
+      "bytes": 1703,
+      "missing": [
+        "referenced cs329z_proposal_v2.pdf"
+      ]
+    },
+    {
+      "id": "undated-office-hour-adaptation",
+      "event_date": null,
+      "date_status": "unconfirmed",
+      "kind": "user_provided_transcript_attachment",
+      "related_experiment_date": "2026-11-18",
+      "original_file": "undated-office-hour-adaptation/original.txt",
+      "summary_file": "undated-office-hour-adaptation/summary.md",
+      "source_attachment_id": "6c23348e-d7f8-4c73-91d4-4f9cabf67fb8",
+      "source_filename": "Pasted text.txt",
+      "preservation": "User attachment copied byte for byte, including incomplete passages",
+      "sha256": "35f36fbbee579fb376bf837ce2a578bb1f02dfaa2f37106b362a85688be73261",
+      "bytes": 11578
+    }
+  ]
+}

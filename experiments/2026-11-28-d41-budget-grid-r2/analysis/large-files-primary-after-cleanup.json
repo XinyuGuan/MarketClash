@@ -1,0 +1,981 @@
+{
+  "started_utc": "2026-11-29T04:00:47.028834+00:00",
+  "finished_utc": "2026-11-29T04:00:52.800762+00:00",
+  "free_bytes": 24133832704,
+  "used_bytes": 57936101376,
+  "top_directories": [
+    {
+      "path": "/root",
+      "allocated_bytes": 28391903232
+    },
+    {
+      "path": "/tmp",
+      "allocated_bytes": 17545064448
+    },
+    {
+      "path": "/tmp/claude-0",
+      "allocated_bytes": 17377083392
+    },
+    {
+      "path": "/tmp/claude-0/-root",
+      "allocated_bytes": 17340215296
+    },
+    {
+      "path": "/root/.cache",
+      "allocated_bytes": 10054729728
+    },
+    {
+      "path": "/root/dla_a4",
+      "allocated_bytes": 9831723008
+    },
+    {
+      "path": "/root/.cache/uv",
+      "allocated_bytes": 9505665024
+    },
+    {
+      "path": "/root/dla_a4/my_src",
+      "allocated_bytes": 8088887296
+    },
+    {
+      "path": "/var",
+      "allocated_bytes": 5052375040
+    },
+    {
+      "path": "/root/.cursor-server",
+      "allocated_bytes": 4411637760
+    },
+    {
+      "path": "/opt",
+      "allocated_bytes": 4189679616
+    },
+    {
+      "path": "/opt/marketclash-generalization",
+      "allocated_bytes": 4165607424
+    },
+    {
+      "path": "/var/lib",
+      "allocated_bytes": 4157636608
+    },
+    {
+      "path": "/var/lib/containerd",
+      "allocated_bytes": 3882831872
+    },
+    {
+      "path": "/root/.cursor-server/extensions",
+      "allocated_bytes": 2990473216
+    },
+    {
+      "path": "/opt/marketclash-generalization/grid-r2-primary",
+      "allocated_bytes": 2792058880
+    },
+    {
+      "path": "/usr",
+      "allocated_bytes": 2725634048
+    },
+    {
+      "path": "/root/dla_a5",
+      "allocated_bytes": 2147262464
+    },
+    {
+      "path": "/root/dla_a5/cs312-a5-experiments",
+      "allocated_bytes": 2096660480
+    },
+    {
+      "path": "/root/dla_a4/cs312-a4",
+      "allocated_bytes": 1670221824
+    },
+    {
+      "path": "/usr/lib",
+      "allocated_bytes": 1370828800
+    },
+    {
+      "path": "/root/.cursor-server/bin",
+      "allocated_bytes": 1362239488
+    },
+    {
+      "path": "/root/.codex",
+      "allocated_bytes": 962326528
+    },
+    {
+      "path": "/opt/marketclash-generalization/venv",
+      "allocated_bytes": 782970880
+    },
+    {
+      "path": "/usr/bin",
+      "allocated_bytes": 613449728
+    },
+    {
+      "path": "/var/log",
+      "allocated_bytes": 580763648
+    },
+    {
+      "path": "/root/.codex/sessions",
+      "allocated_bytes": 571232256
+    },
+    {
+      "path": "/root/.vscode-server",
+      "allocated_bytes": 510984192
+    },
+    {
+      "path": "/var/log/journal",
+      "allocated_bytes": 475901952
+    },
+    {
+      "path": "/root/.cache/pip",
+      "allocated_bytes": 452591616
+    },
+    {
+      "path": "/usr/share",
+      "allocated_bytes": 335933440
+    },
+    {
+      "path": "/usr/src",
+      "allocated_bytes": 325672960
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu",
+      "allocated_bytes": 314789888
+    },
+    {
+      "path": "/usr/lib/libreoffice",
+      "allocated_bytes": 311975936
+    },
+    {
+      "path": "/var/cache",
+      "allocated_bytes": 311525376
+    },
+    {
+      "path": "/var/cache/apt",
+      "allocated_bytes": 268599296
+    },
+    {
+      "path": "/root/.vscode-server/extensions",
+      "allocated_bytes": 245456896
+    },
+    {
+      "path": "/root/.claude",
+      "allocated_bytes": 234012672
+    },
+    {
+      "path": "/root/.local",
+      "allocated_bytes": 231686144
+    },
+    {
+      "path": "/usr/lib/python3",
+      "allocated_bytes": 222838784
+    },
+    {
+      "path": "/root/.vscode-server/cli",
+      "allocated_bytes": 220200960
+    },
+    {
+      "path": "/var/lib/apt",
+      "allocated_bytes": 218804224
+    },
+    {
+      "path": "/root/.claude/projects",
+      "allocated_bytes": 207441920
+    },
+    {
+      "path": "/root/.local/share",
+      "allocated_bytes": 193458176
+    },
+    {
+      "path": "/usr/lib/llvm-18",
+      "allocated_bytes": 188022784
+    },
+    {
+      "path": "/opt/marketclash-generalization/calibration",
+      "allocated_bytes": 140476416
+    },
+    {
+      "path": "/usr/src/linux-headers-6.8.0-151",
+      "allocated_bytes": 133435392
+    },
+    {
+      "path": "/usr/src/linux-headers-6.8.0-142",
+      "allocated_bytes": 133169152
+    },
+    {
+      "path": "/usr/lib/snapd",
+      "allocated_bytes": 109764608
+    },
+    {
+      "path": "/root/.codex/.tmp",
+      "allocated_bytes": 102096896
+    },
+    {
+      "path": "/root/.cache/wandb",
+      "allocated_bytes": 94937088
+    },
+    {
+      "path": "/tmp/mc-visible-3eqcr_yo",
+      "allocated_bytes": 83746816
+    },
+    {
+      "path": "/tmp/mc-visible-3eqcr_yo/logs",
+      "allocated_bytes": 83742720
+    },
+    {
+      "path": "/root/.codex/cache",
+      "allocated_bytes": 77959168
+    },
+    {
+      "path": "/root/dla_a4/assignments",
+      "allocated_bytes": 69996544
+    },
+    {
+      "path": "/usr/lib/modules",
+      "allocated_bytes": 69591040
+    },
+    {
+      "path": "/root/.cursor-server/data",
+      "allocated_bytes": 58920960
+    },
+    {
+      "path": "/root/dla_a5/cs312-a5",
+      "allocated_bytes": 50597888
+    },
+    {
+      "path": "/usr/share/doc",
+      "allocated_bytes": 47157248
+    },
+    {
+      "path": "/usr/sbin",
+      "allocated_bytes": 45330432
+    }
+  ],
+  "large_files_count": 77,
+  "large_files": [
+    {
+      "path": "/root/dla_a5/cs312-a5-experiments/cache/p3_a2/dclm_9p6m_ctx1024_ds43/train/tokens.bin",
+      "bytes": 1228800000,
+      "allocated_bytes": 1228804096,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-09T23:52:58.716555+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/Il4BDPumRneqGeMf/torch/lib/libtorch_cuda.so",
+      "bytes": 902652937,
+      "allocated_bytes": 902660096,
+      "hardlinks": 2,
+      "mtime_utc": "2026-11-09T11:16:07.258959+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/ASkzA55yZiUnovFg/torch/lib/libtorch_cuda.so",
+      "bytes": 902652937,
+      "allocated_bytes": 902660096,
+      "hardlinks": 3,
+      "mtime_utc": "2026-10-29T16:24:34.814615+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/KJk6xX1Y7oehoffs/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9",
+      "bytes": 569645536,
+      "allocated_bytes": 569651200,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:33.974611+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/1OcgH0k89tBTrljZ/triton/_C/libtriton.so",
+      "bytes": 534763344,
+      "allocated_bytes": 534769664,
+      "hardlinks": 2,
+      "mtime_utc": "2026-11-09T11:16:00.219926+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/0njFrQ3rojmtZHOW/triton/_C/libtriton.so",
+      "bytes": 534321632,
+      "allocated_bytes": 534327296,
+      "hardlinks": 3,
+      "mtime_utc": "2026-10-29T16:24:30.626594+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/oyuxd-ii6rN4K6YW/nvidia/cublas/lib/libcublasLt.so.12",
+      "bytes": 441938896,
+      "allocated_bytes": 441946112,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:32.660604+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/Il4BDPumRneqGeMf/torch/lib/libtorch_cpu.so",
+      "bytes": 441856673,
+      "allocated_bytes": 441864192,
+      "hardlinks": 2,
+      "mtime_utc": "2026-11-09T11:16:09.316969+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/ASkzA55yZiUnovFg/torch/lib/libtorch_cpu.so",
+      "bytes": 441856673,
+      "allocated_bytes": 441864192,
+      "hardlinks": 3,
+      "mtime_utc": "2026-10-29T16:24:35.679619+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/a12_ckpts/a5-p3a1-moe-learned-d8-w512-lr0.002-ms42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T19:06:57.075562+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/full_ckpts/a5-p3a2-moe-full-d8-w512-lr0.003-ms44-ds42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T15:53:03.896631+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/full_ckpts/a5-p3a2-moe-full-d8-w512-lr0.003-ms43-ds43/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T15:52:51.109485+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/full_ckpts/a5-p3a1-moe-full-d8-w512-lr0.003-ms42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T15:51:04.790265+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-moe-frozen-detach-d8-w512-lr0.002-ms43-ds42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:32:54.972578+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-moe-surrogate-d8-w512-lr0.002-ms43-ds42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:37.872157+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-moe-unit-d8-w512-lr0.002-ms43-ds42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:32:59.496640+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-moe-frozen-detach-d8-w512-lr0.002-ms44-ds42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:03.980701+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-moe-surrogate-d8-w512-lr0.002-ms44-ds42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:53.018358+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-moe-surrogate-d8-w512-lr0.002-ms42-ds42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:22.956957+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-moe-unit-d8-w512-lr0.002-ms44-ds42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402804736,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:10.119784+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/a12_ckpts/a5-p3a1-moe-frozen-d8-w512-lr0.002-ms42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402800640,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T19:07:14.802754+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/a12_ckpts/a5-p3c-moe-router-lr0.1-d8-w512-lr0.002-ms42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402800640,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T19:08:05.275303+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/a12_ckpts/a5-p3b-moe-noise0.5-d8-w512-lr0.002-ms42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402800640,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T19:07:34.496968+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/a12_ckpts/a5-p3a1-moe-unit-d8-w512-lr0.002-ms42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402800640,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T19:08:20.028464+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/a12_ckpts/a5-p3b-moe-noise0.5-balance0.001-d8-w512-lr0.002-ms42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402800640,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T19:07:51.933158+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/full_ckpts/a5-p3a2-moe-full-d8-w512-lr0.003-ms42-ds43/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402800640,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T15:51:29.950554+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/full_ckpts/a5-p3a2-moe-full-d8-w512-lr0.003-ms43-ds42/model.pt",
+      "bytes": 402799653,
+      "allocated_bytes": 402800640,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T15:52:00.062900+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cursor-server/extensions/anthropic.claude-code-2.1.332-linux-x64/resources/native-binary/claude",
+      "bytes": 402325736,
+      "allocated_bytes": 402333696,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-27T19:02:02.268384+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/opt/marketclash-generalization/frozen-images.tar",
+      "bytes": 379429376,
+      "allocated_bytes": 379437056,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-28T22:37:38.021176+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cursor-server/extensions/anthropic.claude-code-2.1.327-linux-x64/resources/native-binary/claude",
+      "bytes": 372904464,
+      "allocated_bytes": 372912128,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-18T16:20:23.466642+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cursor-server/extensions/openai.chatgpt-26.1120.50957-linux-x64/bin/linux-x86_64/codex",
+      "bytes": 315236024,
+      "allocated_bytes": 315240448,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-27T19:02:04.732433+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cursor-server/extensions/openai.chatgpt-26.1111.21308-linux-x64/bin/linux-x86_64/codex",
+      "bytes": 294324024,
+      "allocated_bytes": 294330368,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-13T23:56:36.328223+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/SUB4MwCOsJUPMy04/nvidia/cufft/lib/libcufft.so.11",
+      "bytes": 292889192,
+      "allocated_bytes": 292896768,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:31.339597+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/VOoHYTnMuBXHGosI/nvidia/cusparse/lib/libcusparse.so.12",
+      "bytes": 281313984,
+      "allocated_bytes": 281321472,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:31.329597+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4b-MIFullGRU-L4-lr0.006-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 258631206,
+      "allocated_bytes": 258633728,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:51:12.241310+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4b-MIBoundedGRU-L4-lr0.006-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 258452838,
+      "allocated_bytes": 258453504,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:51:22.160357+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4b-MICandidateGRU-L4-lr0.006-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 258452838,
+      "allocated_bytes": 258453504,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:50:26.831094+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4b-MICandidateGRU-L4-lr0.006-bs64-ms43-ds42-lean-20261029/step_100.pt",
+      "bytes": 258452774,
+      "allocated_bytes": 258453504,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:50:38.791151+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4b-DepthGradedGRU-L4-lr0.003-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 258427536,
+      "allocated_bytes": 258428928,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:52:55.809803+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/fullpath/gru-0p003/step_100.pt",
+      "bytes": 258392198,
+      "allocated_bytes": 258396160,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:53:07.445859+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/fullpath/gru-0p006/step_100.pt",
+      "bytes": 258392198,
+      "allocated_bytes": 258396160,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:53:23.337935+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4b-BoundedRecurrenceGRU-L4-lr0.003-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 258363718,
+      "allocated_bytes": 258367488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:50:49.576202+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4a-GRU-L4-lr0.006-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 258363654,
+      "allocated_bytes": 258367488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:49:58.860961+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4a-GRU-L4-lr0.006-bs64-ms43-ds42-lean-20261029/step_100.pt",
+      "bytes": 258363654,
+      "allocated_bytes": 258367488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:50:14.337034+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4b-BoundedRecurrenceGRU-L4-lr0.006-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 258363718,
+      "allocated_bytes": 258367488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:51:00.651255+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4b-ChronoGRU-L4-lr0.006-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 258363718,
+      "allocated_bytes": 258367488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:52:37.115714+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/8iaQIFHEzscjf5vx/nvidia/nccl/lib/libnccl.so.2",
+      "bytes": 251616632,
+      "allocated_bytes": 251621376,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:30.913595+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4a-InputOnlyUpdateGRU-L4-lr0.003-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 245775526,
+      "allocated_bytes": 245776384,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:51:41.387449+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4a-InputOnlyResetGRU-L4-lr0.003-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 245775526,
+      "allocated_bytes": 245776384,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:51:31.724403+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/KJk6xX1Y7oehoffs/nvidia/cudnn/lib/libcudnn_adv.so.9",
+      "bytes": 240706416,
+      "allocated_bytes": 240713728,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:30.651594+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/var/lib/containerd/io.containerd.content.v1.content/blobs/sha256/e7272a918094ebc3b66e08b23223afd37614df4ba4518b2dfd9da5ee9247fce6",
+      "bytes": 236398594,
+      "allocated_bytes": 236400640,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-03T16:18:59.366901+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/var/lib/containerd/io.containerd.content.v1.content/blobs/sha256/58115d8cfc4f4f0fdc86b26215b85953c78a6cd42cb44877801f6166dfc7d4cf",
+      "bytes": 233281403,
+      "allocated_bytes": 233287680,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-28T22:28:24.165950+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4a-NoResetGRU-L4-lr0.003-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 233127942,
+      "allocated_bytes": 233132032,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:51:54.052509+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4a-FixedUpdateHalfGRU-L4-lr0.003-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 233127942,
+      "allocated_bytes": 233132032,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:52:07.661574+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/8c523973-cbda-4943-9417-199b45ad4146/scratchpad/p4diag/ckpts/p4a-NoUpdateGRU-L4-lr0.003-bs64-ms42-ds42-lean-20261029/step_100.pt",
+      "bytes": 233127878,
+      "allocated_bytes": 233127936,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T14:52:23.425649+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/PicdUCtiLrmB_GXu/cusparselt/lib/libcusparseLt.so.0",
+      "bytes": 212602113,
+      "allocated_bytes": 212606976,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:30.273592+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/usr/bin/pandoc",
+      "bytes": 199114624,
+      "allocated_bytes": 199114752,
+      "hardlinks": 1,
+      "mtime_utc": "2024-01-07T00:52:39+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.codex/sessions/2026/10/03/rollout-2026-10-03T12-28-31-01a0fbb3-6818-7a43-95a5-9a7cf6c2722e_01a101bc-c8f5-7812-8475-4de2b90c891d.jsonl",
+      "bytes": 197397469,
+      "allocated_bytes": 197402624,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-08T15:16:51.954637+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/dla_a4/cs312-a4/.git/objects/pack/pack-ab0c141343ffe2b233abf3e6cdba97e130ac516a.pack",
+      "bytes": 175545028,
+      "allocated_bytes": 175546368,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-29T17:21:41.911440+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-dense-gate-d8-w512-lr0.003-ms43-ds42/model.pt",
+      "bytes": 138556350,
+      "allocated_bytes": 138559488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:32.986092+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-dense-gate-d8-w512-lr0.002-ms42-ds42/model.pt",
+      "bytes": 138556350,
+      "allocated_bytes": 138559488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:13.670832+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-dense-gate-d8-w512-lr0.003-ms42-ds42/model.pt",
+      "bytes": 138556350,
+      "allocated_bytes": 138559488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:17.024878+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-dense-gate-d8-w512-lr0.002-ms44-ds42/model.pt",
+      "bytes": 138556350,
+      "allocated_bytes": 138559488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:45.096253+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-dense-gate-d8-w512-lr0.003-ms44-ds42/model.pt",
+      "bytes": 138556350,
+      "allocated_bytes": 138559488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:48.267295+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/tmp/claude-0/-root/ef27ad9e-28bd-48ce-b853-35066132a944/scratchpad/r1_ckpts/a5-r1-dense-gate-d8-w512-lr0.002-ms43-ds42/model.pt",
+      "bytes": 138556350,
+      "allocated_bytes": 138559488,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-10T16:33:30.508059+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cursor-server/bin/linux-x64/0d3b96e46ce65af82ed74bc6f14883b33e1a0590/node",
+      "bytes": 126879696,
+      "allocated_bytes": 126885888,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-26T05:59:10+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cursor-server/bin/linux-x64/5f54c8173e5552412beb40702adac16275677fa0/node",
+      "bytes": 126879696,
+      "allocated_bytes": 126881792,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-13T06:42:30+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/dla_a4/cs312-a4/.git/objects/pack/pack-16a0c39bf4ee9ba507a5a1b246ec86b527554a9d.pack",
+      "bytes": 123953928,
+      "allocated_bytes": 123957248,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-30T10:03:08.494115+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cursor-server/bin/linux-x64/3a92974361033b2051526321308c2740fe5912c0/node",
+      "bytes": 123656816,
+      "allocated_bytes": 123658240,
+      "hardlinks": 1,
+      "mtime_utc": "2026-09-26T05:27:45+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/usr/lib/llvm-18/lib/libLLVM.so.1",
+      "bytes": 123215144,
+      "allocated_bytes": 123215872,
+      "hardlinks": 1,
+      "mtime_utc": "2024-05-27T08:26:20+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.vscode-server/cli/servers/Stable-f220831ea2d946c0dcb0f3eaa480eb435a2c1260/server/node",
+      "bytes": 121613584,
+      "allocated_bytes": 121614336,
+      "hardlinks": 1,
+      "mtime_utc": "2025-09-10T07:05:50+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/CUdDOZGofHXXtIBj/nvidia/cusolver/lib/libcusolver.so.11",
+      "bytes": 120220216,
+      "allocated_bytes": 120225792,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:28.592584+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.claude/projects/-root/ef27ad9e-28bd-48ce-b853-35066132a944.jsonl",
+      "bytes": 119882187,
+      "allocated_bytes": 119894016,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-12T18:46:03.842176+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/opt/marketclash-generalization/grid-r2-primary/runs/budget-D41-k4-r25-t40-rep01/rounds/14/players/p1/workspace.tar.gz",
+      "bytes": 118084218,
+      "allocated_bytes": 118091776,
+      "hardlinks": 1,
+      "mtime_utc": "2026-11-29T03:52:47.668408+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/oyuxd-ii6rN4K6YW/nvidia/cublas/lib/libcublas.so.12",
+      "bytes": 109604768,
+      "allocated_bytes": 109608960,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:28.427583+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.cache/uv/archive-v0/KJk6xX1Y7oehoffs/nvidia/cudnn/lib/libcudnn_ops.so.9",
+      "bytes": 108421928,
+      "allocated_bytes": 108425216,
+      "hardlinks": 4,
+      "mtime_utc": "2026-10-29T16:24:34.808614+00:00",
+      "open_by": []
+    },
+    {
+      "path": "/root/.codex/sessions/2026/10/08/rollout-2026-10-08T15-17-03-01a0fbb3-6818-7a43-95a5-9a7cf6c2722e_01a11c16-e15d-7ec0-a118-091959a71225.jsonl",
+      "bytes": 104757705,
+      "allocated_bytes": 104763392,
+      "hardlinks": 1,
+      "mtime_utc": "2026-10-16T13:15:52.072256+00:00",
+      "open_by": []
+    }
+  ],
+  "file_counts": {
+    "/root": 538651,
+    "/tmp": 27413,
+    "/opt": 58079,
+    "/var": 75393,
+    "/usr": 96465
+  },
+  "working_directories": [
+    {
+      "pid": 236311,
+      "name": "python",
+      "cwd": "/opt/marketclash-generalization/source"
+    },
+    {
+      "pid": 282412,
+      "name": "python",
+      "cwd": "/opt/marketclash-generalization/source"
+    },
+    {
+      "pid": 1198003,
+      "name": "python",
+      "cwd": "/opt/marketclash-generalization/source"
+    },
+    {
+      "pid": 2511966,
+      "name": "python3",
+      "cwd": "/opt/marketclash-generalization/source"
+    },
+    {
+      "pid": 2597095,
+      "name": "docker",
+      "cwd": "/opt/marketclash-generalization/source"
+    },
+    {
+      "pid": 2597224,
+      "name": "docker",
+      "cwd": "/opt/marketclash-generalization/source"
+    },
+    {
+      "pid": 2597335,
+      "name": "python3",
+      "cwd": "/root"
+    },
+    {
+      "pid": 2597339,
+      "name": "docker",
+      "cwd": "/opt/marketclash-generalization/source"
+    }
+  ],
+  "container_mounts": [
+    {
+      "name": "/minisweagent-5686814b",
+      "running": true,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/tmp/mc-visible-3eqcr_yo/logs",
+          "Destination": "/logs",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ]
+    },
+    {
+      "name": "/minisweagent-c64dbde4",
+      "running": true,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/tmp/mc-visible-dv736wmc/logs",
+          "Destination": "/logs",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ]
+    },
+    {
+      "name": "/minisweagent-abc298a5",
+      "running": true,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/tmp/mc-visible-cd5irt85/logs",
+          "Destination": "/logs",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ]
+    },
+    {
+      "name": "/minisweagent-8fa85b81",
+      "running": true,
+      "mounts": [
+        {
+          "Type": "bind",
+          "Source": "/tmp/mc-visible-o5zsizaf/logs",
+          "Destination": "/logs",
+          "Mode": "ro",
+          "RW": false,
+          "Propagation": "rprivate"
+        }
+      ]
+    },
+    {
+      "name": "/sharp_brattain",
+      "running": false,
+      "mounts": []
+    }
+  ],
+  "scan_errors": [],
+  "du_stderr": ""
+}

@@ -2,6 +2,8 @@
 
 This directory contains the source files for the CodeClash documentation, built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/).
 
+MarketClash meeting transcripts, original feedback, and summaries are indexed in [meeting/README.md](meeting/README.md).
+
 ## Local Development
 
 ### Setup
@@ -48,6 +50,7 @@ docs/
 │   └── tournament/           # Tournament types
 ├── assets/                   # Static assets
 │   └── custom.css
+├── meeting/                  # Meeting/feedback sources and summaries, organized by date
 └── README.md                 # This file
 ```
 

@@ -1,0 +1,62 @@
+{
+  "mini_swe_agent": "2.4.2",
+  "cases": [
+    {
+      "config": "configs/pvp/BattleSnake__claude-sonnet-4-20250514__qwen3-coder-plus-2025-09-23__r15__s1000.yaml",
+      "player_index": 1,
+      "model_class": "LitellmModel",
+      "control_with_shipped_template": false,
+      "terminal_payload_characters": 20000,
+      "api_message_payload_characters": 20000,
+      "api_message_utf8_bytes": 20045
+    },
+    {
+      "config": "configs/pvp/BattleSnake__claude-sonnet-4-20250514__qwen3-coder-plus-2025-09-23__r15__s1000.yaml",
+      "player_index": 1,
+      "model_class": "LitellmModel",
+      "control_with_shipped_template": true,
+      "terminal_payload_characters": 20000,
+      "api_message_payload_characters": 10000,
+      "api_message_utf8_bytes": 10121
+    },
+    {
+      "config": "configs/pvp/BattleSnake__claude-sonnet-4-20250514__qwen3-coder-plus-2025-09-23__r15__s1000.yaml",
+      "player_index": 1,
+      "model_class": "LitellmModel",
+      "control_with_shipped_template": false,
+      "terminal_payload_characters": 9437184,
+      "api_message_payload_characters": 9437184,
+      "api_message_utf8_bytes": 9437229
+    },
+    {
+      "config": "configs/ladder/battlesnake.yaml",
+      "player_index": 0,
+      "model_class": "LitellmModel",
+      "control_with_shipped_template": false,
+      "terminal_payload_characters": 20000,
+      "api_message_payload_characters": 20000,
+      "api_message_utf8_bytes": 20045
+    },
+    {
+      "config": "configs/ladder/battlesnake.yaml",
+      "player_index": 0,
+      "model_class": "LitellmModel",
+      "control_with_shipped_template": true,
+      "terminal_payload_characters": 20000,
+      "api_message_payload_characters": 10000,
+      "api_message_utf8_bytes": 10121
+    },
+    {
+      "config": "configs/ladder/battlesnake.yaml",
+      "player_index": 0,
+      "model_class": "LitellmModel",
+      "control_with_shipped_template": false,
+      "terminal_payload_characters": 9437184,
+      "api_message_payload_characters": 9437184,
+      "api_message_utf8_bytes": 9437229
+    }
+  ],
+  "network_calls": 0,
+  "upstream_commit": "f0694c64ecf6abfca2bc867bad2de9333fef5be8",
+  "checkout_source": "Clean git archive of verified current upstream main; no MarketClash source imported"
+}

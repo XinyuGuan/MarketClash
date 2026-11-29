@@ -68,6 +68,6 @@ sk the user whether it can uh approve the uh the... the action. That's... that's
 
 ## Related notes
 
-- [Office hour notes, 2026-10-26](office-hour-2026-10-26.md): the earlier project-selection discussion;
+- [Office hour notes, 2026-10-26](../2026-10-26-office-hour/original-notes.md): the earlier project-selection discussion;
   these are summary notes rather than a transcript.
-- [Feedback on the proposal](proposal-feedback.md): John Yang's written response to the proposal.
+- [Feedback on the proposal](../undated-proposal-feedback/original.md): John Yang's written response to the proposal.

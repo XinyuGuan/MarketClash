@@ -1,0 +1,16 @@
+{
+  "sha256": {
+    "scripts/archive_completed.py": "fb48e69da5552df7a7818675681ba4537f6877ae45c407efc2782d3df0c473bf",
+    "scripts/connect_nodes.py": "3154795fa58521737aa75f6994f672e82f5728b93e7d37e5a6a88d73272e93b6",
+    "scripts/deploy_cluster.py": "ce2969c8f2aec5dffe7cc98c2cad0137b9163af1f2a8f77cf26eca24c13ec332",
+    "scripts/fetch_images.py": "d79fad9a14871e41395b82f24c31e76c3c5274ac03b07283c44c0d0f21247253",
+    "scripts/initialize_cluster.py": "db35b0358ac531549a7bbd65ad308605b71223c541f8bbb21a82869e5632d13e",
+    "scripts/progress_cluster.py": "b9d813bb4eb40b29fa757ea34326f34ce6dda32658bc19a790cc24693bc124a1",
+    "scripts/relay.py": "18135974f145735645fe9db88b975f5059d99f42bc5940a40c37ee6817f39b25",
+    "scripts/relay_client.py": "b7d7084ff9e7f29a25e27e862156ec52d2d0c5c6e1aecc808cb6c529463e4bd1",
+    "scripts/relay_stdio.py": "f139825d445db3e2a936e5bd4409f89e99b40e038a6af332818febe17a0f4dd6",
+    "scripts/run_shard.py": "0fe1c082e791f7bca38f220fa28955bf31714db3199951f55d72e60b4b34755e",
+    "scripts/start_auxiliary.py": "057bb3bc59343224df96f09eae7a7a157628af359ccade275ae4c89973613c8c"
+  },
+  "note": "Operational script hashes after deployment fixes; model/provider/market/agent limits unchanged."
+}

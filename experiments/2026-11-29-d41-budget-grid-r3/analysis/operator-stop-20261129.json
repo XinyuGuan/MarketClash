@@ -1,0 +1,339 @@
+{
+  "primary": {
+    "node": "primary",
+    "utc": "2026-11-29T16:24:39.350802+00:00",
+    "reason": "User requested immediate stop after compatibility audit",
+    "actions": [
+      {
+        "command": [
+          "systemctl",
+          "stop",
+          "marketclash-r3-relay.service"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "systemctl",
+          "stop",
+          "marketclash-r2-relay.service"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "systemctl",
+          "stop",
+          "marketclash-r3-primary.service"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "systemctl",
+          "stop",
+          "marketclash-r3-monitor-primary.service"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "containers_before": [],
+    "containers_after": [],
+    "unpaused_training_containers": 0,
+    "services": {
+      "marketclash-r3-primary.service": "inactive",
+      "marketclash-r3-monitor-primary.service": "inactive",
+      "marketclash-r3-relay.service": "inactive",
+      "marketclash-r2-relay.service": "inactive"
+    }
+  },
+  "twocore": {
+    "node": "twocore",
+    "utc": "2026-11-29T16:24:40.532865+00:00",
+    "reason": "User requested immediate stop after compatibility audit",
+    "actions": [
+      {
+        "command": [
+          "systemctl",
+          "stop",
+          "marketclash-r3-twocore.service"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "systemctl",
+          "stop",
+          "marketclash-r3-monitor-twocore.service"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "containers_before": [],
+    "containers_after": [],
+    "unpaused_training_containers": 0,
+    "services": {
+      "marketclash-r3-twocore.service": "inactive",
+      "marketclash-r3-monitor-twocore.service": "inactive"
+    }
+  },
+  "fourcore": {
+    "node": "fourcore",
+    "utc": "2026-11-29T16:24:40.277675+00:00",
+    "reason": "User requested immediate stop after compatibility audit",
+    "actions": [
+      {
+        "command": [
+          "docker",
+          "pause",
+          "b32cb3563db426a387f3ed777e2b9f61be7c2e954d4c4f7cae2619d0cd087019"
+        ],
+        "returncode": 0,
+        "stdout": "b32cb3563db426a387f3ed777e2b9f61be7c2e954d4c4f7cae2619d0cd087019\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "docker",
+          "pause",
+          "c81c63526927639c67308f3d433546a874730d8c7403d664f6c62bb9cd3177af"
+        ],
+        "returncode": 0,
+        "stdout": "c81c63526927639c67308f3d433546a874730d8c7403d664f6c62bb9cd3177af\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "docker",
+          "pause",
+          "6b85aaef787e391b76cb63a5d18326210b89f86d3fe9e994e394cbf459a51c3a"
+        ],
+        "returncode": 0,
+        "stdout": "6b85aaef787e391b76cb63a5d18326210b89f86d3fe9e994e394cbf459a51c3a\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "docker",
+          "pause",
+          "363f83126d7c4d0f67449e925b16d5bb09dcb15a9fdbf64c42b66f35c54aee53"
+        ],
+        "returncode": 0,
+        "stdout": "363f83126d7c4d0f67449e925b16d5bb09dcb15a9fdbf64c42b66f35c54aee53\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "systemctl",
+          "stop",
+          "marketclash-r3-fourcore.service"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "systemctl",
+          "stop",
+          "marketclash-r3-monitor-fourcore.service"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "containers_before": [
+      {
+        "id": "b32cb3563db426a387f3ed777e2b9f61be7c2e954d4c4f7cae2619d0cd087019",
+        "name": "minisweagent-3d8fb5ba",
+        "state": {
+          "Status": "running",
+          "Running": true,
+          "Paused": false,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 162656,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T16:21:28.758449253Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp-r3/mc-visible-il1bb_7x/workspace",
+            "Destination": "/workspace",
+            "Mode": "",
+            "RW": true,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/releases/r3-20261129/source/codeclash/experiments/market_generalization/command_supervisor.py",
+            "Destination": "/opt/marketclash/command_supervisor.py",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp-r3/mc-visible-il1bb_7x/logs",
+            "Destination": "/logs",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          }
+        ]
+      },
+      {
+        "id": "c81c63526927639c67308f3d433546a874730d8c7403d664f6c62bb9cd3177af",
+        "name": "minisweagent-61533821",
+        "state": {
+          "Status": "running",
+          "Running": true,
+          "Paused": false,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 159370,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T16:18:55.294903309Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp-r3/mc-visible-z1xvn3ym/logs",
+            "Destination": "/logs",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp-r3/mc-visible-z1xvn3ym/workspace",
+            "Destination": "/workspace",
+            "Mode": "",
+            "RW": true,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/releases/r3-20261129/source/codeclash/experiments/market_generalization/command_supervisor.py",
+            "Destination": "/opt/marketclash/command_supervisor.py",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          }
+        ]
+      },
+      {
+        "id": "6b85aaef787e391b76cb63a5d18326210b89f86d3fe9e994e394cbf459a51c3a",
+        "name": "minisweagent-b5aa21a2",
+        "state": {
+          "Status": "running",
+          "Running": true,
+          "Paused": false,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 150911,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T16:13:34.385818021Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/releases/r3-20261129/source/codeclash/experiments/market_generalization/command_supervisor.py",
+            "Destination": "/opt/marketclash/command_supervisor.py",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp-r3/mc-visible-uj3gl7l8/logs",
+            "Destination": "/logs",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp-r3/mc-visible-uj3gl7l8/workspace",
+            "Destination": "/workspace",
+            "Mode": "",
+            "RW": true,
+            "Propagation": "rprivate"
+          }
+        ]
+      },
+      {
+        "id": "363f83126d7c4d0f67449e925b16d5bb09dcb15a9fdbf64c42b66f35c54aee53",
+        "name": "mc-r3-coordinator-fourcore",
+        "state": {
+          "Status": "running",
+          "Running": true,
+          "Paused": false,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 4107068,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T11:54:34.870206444Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization",
+            "Destination": "/opt/marketclash-generalization",
+            "Mode": "",
+            "RW": true,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/var/run/docker.sock",
+            "Destination": "/var/run/docker.sock",
+            "Mode": "",
+            "RW": true,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/releases/r3-20261129/source",
+            "Destination": "/opt/marketclash-generalization/releases/r3-20261129/source",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          }
+        ]
+      }
+    ],
+    "containers_after": [],
+    "unpaused_training_containers": 0,
+    "services": {
+      "marketclash-r3-fourcore.service": "inactive",
+      "marketclash-r3-monitor-fourcore.service": "inactive"
+    }
+  }
+}

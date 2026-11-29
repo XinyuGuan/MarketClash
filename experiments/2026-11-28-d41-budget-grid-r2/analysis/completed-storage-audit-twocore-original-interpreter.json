@@ -1,0 +1,28 @@
+{
+  "utc": "2026-11-29T04:38:49.746692+00:00",
+  "node": "twocore",
+  "runs": [
+    {
+      "run_id": "budget-D41-k4-r5-t25-rep00",
+      "rounds": 5,
+      "problems": [],
+      "disk_mentions": [],
+      "trajectories_checked": 20,
+      "metrics_checked": 6,
+      "snapshot_hashes_checked": 24,
+      "simulator_errors": 0,
+      "simulator_timeouts": 0,
+      "simulator_disabled_bot_days": 0,
+      "simulator_error_samples": [],
+      "phase_exit_statuses": {
+        "LimitsExceeded": 20
+      },
+      "resumed_phases": [],
+      "node": "twocore",
+      "reset_utc": "2026-11-29T00:37:34.035617+00:00",
+      "current_attempt_run_errors": [],
+      "archived": false
+    }
+  ],
+  "archive_requests": []
+}

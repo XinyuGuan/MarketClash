@@ -1,0 +1,141 @@
+{
+  "utc": "2026-11-29T04:36:51.398186+00:00",
+  "node": "fourcore",
+  "runs": [
+    {
+      "run_id": "budget-D41-k4-r15-t30-rep00",
+      "rounds": 15,
+      "problems": [],
+      "disk_mentions": [],
+      "trajectories_checked": 60,
+      "metrics_checked": 16,
+      "snapshot_hashes_checked": 64,
+      "simulator_errors": 0,
+      "simulator_timeouts": 0,
+      "simulator_disabled_bot_days": 0,
+      "simulator_error_samples": [],
+      "phase_exit_statuses": {
+        "LimitsExceeded": 60
+      },
+      "resumed_phases": [],
+      "node": "fourcore",
+      "reset_utc": null,
+      "current_attempt_run_errors": [],
+      "archived": false
+    },
+    {
+      "run_id": "budget-D41-k4-r5-t20-rep00",
+      "rounds": 5,
+      "problems": [],
+      "disk_mentions": [],
+      "trajectories_checked": 20,
+      "metrics_checked": 6,
+      "snapshot_hashes_checked": 24,
+      "simulator_errors": 0,
+      "simulator_timeouts": 0,
+      "simulator_disabled_bot_days": 0,
+      "simulator_error_samples": [],
+      "phase_exit_statuses": {
+        "LimitsExceeded": 20
+      },
+      "resumed_phases": [],
+      "node": "fourcore",
+      "reset_utc": null,
+      "current_attempt_run_errors": [],
+      "archived": false
+    },
+    {
+      "run_id": "budget-D41-k4-r10-t20-rep00",
+      "rounds": 10,
+      "problems": [],
+      "disk_mentions": [],
+      "trajectories_checked": 40,
+      "metrics_checked": 11,
+      "snapshot_hashes_checked": 44,
+      "simulator_errors": 0,
+      "simulator_timeouts": 0,
+      "simulator_disabled_bot_days": 0,
+      "simulator_error_samples": [],
+      "phase_exit_statuses": {
+        "LimitsExceeded": 40
+      },
+      "resumed_phases": [],
+      "node": "fourcore",
+      "reset_utc": "2026-11-29T00:37:35.414300+00:00",
+      "current_attempt_run_errors": [],
+      "archived": false
+    },
+    {
+      "run_id": "budget-D41-k4-r10-t35-rep00",
+      "rounds": 10,
+      "problems": [],
+      "disk_mentions": [],
+      "trajectories_checked": 40,
+      "metrics_checked": 11,
+      "snapshot_hashes_checked": 44,
+      "simulator_errors": 1600,
+      "simulator_timeouts": 0,
+      "simulator_disabled_bot_days": 64,
+      "simulator_error_samples": [
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass0:p0",
+          "message": "step 1: NameError: name '_state' is not defined\n  File \"/bots/seat0/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass0:p0",
+          "message": "step 2: NameError: name '_state' is not defined\n  File \"/bots/seat0/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass0:p0",
+          "message": "step 3: NameError: name '_state' is not defined\n  File \"/bots/seat0/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass0:p0",
+          "message": "step 4: NameError: name '_state' is not defined\n  File \"/bots/seat0/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass0:p0",
+          "message": "step 5: NameError: name '_state' is not defined\n  File \"/bots/seat0/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass1:p0",
+          "message": "step 1: NameError: name '_state' is not defined\n  File \"/bots/seat3/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass1:p0",
+          "message": "step 2: NameError: name '_state' is not defined\n  File \"/bots/seat3/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass1:p0",
+          "message": "step 3: NameError: name '_state' is not defined\n  File \"/bots/seat3/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass1:p0",
+          "message": "step 4: NameError: name '_state' is not defined\n  File \"/bots/seat3/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day0:pass1:p0",
+          "message": "step 5: NameError: name '_state' is not defined\n  File \"/bots/seat3/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day1:pass0:p0",
+          "message": "step 1: NameError: name '_state' is not defined\n  File \"/bots/seat3/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        },
+        {
+          "location": "rounds/02/private_metrics.json.gz:day1:pass0:p0",
+          "message": "step 2: NameError: name '_state' is not defined\n  File \"/bots/seat3/trader.py\", line 273, in on_step\n    st = _state.setdefault(s, {\"anchor\": mid})\n         ^^^^^^\n"
+        }
+      ],
+      "phase_exit_statuses": {
+        "LimitsExceeded": 38,
+        "Submitted": 2
+      },
+      "resumed_phases": [],
+      "node": "fourcore",
+      "reset_utc": null,
+      "current_attempt_run_errors": [],
+      "archived": false
+    }
+  ],
+  "archive_requests": []
+}

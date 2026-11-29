@@ -1,0 +1,117 @@
+{
+  "design_sha256": "da652e1740da42bc47a17ce2f0830a6b9046ffec08470fc527cff655feb05791",
+  "scope": "Planned main simulations and edit episodes; excludes agent-initiated tests, calibration and API latency.",
+  "stages": {
+    "startup": {
+      "conditions": 5,
+      "independent_development_runs": 10,
+      "main_submissions": 120,
+      "fork_submissions": 0,
+      "total_submissions": 120,
+      "max_model_turns": 3600,
+      "max_http_attempts": 7200,
+      "submissions_by_model": {
+        "D4": 24,
+        "D41": 24,
+        "Z": 24,
+        "Q": 24,
+        "X": 24
+      },
+      "initial_round_simulation_days": 320,
+      "new_module_development_simulation_days": 1280,
+      "new_module_frozen_simulation_days": 21760,
+      "reference_anchor_breakdown": {},
+      "scheduled_simulation_days": 23040,
+      "extra_simulation_days_upper": 0,
+      "simulation_days_including_extra_upper": 23040,
+      "simulation_forecast": {
+        "seconds_at_measured_rate_low": 3371.120008971967,
+        "seconds_at_measured_rate_high": 3621.693275124026,
+        "seconds_at_70pct_rate": 5173.847535891467
+      },
+      "forecast_with_extra_upper": {
+        "seconds_at_measured_rate_low": 3371.120008971967,
+        "seconds_at_measured_rate_high": 3621.693275124026,
+        "seconds_at_70pct_rate": 5173.847535891467
+      }
+    },
+    "pilot": {
+      "conditions": 9,
+      "independent_development_runs": 18,
+      "main_submissions": 204,
+      "fork_submissions": 24,
+      "total_submissions": 228,
+      "max_model_turns": 6840,
+      "max_http_attempts": 13680,
+      "submissions_by_model": {
+        "D4": 48,
+        "D41": 96,
+        "Z": 30,
+        "Q": 30,
+        "X": 24
+      },
+      "initial_round_simulation_days": 576,
+      "new_module_development_simulation_days": 2048,
+      "new_module_frozen_simulation_days": 417792,
+      "reference_anchor_breakdown": {
+        "development_including_r0": 256,
+        "frozen_all_rounds": 18432,
+        "paired_edit_deltas": 768,
+        "branch_feedback": 256,
+        "branch_scoring": 5376
+      },
+      "scheduled_simulation_days": 444928,
+      "extra_simulation_days_upper": 0,
+      "simulation_days_including_extra_upper": 444928,
+      "simulation_forecast": {
+        "seconds_at_measured_rate_low": 65241.03961461441,
+        "seconds_at_measured_rate_high": 70553.19285703806,
+        "seconds_at_70pct_rate": 100790.27551005437
+      },
+      "forecast_with_extra_upper": {
+        "seconds_at_measured_rate_low": 65241.03961461441,
+        "seconds_at_measured_rate_high": 70553.19285703806,
+        "seconds_at_70pct_rate": 100790.27551005437
+      }
+    },
+    "formal": {
+      "conditions": 34,
+      "independent_development_runs": 408,
+      "main_submissions": 28980,
+      "fork_submissions": 288,
+      "total_submissions": 29268,
+      "max_model_turns": 878040,
+      "max_http_attempts": 1756080,
+      "submissions_by_model": {
+        "D4": 6804,
+        "D41": 10764,
+        "Z": 9360,
+        "Q": 1260,
+        "X": 1080
+      },
+      "initial_round_simulation_days": 26112,
+      "new_module_development_simulation_days": 405504,
+      "new_module_frozen_simulation_days": 49821696,
+      "reference_anchor_breakdown": {
+        "development_including_r0": 12288,
+        "frozen_all_rounds": 1105920,
+        "paired_edit_deltas": 64512,
+        "branch_feedback": 6144,
+        "branch_scoring": 129024
+      },
+      "scheduled_simulation_days": 51545088,
+      "extra_simulation_days_upper": 24910848,
+      "simulation_days_including_extra_upper": 76455936,
+      "simulation_forecast": {
+        "seconds_at_measured_rate_low": 7475389.857928706,
+        "seconds_at_measured_rate_high": 7812761.7034758385,
+        "seconds_at_70pct_rate": 11161088.147822628
+      },
+      "forecast_with_extra_upper": {
+        "seconds_at_measured_rate_low": 11039555.556997158,
+        "seconds_at_measured_rate_high": 11376927.40254429,
+        "seconds_at_70pct_rate": 16252753.43220613
+      }
+    }
+  }
+}

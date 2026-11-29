@@ -1,0 +1,41 @@
+{
+  "utc": "2026-11-29T04:07:20.506731+00:00",
+  "node": "primary",
+  "ssh_alias": "do-cloud",
+  "expected_ip": "168.144.61.52",
+  "hostname": {
+    "returncode": 0,
+    "stdout": "ubuntu-g5-16vcpu-64gb-80gb-mem1\n",
+    "stderr": ""
+  },
+  "block_devices": {
+    "returncode": 0,
+    "stdout": "{\n   \"blockdevices\": [\n      {\n         \"name\": \"sda\",\n         \"size\": 536870912000,\n         \"type\": \"disk\",\n         \"fstype\": \"ext4\",\n         \"mountpoints\": [\n             \"/data\"\n         ],\n         \"pkname\": null,\n         \"model\": \"Volume\"\n      },{\n         \"name\": \"vda\",\n         \"size\": 85899345920,\n         \"type\": \"disk\",\n         \"fstype\": null,\n         \"mountpoints\": [\n             null\n         ],\n         \"pkname\": null,\n         \"model\": null,\n         \"children\": [\n            {\n               \"name\": \"vda1\",\n               \"size\": 84824538624,\n               \"type\": \"part\",\n               \"fstype\": \"ext4\",\n               \"mountpoints\": [\n                   \"/\"\n               ],\n               \"pkname\": \"vda\",\n               \"model\": null\n            },{\n               \"name\": \"vda14\",\n               \"size\": 4194304,\n               \"type\": \"part\",\n               \"fstype\": null,\n               \"mountpoints\": [\n                   null\n               ],\n               \"pkname\": \"vda\",\n               \"model\": null\n            },{\n               \"name\": \"vda15\",\n               \"size\": 111149056,\n               \"type\": \"part\",\n               \"fstype\": \"vfat\",\n               \"mountpoints\": [\n                   \"/boot/efi\"\n               ],\n               \"pkname\": \"vda\",\n               \"model\": null\n            },{\n               \"name\": \"vda16\",\n               \"size\": 957350400,\n               \"type\": \"part\",\n               \"fstype\": \"ext4\",\n               \"mountpoints\": [\n                   \"/boot\"\n               ],\n               \"pkname\": \"vda\",\n               \"model\": null\n            }\n         ]\n      },{\n         \"name\": \"vdb\",\n         \"size\": 501760,\n         \"type\": \"disk\",\n         \"fstype\": \"iso9660\",\n         \"mountpoints\": [\n             null\n         ],\n         \"pkname\": null,\n         \"model\": null\n      }\n   ]\n}\n",
+    "stderr": ""
+  },
+  "filesystems": {
+    "returncode": 0,
+    "stdout": "Filesystem     Type       1B-blocks         Used    Available Use% Mounted on\ntmpfs          tmpfs     6742351872      1556480   6740795392   1% /run\n/dev/vda1      ext4     82086711296  57659117568  24410816512  71% /\ntmpfs          tmpfs    33711747072            0  33711747072   0% /dev/shm\ntmpfs          tmpfs        5242880            0      5242880   0% /run/lock\n/dev/vda16     ext4       923156480    122343424    736169984  15% /boot\n/dev/vda15     vfat       109395456      6399488    102995968   6% /boot/efi\n/dev/sda       ext4    527295578112 182348279808 318086975488  37% /data\noverlay        overlay  82086711296  57659117568  24410816512  71% /var/lib/docker/rootfs/overlayfs/026ada871269aa78842c145c47a56157c8909f689e83251dffef369c779bafed\ntmpfs          tmpfs     6742347776        12288   6742335488   1% /run/user/0\n",
+    "stderr": ""
+  },
+  "mounts": {
+    "returncode": 0,
+    "stdout": "{\n   \"filesystems\": [\n      {\n         \"source\": \"/dev/vda1\",\n         \"target\": \"/\",\n         \"fstype\": \"ext4\",\n         \"size\": \"76.4G\",\n         \"avail\": \"22.7G\",\n         \"children\": [\n            {\n               \"source\": \"/dev/vda16\",\n               \"target\": \"/boot\",\n               \"fstype\": \"ext4\",\n               \"size\": \"880.4M\",\n               \"avail\": \"702.1M\",\n               \"children\": [\n                  {\n                     \"source\": \"/dev/vda15\",\n                     \"target\": \"/boot/efi\",\n                     \"fstype\": \"vfat\",\n                     \"size\": \"104.3M\",\n                     \"avail\": \"98.2M\"\n                  }\n               ]\n            },{\n               \"source\": \"/dev/sda\",\n               \"target\": \"/data\",\n               \"fstype\": \"ext4\",\n               \"size\": \"491.1G\",\n               \"avail\": \"296.2G\"\n            }\n         ]\n      }\n   ]\n}\n",
+    "stderr": ""
+  },
+  "partition_sizes": {
+    "returncode": 0,
+    "stdout": "major minor  #blocks  name\n\n 253        0   83886080 vda\n 253        1   82836463 vda1\n 253       14       4096 vda14\n 253       15     108544 vda15\n 259        0     934912 vda16\n 253       16        490 vdb\n   8        0  524288000 sda\n",
+    "stderr": ""
+  },
+  "disk_links": {
+    "returncode": 0,
+    "stdout": "total 0\nlrwxrwxrwx 1 root root 9 Oct  2 04:18 scsi-0DO_Volume_volume-tor1-1789118282861 -> ../../sda\n",
+    "stderr": ""
+  },
+  "fstab": {
+    "returncode": 0,
+    "stdout": "LABEL=cloudimg-rootfs\t/\t ext4\tdiscard,commit=30,errors=remount-ro\t0 1\nLABEL=BOOT\t/boot\text4\tdefaults\t0 2\nLABEL=UEFI\t/boot/efi\tvfat\tumask=0077\t0 1\nUUID=28bc6455-6256-4b02-8f01-a9d3e6a7541d /data ext4 defaults,nofail 0 2\n",
+    "stderr": ""
+  }
+}

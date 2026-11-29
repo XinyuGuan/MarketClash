@@ -1,0 +1,206 @@
+{
+  "applied": true,
+  "sources": {
+    "codeclash/agents/minisweagent.py": "9cc95aafd640fffe81e92e0cd982ef9587ab46c31b7454c20a6dfc357c94ae0b",
+    "codeclash/experiments/market_generalization/train.py": "c45bc03b40cc0ded164e1f9c7ddfefdb34b41dd0dc58566af24e1b73398f5da8",
+    "codeclash/experiments/market_generalization/infrastructure.py": "cf0864ea5073cc724ec866a8347939136b0979feef73421482318701a8ecc1a1",
+    "experiments/2026-11-28-d41-budget-grid-r2/scripts/resume_queue.py": "765f94911f18725866a83d1ad4992a33b635043989ce3a75af466a34f4d0295c",
+    "experiments/2026-11-28-d41-budget-grid-r2/scripts/discard_failed_runs.py": "65ef8c7b890230bad6fbdc42c1438ed6c78559641bf38157ecb850368cc0777c"
+  },
+  "nodes": {
+    "primary": {
+      "before": {
+        "config_sha256": "5a46acfb9941bd1c6ca31313a27a3618e1220cfe3e1888c3cb3db7bb3b057047",
+        "initial_sha256": "3c2126a6f1488771da4f9753f3989225580f18fa9065b33ea1e99e76f1d4187d",
+        "completed": {
+          "budget-D41-k4-r25-t40-rep00": "f8d9d6d9181657da826d42df08dc0045c0095baac2075f1e90c5149abf45491d",
+          "budget-D41-k4-r25-t30-rep00": "57fa05839ff50792bf1f34e98f59d18e189e08c71cc75f091f651073287a1035",
+          "budget-D41-k4-r20-t30-rep01": "b88a6b119f8b4132a933e300c459b6c4655836b4381050a05b9b5184ea1a2767",
+          "budget-D41-k4-r20-t25-rep01": "4972135b44f74d74b44294978fc1f31f00e3c54376e302f870482ff808b1e924",
+          "budget-D41-k4-r5-t35-rep00": "8b1ac2be720e93e494349e32b0428eb7d0d5424eacfdc4fc01b828ce83468ce8",
+          "budget-D41-k4-r10-t25-rep00": "45a54ed3cb4b50ad7a139f093100ade6f85670b31f870b9a748a656e8f0b8d8e",
+          "budget-D41-k4-r25-t20-rep01": "c976fb12dd1d2ee6a52bec89ee32f6644d68e565ff03a83c915164943253eea9",
+          "budget-D41-k4-r15-t25-rep00": "cbf87e3803640ae07971c8322e4fd9a7369d482ba67d513b22debb1b525070c4",
+          "budget-D41-k4-r5-t30-rep00": "d4bc29c23a27d111fbe9dcc82975ac90b4e5d014d7467bf7f91585d08504e772",
+          "budget-D41-k4-r5-t40-rep00": "3345ef9c895085bdcfb73de6bbcaad05d8c16d59aa10a953c56e723ce126bd8d",
+          "budget-D41-k4-r15-t30-rep01": "86f6fe483fc2bf5a9bbc3b08de5a340333a0bd48aada7fd309ad0adb898c2cd6",
+          "budget-D41-k4-r25-t25-rep01": "f6b52fe12d0316ee62f43ba7706711591b84638b620ceaa72d32caa15769e41a",
+          "budget-D41-k4-r20-t35-rep00": "bd19d7a771ce070f676d5037bf10ee3f15d210644096eed14012e4f179e2c116",
+          "budget-D41-k4-r25-t20-rep00": "61a9b3f917be69f3e08ea6bad1cfd512e4b41677054d40091e83e5cca4baa957",
+          "budget-D41-k4-r20-t30-rep00": "91f4f8cf1dac444c816046417028241712f67b462567b5039d7399e4290480f3",
+          "budget-D41-k4-r20-t40-rep00": "ff5926535b695ce6ec10b5e55427d038696347a32547f4dbdc4f54d30a4af9e1",
+          "budget-D41-k4-r25-t35-rep00": "a561576759cb1e37f20df9192530055f6181aec8273e977e47042e62aa3e4164",
+          "budget-D41-k4-r25-t30-rep01": "da63952bac4e04453fef321ae97687e20efe5a003d2b9acf53d3f93cc61a796b",
+          "budget-D41-k4-r10-t25-rep01": "b46feb67bb7d10c4f5e1e21b8f7fcfeea1140009fca9f5a3e7f5665090fa0975",
+          "budget-D41-k4-r10-t40-rep01": "83fb9e148856df39494f8a4de8b44f85c2dd61cd38627c39ed6d247c3e54d8a4"
+        }
+      },
+      "dry_run": {
+        "dry_run": true,
+        "runs": [
+          {
+            "run_id": "budget-D41-k4-r20-t25-rep00",
+            "previous_status": {
+              "error": "HTTP 400: {\"error\":{\"message\":\"The total text input size exceeds 8 MB\",\"code\":400},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+              "state": "error",
+              "utc": "2026-11-29T05:18:46.220755+00:00"
+            },
+            "discarded_completed_edits": 23,
+            "discarded_http_attempts": 591,
+            "discarded_recorded_cost_usd": 0.5940447688
+          },
+          {
+            "run_id": "budget-D41-k4-r25-t25-rep00",
+            "previous_status": {
+              "error": "No valid cost information available from OpenRouter API for model deepseek/deepseek-v4.1-flash: Usage {}, cost 0.0. Cost must be > 0.0. Set cost_tracking: 'ignore_errors' in your config file or export MSWEA_COST_TRACKING='ignore_errors' to ignore cost tracking errors (for example for free/local models), more information at https://klieret.short.gy/mini-local-models for more details. Still stuck? Please open a github issue at https://github.com/SWE-agent/mini-swe-agent/issues/new/choose!",
+              "state": "error",
+              "utc": "2026-11-29T06:23:59.022541+00:00"
+            },
+            "discarded_completed_edits": 55,
+            "discarded_http_attempts": 1366,
+            "discarded_recorded_cost_usd": 1.231575716
+          },
+          {
+            "run_id": "budget-D41-k4-r25-t40-rep01",
+            "previous_status": {
+              "error": "Command '['docker', 'exec', '451f3a34b3f47704ebc673a007ad24664d973abf8ce6b9b4cbdc50d764606335', 'tar', '-czf', '-', '-C', '/workspace', '.']' returned non-zero exit status 1.",
+              "state": "error",
+              "utc": "2026-11-29T05:47:18.683269+00:00"
+            },
+            "discarded_completed_edits": 87,
+            "discarded_http_attempts": 3487,
+            "discarded_recorded_cost_usd": 2.7995744336
+          }
+        ]
+      },
+      "reset_receipt": {
+        "utc": "2026-11-29T09:54:27.226525+00:00",
+        "node": "primary",
+        "reason": "User requested discarded failed attempts and fresh whole-trajectory restarts; reclaim failed-attempt storage before relaunch.",
+        "old_attempts_excluded_from_formal_results": true,
+        "runs": [
+          {
+            "run_id": "budget-D41-k4-r20-t25-rep00",
+            "previous_status": {
+              "error": "HTTP 400: {\"error\":{\"message\":\"The total text input size exceeds 8 MB\",\"code\":400},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+              "state": "error",
+              "utc": "2026-11-29T05:18:46.220755+00:00"
+            },
+            "discarded_completed_edits": 23,
+            "discarded_http_attempts": 591,
+            "discarded_recorded_cost_usd": 0.5940447688
+          },
+          {
+            "run_id": "budget-D41-k4-r25-t25-rep00",
+            "previous_status": {
+              "error": "No valid cost information available from OpenRouter API for model deepseek/deepseek-v4.1-flash: Usage {}, cost 0.0. Cost must be > 0.0. Set cost_tracking: 'ignore_errors' in your config file or export MSWEA_COST_TRACKING='ignore_errors' to ignore cost tracking errors (for example for free/local models), more information at https://klieret.short.gy/mini-local-models for more details. Still stuck? Please open a github issue at https://github.com/SWE-agent/mini-swe-agent/issues/new/choose!",
+              "state": "error",
+              "utc": "2026-11-29T06:23:59.022541+00:00"
+            },
+            "discarded_completed_edits": 55,
+            "discarded_http_attempts": 1366,
+            "discarded_recorded_cost_usd": 1.231575716
+          },
+          {
+            "run_id": "budget-D41-k4-r25-t40-rep01",
+            "previous_status": {
+              "error": "Command '['docker', 'exec', '451f3a34b3f47704ebc673a007ad24664d973abf8ce6b9b4cbdc50d764606335', 'tar', '-czf', '-', '-C', '/workspace', '.']' returned non-zero exit status 1.",
+              "state": "error",
+              "utc": "2026-11-29T05:47:18.683269+00:00"
+            },
+            "discarded_completed_edits": 87,
+            "discarded_http_attempts": 3487,
+            "discarded_recorded_cost_usd": 2.7995744336
+          }
+        ],
+        "metadata_archive": "/opt/marketclash-generalization/grid-r2-primary/restarts/discard-failed-attempts-20261129T095427226525Z-metadata.tar.gz",
+        "metadata_sha256": "018cb53c8ba84d8b1ae42b3dbaaa812023748af40d23127a91565b9ab28ec9a9",
+        "free_bytes_before": 25306238976,
+        "old_run_directories_deleted": true,
+        "replacement_jobs_launched": false,
+        "free_bytes_after": 27421958144
+      },
+      "frozen_inputs_and_completed_markers_unchanged": true,
+      "migration": "{\"utc\": \"2026-11-29T09:54:31.642854+00:00\", \"runs_on_data\": 103, \"skipped\": [], \"root_free_bytes\": 27421958144, \"data_free_bytes\": 315215921152}\n",
+      "service": "active\n"
+    },
+    "fourcore": {
+      "before": {
+        "config_sha256": "44c13c5eb7c87ee31f6f46c552588db4e6f33e7af66733f905a50414d74d1f6e",
+        "initial_sha256": "3c2126a6f1488771da4f9753f3989225580f18fa9065b33ea1e99e76f1d4187d",
+        "completed": {
+          "budget-D41-k4-r15-t30-rep00": "8a5f3f9fc2daa627826dbf1c3a632f5af42dbc63acaf797ab46b7d67ec4a1550",
+          "budget-D41-k4-r5-t20-rep00": "0b38245c7f46642fc79aa51b7a3d786ebfc3cbd94627f91a89d0943c6410086a",
+          "budget-D41-k4-r10-t40-rep00": "0cbbd80db17e7f339d1fbf317abc425d6fd49a7a6400db1efff0c76ffb17aee2",
+          "budget-D41-k4-r10-t35-rep00": "7e091634104899a5b58db22cf44cf293c318a82c47015e02e1d6a738b130b691",
+          "budget-D41-k4-r10-t20-rep00": "3e8fb8593446cf0d9f342f5338df921ae5f816036ad215ca336030c83deeab7e"
+        }
+      },
+      "dry_run": {
+        "dry_run": true,
+        "runs": [
+          {
+            "run_id": "budget-D41-k4-r15-t35-rep00",
+            "previous_status": {
+              "error": "Command '['docker', 'exec', 'e44933ef665244b6e6767d50ae828d3e445d03d4993ce6c89a9726be21ecd428', 'tar', '-czf', '-', '-C', '/workspace', '.']' returned non-zero exit status 1.",
+              "state": "error",
+              "utc": "2026-11-29T02:54:34.666121+00:00"
+            },
+            "discarded_completed_edits": 39,
+            "discarded_http_attempts": 1406,
+            "discarded_recorded_cost_usd": 1.2517280384
+          },
+          {
+            "run_id": "budget-D41-k4-r20-t20-rep00",
+            "previous_status": {
+              "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"This model configuration accepts at most 1048576 combined input and output tokens. However, your request has 919303 input tokens and asks for 131072 output tokens (1050375 tokens total). Please reduce the input length or requested output length.\\\",\\\"type\\\":\\\"invalid_request_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+              "state": "error",
+              "utc": "2026-11-29T02:37:05.459038+00:00"
+            },
+            "discarded_completed_edits": 23,
+            "discarded_http_attempts": 477,
+            "discarded_recorded_cost_usd": 0.5904020976
+          }
+        ]
+      },
+      "reset_receipt": {
+        "utc": "2026-11-29T09:54:45.372382+00:00",
+        "node": "fourcore",
+        "reason": "User requested discarded failed attempts and fresh whole-trajectory restarts; reclaim failed-attempt storage before relaunch.",
+        "old_attempts_excluded_from_formal_results": true,
+        "runs": [
+          {
+            "run_id": "budget-D41-k4-r15-t35-rep00",
+            "previous_status": {
+              "error": "Command '['docker', 'exec', 'e44933ef665244b6e6767d50ae828d3e445d03d4993ce6c89a9726be21ecd428', 'tar', '-czf', '-', '-C', '/workspace', '.']' returned non-zero exit status 1.",
+              "state": "error",
+              "utc": "2026-11-29T02:54:34.666121+00:00"
+            },
+            "discarded_completed_edits": 39,
+            "discarded_http_attempts": 1406,
+            "discarded_recorded_cost_usd": 1.2517280384
+          },
+          {
+            "run_id": "budget-D41-k4-r20-t20-rep00",
+            "previous_status": {
+              "error": "HTTP 400: {\"error\":{\"message\":\"Provider returned error\",\"code\":400,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"This model configuration accepts at most 1048576 combined input and output tokens. However, your request has 919303 input tokens and asks for 131072 output tokens (1050375 tokens total). Please reduce the input length or requested output length.\\\",\\\"type\\\":\\\"invalid_request_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+              "state": "error",
+              "utc": "2026-11-29T02:37:05.459038+00:00"
+            },
+            "discarded_completed_edits": 23,
+            "discarded_http_attempts": 477,
+            "discarded_recorded_cost_usd": 0.5904020976
+          }
+        ],
+        "metadata_archive": "/opt/marketclash-generalization/grid-r2-fourcore/restarts/discard-failed-attempts-20261129T095445372382Z-metadata.tar.gz",
+        "metadata_sha256": "45292f3f8167e8088101b6fb3f9585ad0ae8ecaaba3ab610cf007833e70a29f2",
+        "free_bytes_before": 199067656192,
+        "old_run_directories_deleted": true,
+        "replacement_jobs_launched": false,
+        "free_bytes_after": 200213594112
+      },
+      "frozen_inputs_and_completed_markers_unchanged": true,
+      "service": "active\n"
+    }
+  }
+}

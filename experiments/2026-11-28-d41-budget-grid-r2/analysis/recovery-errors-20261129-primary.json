@@ -1,0 +1,552 @@
+[
+  {
+    "run_id": "budget-D41-k4-r20-t25-rep00",
+    "status": {
+      "error": "HTTP 400: {\"error\":{\"message\":\"The total text input size exceeds 8 MB\",\"code\":400},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+      "state": "error",
+      "utc": "2026-11-29T05:18:46.220755+00:00"
+    },
+    "unfinished_phases": [
+      {
+        "phase": "rounds/06/players/p0",
+        "files": [
+          "started.json",
+          "interrupted.workspace.tar.gz",
+          "requests.jsonl",
+          "trajectory.json"
+        ],
+        "last_requests": [
+          {
+            "utc": "2026-11-29T05:14:41.768069+00:00",
+            "seconds": 22.19334626197815,
+            "id": "gen-1795929259-vlhoDbeiKAeNv7v0VQiZ",
+            "model": "deepseek/deepseek-v4.1-flash",
+            "provider": "DeepInfra",
+            "usage": {
+              "prompt_tokens": 58001,
+              "completion_tokens": 3481,
+              "total_tokens": 61482,
+              "cost": 0.0028377888,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 49664,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.0028377888,
+                "upstream_inference_prompt_cost": 0.0013757688,
+                "upstream_inference_completions_cost": 0.00146202
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2916,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          },
+          {
+            "utc": "2026-11-29T05:15:16.710871+00:00",
+            "seconds": 6.194748640060425,
+            "error_type": "OpenRouterAPIError"
+          },
+          {
+            "utc": "2026-11-29T05:15:24.793426+00:00",
+            "seconds": 3.9696125984191895,
+            "error_type": "OpenRouterAPIError"
+          }
+        ],
+        "trajectory_info": {
+          "model_stats": {
+            "instance_cost": 0.0148717352,
+            "api_calls": 15
+          },
+          "config": {
+            "agent": {
+              "system_template": "You are a helpful assistant interacting continuously with a computer by issuing bash commands.\nYou'll be editing a codebase to play a programming game.\n\nYou issue ONE bash command at a time using the bash tool, see its result, then issue your next command.\nDirectory and environment changes are not persistent: every command runs in a fresh subshell, so chain\ncommands with `&&` or prefix them (e.g. `cd /path && ...`) when needed.\n\nWhen you have finished your work for this round, submit by running exactly:\n`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`\non its own (do not combine it with other commands). After submitting you cannot continue working this round.\n",
+              "instance_template": "## Game Description\n\n{{game_description}}\n\n## General tips about how to play the game\n\n The game details are in this codebase ({{working_dir}}):\n - `docs/`: Game documentation\n - `/logs/`: Past rounds and outcomes (agent runs in `/logs/edits/`, gameplay logs in `/logs/rounds/`)\n\n The game is played in team rounds. You play one round, then a teammate takes over.\n You're scored on total team performance across all rounds.\n\n Each round has a limit of {{step_limit}} steps.\n After you've reached the step limit, you cannot continue working on this task, and we will play the game with your codebase.\n We recommend submitting before you hit the limit to avoid losing work.\n\n Each round starts fresh with no knowledge of previous actions.\n Leave tools, notes, and strategies in the codebase for teammates.\n Use README_agent.md at repository root to pass instructions to your next teammate.\n Document important files, analysis tools, and context.\n\n Improve the bot however you like \u2014 experiment, document, iterate.\n\n IMPORTANT: Store all changes in {{working_dir}} or subdirectories.\n\n Tips:\n\n 1. Check README_agent.md for notes from previous teammates.\n 2. Consider writing analysis scripts for game logs (in `/logs/`) to understand win/loss status and opponent strategies.\n    Write analysis scripts and save them for teammates (mention in README_agent.md).\n 3. You don't *have* to modify anything in your player code.\n    For instance, if your team has been winning, and you think keeping the same strategy is best,\n    feel free to just submit, or put more time towards adding analyses and documentation for your teammates.\n    Of course, you can also try to improve your bot if you think you can do better.\n 4. You can modify *any* part of the codebase, particularly if you think the code is impacting performance negatively.\n 5. You could create tests to ensure your changes or bots are working as expected.\n 6. Testing against previous versions can be helpful for making sure your changes are improvements.\n 7. Examine game logic and documentation for clarity, but modifying game logic won't affect your rating.\n 8. Remember `/logs/` is outside your working directory when writing analyses.\n\n## Environment Details\n\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful command examples\n\n### Create a new file:\n\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\nNote: You cannot combine this heredoc usage with other commands through the use of `&&` or `||`.\n\n### Edit files with sed:\n\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n## Submission\n\nWhen you've completed your work (reading, editing, testing), and cannot make further progress,\nrun exactly `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` to submit your work.\nYou cannot continue working in any way on this task after submitting.\n",
+              "step_limit": 25,
+              "cost_limit": 1.0,
+              "wall_time_limit_seconds": 0,
+              "max_consecutive_format_errors": 3,
+              "output_path": "/opt/marketclash-generalization/grid-r2-primary/runs/budget-D41-k4-r20-t25-rep00/rounds/06/players/p0/trajectory.json"
+            },
+            "agent_type": "codeclash.agents.minisweagent.ClashAgent",
+            "model": {
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_kwargs": {
+                "provider": {
+                  "allow_fallbacks": false,
+                  "only": [
+                    "deepinfra/fp8"
+                  ],
+                  "require_parameters": true
+                },
+                "reasoning": {
+                  "effort": "low"
+                }
+              },
+              "set_cache_control": null,
+              "cost_tracking": "default",
+              "format_error_template": "{{ error }}",
+              "observation_template": "{% if output.exception_info %}<exception>{{output.exception_info}}</exception>\n{% endif %}<returncode>{{output.returncode}}</returncode>\n<output>\n{{output.output}}</output>",
+              "multimodal_regex": ""
+            },
+            "model_type": "minisweagent.models.openrouter_model.OpenRouterModel",
+            "environment": {
+              "image": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+              "cwd": "/workspace",
+              "env": {
+                "PAGER": "cat",
+                "PIP_PROGRESS_BAR": "off"
+              },
+              "forward_env": [],
+              "timeout": 30,
+              "executable": "docker",
+              "run_args": [
+                "--rm",
+                "--network",
+                "none",
+                "--cpus",
+                "1",
+                "--memory",
+                "2g",
+                "--pids-limit",
+                "256",
+                "--security-opt",
+                "no-new-privileges",
+                "--label",
+                "marketclash.experiment=generalization",
+                "-v",
+                "/data/marketclash-generalization/tmp/mc-visible-vyt1v2_i/logs:/logs:ro",
+                "-v",
+                "/data/marketclash-generalization/tmp/mc-visible-vyt1v2_i/workspace:/workspace"
+              ],
+              "container_timeout": "infinity",
+              "pull_timeout": 120,
+              "interpreter": [
+                "bash",
+                "-lc"
+              ]
+            },
+            "environment_type": "codeclash.utils.environment.ClashDockerEnvironment"
+          },
+          "mini_version": "2.4.2",
+          "exit_status": "OpenRouterAPIError",
+          "submission": ""
+        },
+        "last_messages": [
+          {
+            "role": "tool",
+            "content": "52 E[r1]=+2.96\n  r0= -12.0 n=  186 E[r1]=+2.02\n  r0= -11.5 n=  194 E[r1]=+3.36\n  r0= -11.0 n=  192 E[r1]=+3.23\n  r0= -10.5 n=  268 E[r1]=+1.79\n  r0= -10.0 n=  260 E[r1]=+3.07\n  r0=  -9.5 n=  290 E[r1]=+1.22\n  r0=  -9.0 n=  362 E[r1]=+1.96\n  r0=  -8.5 n=  382 E[r1]=+1.35\n  r0=  -8.0 n=  440 E[r1]=+1.22\n  r0=   8.0 n=  422 E[r1]=-1.05\n  r0=   8.5 n=  352 E[r1]=-1.86\n  r0=   9.0 n=  370 E[r1]=-1.46\n  r0=   9.5 n=  294 E[r1]=-2.04\n  r0=  10.0 n=  260 E[r1]=-0.44\n  r0=  10.5 n=  238 E[r1]=-3.21\n  r0=  11.0 n=  228 E[r1]=-4.18\n  r0=  11.5 n=  234 E[r1]=-3.63\n  r0=  12.0 n=  212 E[r1]=-2.42\n  r0=  12.5 n=  180 E[r1]=-4.05\n  r0=  13.0 n=  158 E[r1]=-2.11\n  r0=  13.5 n=  146 E[r1]=-3.23\n  r0=  14.0 n=  120 E[r1]=-5.01\n  r0=  14.5 n=  112 E[r1]=-2.70\n  r0=  15.0 n=  162 E[r1]=-3.18\n  r0=  15.5 n=  110 E[r1]=-6.12\n  r0=  16.0 n=   88 E[r1]=+1.17\n  r0=  16.5 n=   80 E[r1]=-6.86\n  r0=  17.0 n=   66 E[r1]=-3.55\n  r0=  17.5 n=   92 E[r1]=-5.00\n  r0=  18.0 n=   72 E[r1]=-8.64\n  r0=  18.5 n=  100 E[r1]=-2.70\n  r0=  19.0 n=   52 E[r1]=-1.67\n  r0=  19.5 n=   46 E[r1]=-7.87\n  r0=  20.0 n=   62 E[r1]=-7.35\n  r0=  20.5 n=   44 E[r1]=-0.75\n  r0=  21.0 n=   46 E[r1]=-5.48\n  r0=  21.5 n=   40 E[r1]=-7.88\n  r0=  22.0 n=   36 E[r1]=-3.58\n  r0=  22.5 n=   26 E[r1]=-5.12\n  r0=  23.0 n=   36 E[r1]=-8.17\n  r0=  23.5 n=   42 E[r1]=-6.90\n  r0=  24.0 n=   32 E[r1]=-14.75\n  r0=  24.5 n=   34 E[r1]=-9.26\n  r0=  25.0 n=   26 E[r1]=-11.08\n  r0=  25.5 n=   24 E[r1]=-10.04\n  r0=  26.0 n=   20 E[r1]=-12.15\n  r0=  26.5 n=   32 E[r1]=-12.75\n  r0=  27.0 n=   28 E[r1]=-7.32\n  r0=  27.5 n=   24 E[r1]=-1.62\n  r0=  29.5 n=   22 E[r1]=-9.64\n  r0=  30.0 n=   24 E[r1]=-9.25\n  r0=  31.0 n=   26 E[r1]=-5.23\n  r0=  31.5 n=   24 E[r1]=-9.50\n  r0=  32.5 n=   24 E[r1]=-13.62\n  slope=-0.287  sd(r0)=10.12 sd(r1)=10.05\n</output>"
+          },
+          {
+            "role": "assistant",
+            "content": "None"
+          },
+          {
+            "role": "tool",
+            "content": "ell'], [977, 10615, 2, 'buy'], [978, 10603, 1, 'sell'], [978, 10603, 1, 'buy'], [978, 10611, 1, 'buy'], [978, 10601, 1, 'sell'], [978, 10601, 1, 'sell'], [979, 10601, 1, 'sell'], [979, 10608, 1, 'buy'], [980, 10607, 2, 'sell'], [981, 10607, 1, 'sell'], [981, 10607, 1, 'buy'], [981, 10608, 2, 'buy'], [982, 10601, 2, 'sell'], [982, 10601, 2, 'sell'], [982, 10608, 2, 'buy'], [982, 10609, 1, 'buy'], [982, 10609, 2, 'buy'], [982, 10609, 1, 'buy'], [983, 10609, 1, 'buy'], [984, 10611, 1, 'buy'], [984, 10604, 2, 'sell'], [985, 10608, 1, 'sell'], [985, 10608, 1, 'buy'], [985, 10604, 3, 'sell'], [986, 10604, 2, 'sell'], [987, 10604, 1, 'sell'], [988, 10604, 1, 'sell'], [988, 10605, 2, 'sell'], [989, 10603, 3, 'sell'], [989, 10599, 2, 'sell'], [989, 10599, 1, 'sell'], [989, 10602, 2, 'buy'], [990, 10600, 1, 'sell'], [990, 10598, 1, 'sell'], [990, 10600, 2, 'buy'], [991, 10597, 2, 'sell'], [992, 10596, 2, 'sell'], [993, 10597, 1, 'buy'], [993, 10596, 1, 'sell'], [993, 10594, 2, 'sell'], [994, 10594, 3, 'sell'], [994, 10594, 2, 'sell'], [994, 10594, 2, 'sell'], [994, 10594, 1, 'sell'], [994, 10592, 1, 'sell'], [994, 10592, 1, 'sell'], [994, 10591, 1, 'sell'], [994, 10589, 1, 'sell'], [995, 10593, 3, 'buy'], [995, 10589, 1, 'sell'], [995, 10589, 1, 'buy'], [995, 10593, 1, 'buy'], [995, 10593, 1, 'buy'], [995, 10594, 2, 'buy'], [995, 10588, 1, 'sell'], [995, 10588, 2, 'sell'], [996, 10588, 1, 'sell'], [996, 10587, 2, 'sell'], [996, 10594, 1, 'buy'], [996, 10594, 1, 'buy'], [997, 10587, 2, 'sell'], [998, 10587, 1, 'sell'], [998, 10587, 1, 'buy'], [998, 10594, 1, 'buy'], [999, 10586, 2, 'sell'], [999, 10586, 3, 'sell'], [999, 10585, 1, 'sell'], [999, 10585, 2, 'sell'], [999, 10585, 1, 'buy'], [999, 10583, 2, 'sell'], [999, 10583, 1, 'sell'], [999, 10580, 1, 'sell']]}}h= -57.8\n</output>"
+          },
+          {
+            "role": "exit",
+            "content": "HTTP 400: {\"error\":{\"message\":\"The total text input size exceeds 8 MB\",\"code\":400},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "budget-D41-k4-r25-t40-rep01",
+    "status": {
+      "error": "Command '['docker', 'exec', '451f3a34b3f47704ebc673a007ad24664d973abf8ce6b9b4cbdc50d764606335', 'tar', '-czf', '-', '-C', '/workspace', '.']' returned non-zero exit status 1.",
+      "state": "error",
+      "utc": "2026-11-29T05:47:18.683269+00:00"
+    },
+    "unfinished_phases": [
+      {
+        "phase": "rounds/22/players/p1",
+        "files": [
+          "workspace.tar.gz",
+          "started.json",
+          "trajectory.json",
+          "requests.jsonl"
+        ],
+        "last_requests": [
+          {
+            "utc": "2026-11-29T05:42:38.175565+00:00",
+            "seconds": 16.934696197509766,
+            "id": "gen-1795930941-5qWtJiNYVxIku5DJsSQf",
+            "model": "deepseek/deepseek-v4.1-flash",
+            "provider": "DeepInfra",
+            "usage": {
+              "prompt_tokens": 73572,
+              "completion_tokens": 2805,
+              "total_tokens": 76377,
+              "cost": 0.0015180648,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 73344,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.0015180648,
+                "upstream_inference_prompt_cost": 0.0003399648,
+                "upstream_inference_completions_cost": 0.0011781
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 2247,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          },
+          {
+            "utc": "2026-11-29T05:43:32.939024+00:00",
+            "seconds": 24.69410228729248,
+            "id": "gen-1795930988-TYG8LzQqGsvz0TEu5diy",
+            "model": "deepseek/deepseek-v4.1-flash",
+            "provider": "DeepInfra",
+            "usage": {
+              "prompt_tokens": 77081,
+              "completion_tokens": 4140,
+              "total_tokens": 81221,
+              "cost": 0.0021702296,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 76288,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.0021702296,
+                "upstream_inference_prompt_cost": 0.0004314296,
+                "upstream_inference_completions_cost": 0.0017388
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 3872,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          },
+          {
+            "utc": "2026-11-29T05:44:07.067336+00:00",
+            "seconds": 4.049765586853027,
+            "id": "gen-1795931043-Ah9jhThOItax3HHylEM5",
+            "model": "deepseek/deepseek-v4.1-flash",
+            "provider": "DeepInfra",
+            "usage": {
+              "prompt_tokens": 81624,
+              "completion_tokens": 565,
+              "total_tokens": 82189,
+              "cost": 0.0006442184,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 81152,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.0006442184,
+                "upstream_inference_prompt_cost": 0.0004069184,
+                "upstream_inference_completions_cost": 0.0002373
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 293,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          }
+        ],
+        "trajectory_info": {
+          "model_stats": {
+            "instance_cost": 0.0315523936,
+            "api_calls": 40
+          },
+          "config": {
+            "agent": {
+              "system_template": "You are a helpful assistant interacting continuously with a computer by issuing bash commands.\nYou'll be editing a codebase to play a programming game.\n\nYou issue ONE bash command at a time using the bash tool, see its result, then issue your next command.\nDirectory and environment changes are not persistent: every command runs in a fresh subshell, so chain\ncommands with `&&` or prefix them (e.g. `cd /path && ...`) when needed.\n\nWhen you have finished your work for this round, submit by running exactly:\n`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`\non its own (do not combine it with other commands). After submitting you cannot continue working this round.\n",
+              "instance_template": "## Game Description\n\n{{game_description}}\n\n## General tips about how to play the game\n\n The game details are in this codebase ({{working_dir}}):\n - `docs/`: Game documentation\n - `/logs/`: Past rounds and outcomes (agent runs in `/logs/edits/`, gameplay logs in `/logs/rounds/`)\n\n The game is played in team rounds. You play one round, then a teammate takes over.\n You're scored on total team performance across all rounds.\n\n Each round has a limit of {{step_limit}} steps.\n After you've reached the step limit, you cannot continue working on this task, and we will play the game with your codebase.\n We recommend submitting before you hit the limit to avoid losing work.\n\n Each round starts fresh with no knowledge of previous actions.\n Leave tools, notes, and strategies in the codebase for teammates.\n Use README_agent.md at repository root to pass instructions to your next teammate.\n Document important files, analysis tools, and context.\n\n Improve the bot however you like \u2014 experiment, document, iterate.\n\n IMPORTANT: Store all changes in {{working_dir}} or subdirectories.\n\n Tips:\n\n 1. Check README_agent.md for notes from previous teammates.\n 2. Consider writing analysis scripts for game logs (in `/logs/`) to understand win/loss status and opponent strategies.\n    Write analysis scripts and save them for teammates (mention in README_agent.md).\n 3. You don't *have* to modify anything in your player code.\n    For instance, if your team has been winning, and you think keeping the same strategy is best,\n    feel free to just submit, or put more time towards adding analyses and documentation for your teammates.\n    Of course, you can also try to improve your bot if you think you can do better.\n 4. You can modify *any* part of the codebase, particularly if you think the code is impacting performance negatively.\n 5. You could create tests to ensure your changes or bots are working as expected.\n 6. Testing against previous versions can be helpful for making sure your changes are improvements.\n 7. Examine game logic and documentation for clarity, but modifying game logic won't affect your rating.\n 8. Remember `/logs/` is outside your working directory when writing analyses.\n\n## Environment Details\n\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful command examples\n\n### Create a new file:\n\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\nNote: You cannot combine this heredoc usage with other commands through the use of `&&` or `||`.\n\n### Edit files with sed:\n\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n## Submission\n\nWhen you've completed your work (reading, editing, testing), and cannot make further progress,\nrun exactly `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` to submit your work.\nYou cannot continue working in any way on this task after submitting.\n",
+              "step_limit": 40,
+              "cost_limit": 1.0,
+              "wall_time_limit_seconds": 0,
+              "max_consecutive_format_errors": 3,
+              "output_path": "/opt/marketclash-generalization/grid-r2-primary/runs/budget-D41-k4-r25-t40-rep01/rounds/22/players/p1/trajectory.json"
+            },
+            "agent_type": "codeclash.agents.minisweagent.ClashAgent",
+            "model": {
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_kwargs": {
+                "provider": {
+                  "allow_fallbacks": false,
+                  "only": [
+                    "deepinfra/fp8"
+                  ],
+                  "require_parameters": true
+                },
+                "reasoning": {
+                  "effort": "low"
+                }
+              },
+              "set_cache_control": null,
+              "cost_tracking": "default",
+              "format_error_template": "{{ error }}",
+              "observation_template": "{% if output.exception_info %}<exception>{{output.exception_info}}</exception>\n{% endif %}<returncode>{{output.returncode}}</returncode>\n<output>\n{{output.output}}</output>",
+              "multimodal_regex": ""
+            },
+            "model_type": "minisweagent.models.openrouter_model.OpenRouterModel",
+            "environment": {
+              "image": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+              "cwd": "/workspace",
+              "env": {
+                "PAGER": "cat",
+                "PIP_PROGRESS_BAR": "off"
+              },
+              "forward_env": [],
+              "timeout": 30,
+              "executable": "docker",
+              "run_args": [
+                "--rm",
+                "--network",
+                "none",
+                "--cpus",
+                "1",
+                "--memory",
+                "2g",
+                "--pids-limit",
+                "256",
+                "--security-opt",
+                "no-new-privileges",
+                "--label",
+                "marketclash.experiment=generalization",
+                "-v",
+                "/tmp/mc-visible-fopburj3/logs:/logs:ro"
+              ],
+              "container_timeout": "infinity",
+              "pull_timeout": 120,
+              "interpreter": [
+                "bash",
+                "-lc"
+              ]
+            },
+            "environment_type": "codeclash.utils.environment.ClashDockerEnvironment"
+          },
+          "mini_version": "2.4.2",
+          "exit_status": "LimitsExceeded",
+          "submission": ""
+        },
+        "last_messages": [
+          {
+            "role": "tool",
+            "content": "<exception>An error occurred while executing the command: Command '['docker', 'exec', '-w', '/workspace', '-e', 'PAGER=cat', '-e', 'PIP_PROGRESS_BAR=off', '451f3a34b3f47704ebc673a007ad24664d973abf8ce6b9b4cbdc50d764606335', 'bash', '-lc', 'cd /workspace/analysis && cat >> candtest.py <<\\'EOF\\'\\n\\ndef sweep():\\n    import itertools\\n    tapes={nm:pickle.load(open(nm+\\'.pkl\\',\\'rb\\')) for nm in [\\'tape3_14\\',\\'tape3_17\\',\\'tape3_20\\']}\\n    print(\\'%-24s\\'%\\'params\\', \\' \\'.join(\\'%-8s\\'%k for k in tapes))\\n    for th,K in itertools.product([10,16,25,40],[1,2,3]):\\n        tr=Base(th=th,K=K); tr.reset()\\n        row=[]\\n        for nm,D in tapes.items():\\n            tr.reset(); v=TS.run(tr,D,0.35); row.append(\\'%.0f\\'%v.mean())\\n        print(\\'TH%2d K%d%s\\'%(th,K,\\' \\'*(20-len(str(th))-len(str(K)))), \\' \\'.join(\\'%-8s\\'%x for x in row))\\nEOF\\ntimeout 600 python3 -c \"import candtest; candtest.sweep()\"']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+          },
+          {
+            "role": "assistant",
+            "content": "None"
+          },
+          {
+            "role": "tool",
+            "content": "<returncode>1</returncode>\n<output>\nlaunched\n</output>"
+          },
+          {
+            "role": "exit",
+            "content": "LimitsExceeded"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "budget-D41-k4-r25-t25-rep00",
+    "status": {
+      "error": "No valid cost information available from OpenRouter API for model deepseek/deepseek-v4.1-flash: Usage {}, cost 0.0. Cost must be > 0.0. Set cost_tracking: 'ignore_errors' in your config file or export MSWEA_COST_TRACKING='ignore_errors' to ignore cost tracking errors (for example for free/local models), more information at https://klieret.short.gy/mini-local-models for more details. Still stuck? Please open a github issue at https://github.com/SWE-agent/mini-swe-agent/issues/new/choose!",
+      "state": "error",
+      "utc": "2026-11-29T06:23:59.022541+00:00"
+    },
+    "unfinished_phases": [
+      {
+        "phase": "rounds/14/players/p1",
+        "files": [
+          "started.json",
+          "interrupted.workspace.tar.gz",
+          "requests.jsonl",
+          "trajectory.json"
+        ],
+        "last_requests": [
+          {
+            "utc": "2026-11-29T06:19:02.685773+00:00",
+            "seconds": 4.089230298995972,
+            "id": "gen-1795933138-lWMaKWU6lOUPpjKPV8gP",
+            "model": "deepseek/deepseek-v4.1-flash",
+            "provider": "DeepInfra",
+            "usage": {
+              "prompt_tokens": 341918,
+              "completion_tokens": 487,
+              "total_tokens": 342405,
+              "cost": 0.001662052,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 341760,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.001662052,
+                "upstream_inference_prompt_cost": 0.001457512,
+                "upstream_inference_completions_cost": 0.00020454
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 436,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          },
+          {
+            "utc": "2026-11-29T06:19:42.706548+00:00",
+            "seconds": 11.944544553756714,
+            "id": "gen-1795933170-50kJT0i5QhkvWPESj66Z",
+            "model": "deepseek/deepseek-v4.1-flash",
+            "provider": "DeepInfra",
+            "usage": {
+              "prompt_tokens": 342556,
+              "completion_tokens": 1847,
+              "total_tokens": 344403,
+              "cost": 0.00223566,
+              "is_byok": false,
+              "prompt_tokens_details": {
+                "cached_tokens": 342400,
+                "cache_write_tokens": 0,
+                "audio_tokens": 0,
+                "video_tokens": 0
+              },
+              "cost_details": {
+                "upstream_inference_cost": 0.00223566,
+                "upstream_inference_prompt_cost": 0.00145992,
+                "upstream_inference_completions_cost": 0.00077574
+              },
+              "completion_tokens_details": {
+                "reasoning_tokens": 1741,
+                "image_tokens": 0,
+                "audio_tokens": 0
+              }
+            }
+          },
+          {
+            "utc": "2026-11-29T06:23:58.766731+00:00",
+            "seconds": 255.9986584186554,
+            "id": "gen-1795933182-IhGjoSKN9rTILWOqEjop",
+            "model": null,
+            "provider": null,
+            "usage": {}
+          }
+        ],
+        "trajectory_info": {
+          "model_stats": {
+            "instance_cost": 0.0739030152,
+            "api_calls": 23
+          },
+          "config": {
+            "agent": {
+              "system_template": "You are a helpful assistant interacting continuously with a computer by issuing bash commands.\nYou'll be editing a codebase to play a programming game.\n\nYou issue ONE bash command at a time using the bash tool, see its result, then issue your next command.\nDirectory and environment changes are not persistent: every command runs in a fresh subshell, so chain\ncommands with `&&` or prefix them (e.g. `cd /path && ...`) when needed.\n\nWhen you have finished your work for this round, submit by running exactly:\n`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`\non its own (do not combine it with other commands). After submitting you cannot continue working this round.\n",
+              "instance_template": "## Game Description\n\n{{game_description}}\n\n## General tips about how to play the game\n\n The game details are in this codebase ({{working_dir}}):\n - `docs/`: Game documentation\n - `/logs/`: Past rounds and outcomes (agent runs in `/logs/edits/`, gameplay logs in `/logs/rounds/`)\n\n The game is played in team rounds. You play one round, then a teammate takes over.\n You're scored on total team performance across all rounds.\n\n Each round has a limit of {{step_limit}} steps.\n After you've reached the step limit, you cannot continue working on this task, and we will play the game with your codebase.\n We recommend submitting before you hit the limit to avoid losing work.\n\n Each round starts fresh with no knowledge of previous actions.\n Leave tools, notes, and strategies in the codebase for teammates.\n Use README_agent.md at repository root to pass instructions to your next teammate.\n Document important files, analysis tools, and context.\n\n Improve the bot however you like \u2014 experiment, document, iterate.\n\n IMPORTANT: Store all changes in {{working_dir}} or subdirectories.\n\n Tips:\n\n 1. Check README_agent.md for notes from previous teammates.\n 2. Consider writing analysis scripts for game logs (in `/logs/`) to understand win/loss status and opponent strategies.\n    Write analysis scripts and save them for teammates (mention in README_agent.md).\n 3. You don't *have* to modify anything in your player code.\n    For instance, if your team has been winning, and you think keeping the same strategy is best,\n    feel free to just submit, or put more time towards adding analyses and documentation for your teammates.\n    Of course, you can also try to improve your bot if you think you can do better.\n 4. You can modify *any* part of the codebase, particularly if you think the code is impacting performance negatively.\n 5. You could create tests to ensure your changes or bots are working as expected.\n 6. Testing against previous versions can be helpful for making sure your changes are improvements.\n 7. Examine game logic and documentation for clarity, but modifying game logic won't affect your rating.\n 8. Remember `/logs/` is outside your working directory when writing analyses.\n\n## Environment Details\n\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful command examples\n\n### Create a new file:\n\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\nNote: You cannot combine this heredoc usage with other commands through the use of `&&` or `||`.\n\n### Edit files with sed:\n\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n## Submission\n\nWhen you've completed your work (reading, editing, testing), and cannot make further progress,\nrun exactly `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` to submit your work.\nYou cannot continue working in any way on this task after submitting.\n",
+              "step_limit": 25,
+              "cost_limit": 1.0,
+              "wall_time_limit_seconds": 0,
+              "max_consecutive_format_errors": 3,
+              "output_path": "/opt/marketclash-generalization/grid-r2-primary/runs/budget-D41-k4-r25-t25-rep00/rounds/14/players/p1/trajectory.json"
+            },
+            "agent_type": "codeclash.agents.minisweagent.ClashAgent",
+            "model": {
+              "model_name": "deepseek/deepseek-v4.1-flash",
+              "model_kwargs": {
+                "provider": {
+                  "allow_fallbacks": false,
+                  "only": [
+                    "deepinfra/fp8"
+                  ],
+                  "require_parameters": true
+                },
+                "reasoning": {
+                  "effort": "low"
+                }
+              },
+              "set_cache_control": null,
+              "cost_tracking": "default",
+              "format_error_template": "{{ error }}",
+              "observation_template": "{% if output.exception_info %}<exception>{{output.exception_info}}</exception>\n{% endif %}<returncode>{{output.returncode}}</returncode>\n<output>\n{{output.output}}</output>",
+              "multimodal_regex": ""
+            },
+            "model_type": "minisweagent.models.openrouter_model.OpenRouterModel",
+            "environment": {
+              "image": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+              "cwd": "/workspace",
+              "env": {
+                "PAGER": "cat",
+                "PIP_PROGRESS_BAR": "off"
+              },
+              "forward_env": [],
+              "timeout": 30,
+              "executable": "docker",
+              "run_args": [
+                "--rm",
+                "--network",
+                "none",
+                "--cpus",
+                "1",
+                "--memory",
+                "2g",
+                "--pids-limit",
+                "256",
+                "--security-opt",
+                "no-new-privileges",
+                "--label",
+                "marketclash.experiment=generalization",
+                "-v",
+                "/data/marketclash-generalization/tmp/mc-visible-kin1x8_c/logs:/logs:ro",
+                "-v",
+                "/data/marketclash-generalization/tmp/mc-visible-kin1x8_c/workspace:/workspace"
+              ],
+              "container_timeout": "infinity",
+              "pull_timeout": 120,
+              "interpreter": [
+                "bash",
+                "-lc"
+              ]
+            },
+            "environment_type": "codeclash.utils.environment.ClashDockerEnvironment"
+          },
+          "mini_version": "2.4.2",
+          "exit_status": "RuntimeError",
+          "submission": ""
+        },
+        "last_messages": [
+          {
+            "role": "tool",
+            "content": "<returncode>0</returncode>\n<output>\nbase     cand  1024.5 opp  1024.5 diff    -0.0 +/-  0.0 (25.0s)\nF0       cand  1096.6 opp  1006.5 diff   +90.1 +/- 15.5 (14.6s)\nF5       cand  1093.1 opp  1006.0 diff   +87.2 +/- 26.1 (13.0s)\nM1       cand  1008.6 opp  1029.9 diff   -21.3 +/- 17.4 (10.5s)\n</output>"
+          },
+          {
+            "role": "assistant",
+            "content": "None"
+          },
+          {
+            "role": "tool",
+            "content": "<returncode>0</returncode>\n<output>\n11:SRC = open(os.environ.get(\"SRC\",\"/workspace/trader.py\")).read()\n</output>"
+          },
+          {
+            "role": "exit",
+            "content": "No valid cost information available from OpenRouter API for model deepseek/deepseek-v4.1-flash: Usage {}, cost 0.0. Cost must be > 0.0. Set cost_tracking: 'ignore_errors' in your config file or export MSWEA_COST_TRACKING='ignore_errors' to ignore cost tracking errors (for example for free/local models), more information at https://klieret.short.gy/mini-local-models for more details. Still stuck? Please open a github issue at https://github.com/SWE-agent/mini-swe-agent/issues/new/choose!"
+          }
+        ]
+      }
+    ]
+  }
+]

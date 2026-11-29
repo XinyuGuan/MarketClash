@@ -38,5 +38,5 @@ urban planning, cybersecurity and multimodal arenas as possible extensions.
 The plan was to research these directions and send a concrete proposal for brief feedback. John asked
 for requests to go through a private Ed post that tags him (his email inbox is overloaded), ideally
 as a Google Doc so he can comment directly. That proposal became
-[`cs329z_proposal_v2.pdf`](cs329z_proposal_v2.pdf); his feedback is in
-[`proposal-feedback.md`](proposal-feedback.md).
+`cs329z_proposal_v2.pdf`; his feedback is in
+[`proposal-feedback.md`](../undated-proposal-feedback/original.md).

@@ -1,0 +1,72 @@
+{
+  "node": "twocore",
+  "utc": "2026-11-29T00:49:28.926685+00:00",
+  "restarted_runs": [
+    {
+      "run_id": "budget-D41-k4-r5-t25-rep00",
+      "state": {
+        "started_utc": "2026-11-29T00:37:35.246991+00:00",
+        "state": "running"
+      },
+      "completed_edits": 0,
+      "completed_competitions": 0,
+      "requests": 0,
+      "errors": 0,
+      "last_request_utc": null,
+      "resume_files": 0
+    }
+  ],
+  "recent_events": [
+    {
+      "utc": "2026-11-29T00:23:43.877046+00:00",
+      "event": "queue_started",
+      "jobs": 28,
+      "workers": 1
+    },
+    {
+      "utc": "2026-11-29T00:23:44.456603+00:00",
+      "event": "edit_started",
+      "run_id": "budget-D41-k4-r5-t25-rep00",
+      "actor": "p3",
+      "round": 1
+    },
+    {
+      "utc": "2026-11-29T00:27:53.526109+00:00",
+      "event": "edit_completed",
+      "run_id": "budget-D41-k4-r5-t25-rep00",
+      "actor": "p3",
+      "round": 1,
+      "completed_utc": "2026-11-29T00:27:53.473574+00:00",
+      "exit_status": "LimitsExceeded",
+      "elapsed_seconds": 249.15053033828735,
+      "model_turns": 25,
+      "http_attempts": 26,
+      "workspace_sha256": "6357aa34098f4fb04bd82f5481501515ce817b6f493a6584581b335507e95e5f",
+      "input_tokens": 728757,
+      "output_tokens": 55326,
+      "reasoning_tokens": 40518,
+      "cached_tokens": 705792,
+      "cost_usd": 0.0294163464
+    },
+    {
+      "utc": "2026-11-29T00:27:53.745490+00:00",
+      "event": "competition_started",
+      "run_id": "budget-D41-k4-r5-t25-rep00",
+      "round": 1
+    },
+    {
+      "utc": "2026-11-29T00:37:35.234220+00:00",
+      "event": "queue_started",
+      "jobs": 28,
+      "workers": 1
+    },
+    {
+      "utc": "2026-11-29T00:37:35.256392+00:00",
+      "event": "competition_started",
+      "run_id": "budget-D41-k4-r5-t25-rep00",
+      "round": 0
+    }
+  ],
+  "completed_runs": [],
+  "missing_snapshots": []
+}

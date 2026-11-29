@@ -1,0 +1,2325 @@
+{
+  "scope": "17 markets equally weighted; fixed market_maker vs each of four reference opponents",
+  "workers": 3,
+  "simulation_days": 136,
+  "elapsed_seconds": 181.6184533815831,
+  "days_per_second": 0.7488225864045982,
+  "healthy": true,
+  "tasks": [
+    {
+      "case": "M0-market_maker-9300000",
+      "market": "M0",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 2.8948647156357765,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "581821648a93c2619a73ce10e655b2a0ca38effbecfe9f8604c62dc2ea99808a",
+      "pnl": {
+        "p0": -16.66,
+        "p1": -12.61
+      }
+    },
+    {
+      "case": "M1-market_maker-9300000",
+      "market": "M1",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 2.888946684077382,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "fe1abcb0b80b2acf598b22728d273f2b5fe164968a43d1f090f4203f61a01e27",
+      "pnl": {
+        "p0": 5.1,
+        "p1": 10.49
+      }
+    },
+    {
+      "case": "M2-market_maker-9300000",
+      "market": "M2",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 2.877995563670993,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "e04c7d32d460464ada6821e594ec09048c34b3073fa13fca25270e99c0b1ae43",
+      "pnl": {
+        "p0": -41.02,
+        "p1": -34.16
+      }
+    },
+    {
+      "case": "M3-market_maker-9300000",
+      "market": "M3",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 2.4328010603785515,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "cfd7b811df3fa3b285e6e74eb4a07f371ce742f41b87ebe3daf81cecefa0690b",
+      "pnl": {
+        "p0": -4.67,
+        "p1": 1.37
+      }
+    },
+    {
+      "case": "M4-market_maker-9300000",
+      "market": "M4",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 2.928040888160467,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "7881da84ad8daa0127ba5a42034975d64768e6ea8a148bda82543ff5833a06cf",
+      "pnl": {
+        "p0": 0.42,
+        "p1": 1.93
+      }
+    },
+    {
+      "case": "M5-market_maker-9300000",
+      "market": "M5",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 2.6320083271712065,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "581821648a93c2619a73ce10e655b2a0ca38effbecfe9f8604c62dc2ea99808a",
+      "pnl": {
+        "p0": -16.66,
+        "p1": -12.61
+      }
+    },
+    {
+      "case": "M6-market_maker-9300000",
+      "market": "M6",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 2.887859173119068,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "581821648a93c2619a73ce10e655b2a0ca38effbecfe9f8604c62dc2ea99808a",
+      "pnl": {
+        "p0": -16.66,
+        "p1": -12.61
+      }
+    },
+    {
+      "case": "M7-market_maker-9300000",
+      "market": "M7",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 4.395363438874483,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "0ba6367ce8046bdc85fa0ba46524e6cbee580694c3c40dea65ff369a8e61f503",
+      "pnl": {
+        "p0": -81.61,
+        "p1": -89.74
+      }
+    },
+    {
+      "case": "M8-market_maker-9300000",
+      "market": "M8",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 2.782959582284093,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "036a4dff65c9f1fed320856cad858070cc0557ea1b1218659628317b861a0e85",
+      "pnl": {
+        "p0": -8.04,
+        "p1": -0.38
+      }
+    },
+    {
+      "case": "M9-market_maker-9300000",
+      "market": "M9",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 2.62536252848804,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "5e0c49231790a7fa62f8249bf8e3f102c0b7287a7ddc50ea4cc38d4abcdfe412",
+      "pnl": {
+        "p0": -22.43,
+        "p1": -28.71
+      }
+    },
+    {
+      "case": "M10-market_maker-9300000",
+      "market": "M10",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 3.5848643463104963,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "7ed8f368744f3762e531833756948e794773123123827569a693608e1f44652f",
+      "pnl": {
+        "p0": -15.46,
+        "p1": -14.58
+      }
+    },
+    {
+      "case": "M11-market_maker-9300000",
+      "market": "M11",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 3.5312495566904545,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "5d722bdb338c5c4dd81f05e027168e685009fa1c50a30daa5ca8bc8fd121f611",
+      "pnl": {
+        "p0": -43.96,
+        "p1": -30.11
+      }
+    },
+    {
+      "case": "S3-market_maker-9300000",
+      "market": "S3",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 3.681565448641777,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "6f155c258558660aba11d0cd7003f1e3abff0f124d2fc09f0fc7553402ae8320",
+      "pnl": {
+        "p0": -16.4,
+        "p1": -11.93
+      }
+    },
+    {
+      "case": "S4-market_maker-9300000",
+      "market": "S4",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 4.641689533367753,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "e69406fe23a2cc41dd4e427c052e35c53ed0b8684bbbc9d16fcf246e7920c23a",
+      "pnl": {
+        "p0": -13.33,
+        "p1": -5.33
+      }
+    },
+    {
+      "case": "S5-market_maker-9300000",
+      "market": "S5",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 5.603683451190591,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "8e88ace24e376b5298f698db573eb8a1993626dc37f805eca43c8a71cfe53a96",
+      "pnl": {
+        "p0": -20.81,
+        "p1": -13.09
+      }
+    },
+    {
+      "case": "S6-market_maker-9300000",
+      "market": "S6",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 6.444400057196617,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "cd7bb05eda900ce17013672f966779a1e62c99f84155ca2e21fa0f361cb57bc8",
+      "pnl": {
+        "p0": -42.51,
+        "p1": -34.89
+      }
+    },
+    {
+      "case": "S7-market_maker-9300000",
+      "market": "S7",
+      "opponent": "market_maker",
+      "seed": 9300000,
+      "seconds": 7.40446712449193,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "4982da8031f833bfd9bf1fe08cb34926a22ebd2b8e5a983626620adde0c052b4",
+      "pnl": {
+        "p0": -41.45,
+        "p1": -32.62
+      }
+    },
+    {
+      "case": "M0-arbitrage-9300000",
+      "market": "M0",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 2.575031530112028,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "13a12451f545a837703f4dfc7e11100e73affc9d879641db34638c00bd7a9487",
+      "pnl": {
+        "p0": -5.41,
+        "p1": 11.33
+      }
+    },
+    {
+      "case": "M1-arbitrage-9300000",
+      "market": "M1",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 2.677123626694083,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "2ca0ff4f9a6262b23acbe6fc30dce41e588e2853048efb39039ddd78461c7704",
+      "pnl": {
+        "p0": 17.7,
+        "p1": 13.29
+      }
+    },
+    {
+      "case": "M2-arbitrage-9300000",
+      "market": "M2",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 2.9249383695423603,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "15fccac832e38529f1b712a1f737097be68f4d31dbb9bc7e7306774beb770c61",
+      "pnl": {
+        "p0": -3.33,
+        "p1": 23.04
+      }
+    },
+    {
+      "case": "M3-arbitrage-9300000",
+      "market": "M3",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 3.086117956787348,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "99ce1347274e0af0acbbc2764063ebaa312cec7a0450b0f77ea81443b0d3268a",
+      "pnl": {
+        "p0": -5.41,
+        "p1": 13.68
+      }
+    },
+    {
+      "case": "M4-arbitrage-9300000",
+      "market": "M4",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 3.394058119505644,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "86335abadc98a2a9050414b4dd652865e7cb1271073b117f12e909135890ed9e",
+      "pnl": {
+        "p0": 32.71,
+        "p1": 910.11
+      }
+    },
+    {
+      "case": "M5-arbitrage-9300000",
+      "market": "M5",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 2.99696190841496,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "6f0911d97b892e535c0e7b3f8ccb9c8ad851ddbf38e6213c78a6ecd18acee714",
+      "pnl": {
+        "p0": 9.91,
+        "p1": 47.96
+      }
+    },
+    {
+      "case": "M6-arbitrage-9300000",
+      "market": "M6",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 2.7275974340736866,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "2bd0e05586c56265dcf2e333284718845bc2dbc27cd80a159f16c1174feae99f",
+      "pnl": {
+        "p0": 6.98,
+        "p1": 404.55
+      }
+    },
+    {
+      "case": "M7-arbitrage-9300000",
+      "market": "M7",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 4.488374834880233,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "57549637e593fa1ac7f5a13ce3cb92ab5bee85a8de5f4e5576db15d1b636c6df",
+      "pnl": {
+        "p0": 15.97,
+        "p1": 2215.99
+      }
+    },
+    {
+      "case": "M8-arbitrage-9300000",
+      "market": "M8",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 2.634969336912036,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "112384c6faa36e85a99c693b6991fd57beb4964b65e3913f71ef6a90742a037a",
+      "pnl": {
+        "p0": 6.97,
+        "p1": 0.6
+      }
+    },
+    {
+      "case": "M9-arbitrage-9300000",
+      "market": "M9",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 2.884718595072627,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "3de2c5221306263953c749532413d5201d96148a6a8df7bd8a9a9e200c802ebb",
+      "pnl": {
+        "p0": -10.24,
+        "p1": 74.62
+      }
+    },
+    {
+      "case": "M10-arbitrage-9300000",
+      "market": "M10",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 4.094897145405412,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "59b3c09a545f20572a227a9f2a79a2bd3df6418da91f4c189ec6834e6355107f",
+      "pnl": {
+        "p0": -7.68,
+        "p1": 11.33
+      }
+    },
+    {
+      "case": "M11-arbitrage-9300000",
+      "market": "M11",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 4.3009354416280985,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "56b765cb46daa60b3368e5793cc7b3f1cd2684c8103a4bbddbd57f90503a946b",
+      "pnl": {
+        "p0": -3.42,
+        "p1": 18.94
+      }
+    },
+    {
+      "case": "S3-arbitrage-9300000",
+      "market": "S3",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 4.355903165414929,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "99d756c0c8091c2eae29c41608e5ae69208b91508395c6630fc4b49c87ae2a9a",
+      "pnl": {
+        "p0": 2.4,
+        "p1": 11.33
+      }
+    },
+    {
+      "case": "S4-arbitrage-9300000",
+      "market": "S4",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 4.639298256486654,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "341a1520f837f2feb12d9c0f9ae51674680a4c56d1ec2b80f75e8d5999c57a26",
+      "pnl": {
+        "p0": -3.11,
+        "p1": 11.33
+      }
+    },
+    {
+      "case": "S5-arbitrage-9300000",
+      "market": "S5",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 5.5985929146409035,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "18e440ef788d07a27dd72b8a0d76b668c8a766718e47d2d9296487c3c5dbd97c",
+      "pnl": {
+        "p0": -2.25,
+        "p1": 11.33
+      }
+    },
+    {
+      "case": "S6-arbitrage-9300000",
+      "market": "S6",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 6.60692529194057,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "7e1519a5345938fa4bded331140d1f318385c6b6f64845e28142ad8ea5b16bd2",
+      "pnl": {
+        "p0": -21.28,
+        "p1": 11.33
+      }
+    },
+    {
+      "case": "S7-arbitrage-9300000",
+      "market": "S7",
+      "opponent": "arbitrage",
+      "seed": 9300000,
+      "seconds": 7.902714053168893,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "a34e42ec0c1b8ac49fd962ff9eb535f7ae3bbf3bd32dbf5270bc0f5700095bb6",
+      "pnl": {
+        "p0": -19.73,
+        "p1": 11.33
+      }
+    },
+    {
+      "case": "M0-momentum-9300000",
+      "market": "M0",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 2.7824374809861183,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "407230f18c799190051373086a02dc016cd0c7005b7689fe5f60c972d8e0bd90",
+      "pnl": {
+        "p0": -6.44,
+        "p1": -140.39
+      }
+    },
+    {
+      "case": "M1-momentum-9300000",
+      "market": "M1",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 3.090987965464592,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "6b671cfab18a6acd6028050fee51060563f36e3f900a7b9790f1392225f0cfb4",
+      "pnl": {
+        "p0": 0.15,
+        "p1": -153.11
+      }
+    },
+    {
+      "case": "M2-momentum-9300000",
+      "market": "M2",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 2.8866834826767445,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "6a28028d0ad0b20a04af5b9643a3851235b04536a5b6399960a4306824db7eb6",
+      "pnl": {
+        "p0": -22.45,
+        "p1": 61.68
+      }
+    },
+    {
+      "case": "M3-momentum-9300000",
+      "market": "M3",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 2.286758463829756,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "afdbf023dddf9ad8466ac441bc70e0594e75d1120e16ed9282e938c0b450cbb2",
+      "pnl": {
+        "p0": -10.12,
+        "p1": -116.86
+      }
+    },
+    {
+      "case": "M4-momentum-9300000",
+      "market": "M4",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 2.9812788628041744,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "a999f6a0d9ba971bf737883679d96820e428fc1854eaa4e99a77a0a0780a82a1",
+      "pnl": {
+        "p0": 25.65,
+        "p1": -115.19
+      }
+    },
+    {
+      "case": "M5-momentum-9300000",
+      "market": "M5",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 2.582599276676774,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "407230f18c799190051373086a02dc016cd0c7005b7689fe5f60c972d8e0bd90",
+      "pnl": {
+        "p0": -6.44,
+        "p1": -140.39
+      }
+    },
+    {
+      "case": "M6-momentum-9300000",
+      "market": "M6",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 2.739747589454055,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "407230f18c799190051373086a02dc016cd0c7005b7689fe5f60c972d8e0bd90",
+      "pnl": {
+        "p0": -6.44,
+        "p1": -140.39
+      }
+    },
+    {
+      "case": "M7-momentum-9300000",
+      "market": "M7",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 4.389200339093804,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "fa2b5030c1de014031d4db93db7068ea64f329668c8e452dc46a1b1308bd2480",
+      "pnl": {
+        "p0": -88.38,
+        "p1": -576.83
+      }
+    },
+    {
+      "case": "M8-momentum-9300000",
+      "market": "M8",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 2.52608447894454,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "2867c17af4b6c8871fd357c8ad4355a36a9e6f8b7699f48fbac5c0ac6bec2801",
+      "pnl": {
+        "p0": 12.04,
+        "p1": -126.78
+      }
+    },
+    {
+      "case": "M9-momentum-9300000",
+      "market": "M9",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 2.525258857756853,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "c4ca2d2437380c276cb7cb8a4547f65d8a092af61e9d98a0ad4534a1ae0dc739",
+      "pnl": {
+        "p0": -29.56,
+        "p1": -169.71
+      }
+    },
+    {
+      "case": "M10-momentum-9300000",
+      "market": "M10",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 3.7449489068239927,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "fc0778cf04b56b1422ccb9d20a132081923be66c3862ae91df40c785a85586d7",
+      "pnl": {
+        "p0": -6.84,
+        "p1": -414.47
+      }
+    },
+    {
+      "case": "M11-momentum-9300000",
+      "market": "M11",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 3.6356456000357866,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "cfbc6e1e6180805fe4fe43991202dcab53af1d4b4e18ddee77e80774d35eede5",
+      "pnl": {
+        "p0": -25.94,
+        "p1": -295.32
+      }
+    },
+    {
+      "case": "S3-momentum-9300000",
+      "market": "S3",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 3.6892034225165844,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "76a42be18e9b5ab4ad300c6b5892d7cc1b698677a5dc0c7b388c6ca26e4ca8c6",
+      "pnl": {
+        "p0": 0.8,
+        "p1": -201.66
+      }
+    },
+    {
+      "case": "S4-momentum-9300000",
+      "market": "S4",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 4.584048371762037,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "544e69ad070b6eea9ef2dfb410c6f0e1523c66ded113927d45b3a290bc80719e",
+      "pnl": {
+        "p0": 7.13,
+        "p1": -350.07
+      }
+    },
+    {
+      "case": "S5-momentum-9300000",
+      "market": "S5",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 5.549824139103293,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "d83c3e6e4fd290d815e0c56ee4089d2b03ab5e80e602bef4f2bd9ada64f9abed",
+      "pnl": {
+        "p0": 9.72,
+        "p1": -456.13
+      }
+    },
+    {
+      "case": "S6-momentum-9300000",
+      "market": "S6",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 6.685187712311745,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "20e86b7342db415e3964885086cf92c37a498540a92274432ecc7c2cf1c0cd87",
+      "pnl": {
+        "p0": 18.87,
+        "p1": -607.61
+      }
+    },
+    {
+      "case": "S7-momentum-9300000",
+      "market": "S7",
+      "opponent": "momentum",
+      "seed": 9300000,
+      "seconds": 7.272365605458617,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "7a2780b244467b4e480810588f50fc2fb33d8e54be35a89354221a29a093c228",
+      "pnl": {
+        "p0": 33.83,
+        "p1": -753.9
+      }
+    },
+    {
+      "case": "M0-idle-9300000",
+      "market": "M0",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 2.9346391912549734,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "381fd72f7e2e1fd3008bb0c59cc1279cb7d2f848a1e14b581f4a38bb348eb1fe",
+      "pnl": {
+        "p0": -4.7,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M1-idle-9300000",
+      "market": "M1",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 2.8288106191903353,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "27674e6b027b7ae7afda2080e02a1b0fb4c169864be935dd33cc35477368a3b2",
+      "pnl": {
+        "p0": 7.38,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M2-idle-9300000",
+      "market": "M2",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 2.5814534965902567,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "24add5eb832f64d9c2ff38642677974b115021cd93ecce20a5786e5c4eb6e6bc",
+      "pnl": {
+        "p0": -21.54,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M3-idle-9300000",
+      "market": "M3",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 2.406996188685298,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "cfbb1f234f76485958f1ebf17f8c7f5e0326ac7c1c93dac7222d0b3b96c0dd06",
+      "pnl": {
+        "p0": -4.63,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M4-idle-9300000",
+      "market": "M4",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 2.9851647820323706,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "f5245a46bc40b34515745743fd124666a3281d23d15690be10e82e0593ec86f3",
+      "pnl": {
+        "p0": -7.11,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M5-idle-9300000",
+      "market": "M5",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 2.5739522892981768,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "381fd72f7e2e1fd3008bb0c59cc1279cb7d2f848a1e14b581f4a38bb348eb1fe",
+      "pnl": {
+        "p0": -4.7,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M6-idle-9300000",
+      "market": "M6",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 2.692428268492222,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "381fd72f7e2e1fd3008bb0c59cc1279cb7d2f848a1e14b581f4a38bb348eb1fe",
+      "pnl": {
+        "p0": -4.7,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M7-idle-9300000",
+      "market": "M7",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 4.446941616013646,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "b8a45be19f501d94ff8c249ae18d00269797c2bb6f81e0d552795b57b7fcb1a5",
+      "pnl": {
+        "p0": -46.03,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M8-idle-9300000",
+      "market": "M8",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 2.886232504621148,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "3a645bbf831de6fb1826f51a037f3848b00ede7608b191635ab232fe616c8deb",
+      "pnl": {
+        "p0": -5.14,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M9-idle-9300000",
+      "market": "M9",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 2.5880404002964497,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "d1380e6e6ab9dac0636814ec12e16c0e7586272bb6182d05ac95647de9d33ef7",
+      "pnl": {
+        "p0": -16.99,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M10-idle-9300000",
+      "market": "M10",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 3.4277628529816866,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "9952e835f4619154c009d342af59b98befa557f2703ea6e481834c0761131305",
+      "pnl": {
+        "p0": -6.97,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M11-idle-9300000",
+      "market": "M11",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 3.481623835861683,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "792950a85e5e97a721a3bb9388fde5948b5c0aa1558b971aa8742331537eb30d",
+      "pnl": {
+        "p0": -20.77,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S3-idle-9300000",
+      "market": "S3",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 3.7014338076114655,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "9296860c71650ceab49504a810a8efcae8c057458524defbfff599e8fd280f96",
+      "pnl": {
+        "p0": 3.11,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S4-idle-9300000",
+      "market": "S4",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 4.535366542637348,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "48fc1db3a0061e5827cac3582e041442536ff347a8eeb2d08611b7a63f1e496e",
+      "pnl": {
+        "p0": -2.4,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S5-idle-9300000",
+      "market": "S5",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 5.44899545609951,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "6fba2dc4343b3cc5bb6b3a2b37043aa66005eb5484511c2e116e55bdcba2384a",
+      "pnl": {
+        "p0": -1.54,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S6-idle-9300000",
+      "market": "S6",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 6.340480463579297,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "97092314f058db7417d0c97151b65f763969e219c38bb72a2a948767568fdee6",
+      "pnl": {
+        "p0": -20.57,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S7-idle-9300000",
+      "market": "S7",
+      "opponent": "idle",
+      "seed": 9300000,
+      "seconds": 7.199714832007885,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "c26660bb1683774b4f47b0343c1ad77f7f2a81b5f12aa135109aa0456494a160",
+      "pnl": {
+        "p0": -19.02,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M0-market_maker-9300001",
+      "market": "M0",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 2.4751618690788746,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "f57a1a373b702b7798d3ad2dad5558eec5ed2347c00f5b29a9cbaf0e0ec197e1",
+      "pnl": {
+        "p0": -7.8,
+        "p1": -11.66
+      }
+    },
+    {
+      "case": "M1-market_maker-9300001",
+      "market": "M1",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 2.4817270897328854,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "277f5ca5354734e593e5842ac0e66ee76902b4a631b88b780b97012016336bfe",
+      "pnl": {
+        "p0": -0.85,
+        "p1": -2.35
+      }
+    },
+    {
+      "case": "M2-market_maker-9300001",
+      "market": "M2",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 2.681700002402067,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "6a9c62e13d913baefac8b011a89d6e759340b4272856a5f19f9d5caede0a80c5",
+      "pnl": {
+        "p0": -22.76,
+        "p1": -28.01
+      }
+    },
+    {
+      "case": "M3-market_maker-9300001",
+      "market": "M3",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 2.7478020545095205,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "ae0e1460cfe50709e13b20c497d97392edd8efd284473e54d4551e25dd989cc0",
+      "pnl": {
+        "p0": -6.19,
+        "p1": -2.43
+      }
+    },
+    {
+      "case": "M4-market_maker-9300001",
+      "market": "M4",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 4.651751045137644,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "5b875ef56456b53dae3252e2bbce6d5a8e17eb536378b775c5f5a679f74ab2b3",
+      "pnl": {
+        "p0": -2.15,
+        "p1": 0.52
+      }
+    },
+    {
+      "case": "M5-market_maker-9300001",
+      "market": "M5",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 4.0589499566704035,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "f57a1a373b702b7798d3ad2dad5558eec5ed2347c00f5b29a9cbaf0e0ec197e1",
+      "pnl": {
+        "p0": -7.8,
+        "p1": -11.66
+      }
+    },
+    {
+      "case": "M6-market_maker-9300001",
+      "market": "M6",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 4.405059952288866,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "f57a1a373b702b7798d3ad2dad5558eec5ed2347c00f5b29a9cbaf0e0ec197e1",
+      "pnl": {
+        "p0": -7.8,
+        "p1": -11.66
+      }
+    },
+    {
+      "case": "M7-market_maker-9300001",
+      "market": "M7",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 5.547145983204246,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "e072166cfcc0a50dcc86c736856346308522df2b47add56d254d3666ce01d925",
+      "pnl": {
+        "p0": -41.55,
+        "p1": -36.76
+      }
+    },
+    {
+      "case": "M8-market_maker-9300001",
+      "market": "M8",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 3.387609016150236,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "d0a576c7f7551e1b71e561aa254fadd3243965c0d259401522446531dbf8c28e",
+      "pnl": {
+        "p0": 0.75,
+        "p1": 4.38
+      }
+    },
+    {
+      "case": "M9-market_maker-9300001",
+      "market": "M9",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 3.030741712078452,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "3f38e5885a0aa8dfd145d992768008ceabaa23ab0f89839c4f19331de921f16d",
+      "pnl": {
+        "p0": -18.61,
+        "p1": -22.05
+      }
+    },
+    {
+      "case": "M10-market_maker-9300001",
+      "market": "M10",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 4.293558547273278,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "b8c9402caf5f04b99e1b9eb0a19db4aedc044cf68b65592003103c96802291b5",
+      "pnl": {
+        "p0": -6.54,
+        "p1": -13.27
+      }
+    },
+    {
+      "case": "M11-market_maker-9300001",
+      "market": "M11",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 4.500087857246399,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "4e019fe93d574c10e54fe1410aa680c7cc2597b598e3fd70325dcf72723e8477",
+      "pnl": {
+        "p0": -9.44,
+        "p1": -9.11
+      }
+    },
+    {
+      "case": "S3-market_maker-9300001",
+      "market": "S3",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 4.291126703843474,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "09f4f3d7f98fe35a0b7254ba5fcac6b0db24cf539c9c46a04358ee2acd7d25b4",
+      "pnl": {
+        "p0": -5.12,
+        "p1": -10.1
+      }
+    },
+    {
+      "case": "S4-market_maker-9300001",
+      "market": "S4",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 5.454805139452219,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "21d4a4c9aa79bfe9ff0de634900271aef386edb5584e7aabd5ddef5ffdf9e1ec",
+      "pnl": {
+        "p0": -9.89,
+        "p1": -10.81
+      }
+    },
+    {
+      "case": "S5-market_maker-9300001",
+      "market": "S5",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 6.058815196156502,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "c41b13ad51ec53b7b2006b9735fec4396a3846e3c2bf721f23eb9972e47f7b20",
+      "pnl": {
+        "p0": -23.21,
+        "p1": -21.24
+      }
+    },
+    {
+      "case": "S6-market_maker-9300001",
+      "market": "S6",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 6.808022823184729,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "78512cddf4a785a52526766b2440ad7bccb3c4d6473832fd78fe7bdce28706b8",
+      "pnl": {
+        "p0": -32.72,
+        "p1": -31.06
+      }
+    },
+    {
+      "case": "S7-market_maker-9300001",
+      "market": "S7",
+      "opponent": "market_maker",
+      "seed": 9300001,
+      "seconds": 7.820115255191922,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "f1430f6237dd45b5fdcfd889d83291908c2247f74195b4c94c77c65f006c8c8a",
+      "pnl": {
+        "p0": -35.53,
+        "p1": -27.88
+      }
+    },
+    {
+      "case": "M0-arbitrage-9300001",
+      "market": "M0",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 2.9478230010718107,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "937314f31cb34f0f0c38d24707a40b6fee795b5eaa8a36c73ba63cda51ac67c1",
+      "pnl": {
+        "p0": 8.99,
+        "p1": 16.57
+      }
+    },
+    {
+      "case": "M1-arbitrage-9300001",
+      "market": "M1",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 3.1505296286195517,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "e936749f76b82f21e11c3dff79673609e9a02dfe6ac020bcf36c2a3652a89612",
+      "pnl": {
+        "p0": 11.51,
+        "p1": 19.48
+      }
+    },
+    {
+      "case": "M2-arbitrage-9300001",
+      "market": "M2",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 3.196551540866494,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "5b51495a54a6bf4280c5a8684ab86b61fe4039a63c3524a7ac2497b3c6376d00",
+      "pnl": {
+        "p0": -9.76,
+        "p1": 437.98
+      }
+    },
+    {
+      "case": "M3-arbitrage-9300001",
+      "market": "M3",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 2.7284342385828495,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "4b69c189462e92eb271b10f9e145959d5492c047912778e6b7132e74572010bc",
+      "pnl": {
+        "p0": -9.68,
+        "p1": 4.99
+      }
+    },
+    {
+      "case": "M4-arbitrage-9300001",
+      "market": "M4",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 3.180033130571246,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "313771032bd05a80f3e08ae414e512bca2e02a4e95418485c689c1309b95e448",
+      "pnl": {
+        "p0": 24.78,
+        "p1": 123.5
+      }
+    },
+    {
+      "case": "M5-arbitrage-9300001",
+      "market": "M5",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 2.7392073925584555,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "63a81c8796790652786c2328ac6935a17e0182feb62eb164c29d896802d9ca32",
+      "pnl": {
+        "p0": 7.04,
+        "p1": 11.5
+      }
+    },
+    {
+      "case": "M6-arbitrage-9300001",
+      "market": "M6",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 2.840901220217347,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "8d8790697eae7cdf0d599e1128f8083ac9fb4e24b420fd235d209787b99047d1",
+      "pnl": {
+        "p0": 14.49,
+        "p1": -0.6
+      }
+    },
+    {
+      "case": "M7-arbitrage-9300001",
+      "market": "M7",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 4.6992418840527534,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "41450582da7228ae3d65872696d8d2554a1d4ebd4921ebce5cc251fc5dbd078e",
+      "pnl": {
+        "p0": -73.53,
+        "p1": 467.99
+      }
+    },
+    {
+      "case": "M8-arbitrage-9300001",
+      "market": "M8",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 2.781015906482935,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "cf6dafac115432d43ad2c7e994f37025d654aeb94646d7a250964f775bb080cf",
+      "pnl": {
+        "p0": 11.81,
+        "p1": 6.02
+      }
+    },
+    {
+      "case": "M9-arbitrage-9300001",
+      "market": "M9",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 2.685294158756733,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "60e7b37054587f5c63f4dca27f224307831436d4947358736e014130e4d536a5",
+      "pnl": {
+        "p0": -26.92,
+        "p1": 106.08
+      }
+    },
+    {
+      "case": "M10-arbitrage-9300001",
+      "market": "M10",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 4.099279323592782,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "9eeb5351ebe760a572979141398c28a6d958f1f38de7aeb4ec79ebd67f4674f1",
+      "pnl": {
+        "p0": 14.5,
+        "p1": 16.57
+      }
+    },
+    {
+      "case": "M11-arbitrage-9300001",
+      "market": "M11",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 3.8945097345858812,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "5623867767c19a07155fe9d4922b437779182c7aed32129ba986a011af9972ff",
+      "pnl": {
+        "p0": 21.62,
+        "p1": 346.89
+      }
+    },
+    {
+      "case": "S3-arbitrage-9300001",
+      "market": "S3",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 3.741086032241583,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "64182217deb8c6a7164d7f090afdbd567945137565c0fd42206939cad992eab6",
+      "pnl": {
+        "p0": 0.53,
+        "p1": 16.57
+      }
+    },
+    {
+      "case": "S4-arbitrage-9300001",
+      "market": "S4",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 4.44270689971745,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "d00a7611927b5a05db2a27dd18ad0759249e18929b829e410868285bfd587e5e",
+      "pnl": {
+        "p0": -2.5,
+        "p1": 16.57
+      }
+    },
+    {
+      "case": "S5-arbitrage-9300001",
+      "market": "S5",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 5.721901822835207,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "e8ecd6881a2653843f820a4dd2cd83d3865a23f8edd7909680a23d643d8ed9da",
+      "pnl": {
+        "p0": -14.1,
+        "p1": 16.57
+      }
+    },
+    {
+      "case": "S6-arbitrage-9300001",
+      "market": "S6",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 6.786326160654426,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "39c52c340d68f9a1f8403d06187c2187cf134ee9231f5d236da2f29de5ffe8ff",
+      "pnl": {
+        "p0": -15.77,
+        "p1": 16.57
+      }
+    },
+    {
+      "case": "S7-arbitrage-9300001",
+      "market": "S7",
+      "opponent": "arbitrage",
+      "seed": 9300001,
+      "seconds": 7.623469540849328,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "f8bc26845277dca59c1a7f99129c4db131e394d009afb1cb2ae27102bcb437dd",
+      "pnl": {
+        "p0": -16.62,
+        "p1": 16.57
+      }
+    },
+    {
+      "case": "M0-momentum-9300001",
+      "market": "M0",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 2.791028058156371,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "262263d3951f7a56fb27583b84b3cb08de93629ce6cbab8d8d0d3328d498e5ff",
+      "pnl": {
+        "p0": -4.47,
+        "p1": -140.31
+      }
+    },
+    {
+      "case": "M1-momentum-9300001",
+      "market": "M1",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 2.483661152422428,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "bb1bda7cfb3dad2480f71ee10ff11f278536273b667a08d2736aea75fa1032b3",
+      "pnl": {
+        "p0": 2.17,
+        "p1": -117.2
+      }
+    },
+    {
+      "case": "M2-momentum-9300001",
+      "market": "M2",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 2.5811607390642166,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "4cb3d82c35c0a928e45d4ac8349404fdc5fe75d74d026b0b9e73e67fe43bd5de",
+      "pnl": {
+        "p0": 16.44,
+        "p1": -46.44
+      }
+    },
+    {
+      "case": "M3-momentum-9300001",
+      "market": "M3",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 2.487582925707102,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "431f8e9e2190ae9cc334beaa4e2e3ca37c45f2b363b626b9c4439095cf15aa29",
+      "pnl": {
+        "p0": -0.3,
+        "p1": -128.65
+      }
+    },
+    {
+      "case": "M4-momentum-9300001",
+      "market": "M4",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 2.9368841107934713,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "b268733c5c8d6fb3591d8454b7d2bd607273360810300c7a500df2e50403e772",
+      "pnl": {
+        "p0": 9.04,
+        "p1": -48.41
+      }
+    },
+    {
+      "case": "M5-momentum-9300001",
+      "market": "M5",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 2.6250200886279345,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "262263d3951f7a56fb27583b84b3cb08de93629ce6cbab8d8d0d3328d498e5ff",
+      "pnl": {
+        "p0": -4.47,
+        "p1": -140.31
+      }
+    },
+    {
+      "case": "M6-momentum-9300001",
+      "market": "M6",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 2.871336156502366,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "262263d3951f7a56fb27583b84b3cb08de93629ce6cbab8d8d0d3328d498e5ff",
+      "pnl": {
+        "p0": -4.47,
+        "p1": -140.31
+      }
+    },
+    {
+      "case": "M7-momentum-9300001",
+      "market": "M7",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 4.699982633814216,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "cfe052d034c40238d8a8b39bef856e19456ce6577bc08698ccee5243b77474ff",
+      "pnl": {
+        "p0": -93.84,
+        "p1": -739.07
+      }
+    },
+    {
+      "case": "M8-momentum-9300001",
+      "market": "M8",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 2.9468002151697874,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "b0ca110605587767ffa6cae3f33d783b5a2369236ac05a286a69c6fe1c342df3",
+      "pnl": {
+        "p0": 10.74,
+        "p1": -148.58
+      }
+    },
+    {
+      "case": "M9-momentum-9300001",
+      "market": "M9",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 2.84497787989676,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "71728be794910c1650a63095bde5a558bc557b5906ed654d51856778e25d44da",
+      "pnl": {
+        "p0": -29.21,
+        "p1": -256.35
+      }
+    },
+    {
+      "case": "M10-momentum-9300001",
+      "market": "M10",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 3.8390245493501425,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "615cfd3cbbedf7049673741e3ba87436e92c6a39e2ba339da8f36e2b47a4884b",
+      "pnl": {
+        "p0": -9.84,
+        "p1": -260.58
+      }
+    },
+    {
+      "case": "M11-momentum-9300001",
+      "market": "M11",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 3.9055545311421156,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "42cf3afa04df451de38ba4e1f4054be530d2a7e9117cf782b3f2dbf0a60fa56b",
+      "pnl": {
+        "p0": 11.36,
+        "p1": -268.28
+      }
+    },
+    {
+      "case": "S3-momentum-9300001",
+      "market": "S3",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 3.8384158574044704,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "cda8f63822f90ca67d88ea994ec433f6de6ad68d394fbc65f1ad85ab5455fe14",
+      "pnl": {
+        "p0": 1.91,
+        "p1": -276.54
+      }
+    },
+    {
+      "case": "S4-momentum-9300001",
+      "market": "S4",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 5.069578466936946,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "e805692f063ef476cbce3432f38b3bfd49ed57fff57c06d6960cd0b807b28aca",
+      "pnl": {
+        "p0": -1.31,
+        "p1": -371.31
+      }
+    },
+    {
+      "case": "S5-momentum-9300001",
+      "market": "S5",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 6.425855927169323,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "c804350de72f7ed84429ef86616455655f1ccd4e3ea914cc47a39f9e3d657780",
+      "pnl": {
+        "p0": -10.06,
+        "p1": -461.27
+      }
+    },
+    {
+      "case": "S6-momentum-9300001",
+      "market": "S6",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 7.503898559138179,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "ebb99e8183b2c3ba2c55051ef840a4dee823775049a929a051dd7c8b78518b0d",
+      "pnl": {
+        "p0": -6.39,
+        "p1": -534.04
+      }
+    },
+    {
+      "case": "S7-momentum-9300001",
+      "market": "S7",
+      "opponent": "momentum",
+      "seed": 9300001,
+      "seconds": 7.772461315616965,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "ffddf75cbfe35f3e5e9dee52ab11a8c8c7da157a40c8b71f19b6a963f42a4351",
+      "pnl": {
+        "p0": -9.99,
+        "p1": -617.7
+      }
+    },
+    {
+      "case": "M0-idle-9300001",
+      "market": "M0",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 2.7835490070283413,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "3e40c484674f0b6da5907ceaf1a31527f104527c9fe973edef77abe5c9cc791c",
+      "pnl": {
+        "p0": -3.29,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M1-idle-9300001",
+      "market": "M1",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 2.6350721456110477,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "8484bf5001c723747ad96421fa52149c3361b7423e05341a0b5d00c20b951efe",
+      "pnl": {
+        "p0": -1.94,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M2-idle-9300001",
+      "market": "M2",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 2.8022696282714605,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "010b8113a023845cd1352aef9f84c4dccca9499cb7691d1b96dc29145b7f3e44",
+      "pnl": {
+        "p0": -21.23,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M3-idle-9300001",
+      "market": "M3",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 2.8841419965028763,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "cb9840772c82551b37de245baf843eb484339e095dc3c1026bde06eb90468ace",
+      "pnl": {
+        "p0": -3.71,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M4-idle-9300001",
+      "market": "M4",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 3.3348126020282507,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "9f58977349733bb10b6d2866c8f04312830e74ee2280970fc76dcc234ba83df8",
+      "pnl": {
+        "p0": 12.49,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M5-idle-9300001",
+      "market": "M5",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 2.780529087409377,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "3e40c484674f0b6da5907ceaf1a31527f104527c9fe973edef77abe5c9cc791c",
+      "pnl": {
+        "p0": -3.29,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M6-idle-9300001",
+      "market": "M6",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 2.6307861618697643,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "3e40c484674f0b6da5907ceaf1a31527f104527c9fe973edef77abe5c9cc791c",
+      "pnl": {
+        "p0": -3.29,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M7-idle-9300001",
+      "market": "M7",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 4.1886148024350405,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "f2b07979c29c5f336b935022244e369d2cd9e9acbad9dea35ee717d6d55d3661",
+      "pnl": {
+        "p0": -12.93,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M8-idle-9300001",
+      "market": "M8",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 2.4282673746347427,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "872d78dd3412c1138afab8ad60b262b707ecee71a4d468df74e0b13b4ead8aa8",
+      "pnl": {
+        "p0": -11.18,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M9-idle-9300001",
+      "market": "M9",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 2.5759090427309275,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "227498e75662d263e8c01952e58004d502fcba9390ab5eb8c64fa1a733d6e2d8",
+      "pnl": {
+        "p0": -40.5,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M10-idle-9300001",
+      "market": "M10",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 3.6884606182575226,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "c1f7ca22e90bbbc136dbac8fe19cac2a17cb447f478bc6c40915697f573abb2a",
+      "pnl": {
+        "p0": 2.22,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "M11-idle-9300001",
+      "market": "M11",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 3.801478462293744,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "c27c7c5bac7fd26e27bf2c7482807957fc9bce258c8cad0e7a8fe4c6a73199a7",
+      "pnl": {
+        "p0": -11.48,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S3-idle-9300001",
+      "market": "S3",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 3.8965739142149687,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "67d6251c7b683e1181ee8baf6f4d344315e303a0180825e18405efd851f8e278",
+      "pnl": {
+        "p0": -11.75,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S4-idle-9300001",
+      "market": "S4",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 4.9469754453748465,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "bc396d26e418abc722b12fb6107fb279367a85760e9f789d68dbadbb3fbf22e7",
+      "pnl": {
+        "p0": -14.78,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S5-idle-9300001",
+      "market": "S5",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 5.4970110058784485,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "f159e3b52ef9b7f36d6db2e63cadfd7db1ce8fd636992b473c3c8f854c80477d",
+      "pnl": {
+        "p0": -26.38,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S6-idle-9300001",
+      "market": "S6",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 6.312505779787898,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "dd02f3d41f58456ca410c2565ee060e7e3c80086bdf64916eeb63a8c281b3ef0",
+      "pnl": {
+        "p0": -28.05,
+        "p1": 0.0
+      }
+    },
+    {
+      "case": "S7-idle-9300001",
+      "market": "S7",
+      "opponent": "idle",
+      "seed": 9300001,
+      "seconds": 7.342527877539396,
+      "returncode": 0,
+      "decisions": 2000,
+      "timeouts": 0,
+      "errors": 0,
+      "disabled": 0,
+      "fingerprint": "fc09adb888d6bb560e92c6420a7077e4e3fcffb04ddf0cb6cfc3e7b51afe4637",
+      "pnl": {
+        "p0": -28.9,
+        "p1": 0.0
+      }
+    }
+  ],
+  "server": "nyc4-standard",
+  "host": "do-digitaloccean-programbench-annotation",
+  "returncode": 0
+}

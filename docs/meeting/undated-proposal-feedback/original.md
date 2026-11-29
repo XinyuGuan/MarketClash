@@ -1,6 +1,6 @@
 # Feedback on the Proposal
 
-Feedback from John Yang (CodeClash author, course TA) on [`cs329z_proposal_v2.pdf`](cs329z_proposal_v2.pdf).
+Feedback from John Yang (CodeClash author, course TA) on `cs329z_proposal_v2.pdf`.
 
 ## Summary
 

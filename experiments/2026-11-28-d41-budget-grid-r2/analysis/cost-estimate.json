@@ -1,0 +1,52 @@
+{
+  "as_of_utc": "2026-11-29T00:52:49.508405+00:00",
+  "scope": "Model API fees for the 200-trajectory grid; excludes existing server rental and future model experiments.",
+  "method": "Estimate each turn-cap stratum from mean completed phase cost; each cap contributes 2400 planned phases.",
+  "rows": [
+    {
+      "turn_cap": 20,
+      "observed_completed_phases": 92,
+      "mean_usd_per_phase": 0.01716831833043479,
+      "planned_phases": 2400,
+      "estimated_total_usd": 41.203963993043494
+    },
+    {
+      "turn_cap": 25,
+      "observed_completed_phases": 228,
+      "mean_usd_per_phase": 0.024227828824561416,
+      "planned_phases": 2400,
+      "estimated_total_usd": 58.146789178947394
+    },
+    {
+      "turn_cap": 30,
+      "observed_completed_phases": 140,
+      "mean_usd_per_phase": 0.027919811959999995,
+      "planned_phases": 2400,
+      "estimated_total_usd": 67.00754870399999
+    },
+    {
+      "turn_cap": 35,
+      "observed_completed_phases": 121,
+      "mean_usd_per_phase": 0.03513804481322314,
+      "planned_phases": 2400,
+      "estimated_total_usd": 84.33130755173553
+    },
+    {
+      "turn_cap": 40,
+      "observed_completed_phases": 87,
+      "mean_usd_per_phase": 0.03941284801839079,
+      "planned_phases": 2400,
+      "estimated_total_usd": 94.59083524413789
+    }
+  ],
+  "estimated_api_total_usd": 345.6015932870643,
+  "recorded_spend_usd_including_discarded": 19.418510826399956,
+  "estimated_remaining_usd": 326.18308246066437,
+  "planning_range_usd": [
+    300,
+    450
+  ],
+  "suggested_budget_usd": 500,
+  "range_is_not_statistical_confidence_interval": true,
+  "assumption": "Same model/provider, broadly similar cache use and response lengths; discarded costs are recorded received-response costs."
+}

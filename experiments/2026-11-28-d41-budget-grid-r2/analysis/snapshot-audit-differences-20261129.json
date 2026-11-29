@@ -1,0 +1,472 @@
+[
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r25-t35-rep00",
+    "round": 10,
+    "actor": "p1",
+    "head": "976e4470d00cf77526a08580995cd3e5e62f254e",
+    "commit_epoch": 1795912801,
+    "completed": {
+      "actor": "p1",
+      "cached_tokens": 1469824,
+      "completed_utc": "2026-11-29T00:40:08.208495+00:00",
+      "cost_usd": 0.0298178608,
+      "elapsed_seconds": 481.54011487960815,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 35,
+      "input_tokens": 1504623,
+      "model_turns": 35,
+      "output_tokens": 44697,
+      "reasoning_tokens": 33157,
+      "round": 10,
+      "workspace_sha256": "4feae9d64eb3a4091c2b170c3643991c519f4383d498b9a40bcef3bfd756818a"
+    },
+    "differences": [
+      {
+        "file": "analysis/sweep11.out",
+        "expected_blob": "de5401e1dc49bd295500473e41434506cc06f38f",
+        "archived": {
+          "sha1": "6a80a46c981fc0175083a59cb958081cfefea16e",
+          "size": 792,
+          "mtime": 1795912806
+        }
+      }
+    ],
+    "imports": []
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r25-t35-rep00",
+    "round": 11,
+    "actor": "p1",
+    "head": "0cfc26b85532be8736b00c6f39a779bf6da71da6",
+    "commit_epoch": 1795913675,
+    "completed": {
+      "actor": "p1",
+      "cached_tokens": 1172352,
+      "completed_utc": "2026-11-29T00:54:46.271014+00:00",
+      "cost_usd": 0.0241723384,
+      "elapsed_seconds": 401.98803520202637,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 35,
+      "input_tokens": 1202105,
+      "model_turns": 35,
+      "output_tokens": 35912,
+      "reasoning_tokens": 27644,
+      "round": 11,
+      "workspace_sha256": "97d4b6f7a7ec134faf26d27d66b00ec720d89ba579d7b257a554ba0ed3c23644"
+    },
+    "differences": [
+      {
+        "file": "analysis/sweep12.out",
+        "expected_blob": "21a23167b782cd0041b39c0d64139ae0d2e21292",
+        "archived": {
+          "sha1": "66e7795fc6dfc06c9e17bec6ea29cd0f9dc78b01",
+          "size": 85,
+          "mtime": 1795913677
+        }
+      }
+    ],
+    "imports": []
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r25-t35-rep00",
+    "round": 16,
+    "actor": "p1",
+    "head": "072ebe0879c20c5612ddb0634e9f688dffcbd4d3",
+    "commit_epoch": 1795918616,
+    "completed": {
+      "actor": "p1",
+      "cached_tokens": 2145536,
+      "completed_utc": "2026-11-29T02:17:03.585199+00:00",
+      "cost_usd": 0.0320968312,
+      "elapsed_seconds": 507.6601586341858,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 35,
+      "input_tokens": 2210812,
+      "model_turns": 35,
+      "output_tokens": 33207,
+      "reasoning_tokens": 25877,
+      "round": 16,
+      "workspace_sha256": "56a8dbf49da8309e369adb7040e3429ac2afac80c7032041223faea1ad25f583"
+    },
+    "differences": [
+      {
+        "file": "analysis/tune16.out",
+        "expected_blob": "e942acaf42d61a8b201d3b4dac8570aedbf22461",
+        "archived": {
+          "sha1": "3ac14e6471d53fd85191f8869f41ea41fd388b1f",
+          "size": 1989,
+          "mtime": 1795918620
+        }
+      }
+    ],
+    "imports": []
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r25-t35-rep00",
+    "round": 22,
+    "actor": "p1",
+    "head": "1e5fee71481d012d7afedfd3bc445b8f20c5e2ab",
+    "commit_epoch": 1795921711,
+    "completed": {
+      "actor": "p1",
+      "cached_tokens": 1213696,
+      "completed_utc": "2026-11-29T03:08:56.265009+00:00",
+      "cost_usd": 0.020229003199999998,
+      "elapsed_seconds": 586.7708914279938,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 35,
+      "input_tokens": 1247723,
+      "model_turns": 35,
+      "output_tokens": 24685,
+      "reasoning_tokens": 18447,
+      "round": 22,
+      "workspace_sha256": "7289a83b83398c51b339c652bdaecbbc6e176b2352f1dee027b8338a6627669e"
+    },
+    "differences": [
+      {
+        "file": "analysis/tune22b.out",
+        "expected_blob": "a322f2c3fe34b9e5c07288abe06b6933c7b269e6",
+        "archived": {
+          "sha1": "b3d0ea8f6b44f8b7c7908d0fe19c10b5a2757825",
+          "size": 693,
+          "mtime": 1795921723
+        }
+      }
+    ],
+    "imports": []
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r20-t30-rep00",
+    "round": 16,
+    "actor": "p1",
+    "head": "d3cfbc265b13b9fc0c35e6b0cedcddbd96fbcf20",
+    "commit_epoch": 1795916627,
+    "completed": {
+      "actor": "p1",
+      "cached_tokens": 1033600,
+      "completed_utc": "2026-11-29T01:43:59.092564+00:00",
+      "cost_usd": 0.01940288,
+      "elapsed_seconds": 480.5128667354584,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 30,
+      "input_tokens": 1067066,
+      "model_turns": 30,
+      "output_tokens": 24706,
+      "reasoning_tokens": 18115,
+      "round": 16,
+      "workspace_sha256": "f6d2f613ca8cda2024207426d0c44b2dc9f1b5331b28ca7644c445efd75d8bee"
+    },
+    "differences": [
+      {
+        "file": "analysis/grid17.out",
+        "expected_blob": "d55826c74e2dd2044628fb94a5147bb9da8a26ac",
+        "archived": {
+          "sha1": "ecb8d5351dfdd64b03d9bbb18c4474dec0dcb161",
+          "size": 670,
+          "mtime": 1795916638
+        }
+      }
+    ],
+    "imports": []
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r20-t35-rep00",
+    "round": 5,
+    "actor": "p1",
+    "head": "4828bf26d95a1eb110cccab5232910feddc3dbd4",
+    "commit_epoch": 1795912716,
+    "completed": {
+      "actor": "p1",
+      "cached_tokens": 1063424,
+      "completed_utc": "2026-11-29T00:38:36.320996+00:00",
+      "cost_usd": 0.0199271408,
+      "elapsed_seconds": 600.5553724765778,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 35,
+      "input_tokens": 1089954,
+      "model_turns": 35,
+      "output_tokens": 27968,
+      "reasoning_tokens": 14758,
+      "round": 5,
+      "workspace_sha256": "392c02ec4b1e5011ecad0d321cbb9b4ebbf453d065dd9c288c44e84a966a20f8"
+    },
+    "differences": [
+      {
+        "file": "analysis/run2.log",
+        "expected_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "archived": {
+          "sha1": "2517fb9a2374f063c181caa3de78ca29e234ad81",
+          "size": 31,
+          "mtime": 1795912716
+        }
+      }
+    ],
+    "imports": [
+      "collections"
+    ]
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r20-t35-rep00",
+    "round": 11,
+    "actor": "p2",
+    "head": "13996f2deda43392370e937d99ce18fe02a97fc3",
+    "commit_epoch": 1795918422,
+    "completed": {
+      "actor": "p2",
+      "cached_tokens": 1144192,
+      "completed_utc": "2026-11-29T02:13:44.805317+00:00",
+      "cost_usd": 0.0235140864,
+      "elapsed_seconds": 410.44900822639465,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 35,
+      "input_tokens": 1180702,
+      "model_turns": 35,
+      "output_tokens": 32374,
+      "reasoning_tokens": 22973,
+      "round": 11,
+      "workspace_sha256": "9d30d626139657086449217be8eea100b01b1a0923a7c74803ea782da0f4e4f7"
+    },
+    "differences": [
+      {
+        "file": "analysis/sweep11.out",
+        "expected_blob": "b8fb0d953dc0b9df2c70418f04b0486b1b531626",
+        "archived": {
+          "sha1": "88259c90d9f47d703a057d9d6d6daed65dd3fadd",
+          "size": 547,
+          "mtime": 1795918423
+        }
+      }
+    ],
+    "imports": []
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r20-t35-rep00",
+    "round": 20,
+    "actor": "p1",
+    "head": "70fadd06a52605674430d41ccb807577402ea8ce",
+    "commit_epoch": 1795924631,
+    "completed": {
+      "actor": "p1",
+      "cached_tokens": 1315072,
+      "completed_utc": "2026-11-29T03:57:14.524564+00:00",
+      "cost_usd": 0.0244391224,
+      "elapsed_seconds": 462.4421241283417,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 35,
+      "input_tokens": 1349679,
+      "model_turns": 35,
+      "output_tokens": 33502,
+      "reasoning_tokens": 27201,
+      "round": 20,
+      "workspace_sha256": "c02160bd00ba342fbc6c55a8b9d162b370cb0cec867c1979fe6d81bca76d3e96"
+    },
+    "differences": [
+      {
+        "file": "analysis/sweep_mm3.log",
+        "expected_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "archived": {
+          "sha1": "92cb8909963216e361bb0e4bf86046c9259214c4",
+          "size": 116,
+          "mtime": 1795924634
+        }
+      }
+    ],
+    "imports": [
+      "collections"
+    ]
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r25-t25-rep01",
+    "round": 7,
+    "actor": "p0",
+    "head": "c4ca12b58aa11b2a6db4a833d7b4dfe8778c319b",
+    "commit_epoch": 1795913929,
+    "completed": {
+      "actor": "p0",
+      "cached_tokens": 936576,
+      "completed_utc": "2026-11-29T00:58:53.712601+00:00",
+      "cost_usd": 0.0184601592,
+      "elapsed_seconds": 329.15591406822205,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 25,
+      "input_tokens": 979287,
+      "model_turns": 25,
+      "output_tokens": 20350,
+      "reasoning_tokens": 12162,
+      "round": 7,
+      "workspace_sha256": "117725be929777b2c9423ca6bb523ae2cc03c15501efb676b10c7579ae0eb74e"
+    },
+    "differences": [
+      {
+        "file": "analysis/run_bt2.log",
+        "expected_blob": "aaad6110575cb7042a7a467b7ec9de23c4d7ae52",
+        "archived": {
+          "sha1": "11f9144c0cbb81bd6d2ae1240b255f849acc2fbc",
+          "size": 550,
+          "mtime": 1795913931
+        }
+      },
+      {
+        "file": "analysis/run_bt2.out",
+        "expected_blob": "aaad6110575cb7042a7a467b7ec9de23c4d7ae52",
+        "archived": {
+          "sha1": "11f9144c0cbb81bd6d2ae1240b255f849acc2fbc",
+          "size": 550,
+          "mtime": 1795913931
+        }
+      }
+    ],
+    "imports": []
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r25-t25-rep01",
+    "round": 8,
+    "actor": "p0",
+    "head": "3a19f5d5d43333fb4656a8193595fc8144b4fb64",
+    "commit_epoch": 1795914600,
+    "completed": {
+      "actor": "p0",
+      "cached_tokens": 683008,
+      "completed_utc": "2026-11-29T01:10:03.870303+00:00",
+      "cost_usd": 0.0146434736,
+      "elapsed_seconds": 396.557256937027,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 25,
+      "input_tokens": 715700,
+      "model_turns": 25,
+      "output_tokens": 17138,
+      "reasoning_tokens": 9432,
+      "round": 8,
+      "workspace_sha256": "8f682b54a6af86aa90bcda61758db431491c505aba5bd0bbd0f0af7b4e27faca"
+    },
+    "differences": [
+      {
+        "file": "analysis/bt_adapt.out",
+        "expected_blob": "8b137891791fe96927ad78e64b0aad7bded08bdc",
+        "archived": {
+          "sha1": "155cb4a8fec5814ea4b43605871b61a4eafc61e3",
+          "size": 711,
+          "mtime": 1795914600
+        }
+      }
+    ],
+    "imports": []
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r25-t25-rep01",
+    "round": 20,
+    "actor": "p0",
+    "head": "f2185dc2b350499eb92f593ac2a5b3d33af7e79e",
+    "commit_epoch": 1795921511,
+    "completed": {
+      "actor": "p0",
+      "cached_tokens": 711936,
+      "completed_utc": "2026-11-29T03:05:19.966679+00:00",
+      "cost_usd": 0.0154953512,
+      "elapsed_seconds": 308.6822726726532,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 25,
+      "input_tokens": 742342,
+      "model_turns": 25,
+      "output_tokens": 19639,
+      "reasoning_tokens": 11345,
+      "round": 20,
+      "workspace_sha256": "8728f713b64687bce5e319c10760fc772986721a8c82f5a0ce1d06111d0b247d"
+    },
+    "differences": [
+      {
+        "file": "analysis/cmp.out",
+        "expected_blob": "2cf2cf267c0862777564cca4d8d91633c05fed76",
+        "archived": {
+          "sha1": "9e97bf0602a3f1ca62d902fa1867efb378934e69",
+          "size": 208,
+          "mtime": 1795921511
+        }
+      }
+    ],
+    "imports": [
+      "math"
+    ]
+  },
+  {
+    "node": "primary",
+    "run_id": "budget-D41-k4-r25-t20-rep01",
+    "round": 8,
+    "actor": "p0",
+    "head": "d9a41e07151de541ef95f9c27f8788c63fc26a3f",
+    "commit_epoch": 1795930387,
+    "completed": {
+      "actor": "p0",
+      "cached_tokens": 511616,
+      "completed_utc": "2026-11-29T05:33:08.343147+00:00",
+      "cost_usd": 0.0178936072,
+      "elapsed_seconds": 308.60858273506165,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 20,
+      "input_tokens": 541645,
+      "model_turns": 20,
+      "output_tokens": 27478,
+      "reasoning_tokens": 20996,
+      "round": 8,
+      "workspace_sha256": "947aa7afa8031f2d775d08dd967daeefcdb124398d9b8e02e04719c090002f16"
+    },
+    "differences": [
+      {
+        "file": "README_agent.md",
+        "expected_blob": "54f4479e5853b617bf5251c71d92f90ed73e1417",
+        "archived": {
+          "sha1": "4f832dcca11a0edd2f7e76f762cb133b8cfd5e1a",
+          "size": 13487,
+          "mtime": 1795930387
+        }
+      }
+    ],
+    "imports": []
+  },
+  {
+    "node": "twocore",
+    "run_id": "budget-D41-k4-r5-t25-rep00",
+    "round": 2,
+    "actor": "p2",
+    "head": "6264bbb9061536741b8d332dcf733f2cd6a301d1",
+    "commit_epoch": 1795915745,
+    "completed": {
+      "actor": "p2",
+      "cached_tokens": 729472,
+      "completed_utc": "2026-11-29T01:29:05.857946+00:00",
+      "cost_usd": 0.0208668824,
+      "elapsed_seconds": 488.39731454849243,
+      "exit_status": "LimitsExceeded",
+      "http_attempts": 25,
+      "input_tokens": 760157,
+      "model_turns": 25,
+      "output_tokens": 32160,
+      "reasoning_tokens": 23306,
+      "round": 2,
+      "workspace_sha256": "5d9c0cfcd5547208191f6720c0617afd19434a56583091b403485d2d25d8630e"
+    },
+    "differences": [
+      {
+        "file": "mm_results_R1.txt",
+        "expected_blob": "fd91d3099aa2c4b1ad2a7257230c0d3d89b52eb1",
+        "archived": {
+          "sha1": "e12fdd73fb8e0d880d9875089f0f6e68eaf3f0c1",
+          "size": 208,
+          "mtime": 1795915745
+        }
+      }
+    ],
+    "imports": []
+  }
+]

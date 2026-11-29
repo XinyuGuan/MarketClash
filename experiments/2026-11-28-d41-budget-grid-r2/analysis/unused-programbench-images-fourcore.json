@@ -1,0 +1,2287 @@
+{
+  "utc": "2026-11-29T03:37:53.214069+00:00",
+  "node": "fourcore",
+  "images": [
+    {
+      "id": "sha256:01dc5d99c9a251bd474c5c3758e3ee6c007d954a1271f05fe163822a4e465ce8",
+      "tags": [
+        "programbench/xorg62_1776_tty-clock.f2f847c:task"
+      ],
+      "digests": [
+        "programbench/xorg62_1776_tty-clock.f2f847c@sha256:01dc5d99c9a251bd474c5c3758e3ee6c007d954a1271f05fe163822a4e465ce8"
+      ],
+      "reported_size_bytes": 629048775
+    },
+    {
+      "id": "sha256:01df90d03bf2b7e3895f618e952e2037e8ce65c8d8239b1acec0b6eacc8386e5",
+      "tags": [
+        "programbench/burntsushi_1776_xsv.f430466:task"
+      ],
+      "digests": [
+        "programbench/burntsushi_1776_xsv.f430466@sha256:01df90d03bf2b7e3895f618e952e2037e8ce65c8d8239b1acec0b6eacc8386e5"
+      ],
+      "reported_size_bytes": 894081007
+    },
+    {
+      "id": "sha256:02b908810cc6eb2b325951def1d5111fa45a2a267114673e2a6ce9d590ae6ae5",
+      "tags": [
+        "programbench/zevv_1776_duc.a58fa4e:task"
+      ],
+      "digests": [
+        "programbench/zevv_1776_duc.a58fa4e@sha256:02b908810cc6eb2b325951def1d5111fa45a2a267114673e2a6ce9d590ae6ae5"
+      ],
+      "reported_size_bytes": 671359180
+    },
+    {
+      "id": "sha256:03f7dd27462c3ee75b9cc4b4bee3567dfb01a00919d33bd5190b621f2ce75ab5",
+      "tags": [
+        "programbench/mgdm_1776_htmlq.6e31bc8:task"
+      ],
+      "digests": [
+        "programbench/mgdm_1776_htmlq.6e31bc8@sha256:03f7dd27462c3ee75b9cc4b4bee3567dfb01a00919d33bd5190b621f2ce75ab5"
+      ],
+      "reported_size_bytes": 838749936
+    },
+    {
+      "id": "sha256:05178a440150435ca518619ef1bd9cdda5e0f396aac05ef20f780f115bae0db3",
+      "tags": [
+        "programbench/johanneskaufmann_1776_html-to-markdown.3006818:task"
+      ],
+      "digests": [
+        "programbench/johanneskaufmann_1776_html-to-markdown.3006818@sha256:05178a440150435ca518619ef1bd9cdda5e0f396aac05ef20f780f115bae0db3"
+      ],
+      "reported_size_bytes": 801544925
+    },
+    {
+      "id": "sha256:08394ce74aa331664fada76759151f5cb7ab5a54a9002dd07fdfaab476ec510a",
+      "tags": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4:a133ad93dab8"
+      ],
+      "digests": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4@sha256:08394ce74aa331664fada76759151f5cb7ab5a54a9002dd07fdfaab476ec510a"
+      ],
+      "reported_size_bytes": 994221993
+    },
+    {
+      "id": "sha256:08cbc79104b37cbf543731a2f2e5128a771cabebc0367dd4f7b84e46267e9313",
+      "tags": [
+        "programbench/nikoladucak_1776_caps-log.2cf2d1e:task"
+      ],
+      "digests": [
+        "programbench/nikoladucak_1776_caps-log.2cf2d1e@sha256:08cbc79104b37cbf543731a2f2e5128a771cabebc0367dd4f7b84e46267e9313"
+      ],
+      "reported_size_bytes": 921346749
+    },
+    {
+      "id": "sha256:09ce39fe54d16b5fb2a3d9926f2df5237dd0a976c491394218f4f3317264453e",
+      "tags": [
+        "programbench/jesseduffield_1776_lazygit.1d0db51:task"
+      ],
+      "digests": [
+        "programbench/jesseduffield_1776_lazygit.1d0db51@sha256:09ce39fe54d16b5fb2a3d9926f2df5237dd0a976c491394218f4f3317264453e"
+      ],
+      "reported_size_bytes": 880062193
+    },
+    {
+      "id": "sha256:0ca81742e84a23451677ef49cc6aeb823870d47585eb0cac376afdb317cfef23",
+      "tags": [
+        "programbench/sheepla_1776_pingu.926d475:task"
+      ],
+      "digests": [
+        "programbench/sheepla_1776_pingu.926d475@sha256:0ca81742e84a23451677ef49cc6aeb823870d47585eb0cac376afdb317cfef23"
+      ],
+      "reported_size_bytes": 683024009
+    },
+    {
+      "id": "sha256:0d94bccdadf18d0f6145476a409ccdca3ec383935c0f3184e4bcee358bf943df",
+      "tags": [
+        "programbench/sharkdp_1776_fd.40d8eb3:task_cleanroom_v6"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_fd.40d8eb3@sha256:0d94bccdadf18d0f6145476a409ccdca3ec383935c0f3184e4bcee358bf943df"
+      ],
+      "reported_size_bytes": 1012723730
+    },
+    {
+      "id": "sha256:10d4b600d5b464ea5330823ce6662e79aca5b0de5be813bdc73bc6464218560a",
+      "tags": [
+        "programbench/simeg_1776_eureka.df3796c:task"
+      ],
+      "digests": [
+        "programbench/simeg_1776_eureka.df3796c@sha256:10d4b600d5b464ea5330823ce6662e79aca5b0de5be813bdc73bc6464218560a"
+      ],
+      "reported_size_bytes": 786598891
+    },
+    {
+      "id": "sha256:12173771cd5a2531a31e617a73848ed07204ec5a9a6f7ffdb9a03d486d384ee5",
+      "tags": [
+        "programbench/facebookresearch_1776_fasttext.1142dc4:task"
+      ],
+      "digests": [
+        "programbench/facebookresearch_1776_fasttext.1142dc4@sha256:12173771cd5a2531a31e617a73848ed07204ec5a9a6f7ffdb9a03d486d384ee5"
+      ],
+      "reported_size_bytes": 719950017
+    },
+    {
+      "id": "sha256:159e5aa0e33c54a3e9193513306b801bcd3a51c7fd3f7da0b061d5661f0facdf",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:f239af17f0bd"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:159e5aa0e33c54a3e9193513306b801bcd3a51c7fd3f7da0b061d5661f0facdf"
+      ],
+      "reported_size_bytes": 908709831
+    },
+    {
+      "id": "sha256:167be7e239a9616d8b562b258712ce16acfe141940f9583e23ddf1c96d3506ca",
+      "tags": [
+        "programbench/trasta298_1776_keifu.3331426:task"
+      ],
+      "digests": [
+        "programbench/trasta298_1776_keifu.3331426@sha256:167be7e239a9616d8b562b258712ce16acfe141940f9583e23ddf1c96d3506ca"
+      ],
+      "reported_size_bytes": 764626713
+    },
+    {
+      "id": "sha256:1743b605ccbbae0cb32cc80b50d033d78a7f736fab23dc8eae762a29749f08d7",
+      "tags": [
+        "programbench/altdesktop_1776_i3-style.f93821b:task"
+      ],
+      "digests": [
+        "programbench/altdesktop_1776_i3-style.f93821b@sha256:1743b605ccbbae0cb32cc80b50d033d78a7f736fab23dc8eae762a29749f08d7"
+      ],
+      "reported_size_bytes": 812115284
+    },
+    {
+      "id": "sha256:17741378c8ec68194dedc4c73e08915f77c0bb2af2d3e9b5f57f7b30220ad3d3",
+      "tags": [
+        "programbench/sharkdp_1776_bat.f822bd0:task"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_bat.f822bd0@sha256:17741378c8ec68194dedc4c73e08915f77c0bb2af2d3e9b5f57f7b30220ad3d3"
+      ],
+      "reported_size_bytes": 963136524
+    },
+    {
+      "id": "sha256:1866c08c09abd20d58acff0be44187fb7ef418bbe76085099fc69fbf8fa2b766",
+      "tags": [
+        "programbench/duckdb_1776_duckdb.bdb65ec:task"
+      ],
+      "digests": [
+        "programbench/duckdb_1776_duckdb.bdb65ec@sha256:1866c08c09abd20d58acff0be44187fb7ef418bbe76085099fc69fbf8fa2b766"
+      ],
+      "reported_size_bytes": 935546999
+    },
+    {
+      "id": "sha256:1936630f7ae1145284e7079c836f58ac48f7157e659f4336ed6e535f9ac0dfe1",
+      "tags": [
+        "programbench/lymphatus_1776_caesium-clt.a529b2e:task"
+      ],
+      "digests": [
+        "programbench/lymphatus_1776_caesium-clt.a529b2e@sha256:1936630f7ae1145284e7079c836f58ac48f7157e659f4336ed6e535f9ac0dfe1"
+      ],
+      "reported_size_bytes": 897533619
+    },
+    {
+      "id": "sha256:194a1bd86639aec7a239631e4ba96c75fc5a1708ed1d4d36695f8bafb820ada0",
+      "tags": [
+        "programbench/alecthomas_1776_chroma.8d04def:task_cleanroom_v6"
+      ],
+      "digests": [
+        "programbench/alecthomas_1776_chroma.8d04def@sha256:194a1bd86639aec7a239631e4ba96c75fc5a1708ed1d4d36695f8bafb820ada0"
+      ],
+      "reported_size_bytes": 908451630
+    },
+    {
+      "id": "sha256:19d93b608eabd8211f3a3e735cb285cb695ced39e0f329b657acbb5e0f49143b",
+      "tags": [
+        "programbench/sharkdp_1776_fd.40d8eb3:task_cleanroom"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_fd.40d8eb3@sha256:19d93b608eabd8211f3a3e735cb285cb695ced39e0f329b657acbb5e0f49143b"
+      ],
+      "reported_size_bytes": 700732603
+    },
+    {
+      "id": "sha256:1c29bf5dc7fba1e01a0176000babe46ecf0c23efb374ea7873c33a78c83e2613",
+      "tags": [
+        "programbench/antonmedv_1776_fx.86d0d34:task"
+      ],
+      "digests": [
+        "programbench/antonmedv_1776_fx.86d0d34@sha256:1c29bf5dc7fba1e01a0176000babe46ecf0c23efb374ea7873c33a78c83e2613"
+      ],
+      "reported_size_bytes": 1004954760
+    },
+    {
+      "id": "sha256:1dac9ff738c89a4365d2f3387807f690ea6196f6bc460e6a65e500c06fb09ae6",
+      "tags": [
+        "programbench/ajeetdsouza_1776_zoxide.67ca1bc:task"
+      ],
+      "digests": [
+        "programbench/ajeetdsouza_1776_zoxide.67ca1bc@sha256:1dac9ff738c89a4365d2f3387807f690ea6196f6bc460e6a65e500c06fb09ae6"
+      ],
+      "reported_size_bytes": 706676977
+    },
+    {
+      "id": "sha256:1e19d6599f654b01ee0e30098f3036a6b9b9ee169cba96476f990a0b24b8288d",
+      "tags": [
+        "programbench/parcel-bundler_1776_lightningcss.aa2ed1e:task"
+      ],
+      "digests": [
+        "programbench/parcel-bundler_1776_lightningcss.aa2ed1e@sha256:1e19d6599f654b01ee0e30098f3036a6b9b9ee169cba96476f990a0b24b8288d"
+      ],
+      "reported_size_bytes": 1615399417
+    },
+    {
+      "id": "sha256:1ee080c96c98761e0f4b69aad7cbbbe691b21bf98916b2221dcd1cf02777d9cd",
+      "tags": [
+        "programbench/tomnomnom_1776_gron.88a6234:task_cleanroom_v6"
+      ],
+      "digests": [
+        "programbench/tomnomnom_1776_gron.88a6234@sha256:1ee080c96c98761e0f4b69aad7cbbbe691b21bf98916b2221dcd1cf02777d9cd"
+      ],
+      "reported_size_bytes": 960532636
+    },
+    {
+      "id": "sha256:213159280e3fd60b919948443462313771bd8aae53daaa20757ef387eef4002d",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:3bf2fb79b29f"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:213159280e3fd60b919948443462313771bd8aae53daaa20757ef387eef4002d"
+      ],
+      "reported_size_bytes": 908675347
+    },
+    {
+      "id": "sha256:218b7e6632cdab3d0b8aeffd632b53dda006a7b876d11e85a8cdd2ded28feafa",
+      "tags": [
+        "programbench/konradsz_1776_igrep.aa75630:task"
+      ],
+      "digests": [
+        "programbench/konradsz_1776_igrep.aa75630@sha256:218b7e6632cdab3d0b8aeffd632b53dda006a7b876d11e85a8cdd2ded28feafa"
+      ],
+      "reported_size_bytes": 870730144
+    },
+    {
+      "id": "sha256:21f6881a7c24346076eb9d131b0c4fcced2b6b31df8d74fd243b2a898a6f0aaf",
+      "tags": [
+        "programbench/svenstaro_1776_genact.16f96e3:task"
+      ],
+      "digests": [
+        "programbench/svenstaro_1776_genact.16f96e3@sha256:21f6881a7c24346076eb9d131b0c4fcced2b6b31df8d74fd243b2a898a6f0aaf"
+      ],
+      "reported_size_bytes": 729988877
+    },
+    {
+      "id": "sha256:23db706999f8ef028c805bf5b311cb5626b2325c1355c73800cb87f8ed1585b0",
+      "tags": [
+        "programbench/tstack_1776_lnav.ee34494:task"
+      ],
+      "digests": [
+        "programbench/tstack_1776_lnav.ee34494@sha256:23db706999f8ef028c805bf5b311cb5626b2325c1355c73800cb87f8ed1585b0"
+      ],
+      "reported_size_bytes": 770115598
+    },
+    {
+      "id": "sha256:24571d8cb48c07ab7aae9386b8fd065cbe1c877884efa56a96cf16f8e2f9d9a7",
+      "tags": [
+        "programbench/cslarsen_1776_jp2a.61d205f:task"
+      ],
+      "digests": [
+        "programbench/cslarsen_1776_jp2a.61d205f@sha256:24571d8cb48c07ab7aae9386b8fd065cbe1c877884efa56a96cf16f8e2f9d9a7"
+      ],
+      "reported_size_bytes": 635186634
+    },
+    {
+      "id": "sha256:260d8ccbed7bfe6d4ce831f08656569102152cf26d0c8670c1dd24514aba7068",
+      "tags": [
+        "programbench/thezoraiz_1776_ascii-image-converter.d05a757:task"
+      ],
+      "digests": [
+        "programbench/thezoraiz_1776_ascii-image-converter.d05a757@sha256:260d8ccbed7bfe6d4ce831f08656569102152cf26d0c8670c1dd24514aba7068"
+      ],
+      "reported_size_bytes": 684332014
+    },
+    {
+      "id": "sha256:264f6cde66fb32b4987849480c7862861c42f412df1f9c154fe0f247b94c176a",
+      "tags": [
+        "programbench/wfxr_1776_code-minimap.0ddeea5:task"
+      ],
+      "digests": [
+        "programbench/wfxr_1776_code-minimap.0ddeea5@sha256:264f6cde66fb32b4987849480c7862861c42f412df1f9c154fe0f247b94c176a"
+      ],
+      "reported_size_bytes": 648005230
+    },
+    {
+      "id": "sha256:2778b9f4bae24b3a87b1000fdccd9e45035ada724b85fdd947b147d625735711",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:6ada334657bc"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:2778b9f4bae24b3a87b1000fdccd9e45035ada724b85fdd947b147d625735711"
+      ],
+      "reported_size_bytes": 909276699
+    },
+    {
+      "id": "sha256:2870c01f91b3f401a841adeab047f7c8fc110ac5632ef3523c29a63fcdf10bfc",
+      "tags": [
+        "programbench/doxygen_1776_doxygen.966d98e:task"
+      ],
+      "digests": [
+        "programbench/doxygen_1776_doxygen.966d98e@sha256:2870c01f91b3f401a841adeab047f7c8fc110ac5632ef3523c29a63fcdf10bfc"
+      ],
+      "reported_size_bytes": 758174244
+    },
+    {
+      "id": "sha256:2acb8925d7b34bee8a45d46d6f5769e9dcabcc5db3cf3fea8e56478cf79c551d",
+      "tags": [
+        "programbench/svenstaro_1776_miniserve.8449e8b:task"
+      ],
+      "digests": [
+        "programbench/svenstaro_1776_miniserve.8449e8b@sha256:2acb8925d7b34bee8a45d46d6f5769e9dcabcc5db3cf3fea8e56478cf79c551d"
+      ],
+      "reported_size_bytes": 918564657
+    },
+    {
+      "id": "sha256:2b110fa7515e108ac94d05d4265065ee0790717d6fb816072a442a12512f810b",
+      "tags": [
+        "programbench/yoav-lavi_1776_melody.f4af9b4:task"
+      ],
+      "digests": [
+        "programbench/yoav-lavi_1776_melody.f4af9b4@sha256:2b110fa7515e108ac94d05d4265065ee0790717d6fb816072a442a12512f810b"
+      ],
+      "reported_size_bytes": 961000528
+    },
+    {
+      "id": "sha256:2c6b1051a23f35485d74ef16bfbe5bc68d5edc21ef02b81d66c28c0500fbc2ed",
+      "tags": [
+        "programbench/facebook_1776_zstd.1168da0:task_cleanroom_v6"
+      ],
+      "digests": [
+        "programbench/facebook_1776_zstd.1168da0@sha256:2c6b1051a23f35485d74ef16bfbe5bc68d5edc21ef02b81d66c28c0500fbc2ed"
+      ],
+      "reported_size_bytes": 1008695833
+    },
+    {
+      "id": "sha256:2e4c737791ec95d929df5e94238bfa4f7c2623bdb1504931b34d35adc85f8937",
+      "tags": [
+        "programbench/ammarabouzor_1776_tui-journal.2b4540d:task"
+      ],
+      "digests": [
+        "programbench/ammarabouzor_1776_tui-journal.2b4540d@sha256:2e4c737791ec95d929df5e94238bfa4f7c2623bdb1504931b34d35adc85f8937"
+      ],
+      "reported_size_bytes": 1044348346
+    },
+    {
+      "id": "sha256:308e5582d5f946af47f5d948263d0ae44bea161f4f6753349bf38b13cbb0efaa",
+      "tags": [
+        "programbench/nikolassv_1776_bartib.6b9b5ce:task"
+      ],
+      "digests": [
+        "programbench/nikolassv_1776_bartib.6b9b5ce@sha256:308e5582d5f946af47f5d948263d0ae44bea161f4f6753349bf38b13cbb0efaa"
+      ],
+      "reported_size_bytes": 623054803
+    },
+    {
+      "id": "sha256:31392811c2a2d8972249e38cfb1c3cdd8f71816ff73aaa9005ffaacec75ba4ff",
+      "tags": [
+        "programbench/danmar_1776_cppcheck.0a5b103:task"
+      ],
+      "digests": [
+        "programbench/danmar_1776_cppcheck.0a5b103@sha256:31392811c2a2d8972249e38cfb1c3cdd8f71816ff73aaa9005ffaacec75ba4ff"
+      ],
+      "reported_size_bytes": 1053883255
+    },
+    {
+      "id": "sha256:33844f80aafff0dc1207133e749a1674d7fcef93348cefa3ff8b1dd48568df06",
+      "tags": [
+        "programbench/sharkdp_1776_fd.40d8eb3:task"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_fd.40d8eb3@sha256:33844f80aafff0dc1207133e749a1674d7fcef93348cefa3ff8b1dd48568df06"
+      ],
+      "reported_size_bytes": 858662381
+    },
+    {
+      "id": "sha256:359a07ff268a9beac1f5f7b96847f6eee8b4d625b8d1b89a6f32349ce5c1268d",
+      "tags": [
+        "programbench/stathissideris_1776_ditaa.f2286c4:task"
+      ],
+      "digests": [
+        "programbench/stathissideris_1776_ditaa.f2286c4@sha256:359a07ff268a9beac1f5f7b96847f6eee8b4d625b8d1b89a6f32349ce5c1268d"
+      ],
+      "reported_size_bytes": 941935177
+    },
+    {
+      "id": "sha256:36e70eb7b5cafc11c8b0516e86497014ab472afa6a527412103b65e6bf7c6bcc",
+      "tags": [
+        "programbench/elkowar_1776_pipr.fae0b17:task"
+      ],
+      "digests": [
+        "programbench/elkowar_1776_pipr.fae0b17@sha256:36e70eb7b5cafc11c8b0516e86497014ab472afa6a527412103b65e6bf7c6bcc"
+      ],
+      "reported_size_bytes": 728868417
+    },
+    {
+      "id": "sha256:375d3919d9ecf7bad4ad96013e5137dd3eb1bb1a4ad74ff58f667cfa74aed33f",
+      "tags": [
+        "programbench/stranger6667_1776_jsonschema.d52e881:task"
+      ],
+      "digests": [
+        "programbench/stranger6667_1776_jsonschema.d52e881@sha256:375d3919d9ecf7bad4ad96013e5137dd3eb1bb1a4ad74ff58f667cfa74aed33f"
+      ],
+      "reported_size_bytes": 1187189493
+    },
+    {
+      "id": "sha256:376273a06e448ed19708a15042151eba022335d12f43321fcf87d0be4beb59f2",
+      "tags": [
+        "programbench/rhysd_1776_kiro-editor.4157485:task"
+      ],
+      "digests": [
+        "programbench/rhysd_1776_kiro-editor.4157485@sha256:376273a06e448ed19708a15042151eba022335d12f43321fcf87d0be4beb59f2"
+      ],
+      "reported_size_bytes": 676613911
+    },
+    {
+      "id": "sha256:38699626e66f34cde78f89ac6f2695f911c60f33074b62b3c7128e663054bd99",
+      "tags": [
+        "programbench/ip7z_1776_7zip.839151e:task"
+      ],
+      "digests": [
+        "programbench/ip7z_1776_7zip.839151e@sha256:38699626e66f34cde78f89ac6f2695f911c60f33074b62b3c7128e663054bd99"
+      ],
+      "reported_size_bytes": 638802754
+    },
+    {
+      "id": "sha256:38df38b87812a4e32ebc62a718c03f21677fb486392ac925d7ee56650b04d616",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:1a6e6a818955"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:38df38b87812a4e32ebc62a718c03f21677fb486392ac925d7ee56650b04d616"
+      ],
+      "reported_size_bytes": 909280493
+    },
+    {
+      "id": "sha256:38f9439bc0414d7511b9a4ff7988405a8c0df4ef24664f2a3f9d60f9fe957e88",
+      "tags": [
+        "programbench/chmln_1776_handlr.90e78ba:task"
+      ],
+      "digests": [
+        "programbench/chmln_1776_handlr.90e78ba@sha256:38f9439bc0414d7511b9a4ff7988405a8c0df4ef24664f2a3f9d60f9fe957e88"
+      ],
+      "reported_size_bytes": 769935106
+    },
+    {
+      "id": "sha256:3ac3f94e3f4a824567ff36cf3abb17e50242f5e840d5edcf4c587089d93b2858",
+      "tags": [
+        "programbench/wfxr_1776_csview.8ac4de0:task"
+      ],
+      "digests": [
+        "programbench/wfxr_1776_csview.8ac4de0@sha256:3ac3f94e3f4a824567ff36cf3abb17e50242f5e840d5edcf4c587089d93b2858"
+      ],
+      "reported_size_bytes": 978413939
+    },
+    {
+      "id": "sha256:3b6243161c34452e83d60473a7ba46c1b6d5ffad9a920441994bf4627e7c899a",
+      "tags": [
+        "programbench/sharkdp_1776_hyperfine.327d5f4:task_cleanroom_v6"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_hyperfine.327d5f4@sha256:3b6243161c34452e83d60473a7ba46c1b6d5ffad9a920441994bf4627e7c899a"
+      ],
+      "reported_size_bytes": 879210607
+    },
+    {
+      "id": "sha256:3d88e60a608e58f055ac1924d29300c90995fe916d2f23b32ccd26238d63955d",
+      "tags": [
+        "programbench/rs_1776_curlie.5dfcbb1:task"
+      ],
+      "digests": [
+        "programbench/rs_1776_curlie.5dfcbb1@sha256:3d88e60a608e58f055ac1924d29300c90995fe916d2f23b32ccd26238d63955d"
+      ],
+      "reported_size_bytes": 769181559
+    },
+    {
+      "id": "sha256:3de4ade9a2f46c9303f272d4ba03d497b109e887afa37b7e8f65b27f5a53ca3b",
+      "tags": [
+        "programbench/wgunderwood_1776_tex-fmt.3f1aef6:task"
+      ],
+      "digests": [
+        "programbench/wgunderwood_1776_tex-fmt.3f1aef6@sha256:3de4ade9a2f46c9303f272d4ba03d497b109e887afa37b7e8f65b27f5a53ca3b"
+      ],
+      "reported_size_bytes": 875122517
+    },
+    {
+      "id": "sha256:40bb69a7d6204dab87959c152c4c642dd666eba19872cf632ad924af1ee3135e",
+      "tags": [
+        "programbench/mkj_1776_dropbear.75f699b:task"
+      ],
+      "digests": [
+        "programbench/mkj_1776_dropbear.75f699b@sha256:40bb69a7d6204dab87959c152c4c642dd666eba19872cf632ad924af1ee3135e"
+      ],
+      "reported_size_bytes": 652402782
+    },
+    {
+      "id": "sha256:41115290510761a604604a701d0e30272bdaffef52114cd13f6324383e9f927d",
+      "tags": [
+        "programbench/sharkdp_1776_pastel.b60e899:task"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_pastel.b60e899@sha256:41115290510761a604604a701d0e30272bdaffef52114cd13f6324383e9f927d"
+      ],
+      "reported_size_bytes": 723752935
+    },
+    {
+      "id": "sha256:41c3dec43f2a176d2b8bef19e4602da25668819ce771c69faafc78f3ac6a3ff1",
+      "tags": [
+        "programbench/blacknon_1776_hwatch.edfcb62:task"
+      ],
+      "digests": [
+        "programbench/blacknon_1776_hwatch.edfcb62@sha256:41c3dec43f2a176d2b8bef19e4602da25668819ce771c69faafc78f3ac6a3ff1"
+      ],
+      "reported_size_bytes": 1009784959
+    },
+    {
+      "id": "sha256:41eb007ab66b22b151ce32f7da5eb6da9aca8b7f07db96585a029800d3907b01",
+      "tags": [
+        "programbench/ekzhang_1776_bore.8e059cd:task"
+      ],
+      "digests": [
+        "programbench/ekzhang_1776_bore.8e059cd@sha256:41eb007ab66b22b151ce32f7da5eb6da9aca8b7f07db96585a029800d3907b01"
+      ],
+      "reported_size_bytes": 765627249
+    },
+    {
+      "id": "sha256:4252eabb37ebdffc6f4147c83ff67377842f2bd122611034831603759007ea9c",
+      "tags": [
+        "programbench/hatoo_1776_oha.8dc6349:task"
+      ],
+      "digests": [
+        "programbench/hatoo_1776_oha.8dc6349@sha256:4252eabb37ebdffc6f4147c83ff67377842f2bd122611034831603759007ea9c"
+      ],
+      "reported_size_bytes": 1017218762
+    },
+    {
+      "id": "sha256:435a0ad4a368b8eab9f9ab976c4484946821c485b39e86a91f80f72c8fa2b1c7",
+      "tags": [
+        "programbench/cheat_1776_cheat.b8098dc:task"
+      ],
+      "digests": [
+        "programbench/cheat_1776_cheat.b8098dc@sha256:435a0ad4a368b8eab9f9ab976c4484946821c485b39e86a91f80f72c8fa2b1c7"
+      ],
+      "reported_size_bytes": 697258801
+    },
+    {
+      "id": "sha256:44bfb49af222298172ba521338216aa03b74436aa971482326dff22d509e251a",
+      "tags": [
+        "programbench/bellard_1776_quickjs.d7ae12a:task"
+      ],
+      "digests": [
+        "programbench/bellard_1776_quickjs.d7ae12a@sha256:44bfb49af222298172ba521338216aa03b74436aa971482326dff22d509e251a"
+      ],
+      "reported_size_bytes": 597182988
+    },
+    {
+      "id": "sha256:45a484711a10f6b6320986b1b6927fcac43ce64033862ccb6b03c3a81ff97f8c",
+      "tags": [
+        "programbench/direnv_1776_direnv.02040c7:task"
+      ],
+      "digests": [
+        "programbench/direnv_1776_direnv.02040c7@sha256:45a484711a10f6b6320986b1b6927fcac43ce64033862ccb6b03c3a81ff97f8c"
+      ],
+      "reported_size_bytes": 682587608
+    },
+    {
+      "id": "sha256:4607efb286039acf9ff2571e6f32ce6d1dcbc753e01b0f3c81f49f0ebd214cad",
+      "tags": [
+        "programbench/madler_1776_pigz.fe4894f:task"
+      ],
+      "digests": [
+        "programbench/madler_1776_pigz.fe4894f@sha256:4607efb286039acf9ff2571e6f32ce6d1dcbc753e01b0f3c81f49f0ebd214cad"
+      ],
+      "reported_size_bytes": 697233643
+    },
+    {
+      "id": "sha256:480654f6619e0e6b9b4cdfc237ff3bb721b44562eeab057776fd74c5a999d463",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:770c56a1870c"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:480654f6619e0e6b9b4cdfc237ff3bb721b44562eeab057776fd74c5a999d463"
+      ],
+      "reported_size_bytes": 909281078
+    },
+    {
+      "id": "sha256:48cf31b75d6951892357f197d1ac6da925c27ab27d3e339748577b30cb412604",
+      "tags": [
+        "programbench/raviqqe_1776_muffet.a882908:task"
+      ],
+      "digests": [
+        "programbench/raviqqe_1776_muffet.a882908@sha256:48cf31b75d6951892357f197d1ac6da925c27ab27d3e339748577b30cb412604"
+      ],
+      "reported_size_bytes": 929362055
+    },
+    {
+      "id": "sha256:498f8f244de0c6885cc2aba18af24cf8f80057962e368909e609d9a5dcf335ba",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:2ee71c291f0d"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:498f8f244de0c6885cc2aba18af24cf8f80057962e368909e609d9a5dcf335ba"
+      ],
+      "reported_size_bytes": 909280660
+    },
+    {
+      "id": "sha256:4a522830e33e47d32e7047191c26fb83c670b6c18b8fe6eaff2cecdff15ba6b7",
+      "tags": [
+        "programbench/paradigmxyz_1776_solar.5190d0e:task"
+      ],
+      "digests": [
+        "programbench/paradigmxyz_1776_solar.5190d0e@sha256:4a522830e33e47d32e7047191c26fb83c670b6c18b8fe6eaff2cecdff15ba6b7"
+      ],
+      "reported_size_bytes": 796722185
+    },
+    {
+      "id": "sha256:4ac25308e4fdba253966cc0f59fdbfb7380f7aef607a1630597a30f9c6b4f8fe",
+      "tags": [
+        "programbench/rbakbashev_1776_elfcat.52f8cc7:task"
+      ],
+      "digests": [
+        "programbench/rbakbashev_1776_elfcat.52f8cc7@sha256:4ac25308e4fdba253966cc0f59fdbfb7380f7aef607a1630597a30f9c6b4f8fe"
+      ],
+      "reported_size_bytes": 872695706
+    },
+    {
+      "id": "sha256:4ca9a78f8d5a04256ff69e645c3b77bd697f4e9cfd9abfbda54fc752d26484c9",
+      "tags": [
+        "programbench/tomarrell_1776_wrapcheck.c058da1:task"
+      ],
+      "digests": [
+        "programbench/tomarrell_1776_wrapcheck.c058da1@sha256:4ca9a78f8d5a04256ff69e645c3b77bd697f4e9cfd9abfbda54fc752d26484c9"
+      ],
+      "reported_size_bytes": 847414226
+    },
+    {
+      "id": "sha256:4ce00343d55181cf2b9fc2da05d69081306757ac81eee77649182d9e1544fbed",
+      "tags": [
+        "programbench/cweill_1776_gotests.2a672c5:task"
+      ],
+      "digests": [
+        "programbench/cweill_1776_gotests.2a672c5@sha256:4ce00343d55181cf2b9fc2da05d69081306757ac81eee77649182d9e1544fbed"
+      ],
+      "reported_size_bytes": 840569135
+    },
+    {
+      "id": "sha256:4e0e7f7a9e56c2f269f7dc561d01241e0a5a638dc8030f53d9de6af28f85949f",
+      "tags": [
+        "programbench/halitechallenge_1776_halite.822cfb6:task"
+      ],
+      "digests": [
+        "programbench/halitechallenge_1776_halite.822cfb6@sha256:4e0e7f7a9e56c2f269f7dc561d01241e0a5a638dc8030f53d9de6af28f85949f"
+      ],
+      "reported_size_bytes": 580101180
+    },
+    {
+      "id": "sha256:4e241808c36d6ac0d3a47018c95238ea815a8570978ed6f821cb890166b854b3",
+      "tags": [
+        "programbench/rust-ethereum_1776_ethabi.b1710ad:task"
+      ],
+      "digests": [
+        "programbench/rust-ethereum_1776_ethabi.b1710ad@sha256:4e241808c36d6ac0d3a47018c95238ea815a8570978ed6f821cb890166b854b3"
+      ],
+      "reported_size_bytes": 830854810
+    },
+    {
+      "id": "sha256:4ebadb2036c609fc80604f2f2907fca9dd126d9746518bb009024a04b1577795",
+      "tags": [
+        "programbench/skeema_1776_skeema.6a76243:task"
+      ],
+      "digests": [
+        "programbench/skeema_1776_skeema.6a76243@sha256:4ebadb2036c609fc80604f2f2907fca9dd126d9746518bb009024a04b1577795"
+      ],
+      "reported_size_bytes": 838635200
+    },
+    {
+      "id": "sha256:4f0cefddac907adfc6602b3e9a556c2be9f59f493d15d0fe3629039643e7328e",
+      "tags": [
+        "programbench/gabotechs_1776_dep-tree.60a95a2:task"
+      ],
+      "digests": [
+        "programbench/gabotechs_1776_dep-tree.60a95a2@sha256:4f0cefddac907adfc6602b3e9a556c2be9f59f493d15d0fe3629039643e7328e"
+      ],
+      "reported_size_bytes": 734401280
+    },
+    {
+      "id": "sha256:4f3d43db1f24f7adf75f62ef73227f70f5895b3e04386b35e18663e0563a2f05",
+      "tags": [
+        "programbench/ogham_1776_dog.721440b:task"
+      ],
+      "digests": [
+        "programbench/ogham_1776_dog.721440b@sha256:4f3d43db1f24f7adf75f62ef73227f70f5895b3e04386b35e18663e0563a2f05"
+      ],
+      "reported_size_bytes": 765741084
+    },
+    {
+      "id": "sha256:500f7f9943e6bcd6ca8de58a3c2f56c57dd8276e3b92b793a3334b954c105313",
+      "tags": [
+        "programbench/sqlite_1776_sqlite.839433d:task"
+      ],
+      "digests": [
+        "programbench/sqlite_1776_sqlite.839433d@sha256:500f7f9943e6bcd6ca8de58a3c2f56c57dd8276e3b92b793a3334b954c105313"
+      ],
+      "reported_size_bytes": 695149118
+    },
+    {
+      "id": "sha256:51a3f2bca20f549369f47644f484e18f905483245af8c773920b420e8670839f",
+      "tags": [
+        "programbench/gromacs_1776_gromacs.665ea4c:task"
+      ],
+      "digests": [
+        "programbench/gromacs_1776_gromacs.665ea4c@sha256:51a3f2bca20f549369f47644f484e18f905483245af8c773920b420e8670839f"
+      ],
+      "reported_size_bytes": 807725914
+    },
+    {
+      "id": "sha256:51d5312c62c485f3d14ba47fc1db2792c84f930f22d4e06008415ea52afd89ec",
+      "tags": [
+        "programbench/incu6us_1776_goimports-reviser.81bd549:task"
+      ],
+      "digests": [
+        "programbench/incu6us_1776_goimports-reviser.81bd549@sha256:51d5312c62c485f3d14ba47fc1db2792c84f930f22d4e06008415ea52afd89ec"
+      ],
+      "reported_size_bytes": 784857431
+    },
+    {
+      "id": "sha256:51d7e42699c73e00b52109a2beaa090780045c273417d358ffb152e81c5bcbfc",
+      "tags": [
+        "programbench/htop-dev_1776_htop.523600b:task"
+      ],
+      "digests": [
+        "programbench/htop-dev_1776_htop.523600b@sha256:51d7e42699c73e00b52109a2beaa090780045c273417d358ffb152e81c5bcbfc"
+      ],
+      "reported_size_bytes": 651999289
+    },
+    {
+      "id": "sha256:51f5aa4c607d8f0e30a3e3b7ff3db481bb26b52ad381592e996b3eccdfa49fa8",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:cc2d68e200a0"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:51f5aa4c607d8f0e30a3e3b7ff3db481bb26b52ad381592e996b3eccdfa49fa8"
+      ],
+      "reported_size_bytes": 910198668
+    },
+    {
+      "id": "sha256:52b3620113b04cfe2f9564535157b3b057d9710a349a78e3ee95add66c5a33f8",
+      "tags": [
+        "programbench/facebook_1776_zstd.1168da0:task"
+      ],
+      "digests": [
+        "programbench/facebook_1776_zstd.1168da0@sha256:52b3620113b04cfe2f9564535157b3b057d9710a349a78e3ee95add66c5a33f8"
+      ],
+      "reported_size_bytes": 693007045
+    },
+    {
+      "id": "sha256:52b657428607852a9c7f84d454ab11c4008e0b11deae57ef643e0e1851f6934b",
+      "tags": [
+        "programbench/oppiliappan_1776_statix.e9df54c:task"
+      ],
+      "digests": [
+        "programbench/oppiliappan_1776_statix.e9df54c@sha256:52b657428607852a9c7f84d454ab11c4008e0b11deae57ef643e0e1851f6934b"
+      ],
+      "reported_size_bytes": 792655472
+    },
+    {
+      "id": "sha256:53605526e44b68b54ff520fff4ec62f25cc40365b620e0dd478586c8c1b4abe4",
+      "tags": [
+        "programbench/agourlay_1776_zip-password-finder.704700d:task"
+      ],
+      "digests": [
+        "programbench/agourlay_1776_zip-password-finder.704700d@sha256:53605526e44b68b54ff520fff4ec62f25cc40365b620e0dd478586c8c1b4abe4"
+      ],
+      "reported_size_bytes": 887342393
+    },
+    {
+      "id": "sha256:53947148df60e3f1e825fb9da734a38abd5ca90dc88459c6902ec508a0db304f",
+      "tags": [
+        "programbench/chmln_1776_sd.87d1ba5:task"
+      ],
+      "digests": [
+        "programbench/chmln_1776_sd.87d1ba5@sha256:53947148df60e3f1e825fb9da734a38abd5ca90dc88459c6902ec508a0db304f"
+      ],
+      "reported_size_bytes": 723954896
+    },
+    {
+      "id": "sha256:541b74171392dc36f3da5925fb06b8d8190b55d891048cee4573a6b6bc023083",
+      "tags": [
+        "programbench/eradman_1776_entr.8e2e8b4:task"
+      ],
+      "digests": [
+        "programbench/eradman_1776_entr.8e2e8b4@sha256:541b74171392dc36f3da5925fb06b8d8190b55d891048cee4573a6b6bc023083"
+      ],
+      "reported_size_bytes": 579508267
+    },
+    {
+      "id": "sha256:5635b3af7cdc48f03f670b7f8d379aa0d5154fc13c3bbf552392321fb0644a7e",
+      "tags": [
+        "programbench/arthursonzogni_1776_json-tui.17a22b6:task"
+      ],
+      "digests": [
+        "programbench/arthursonzogni_1776_json-tui.17a22b6@sha256:5635b3af7cdc48f03f670b7f8d379aa0d5154fc13c3bbf552392321fb0644a7e"
+      ],
+      "reported_size_bytes": 926273635
+    },
+    {
+      "id": "sha256:57990555c6d5030a6e1af1d93911f5a080f61c309fef9bf1a74cc64e916955ba",
+      "tags": [
+        "programbench/luajit_1776_luajit.a553b3d:task"
+      ],
+      "digests": [
+        "programbench/luajit_1776_luajit.a553b3d@sha256:57990555c6d5030a6e1af1d93911f5a080f61c309fef9bf1a74cc64e916955ba"
+      ],
+      "reported_size_bytes": 601360366
+    },
+    {
+      "id": "sha256:57f9fe55795be7f69b6ae387e7fffe7f8257c0cf0c1641e31a641a6898d8b906",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:5ab20e840b45"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:57f9fe55795be7f69b6ae387e7fffe7f8257c0cf0c1641e31a641a6898d8b906"
+      ],
+      "reported_size_bytes": 908769050
+    },
+    {
+      "id": "sha256:5885b27787ddb510ffda70525ff667b8f0596850862bb9839f999de52ab60b21",
+      "tags": [
+        "programbench/shashwatah_1776_jot.a92aad8:task"
+      ],
+      "digests": [
+        "programbench/shashwatah_1776_jot.a92aad8@sha256:5885b27787ddb510ffda70525ff667b8f0596850862bb9839f999de52ab60b21"
+      ],
+      "reported_size_bytes": 682719831
+    },
+    {
+      "id": "sha256:5a97de415f214cd8d451c9b48b5098605708192a7249257549c2ba44b7d967cd",
+      "tags": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4:0a12237fff25"
+      ],
+      "digests": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4@sha256:5a97de415f214cd8d451c9b48b5098605708192a7249257549c2ba44b7d967cd"
+      ],
+      "reported_size_bytes": 994206745
+    },
+    {
+      "id": "sha256:5d5c024d6d6d34d8b148617c37fd8a32b444a791df8688bd1d5ba80ea7bedb29",
+      "tags": [
+        "programbench/sayanarijit_1776_xplr.1751065:task"
+      ],
+      "digests": [
+        "programbench/sayanarijit_1776_xplr.1751065@sha256:5d5c024d6d6d34d8b148617c37fd8a32b444a791df8688bd1d5ba80ea7bedb29"
+      ],
+      "reported_size_bytes": 1100508578
+    },
+    {
+      "id": "sha256:5ed70daf595639b308f95c923b894ccec515b76f6c6c888fbc2a39bccb152d50",
+      "tags": [
+        "programbench/samtools_1776_samtools.aa823b5:task"
+      ],
+      "digests": [
+        "programbench/samtools_1776_samtools.aa823b5@sha256:5ed70daf595639b308f95c923b894ccec515b76f6c6c888fbc2a39bccb152d50"
+      ],
+      "reported_size_bytes": 730326804
+    },
+    {
+      "id": "sha256:6089973c83ce26ab00ba37f63d9d9d4abe8f88d9f4a9ae8064767a61e6bcd232",
+      "tags": [
+        "programbench/epistates_1776_treemd.825c6dd:task"
+      ],
+      "digests": [
+        "programbench/epistates_1776_treemd.825c6dd@sha256:6089973c83ce26ab00ba37f63d9d9d4abe8f88d9f4a9ae8064767a61e6bcd232"
+      ],
+      "reported_size_bytes": 1042981621
+    },
+    {
+      "id": "sha256:61cba3bc97529a67f68e22673b37ea8313dd0c0e7700c93deddef1259fddcb34",
+      "tags": [
+        "programbench/chirlu_1776_sox.42b3557:task"
+      ],
+      "digests": [
+        "programbench/chirlu_1776_sox.42b3557@sha256:61cba3bc97529a67f68e22673b37ea8313dd0c0e7700c93deddef1259fddcb34"
+      ],
+      "reported_size_bytes": 647745809
+    },
+    {
+      "id": "sha256:628ad0a5f428c3e5f792c4e6bfaefe3c9bf0b46b25677c7ae162073b9e88f9e4",
+      "tags": [
+        "programbench/canop_1776_broot.d6c798e:task"
+      ],
+      "digests": [
+        "programbench/canop_1776_broot.d6c798e@sha256:628ad0a5f428c3e5f792c4e6bfaefe3c9bf0b46b25677c7ae162073b9e88f9e4"
+      ],
+      "reported_size_bytes": 1087135284
+    },
+    {
+      "id": "sha256:6350545d37923c95730149055eb9e81aeabe1d0b7b55dcac4f6f862fef0035aa",
+      "tags": [
+        "programbench/ast-grep_1776_ast-grep.dde0fe0:task"
+      ],
+      "digests": [
+        "programbench/ast-grep_1776_ast-grep.dde0fe0@sha256:6350545d37923c95730149055eb9e81aeabe1d0b7b55dcac4f6f862fef0035aa"
+      ],
+      "reported_size_bytes": 1149869416
+    },
+    {
+      "id": "sha256:6506b06ef4876ab8c205cef717c104d7a26e48340d4620d1e0cd8a6f5a92a19b",
+      "tags": [
+        "programbench/drew-alleman_1776_datasurgeon.d257cee:task"
+      ],
+      "digests": [
+        "programbench/drew-alleman_1776_datasurgeon.d257cee@sha256:6506b06ef4876ab8c205cef717c104d7a26e48340d4620d1e0cd8a6f5a92a19b"
+      ],
+      "reported_size_bytes": 994270078
+    },
+    {
+      "id": "sha256:653a70898363f24937e4755a1e72186fe32fb6fae5b6eb61716a8a2df1ca40f5",
+      "tags": [
+        "programbench/ksxgithub_1776_parallel-disk-usage.96978ed:task"
+      ],
+      "digests": [
+        "programbench/ksxgithub_1776_parallel-disk-usage.96978ed@sha256:653a70898363f24937e4755a1e72186fe32fb6fae5b6eb61716a8a2df1ca40f5"
+      ],
+      "reported_size_bytes": 954598262
+    },
+    {
+      "id": "sha256:66eb31064e73f28d0486ffcb40e3c93183a1e331e28054679979f95aff5184e4",
+      "tags": [
+        "programbench/robertdavidgraham_1776_masscan.b99d433:task"
+      ],
+      "digests": [
+        "programbench/robertdavidgraham_1776_masscan.b99d433@sha256:66eb31064e73f28d0486ffcb40e3c93183a1e331e28054679979f95aff5184e4"
+      ],
+      "reported_size_bytes": 593315547
+    },
+    {
+      "id": "sha256:681be88b99bc7422794dbe08e9f2d753796c7920566c30b45573ced0923e092e",
+      "tags": [
+        "programbench/hpjansson_1776_chafa.dd4d4c1:task"
+      ],
+      "digests": [
+        "programbench/hpjansson_1776_chafa.dd4d4c1@sha256:681be88b99bc7422794dbe08e9f2d753796c7920566c30b45573ced0923e092e"
+      ],
+      "reported_size_bytes": 689300465
+    },
+    {
+      "id": "sha256:68d27c2abd0776f5c067fe5eb0388f482cab2a217bdff5cf10b403b849f79b0e",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:2e84923b0ab3"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:68d27c2abd0776f5c067fe5eb0388f482cab2a217bdff5cf10b403b849f79b0e"
+      ],
+      "reported_size_bytes": 908730669
+    },
+    {
+      "id": "sha256:6b15a552fba657593e1f52c8e2294ec9ada0de0f48afba4a3c054829fb0f9643",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:eab49b0880c0"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:6b15a552fba657593e1f52c8e2294ec9ada0de0f48afba4a3c054829fb0f9643"
+      ],
+      "reported_size_bytes": 908676823
+    },
+    {
+      "id": "sha256:6ba21e61d0a44bfd58d479d5d41167fc78697ea7b88c76b0338149d6451a79aa",
+      "tags": [
+        "programbench/mfridman_1776_tparse.2416b4b:task"
+      ],
+      "digests": [
+        "programbench/mfridman_1776_tparse.2416b4b@sha256:6ba21e61d0a44bfd58d479d5d41167fc78697ea7b88c76b0338149d6451a79aa"
+      ],
+      "reported_size_bytes": 755281144
+    },
+    {
+      "id": "sha256:6cbe2ac9fb2d9ed45cf2a2dcc92f3682b19d01600d13d64dba0a1e19d5b40eb9",
+      "tags": [
+        "programbench/ismaelgv_1776_rnr.fc0733b:task"
+      ],
+      "digests": [
+        "programbench/ismaelgv_1776_rnr.fc0733b@sha256:6cbe2ac9fb2d9ed45cf2a2dcc92f3682b19d01600d13d64dba0a1e19d5b40eb9"
+      ],
+      "reported_size_bytes": 674900802
+    },
+    {
+      "id": "sha256:6ccbeef23986faac7fe913b2b3908a1c6731697277c404f5ea213431592c2203",
+      "tags": [
+        "programbench/riquito_1776_tuc.16fb471:task"
+      ],
+      "digests": [
+        "programbench/riquito_1776_tuc.16fb471@sha256:6ccbeef23986faac7fe913b2b3908a1c6731697277c404f5ea213431592c2203"
+      ],
+      "reported_size_bytes": 696105929
+    },
+    {
+      "id": "sha256:6fd128db6a95bd820f0b4461adeca91a34f2ba3ebcde645cc67687cbcaf1f8d4",
+      "tags": [
+        "programbench/rs_1776_jplot.2a54bcc:task"
+      ],
+      "digests": [
+        "programbench/rs_1776_jplot.2a54bcc@sha256:6fd128db6a95bd820f0b4461adeca91a34f2ba3ebcde645cc67687cbcaf1f8d4"
+      ],
+      "reported_size_bytes": 703433399
+    },
+    {
+      "id": "sha256:7064cbff7baa98696e90ca73220aa3de1dbc7ebd0f499f150e829ab1552ae020",
+      "tags": [
+        "programbench/ducaale_1776_xh.4a6e44f:task"
+      ],
+      "digests": [
+        "programbench/ducaale_1776_xh.4a6e44f@sha256:7064cbff7baa98696e90ca73220aa3de1dbc7ebd0f499f150e829ab1552ae020"
+      ],
+      "reported_size_bytes": 843630535
+    },
+    {
+      "id": "sha256:74a524645e1ec271e1998d788dccf2be621f1b3c886a5d04c73b95d09a56a8fd",
+      "tags": [
+        "programbench/rust-lang_1776_mdbook.37273ba:task"
+      ],
+      "digests": [
+        "programbench/rust-lang_1776_mdbook.37273ba@sha256:74a524645e1ec271e1998d788dccf2be621f1b3c886a5d04c73b95d09a56a8fd"
+      ],
+      "reported_size_bytes": 1092906236
+    },
+    {
+      "id": "sha256:75066158b92de2b48150e63e761ffe4bb9d47c91e1c903e57b2b4f9be694190e",
+      "tags": [
+        "programbench/psampaz_1776_go-mod-outdated.bb79367:task"
+      ],
+      "digests": [
+        "programbench/psampaz_1776_go-mod-outdated.bb79367@sha256:75066158b92de2b48150e63e761ffe4bb9d47c91e1c903e57b2b4f9be694190e"
+      ],
+      "reported_size_bytes": 609478889
+    },
+    {
+      "id": "sha256:7518c5433151ccc1bacdb108eec9075f403924e4a6d921423b3bef314030f162",
+      "tags": [
+        "programbench/burntsushi_1776_ripgrep.3b7fd44:task"
+      ],
+      "digests": [
+        "programbench/burntsushi_1776_ripgrep.3b7fd44@sha256:7518c5433151ccc1bacdb108eec9075f403924e4a6d921423b3bef314030f162"
+      ],
+      "reported_size_bytes": 787166758
+    },
+    {
+      "id": "sha256:76efbe1d55bb0500ef497164395ac820e64b44e73352e1727c8a23f45d73f5fb",
+      "tags": [
+        "programbench/dandavison_1776_delta.acd758f:task"
+      ],
+      "digests": [
+        "programbench/dandavison_1776_delta.acd758f@sha256:76efbe1d55bb0500ef497164395ac820e64b44e73352e1727c8a23f45d73f5fb"
+      ],
+      "reported_size_bytes": 1053790766
+    },
+    {
+      "id": "sha256:791cb715e620bd4aaec03407e23634ee7b5d5031668d17a6d8d255a1c060ee80",
+      "tags": [
+        "programbench/nachoparker_1776_dutree.44e877d:task"
+      ],
+      "digests": [
+        "programbench/nachoparker_1776_dutree.44e877d@sha256:791cb715e620bd4aaec03407e23634ee7b5d5031668d17a6d8d255a1c060ee80"
+      ],
+      "reported_size_bytes": 605039643
+    },
+    {
+      "id": "sha256:79992fd7e10190682a62e2627da02ae9e36a49425398a9b02c1748c79f5176ab",
+      "tags": [
+        "programbench/sharkdp_1776_fd.40d8eb3:task_v6"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_fd.40d8eb3@sha256:79992fd7e10190682a62e2627da02ae9e36a49425398a9b02c1748c79f5176ab"
+      ],
+      "reported_size_bytes": 1164147438
+    },
+    {
+      "id": "sha256:7ef4282d83e4b6c76762aabbdb0de8aae4622c3417e70d2236c64713bdc7b664",
+      "tags": [
+        "programbench/sharkdp_1776_hyperfine.327d5f4:task"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_hyperfine.327d5f4@sha256:7ef4282d83e4b6c76762aabbdb0de8aae4622c3417e70d2236c64713bdc7b664"
+      ],
+      "reported_size_bytes": 655973152
+    },
+    {
+      "id": "sha256:7f48c5b928407bfa5c39428848c2e995ca689ee233eeb86b8681836d82152dae",
+      "tags": [
+        "programbench/esubaalew_1776_run.0fb9dec:task"
+      ],
+      "digests": [
+        "programbench/esubaalew_1776_run.0fb9dec@sha256:7f48c5b928407bfa5c39428848c2e995ca689ee233eeb86b8681836d82152dae"
+      ],
+      "reported_size_bytes": 817619312
+    },
+    {
+      "id": "sha256:813ac015d8ce0ecc0b0f95beb6f24fcc2092d8fd1004e428706b3e2c848b3fa8",
+      "tags": [
+        "programbench/bootandy_1776_dust.62bf1e1:task"
+      ],
+      "digests": [
+        "programbench/bootandy_1776_dust.62bf1e1@sha256:813ac015d8ce0ecc0b0f95beb6f24fcc2092d8fd1004e428706b3e2c848b3fa8"
+      ],
+      "reported_size_bytes": 918050014
+    },
+    {
+      "id": "sha256:834095faa1b4dc765bf8959ca26f9e1d6effcece8002e390745bed340a4508d3",
+      "tags": [
+        "programbench/nukesor_1776_pueue.8b9d6fe:task"
+      ],
+      "digests": [
+        "programbench/nukesor_1776_pueue.8b9d6fe@sha256:834095faa1b4dc765bf8959ca26f9e1d6effcece8002e390745bed340a4508d3"
+      ],
+      "reported_size_bytes": 813949901
+    },
+    {
+      "id": "sha256:83c9bb42bab7976484cc2aabe65341ba08b41306fd96d7293431f52f4374a1f4",
+      "tags": [
+        "programbench/pls-rs_1776_pls.4e1ae50:task"
+      ],
+      "digests": [
+        "programbench/pls-rs_1776_pls.4e1ae50@sha256:83c9bb42bab7976484cc2aabe65341ba08b41306fd96d7293431f52f4374a1f4"
+      ],
+      "reported_size_bytes": 893587161
+    },
+    {
+      "id": "sha256:8557c3977ab14e6d43c7c5736213dacf3d87a4e48365a88327ba6a7ad0bf9d61",
+      "tags": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4:7958c4b7dbb7"
+      ],
+      "digests": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4@sha256:8557c3977ab14e6d43c7c5736213dacf3d87a4e48365a88327ba6a7ad0bf9d61"
+      ],
+      "reported_size_bytes": 994223404
+    },
+    {
+      "id": "sha256:85e64ed51632f29431274d5f9703d90431185dae0bc482f90b7101ff781ef30b",
+      "tags": [
+        "programbench/arq5x_1776_bedtools2.dd57059:task"
+      ],
+      "digests": [
+        "programbench/arq5x_1776_bedtools2.dd57059@sha256:85e64ed51632f29431274d5f9703d90431185dae0bc482f90b7101ff781ef30b"
+      ],
+      "reported_size_bytes": 783320076
+    },
+    {
+      "id": "sha256:861ab350fc9557f19202cbd2c2bf2b8a6ce982eed6c1d578788d9425fe4ed69f",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:6a6e518b2903"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:861ab350fc9557f19202cbd2c2bf2b8a6ce982eed6c1d578788d9425fe4ed69f"
+      ],
+      "reported_size_bytes": 908747421
+    },
+    {
+      "id": "sha256:86fd8ee6dde236fe5a12dcdc014fbcaf0fad7e748b1d462f577273a9f0492006",
+      "tags": [
+        "programbench/alecthomas_1776_chroma.8d04def:task"
+      ],
+      "digests": [
+        "programbench/alecthomas_1776_chroma.8d04def@sha256:86fd8ee6dde236fe5a12dcdc014fbcaf0fad7e748b1d462f577273a9f0492006"
+      ],
+      "reported_size_bytes": 668130569
+    },
+    {
+      "id": "sha256:871349e5de12343155e0ec7368cbab4d2de08359ead516bf29d8bcdb09844d6e",
+      "tags": [
+        "programbench/sharkdp_1776_hexyl.2e26437:task"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_hexyl.2e26437@sha256:871349e5de12343155e0ec7368cbab4d2de08359ead516bf29d8bcdb09844d6e"
+      ],
+      "reported_size_bytes": 699296964
+    },
+    {
+      "id": "sha256:88520c23ae787dcc2ccb9f7ed075efb51612ebe7eebae19adb1c66f279c170ee",
+      "tags": [
+        "programbench/naggie_1776_dstask.ff57396:task"
+      ],
+      "digests": [
+        "programbench/naggie_1776_dstask.ff57396@sha256:88520c23ae787dcc2ccb9f7ed075efb51612ebe7eebae19adb1c66f279c170ee"
+      ],
+      "reported_size_bytes": 792854694
+    },
+    {
+      "id": "sha256:89ffbef788b952128dc8f8b6e8abaa1a4d5a7980fb390447041ac07bab2fe64f",
+      "tags": [
+        "programbench/lfos_1776_calcurse.49180d5:task"
+      ],
+      "digests": [
+        "programbench/lfos_1776_calcurse.49180d5@sha256:89ffbef788b952128dc8f8b6e8abaa1a4d5a7980fb390447041ac07bab2fe64f"
+      ],
+      "reported_size_bytes": 641986438
+    },
+    {
+      "id": "sha256:8a1acac128cb74b8ea94b7d2fd0521c013892301deebe19dd35d574a86d17087",
+      "tags": [
+        "programbench/tree-sitter_1776_tree-sitter.5e23cca:task"
+      ],
+      "digests": [
+        "programbench/tree-sitter_1776_tree-sitter.5e23cca@sha256:8a1acac128cb74b8ea94b7d2fd0521c013892301deebe19dd35d574a86d17087"
+      ],
+      "reported_size_bytes": 1203168772
+    },
+    {
+      "id": "sha256:8a7bea8af37f38fe24e16bc9b01ec6961d6dbf63e71ca23210644c45506f13d9",
+      "tags": [
+        "programbench/hush-shell_1776_hush.560c33a:task"
+      ],
+      "digests": [
+        "programbench/hush-shell_1776_hush.560c33a@sha256:8a7bea8af37f38fe24e16bc9b01ec6961d6dbf63e71ca23210644c45506f13d9"
+      ],
+      "reported_size_bytes": 654953773
+    },
+    {
+      "id": "sha256:8b212499e64abfc1e690759d052c6b98fd751231bf3d86a03d15c58accafb454",
+      "tags": [
+        "programbench/eliukblau_1776_pixterm.1a93fd5:task"
+      ],
+      "digests": [
+        "programbench/eliukblau_1776_pixterm.1a93fd5@sha256:8b212499e64abfc1e690759d052c6b98fd751231bf3d86a03d15c58accafb454"
+      ],
+      "reported_size_bytes": 706710709
+    },
+    {
+      "id": "sha256:8b22bcc9317b1903d345efbc4df865c795ebea2f9a142c6f336ca6546850f7a5",
+      "tags": [
+        "programbench/jrnxf_1776_thokr.09375ef:task"
+      ],
+      "digests": [
+        "programbench/jrnxf_1776_thokr.09375ef@sha256:8b22bcc9317b1903d345efbc4df865c795ebea2f9a142c6f336ca6546850f7a5"
+      ],
+      "reported_size_bytes": 664394208
+    },
+    {
+      "id": "sha256:8bafabfb8d608f7a463ae6c6c3f5156c076d4c3c609822e797a85136e2c2bac3",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:06fbdf14051f"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:8bafabfb8d608f7a463ae6c6c3f5156c076d4c3c609822e797a85136e2c2bac3"
+      ],
+      "reported_size_bytes": 908731455
+    },
+    {
+      "id": "sha256:8e0082e22f8a8a94e94c18de7f0654f548af9e2c1551c5982fe2a9665ecfde15",
+      "tags": [
+        "programbench/mookid_1776_diffr.2152742:task"
+      ],
+      "digests": [
+        "programbench/mookid_1776_diffr.2152742@sha256:8e0082e22f8a8a94e94c18de7f0654f548af9e2c1551c5982fe2a9665ecfde15"
+      ],
+      "reported_size_bytes": 598322269
+    },
+    {
+      "id": "sha256:8e3631d148494ee6b9822c6f450b69b50bcbc4befc6a11bb264c25f64b009bbe",
+      "tags": [
+        "programbench/facebook_1776_zstd.1168da0:task_v6"
+      ],
+      "digests": [
+        "programbench/facebook_1776_zstd.1168da0@sha256:8e3631d148494ee6b9822c6f450b69b50bcbc4befc6a11bb264c25f64b009bbe"
+      ],
+      "reported_size_bytes": 1014295005
+    },
+    {
+      "id": "sha256:8e4d819ecc900b35d61f3d7538145690a1a086654e2854927e941cdc84f0c169",
+      "tags": [
+        "programbench/rcoh_1776_angle-grinder.9c2fc88:task"
+      ],
+      "digests": [
+        "programbench/rcoh_1776_angle-grinder.9c2fc88@sha256:8e4d819ecc900b35d61f3d7538145690a1a086654e2854927e941cdc84f0c169"
+      ],
+      "reported_size_bytes": 852714185
+    },
+    {
+      "id": "sha256:91a4bc8885e4c0444027f631dfaca8728d86a5e6a0ad89a70b3ab35fb0353694",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:a594c6d5a6df"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:91a4bc8885e4c0444027f631dfaca8728d86a5e6a0ad89a70b3ab35fb0353694"
+      ],
+      "reported_size_bytes": 909276181
+    },
+    {
+      "id": "sha256:91dcacf067dce101c866e23410384581408fa5086186c24cc22c7dabf8bc9f1a",
+      "tags": [
+        "programbench/ggreer_1776_the_silver_searcher.a61f178:task"
+      ],
+      "digests": [
+        "programbench/ggreer_1776_the_silver_searcher.a61f178@sha256:91dcacf067dce101c866e23410384581408fa5086186c24cc22c7dabf8bc9f1a"
+      ],
+      "reported_size_bytes": 642885159
+    },
+    {
+      "id": "sha256:9390f71bdae70b2ace94721331a688e6c14a978e3e578955f091f9545cc3048d",
+      "tags": [
+        "programbench/quinn-rs_1776_quinn.bb359cc:task"
+      ],
+      "digests": [
+        "programbench/quinn-rs_1776_quinn.bb359cc@sha256:9390f71bdae70b2ace94721331a688e6c14a978e3e578955f091f9545cc3048d"
+      ],
+      "reported_size_bytes": 1551407914
+    },
+    {
+      "id": "sha256:95c4203247ad0f0a60b4a4b2bd61959b4f6528e686550c169c70a4f5beb864ff",
+      "tags": [
+        "programbench/abishekvashok_1776_cmatrix.5c082c6:task"
+      ],
+      "digests": [
+        "programbench/abishekvashok_1776_cmatrix.5c082c6@sha256:95c4203247ad0f0a60b4a4b2bd61959b4f6528e686550c169c70a4f5beb864ff"
+      ],
+      "reported_size_bytes": 636128278
+    },
+    {
+      "id": "sha256:97988053f538f7d83c5342cede6ef84b4feb27aef180993a97391d5fad513b14",
+      "tags": [
+        "programbench/brocode_1776_fblog.3b54330:task"
+      ],
+      "digests": [
+        "programbench/brocode_1776_fblog.3b54330@sha256:97988053f538f7d83c5342cede6ef84b4feb27aef180993a97391d5fad513b14"
+      ],
+      "reported_size_bytes": 983027716
+    },
+    {
+      "id": "sha256:97ea70c56240b18efe48fd8c4c25921e78bd3c6c239b12bc0fc6dc598c518351",
+      "tags": [
+        "programbench/nuta_1776_nsh.bdd0702:task"
+      ],
+      "digests": [
+        "programbench/nuta_1776_nsh.bdd0702@sha256:97ea70c56240b18efe48fd8c4c25921e78bd3c6c239b12bc0fc6dc598c518351"
+      ],
+      "reported_size_bytes": 754696277
+    },
+    {
+      "id": "sha256:99e4167db6f50db52d6664c37727a17670397a75604226e58a75e7a5666be1d5",
+      "tags": [
+        "programbench/osgeo_1776_gdal.0847f12:task"
+      ],
+      "digests": [
+        "programbench/osgeo_1776_gdal.0847f12@sha256:99e4167db6f50db52d6664c37727a17670397a75604226e58a75e7a5666be1d5"
+      ],
+      "reported_size_bytes": 834734280
+    },
+    {
+      "id": "sha256:9af313557fd9d46f5ea723a931eb3fbd5d393e72372b8e0ea0ecf52601bb66cf",
+      "tags": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4:314a0375fe90"
+      ],
+      "digests": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4@sha256:9af313557fd9d46f5ea723a931eb3fbd5d393e72372b8e0ea0ecf52601bb66cf"
+      ],
+      "reported_size_bytes": 994207090
+    },
+    {
+      "id": "sha256:9d68e4985cef9f96907e5038e46d938bc5ff4526b1344d46a7e433fae9383d41",
+      "tags": [
+        "programbench/ys-l_1776_flamelens.0b4dc33:task"
+      ],
+      "digests": [
+        "programbench/ys-l_1776_flamelens.0b4dc33@sha256:9d68e4985cef9f96907e5038e46d938bc5ff4526b1344d46a7e433fae9383d41"
+      ],
+      "reported_size_bytes": 704048708
+    },
+    {
+      "id": "sha256:9e87f834eb98592088472ac42c800b9a96cd08f23e6b67eccbda3c8b85f202b4",
+      "tags": [
+        "programbench/jarun_1776_nnn.cb2c535:task"
+      ],
+      "digests": [
+        "programbench/jarun_1776_nnn.cb2c535@sha256:9e87f834eb98592088472ac42c800b9a96cd08f23e6b67eccbda3c8b85f202b4"
+      ],
+      "reported_size_bytes": 638594626
+    },
+    {
+      "id": "sha256:a135d17c5f7dd88b7b476d68d47f159dbb25b7bde49506158309aca0a27e3393",
+      "tags": [
+        "programbench/ivanceras_1776_svgbob.6d00ad9:task"
+      ],
+      "digests": [
+        "programbench/ivanceras_1776_svgbob.6d00ad9@sha256:a135d17c5f7dd88b7b476d68d47f159dbb25b7bde49506158309aca0a27e3393"
+      ],
+      "reported_size_bytes": 975830967
+    },
+    {
+      "id": "sha256:a26bdaa8ff49dc5cad7b66d6e0f055a0b9b15ceca9651b9d9900075f6985a143",
+      "tags": [
+        "programbench/filosottile_1776_age.706dfc1:task"
+      ],
+      "digests": [
+        "programbench/filosottile_1776_age.706dfc1@sha256:a26bdaa8ff49dc5cad7b66d6e0f055a0b9b15ceca9651b9d9900075f6985a143"
+      ],
+      "reported_size_bytes": 852979589
+    },
+    {
+      "id": "sha256:a3547551c755035f57600b44b1494f2946043609697d5a665ad61463fba365f3",
+      "tags": [
+        "programbench/dundee_1776_gdu.ede21d2:task"
+      ],
+      "digests": [
+        "programbench/dundee_1776_gdu.ede21d2@sha256:a3547551c755035f57600b44b1494f2946043609697d5a665ad61463fba365f3"
+      ],
+      "reported_size_bytes": 1169997312
+    },
+    {
+      "id": "sha256:a46daa72ed0571aaf9d446bf650665885c66ed2ea72bbd196d784a30b75c0c5b",
+      "tags": [
+        "programbench/yaa110_1776_nomino.f892499:task"
+      ],
+      "digests": [
+        "programbench/yaa110_1776_nomino.f892499@sha256:a46daa72ed0571aaf9d446bf650665885c66ed2ea72bbd196d784a30b75c0c5b"
+      ],
+      "reported_size_bytes": 893663518
+    },
+    {
+      "id": "sha256:a56f433f4fa11a28698a77db310066284dbf5f1e129f018d8ba00a38dcf53c17",
+      "tags": [
+        "programbench/hooklift_1776_gowsdl.2a06cec:task"
+      ],
+      "digests": [
+        "programbench/hooklift_1776_gowsdl.2a06cec@sha256:a56f433f4fa11a28698a77db310066284dbf5f1e129f018d8ba00a38dcf53c17"
+      ],
+      "reported_size_bytes": 643323483
+    },
+    {
+      "id": "sha256:a68ee8763340ec91f63424a9ae7d7ec0fbe76ebd240a63c27ebc3c7444544156",
+      "tags": [
+        "programbench/rust-embedded_1776_svd2rust.1760b5e:task"
+      ],
+      "digests": [
+        "programbench/rust-embedded_1776_svd2rust.1760b5e@sha256:a68ee8763340ec91f63424a9ae7d7ec0fbe76ebd240a63c27ebc3c7444544156"
+      ],
+      "reported_size_bytes": 723754408
+    },
+    {
+      "id": "sha256:a7e2a2904aa6db056c3f3fee1d0a1dbaddf61a174446ccdd223ae888ab031506",
+      "tags": [
+        "programbench/clog-tool_1776_clog-cli.7066cba:task"
+      ],
+      "digests": [
+        "programbench/clog-tool_1776_clog-cli.7066cba@sha256:a7e2a2904aa6db056c3f3fee1d0a1dbaddf61a174446ccdd223ae888ab031506"
+      ],
+      "reported_size_bytes": 665711496
+    },
+    {
+      "id": "sha256:a89614eb1cf91034ef70ed95d9e1f84bbd16f1db3f044685c746a3d88fabc6ed",
+      "tags": [
+        "programbench/crowdagger_1776_crowbook.ea214d7:task"
+      ],
+      "digests": [
+        "programbench/crowdagger_1776_crowbook.ea214d7@sha256:a89614eb1cf91034ef70ed95d9e1f84bbd16f1db3f044685c746a3d88fabc6ed"
+      ],
+      "reported_size_bytes": 1070752797
+    },
+    {
+      "id": "sha256:a8d37cde399dd73d72d6ca5bb68bb4474d8a34147f1bef9d1ed7f154d8defc77",
+      "tags": [
+        "programbench/tomnomnom_1776_gron.88a6234:task"
+      ],
+      "digests": [
+        "programbench/tomnomnom_1776_gron.88a6234@sha256:a8d37cde399dd73d72d6ca5bb68bb4474d8a34147f1bef9d1ed7f154d8defc77"
+      ],
+      "reported_size_bytes": 682729213
+    },
+    {
+      "id": "sha256:adcf4f2f487a4360b5ec8a9d7bba39253cd3ba1c68a2370efc43b4258810aec8",
+      "tags": [
+        "programbench/eudoxia0_1776_hashcards.48aa136:task"
+      ],
+      "digests": [
+        "programbench/eudoxia0_1776_hashcards.48aa136@sha256:adcf4f2f487a4360b5ec8a9d7bba39253cd3ba1c68a2370efc43b4258810aec8"
+      ],
+      "reported_size_bytes": 845623295
+    },
+    {
+      "id": "sha256:aec331e5abd5506f8104335b505d99dcf6cbffe9986d9ae94f004aa00948cc06",
+      "tags": [
+        "programbench/tukaani-project_1776_xz.1007bf0:task"
+      ],
+      "digests": [
+        "programbench/tukaani-project_1776_xz.1007bf0@sha256:aec331e5abd5506f8104335b505d99dcf6cbffe9986d9ae94f004aa00948cc06"
+      ],
+      "reported_size_bytes": 663694907
+    },
+    {
+      "id": "sha256:b0eb486384f3d55c03f96bc3bc5e539d63dcbcba4613ad6783380aad70ee488d",
+      "tags": [
+        "programbench/tarka_1776_xcp.5e5b448:task"
+      ],
+      "digests": [
+        "programbench/tarka_1776_xcp.5e5b448@sha256:b0eb486384f3d55c03f96bc3bc5e539d63dcbcba4613ad6783380aad70ee488d"
+      ],
+      "reported_size_bytes": 839182802
+    },
+    {
+      "id": "sha256:b25c83af4736ce3ec478701d4ce4c7023b8f47d287dd4508db27507e981b4749",
+      "tags": [
+        "programbench/zk-org_1776_zk.10d93d5:task"
+      ],
+      "digests": [
+        "programbench/zk-org_1776_zk.10d93d5@sha256:b25c83af4736ce3ec478701d4ce4c7023b8f47d287dd4508db27507e981b4749"
+      ],
+      "reported_size_bytes": 915724100
+    },
+    {
+      "id": "sha256:b290672df880ed1d97ea156e49448b9cc8fa56aa332cb23df377ebff90dbb6fc",
+      "tags": [
+        "programbench/kaushiksrini_1776_parqeye.8072121:task"
+      ],
+      "digests": [
+        "programbench/kaushiksrini_1776_parqeye.8072121@sha256:b290672df880ed1d97ea156e49448b9cc8fa56aa332cb23df377ebff90dbb6fc"
+      ],
+      "reported_size_bytes": 1130829299
+    },
+    {
+      "id": "sha256:b3f369211384c32442b7e07fd78b54134c636fd95ddcfafa9cbcf921e2f4ca07",
+      "tags": [
+        "programbench/canop_1776_rhit.ae90bcb:task"
+      ],
+      "digests": [
+        "programbench/canop_1776_rhit.ae90bcb@sha256:b3f369211384c32442b7e07fd78b54134c636fd95ddcfafa9cbcf921e2f4ca07"
+      ],
+      "reported_size_bytes": 778628033
+    },
+    {
+      "id": "sha256:b60c33558fe22d9c8b8ad1878dd42bee007f760ccdfc6ceb0c186ff2bec70297",
+      "tags": [
+        "programbench/sstadick_1776_hck.b66c751:task"
+      ],
+      "digests": [
+        "programbench/sstadick_1776_hck.b66c751@sha256:b60c33558fe22d9c8b8ad1878dd42bee007f760ccdfc6ceb0c186ff2bec70297"
+      ],
+      "reported_size_bytes": 1005962480
+    },
+    {
+      "id": "sha256:b678d36cb3c8f96b09ef9bb3efea66cfa0abf396f8d0f5428ec3a9e79daeeff8",
+      "tags": [
+        "programbench/anordal_1776_shellharden.6a6ffd4:task"
+      ],
+      "digests": [
+        "programbench/anordal_1776_shellharden.6a6ffd4@sha256:b678d36cb3c8f96b09ef9bb3efea66cfa0abf396f8d0f5428ec3a9e79daeeff8"
+      ],
+      "reported_size_bytes": 584512459
+    },
+    {
+      "id": "sha256:b7f2b926315531f32324858ff8af1dae4daaeec05fdbd11295475b3d1e64255f",
+      "tags": [
+        "programbench/ffmpeg_1776_ffmpeg.360a402:task"
+      ],
+      "digests": [
+        "programbench/ffmpeg_1776_ffmpeg.360a402@sha256:b7f2b926315531f32324858ff8af1dae4daaeec05fdbd11295475b3d1e64255f"
+      ],
+      "reported_size_bytes": 1035682176
+    },
+    {
+      "id": "sha256:b8f5536718ffe02e8343f4863db1848c4d6172b50e0a29a204d3126ce778a9c5",
+      "tags": [
+        "programbench/bensadeh_1776_tailspin.6278437:task"
+      ],
+      "digests": [
+        "programbench/bensadeh_1776_tailspin.6278437@sha256:b8f5536718ffe02e8343f4863db1848c4d6172b50e0a29a204d3126ce778a9c5"
+      ],
+      "reported_size_bytes": 1291469999
+    },
+    {
+      "id": "sha256:b8fb25f9b9a8d7406dd1f75612d128043212d26fea72c6aa9514fd716466fbf7",
+      "tags": [
+        "programbench/dalance_1776_amber.69a0f52:task"
+      ],
+      "digests": [
+        "programbench/dalance_1776_amber.69a0f52@sha256:b8fb25f9b9a8d7406dd1f75612d128043212d26fea72c6aa9514fd716466fbf7"
+      ],
+      "reported_size_bytes": 919841061
+    },
+    {
+      "id": "sha256:b90b9859d652ccf9db71d673c3f258a7ddca220da0bd2f156a10a5bc108084d9",
+      "tags": [
+        "programbench/rochacbruno_1776_marmite.7d4bc2d:task"
+      ],
+      "digests": [
+        "programbench/rochacbruno_1776_marmite.7d4bc2d@sha256:b90b9859d652ccf9db71d673c3f258a7ddca220da0bd2f156a10a5bc108084d9"
+      ],
+      "reported_size_bytes": 1452311071
+    },
+    {
+      "id": "sha256:b90da02e1031e9b09f7b217dec958a2897cac376321c39da3ccb12bcc28122f2",
+      "tags": [
+        "programbench/astaxie_1776_bat.17d1080:task"
+      ],
+      "digests": [
+        "programbench/astaxie_1776_bat.17d1080@sha256:b90da02e1031e9b09f7b217dec958a2897cac376321c39da3ccb12bcc28122f2"
+      ],
+      "reported_size_bytes": 671727956
+    },
+    {
+      "id": "sha256:bb3815fd3e8864b5276380b71c2853bfe5eaae7cf4b5e9f01ec418030969b2f6",
+      "tags": [
+        "programbench/sclevine_1776_yj.8016400:task"
+      ],
+      "digests": [
+        "programbench/sclevine_1776_yj.8016400@sha256:bb3815fd3e8864b5276380b71c2853bfe5eaae7cf4b5e9f01ec418030969b2f6"
+      ],
+      "reported_size_bytes": 613827546
+    },
+    {
+      "id": "sha256:bbded0e568b06f6164320f2611326f4c19b725870a5776b6452d8539558a55c4",
+      "tags": [
+        "programbench/lua_1776_lua.c6b4848:task_v6"
+      ],
+      "digests": [
+        "programbench/lua_1776_lua.c6b4848@sha256:bbded0e568b06f6164320f2611326f4c19b725870a5776b6452d8539558a55c4"
+      ],
+      "reported_size_bytes": 887004061
+    },
+    {
+      "id": "sha256:bd80859997ebffb144a17afafa9fb3266fba25016d28095d4ce93e4bec3dde62",
+      "tags": [
+        "programbench/multiprocessio_1776_dsq.c3ae0ba:task"
+      ],
+      "digests": [
+        "programbench/multiprocessio_1776_dsq.c3ae0ba@sha256:bd80859997ebffb144a17afafa9fb3266fba25016d28095d4ce93e4bec3dde62"
+      ],
+      "reported_size_bytes": 1288186919
+    },
+    {
+      "id": "sha256:bdec8d1d0e8a9e634cfa78376648478173fa0769779f83b89223df1deadf3eb3",
+      "tags": [
+        "programbench/pemistahl_1776_grex.fa3e8ed:task"
+      ],
+      "digests": [
+        "programbench/pemistahl_1776_grex.fa3e8ed@sha256:bdec8d1d0e8a9e634cfa78376648478173fa0769779f83b89223df1deadf3eb3"
+      ],
+      "reported_size_bytes": 757550741
+    },
+    {
+      "id": "sha256:be5327c6660880dc47c530a50e693774fbbd69cf11ac9ae9d6d318dcd9da2679",
+      "tags": [
+        "programbench/noborus_1776_ov.b96c2ba:task"
+      ],
+      "digests": [
+        "programbench/noborus_1776_ov.b96c2ba@sha256:be5327c6660880dc47c530a50e693774fbbd69cf11ac9ae9d6d318dcd9da2679"
+      ],
+      "reported_size_bytes": 1083602773
+    },
+    {
+      "id": "sha256:bf6d017134327902f71986f7764da93de8a7d9e85a6a2c8422f1decc139bb4c5",
+      "tags": [
+        "programbench/mibk_1776_dupl.1bf052b:task"
+      ],
+      "digests": [
+        "programbench/mibk_1776_dupl.1bf052b@sha256:bf6d017134327902f71986f7764da93de8a7d9e85a6a2c8422f1decc139bb4c5"
+      ],
+      "reported_size_bytes": 589949379
+    },
+    {
+      "id": "sha256:c0bda9bdf66e161751b2fd5939bbccb24b20e5c27ee4d35bb069d01d3bf5590d",
+      "tags": [
+        "programbench/lua_1776_lua.c6b4848:task"
+      ],
+      "digests": [
+        "programbench/lua_1776_lua.c6b4848@sha256:c0bda9bdf66e161751b2fd5939bbccb24b20e5c27ee4d35bb069d01d3bf5590d"
+      ],
+      "reported_size_bytes": 585135239
+    },
+    {
+      "id": "sha256:c0e992da1b7ba5e3a7b6009f9468d451f1b43d049cdf12e425790f2aeb507ea5",
+      "tags": [
+        "programbench/byron_1776_dua-cli.8570c15:task"
+      ],
+      "digests": [
+        "programbench/byron_1776_dua-cli.8570c15@sha256:c0e992da1b7ba5e3a7b6009f9468d451f1b43d049cdf12e425790f2aeb507ea5"
+      ],
+      "reported_size_bytes": 1293867145
+    },
+    {
+      "id": "sha256:c2e3871adda51799085f331841262442f016ff9ba4365d48a287f876fd228b2e",
+      "tags": [
+        "programbench/ecumene_1776_rust-sloth.051c559:task"
+      ],
+      "digests": [
+        "programbench/ecumene_1776_rust-sloth.051c559@sha256:c2e3871adda51799085f331841262442f016ff9ba4365d48a287f876fd228b2e"
+      ],
+      "reported_size_bytes": 680090677
+    },
+    {
+      "id": "sha256:c44c94a24e33b58d99e09f87cefb096649faf6d211fd46125631c3ee49e14b3d",
+      "tags": [
+        "programbench/sibprogrammer_1776_xq.b89f681:task"
+      ],
+      "digests": [
+        "programbench/sibprogrammer_1776_xq.b89f681@sha256:c44c94a24e33b58d99e09f87cefb096649faf6d211fd46125631c3ee49e14b3d"
+      ],
+      "reported_size_bytes": 827797232
+    },
+    {
+      "id": "sha256:c4b53e66331abf1fb0d4c50a4994486b05988a5bb69f6de06bb7e77e0a26f782",
+      "tags": [
+        "programbench/go-critic_1776_go-critic.9aea378:task"
+      ],
+      "digests": [
+        "programbench/go-critic_1776_go-critic.9aea378@sha256:c4b53e66331abf1fb0d4c50a4994486b05988a5bb69f6de06bb7e77e0a26f782"
+      ],
+      "reported_size_bytes": 856106373
+    },
+    {
+      "id": "sha256:c4d5ea21c95e184bc24b2a12f6f9defe030d830ebb0cddbd9fd18fbf8c7b8a02",
+      "tags": [
+        "programbench/kisielk_1776_errcheck.dacab89:task"
+      ],
+      "digests": [
+        "programbench/kisielk_1776_errcheck.dacab89@sha256:c4d5ea21c95e184bc24b2a12f6f9defe030d830ebb0cddbd9fd18fbf8c7b8a02"
+      ],
+      "reported_size_bytes": 744708336
+    },
+    {
+      "id": "sha256:c531fc7fb2e9dc7c6ca3c61ed2cdc275a3e865b6b74922939e1773a34fbf18e7",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:d42baf6cdbdd"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:c531fc7fb2e9dc7c6ca3c61ed2cdc275a3e865b6b74922939e1773a34fbf18e7"
+      ],
+      "reported_size_bytes": 910198482
+    },
+    {
+      "id": "sha256:c9aee6a8a66469749cd79522aff23f927d3cf63b7abd84660acb2f758c0f9aa2",
+      "tags": [
+        "programbench/y2z_1776_monolith.8702e66:task"
+      ],
+      "digests": [
+        "programbench/y2z_1776_monolith.8702e66@sha256:c9aee6a8a66469749cd79522aff23f927d3cf63b7abd84660acb2f758c0f9aa2"
+      ],
+      "reported_size_bytes": 1294986126
+    },
+    {
+      "id": "sha256:cb0fcbed1b8a27e6b5c431fcff5edf08c1a336f8fa2ede0075c291f002d4f5d6",
+      "tags": [
+        "programbench/peco_1776_peco.4e58dad:task"
+      ],
+      "digests": [
+        "programbench/peco_1776_peco.4e58dad@sha256:cb0fcbed1b8a27e6b5c431fcff5edf08c1a336f8fa2ede0075c291f002d4f5d6"
+      ],
+      "reported_size_bytes": 773157685
+    },
+    {
+      "id": "sha256:cc988ee24bc566ac6037a3b0ca1fcde55d0025e5f19e48b847d45ee94a173cdc",
+      "tags": [
+        "programbench/sitkevij_1776_hex.61ae69b:task"
+      ],
+      "digests": [
+        "programbench/sitkevij_1776_hex.61ae69b@sha256:cc988ee24bc566ac6037a3b0ca1fcde55d0025e5f19e48b847d45ee94a173cdc"
+      ],
+      "reported_size_bytes": 589180161
+    },
+    {
+      "id": "sha256:ce60b8c39bf942a31cce19f79b969281cb41b71b281310dd0b7fa51056618dfc",
+      "tags": [
+        "programbench/guumaster_1776_hostctl.d6d9699:task"
+      ],
+      "digests": [
+        "programbench/guumaster_1776_hostctl.d6d9699@sha256:ce60b8c39bf942a31cce19f79b969281cb41b71b281310dd0b7fa51056618dfc"
+      ],
+      "reported_size_bytes": 705963664
+    },
+    {
+      "id": "sha256:cebc4242b2cc41078c7a2b69b6b555cc8e042525a2941d3c442f8a37ba0c432f",
+      "tags": [
+        "programbench/isona_1776_dirble.e2dea9f:task"
+      ],
+      "digests": [
+        "programbench/isona_1776_dirble.e2dea9f@sha256:cebc4242b2cc41078c7a2b69b6b555cc8e042525a2941d3c442f8a37ba0c432f"
+      ],
+      "reported_size_bytes": 1191243288
+    },
+    {
+      "id": "sha256:cf9806dd4633a84a9bf1cbdcca3793f2eb29f7b5a7dc0bd0eaecce3b1b957442",
+      "tags": [
+        "programbench/sigoden_1776_argc.04a08f1:task"
+      ],
+      "digests": [
+        "programbench/sigoden_1776_argc.04a08f1@sha256:cf9806dd4633a84a9bf1cbdcca3793f2eb29f7b5a7dc0bd0eaecce3b1b957442"
+      ],
+      "reported_size_bytes": 626582077
+    },
+    {
+      "id": "sha256:cf9e2853eccf5b9f2ea59704360c39c04698382a89bcbedd8dc7aec32e06a6b7",
+      "tags": [
+        "programbench/xampprocky_1776_tokei.505d648:task"
+      ],
+      "digests": [
+        "programbench/xampprocky_1776_tokei.505d648@sha256:cf9e2853eccf5b9f2ea59704360c39c04698382a89bcbedd8dc7aec32e06a6b7"
+      ],
+      "reported_size_bytes": 974864481
+    },
+    {
+      "id": "sha256:d077bfec3f8a9d6cd1f471789a7e5625a75b74e0e199faa6fc0fad83cf73cc98",
+      "tags": [
+        "programbench/astro_1776_deadnix.d590041:task"
+      ],
+      "digests": [
+        "programbench/astro_1776_deadnix.d590041@sha256:d077bfec3f8a9d6cd1f471789a7e5625a75b74e0e199faa6fc0fad83cf73cc98"
+      ],
+      "reported_size_bytes": 707864283
+    },
+    {
+      "id": "sha256:d0f2d376653dbcc86bdb69d44e1c465d1df8b5b4f3064c4991cb38b473de2006",
+      "tags": [
+        "programbench/segmentio_1776_chamber.5f93f5f:task"
+      ],
+      "digests": [
+        "programbench/segmentio_1776_chamber.5f93f5f@sha256:d0f2d376653dbcc86bdb69d44e1c465d1df8b5b4f3064c4991cb38b473de2006"
+      ],
+      "reported_size_bytes": 992777913
+    },
+    {
+      "id": "sha256:d0fdeea19413212c8ae7ef6952012ab45d6fefb3870b706d239f2c774ca338a3",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:854b7e63f901"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:d0fdeea19413212c8ae7ef6952012ab45d6fefb3870b706d239f2c774ca338a3"
+      ],
+      "reported_size_bytes": 909100586
+    },
+    {
+      "id": "sha256:d2e393892dced0253de1aeb1e3ca2d6a9bf68d0bc83ee93535a613ce9a449347",
+      "tags": [
+        "programbench/unhappychoice_1776_gittype.34b72d0:task"
+      ],
+      "digests": [
+        "programbench/unhappychoice_1776_gittype.34b72d0@sha256:d2e393892dced0253de1aeb1e3ca2d6a9bf68d0bc83ee93535a613ce9a449347"
+      ],
+      "reported_size_bytes": 1589080610
+    },
+    {
+      "id": "sha256:d38be5bb331c6a6b12831e1d90cb8b4b11d11fba04f007e29f820909d406f93e",
+      "tags": [
+        "programbench/sharkdp_1776_hyperfine.327d5f4:task_v6"
+      ],
+      "digests": [
+        "programbench/sharkdp_1776_hyperfine.327d5f4@sha256:d38be5bb331c6a6b12831e1d90cb8b4b11d11fba04f007e29f820909d406f93e"
+      ],
+      "reported_size_bytes": 958367291
+    },
+    {
+      "id": "sha256:d5ca5452d50a5399715d38d816ef51b7ded715369a9da7666e0981a1ee10a52b",
+      "tags": [
+        "programbench/boyter_1776_scc.515f91c:task"
+      ],
+      "digests": [
+        "programbench/boyter_1776_scc.515f91c@sha256:d5ca5452d50a5399715d38d816ef51b7ded715369a9da7666e0981a1ee10a52b"
+      ],
+      "reported_size_bytes": 735169229
+    },
+    {
+      "id": "sha256:d5f1d99d1dd90776b6c342169bf9117a40372405f2eb35e5f008c11c8bc4bdc4",
+      "tags": [
+        "programbench/mgechev_1776_revive.201451e:task"
+      ],
+      "digests": [
+        "programbench/mgechev_1776_revive.201451e@sha256:d5f1d99d1dd90776b6c342169bf9117a40372405f2eb35e5f008c11c8bc4bdc4"
+      ],
+      "reported_size_bytes": 845425967
+    },
+    {
+      "id": "sha256:d6a6f752bda103d6271c32d92721f658eccc700211a5f3580b45f4a6db5ec016",
+      "tags": [
+        "programbench/pier-cli_1776_pier.5e1bde9:task"
+      ],
+      "digests": [
+        "programbench/pier-cli_1776_pier.5e1bde9@sha256:d6a6f752bda103d6271c32d92721f658eccc700211a5f3580b45f4a6db5ec016"
+      ],
+      "reported_size_bytes": 956132382
+    },
+    {
+      "id": "sha256:d6e5eb9ea6662169846136d4467447558be97f4552a36e6754120edbea8cd7e4",
+      "tags": [
+        "programbench/lh3_1776_seqtk.94e7070:task"
+      ],
+      "digests": [
+        "programbench/lh3_1776_seqtk.94e7070@sha256:d6e5eb9ea6662169846136d4467447558be97f4552a36e6754120edbea8cd7e4"
+      ],
+      "reported_size_bytes": 623898830
+    },
+    {
+      "id": "sha256:d8389f60554c77fa5a6a10e82470fbc5dfe8afe3be41fe21754c7d6116540ef3",
+      "tags": [
+        "programbench/codesnap-rs_1776_codesnap.f81e4f3:task"
+      ],
+      "digests": [
+        "programbench/codesnap-rs_1776_codesnap.f81e4f3@sha256:d8389f60554c77fa5a6a10e82470fbc5dfe8afe3be41fe21754c7d6116540ef3"
+      ],
+      "reported_size_bytes": 1787763122
+    },
+    {
+      "id": "sha256:d8739bcd5edb4dd239e6250b9a8484ce3004ea7393b8daadb8f30a77e2fdd6b4",
+      "tags": [
+        "programbench/lz4_1776_lz4.1519f46:task"
+      ],
+      "digests": [
+        "programbench/lz4_1776_lz4.1519f46@sha256:d8739bcd5edb4dd239e6250b9a8484ce3004ea7393b8daadb8f30a77e2fdd6b4"
+      ],
+      "reported_size_bytes": 633310411
+    },
+    {
+      "id": "sha256:d8ada273999341a44e84880a09d35cc63c95edc9a61539b63630faa446ea19ab",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:90b231cd80bf"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:d8ada273999341a44e84880a09d35cc63c95edc9a61539b63630faa446ea19ab"
+      ],
+      "reported_size_bytes": 909280645
+    },
+    {
+      "id": "sha256:dbc59cc08b3de7f9a9dc7198ab7a00ed52c4e8a8852e8d956f4311d1794829b8",
+      "tags": [
+        "programbench/stacked-git_1776_stgit.430027d:task"
+      ],
+      "digests": [
+        "programbench/stacked-git_1776_stgit.430027d@sha256:dbc59cc08b3de7f9a9dc7198ab7a00ed52c4e8a8852e8d956f4311d1794829b8"
+      ],
+      "reported_size_bytes": 941238352
+    },
+    {
+      "id": "sha256:ddd6f870c1af1bf6982d97d034709c0edffd2e103dcca1d6317cb1e37472ba31",
+      "tags": [
+        "programbench/universal-ctags_1776_ctags.243595e:task"
+      ],
+      "digests": [
+        "programbench/universal-ctags_1776_ctags.243595e@sha256:ddd6f870c1af1bf6982d97d034709c0edffd2e103dcca1d6317cb1e37472ba31"
+      ],
+      "reported_size_bytes": 754182906
+    },
+    {
+      "id": "sha256:e036b0cc9327729e8db10789ab0bbb13f62bc2b60ed02362a7b3a840af5b552d",
+      "tags": [
+        "programbench/cmatsuoka_1776_figlet.202a0a8:task"
+      ],
+      "digests": [
+        "programbench/cmatsuoka_1776_figlet.202a0a8@sha256:e036b0cc9327729e8db10789ab0bbb13f62bc2b60ed02362a7b3a840af5b552d"
+      ],
+      "reported_size_bytes": 580104380
+    },
+    {
+      "id": "sha256:e0abc2d9f0d9d538b0b865a1be83be0cf686a357868930cd688b7ba98928b2ae",
+      "tags": [
+        "programbench/miserlou_1776_loop.209927c:task"
+      ],
+      "digests": [
+        "programbench/miserlou_1776_loop.209927c@sha256:e0abc2d9f0d9d538b0b865a1be83be0cf686a357868930cd688b7ba98928b2ae"
+      ],
+      "reported_size_bytes": 639315539
+    },
+    {
+      "id": "sha256:e0b9778eafd0be33df6b6e1d14dff0c7559de73b6304864fcb5d50e20da59d01",
+      "tags": [
+        "programbench/kyoheiu_1776_felix.95df390:task"
+      ],
+      "digests": [
+        "programbench/kyoheiu_1776_felix.95df390@sha256:e0b9778eafd0be33df6b6e1d14dff0c7559de73b6304864fcb5d50e20da59d01"
+      ],
+      "reported_size_bytes": 894550192
+    },
+    {
+      "id": "sha256:e0d73cf35566cc8f3bef8649497815bafc92bd94b8fc73fba9cbad869d44e556",
+      "tags": [
+        "programbench/ninja-build_1776_ninja.cc60300:task"
+      ],
+      "digests": [
+        "programbench/ninja-build_1776_ninja.cc60300@sha256:e0d73cf35566cc8f3bef8649497815bafc92bd94b8fc73fba9cbad869d44e556"
+      ],
+      "reported_size_bytes": 652080758
+    },
+    {
+      "id": "sha256:e26ee8387a0088b664492f1d2918dacac7b3d5e8f97973b22fde2968ba7ea036",
+      "tags": [
+        "programbench/mikefarah_1776_yq.602586d:task"
+      ],
+      "digests": [
+        "programbench/mikefarah_1776_yq.602586d@sha256:e26ee8387a0088b664492f1d2918dacac7b3d5e8f97973b22fde2968ba7ea036"
+      ],
+      "reported_size_bytes": 801705055
+    },
+    {
+      "id": "sha256:e3793934daeca60fa9138f006600cc21498702632e2a91eba5c98a4a978ec9dc",
+      "tags": [
+        "programbench/git-bahn_1776_git-graph.87b4473:task"
+      ],
+      "digests": [
+        "programbench/git-bahn_1776_git-graph.87b4473@sha256:e3793934daeca60fa9138f006600cc21498702632e2a91eba5c98a4a978ec9dc"
+      ],
+      "reported_size_bytes": 960459783
+    },
+    {
+      "id": "sha256:e42753cbfea8a94fa16ed9a93ca7cea4eee06f67ac3bb074640b6ff35d8c243d",
+      "tags": [
+        "programbench/tinycc_1776_tinycc.9b8765d:task_v6"
+      ],
+      "digests": [
+        "programbench/tinycc_1776_tinycc.9b8765d@sha256:e42753cbfea8a94fa16ed9a93ca7cea4eee06f67ac3bb074640b6ff35d8c243d"
+      ],
+      "reported_size_bytes": 890505594
+    },
+    {
+      "id": "sha256:e4991d44e76fc3909d7acdcaee0a39b70a264beaabfd19cbabba7595ebb86428",
+      "tags": [
+        "programbench/google_1776_brotli.b3dc9cc:task"
+      ],
+      "digests": [
+        "programbench/google_1776_brotli.b3dc9cc@sha256:e4991d44e76fc3909d7acdcaee0a39b70a264beaabfd19cbabba7595ebb86428"
+      ],
+      "reported_size_bytes": 648605821
+    },
+    {
+      "id": "sha256:e4de45d2b16d73802fb6ae16c3ba8ed5a896a6b072472aeaaa9f63b71d90fa9f",
+      "tags": [
+        "programbench/alexpovel_1776_srgn.89f943b:task"
+      ],
+      "digests": [
+        "programbench/alexpovel_1776_srgn.89f943b@sha256:e4de45d2b16d73802fb6ae16c3ba8ed5a896a6b072472aeaaa9f63b71d90fa9f"
+      ],
+      "reported_size_bytes": 1032574034
+    },
+    {
+      "id": "sha256:e7699fc6adce0823fa5150e88f5d7455366563ab63d2d95d99b6d931fc4704a8",
+      "tags": [
+        "programbench/tinycc_1776_tinycc.9b8765d:task"
+      ],
+      "digests": [
+        "programbench/tinycc_1776_tinycc.9b8765d@sha256:e7699fc6adce0823fa5150e88f5d7455366563ab63d2d95d99b6d931fc4704a8"
+      ],
+      "reported_size_bytes": 575722414
+    },
+    {
+      "id": "sha256:e7c60f57e23a464e461d83acf422c47df07473ed5118db7d7d85a3366861b8d1",
+      "tags": [
+        "programbench/orf_1776_gping.26eb5b9:task"
+      ],
+      "digests": [
+        "programbench/orf_1776_gping.26eb5b9@sha256:e7c60f57e23a464e461d83acf422c47df07473ed5118db7d7d85a3366861b8d1"
+      ],
+      "reported_size_bytes": 807732868
+    },
+    {
+      "id": "sha256:ea1fd61c3274c3aa122e593c2ddd3eae22495ee4f0f988227b59649ff226f281",
+      "tags": [
+        "programbench/php_1776_php-src.c891263:task"
+      ],
+      "digests": [
+        "programbench/php_1776_php-src.c891263@sha256:ea1fd61c3274c3aa122e593c2ddd3eae22495ee4f0f988227b59649ff226f281"
+      ],
+      "reported_size_bytes": 1083213046
+    },
+    {
+      "id": "sha256:ebeab2c49de33fa9868e5dc871a4eee1869ca516cfaff6881cd36a948876f49b",
+      "tags": [
+        "programbench/blake3-team_1776_blake3.15e83a5:task"
+      ],
+      "digests": [
+        "programbench/blake3-team_1776_blake3.15e83a5@sha256:ebeab2c49de33fa9868e5dc871a4eee1869ca516cfaff6881cd36a948876f49b"
+      ],
+      "reported_size_bytes": 655271072
+    },
+    {
+      "id": "sha256:ed6458d5e94d7eadf318c6f5966dda9f246f1a16e977218d509ef4fda973eb41",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:2f416ca91245"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:ed6458d5e94d7eadf318c6f5966dda9f246f1a16e977218d509ef4fda973eb41"
+      ],
+      "reported_size_bytes": 915395478
+    },
+    {
+      "id": "sha256:ee1eae51509e79294efe356617f7b2c63269725f63254e3202278048b7f9f1a8",
+      "tags": [
+        "programbench/foriequal0_1776_git-trim.07c2f50:task"
+      ],
+      "digests": [
+        "programbench/foriequal0_1776_git-trim.07c2f50@sha256:ee1eae51509e79294efe356617f7b2c63269725f63254e3202278048b7f9f1a8"
+      ],
+      "reported_size_bytes": 1039461187
+    },
+    {
+      "id": "sha256:ee793ed86d4a3e2fc629af2b6c4e2017329de5d576c947bd3ca8503422c95816",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:b6d3c6eb1888"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:ee793ed86d4a3e2fc629af2b6c4e2017329de5d576c947bd3ca8503422c95816"
+      ],
+      "reported_size_bytes": 909285962
+    },
+    {
+      "id": "sha256:ef3f66f186ed2515abaa06b21dfa2dbeda86c8b71289fa0084ad7a8387cb77f7",
+      "tags": [
+        "programbench/johnkerl_1776_miller.8d85b46:task"
+      ],
+      "digests": [
+        "programbench/johnkerl_1776_miller.8d85b46@sha256:ef3f66f186ed2515abaa06b21dfa2dbeda86c8b71289fa0084ad7a8387cb77f7"
+      ],
+      "reported_size_bytes": 1003817941
+    },
+    {
+      "id": "sha256:f100f6d41e5d8d25c54f749c7d5bc85ec83944bd33b3a34d3eda85b223250f34",
+      "tags": [
+        "programbench/junegunn_1776_fzf.b56d614:task"
+      ],
+      "digests": [
+        "programbench/junegunn_1776_fzf.b56d614@sha256:f100f6d41e5d8d25c54f749c7d5bc85ec83944bd33b3a34d3eda85b223250f34"
+      ],
+      "reported_size_bytes": 798122539
+    },
+    {
+      "id": "sha256:f108b8790797b303992257be4ef0f8a63336b7d5d79c23a051fd59aa6db8f887",
+      "tags": [
+        "programbench/kyoh86_1776_richgo.313114f:task"
+      ],
+      "digests": [
+        "programbench/kyoh86_1776_richgo.313114f@sha256:f108b8790797b303992257be4ef0f8a63336b7d5d79c23a051fd59aa6db8f887"
+      ],
+      "reported_size_bytes": 610183927
+    },
+    {
+      "id": "sha256:f3ee7c3feb618581513aa846e0dfe127d61b7dcadd10f09d56ee2d61a05f2bac",
+      "tags": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4:bc54614c2fc7"
+      ],
+      "digests": [
+        "programbench-compiled/sharkdp__hyperfine.327d5f4@sha256:f3ee7c3feb618581513aa846e0dfe127d61b7dcadd10f09d56ee2d61a05f2bac"
+      ],
+      "reported_size_bytes": 994207205
+    },
+    {
+      "id": "sha256:f5a502f56ba51a70b3fc52f0af4a45dc6c35494c2e465b04c0d2a8025f1428e0",
+      "tags": [
+        "programbench/jonas_1776_tig.8334123:task"
+      ],
+      "digests": [
+        "programbench/jonas_1776_tig.8334123@sha256:f5a502f56ba51a70b3fc52f0af4a45dc6c35494c2e465b04c0d2a8025f1428e0"
+      ],
+      "reported_size_bytes": 638463013
+    },
+    {
+      "id": "sha256:f67c2d68a0c85be4ec07c699e270b4a96a50bf1b18e1d64055ffcbdb3c0148a4",
+      "tags": [
+        "programbench/bellard_1776_quickjs.d7ae12a:task_v6"
+      ],
+      "digests": [
+        "programbench/bellard_1776_quickjs.d7ae12a@sha256:f67c2d68a0c85be4ec07c699e270b4a96a50bf1b18e1d64055ffcbdb3c0148a4"
+      ],
+      "reported_size_bytes": 920168611
+    },
+    {
+      "id": "sha256:f7656f4fcd987ce348c018027d6a75a073554cdd5cadfd2fd5a9e358e48e9172",
+      "tags": [
+        "programbench-compiled/alecthomas__chroma.8d04def:614aa8f7a602"
+      ],
+      "digests": [
+        "programbench-compiled/alecthomas__chroma.8d04def@sha256:f7656f4fcd987ce348c018027d6a75a073554cdd5cadfd2fd5a9e358e48e9172"
+      ],
+      "reported_size_bytes": 908675188
+    },
+    {
+      "id": "sha256:f765eac0b57f35e5dfd881f9185337e9a819b7373f41e20ce08ffd2f52c111d5",
+      "tags": [
+        "programbench/jhspetersson_1776_fselect.c3559ca:task"
+      ],
+      "digests": [
+        "programbench/jhspetersson_1776_fselect.c3559ca@sha256:f765eac0b57f35e5dfd881f9185337e9a819b7373f41e20ce08ffd2f52c111d5"
+      ],
+      "reported_size_bytes": 880447797
+    },
+    {
+      "id": "sha256:f9ca437e2abab2f7d7099d3302fd3c8f76a8b43cd74528ad738b2dc5b68081aa",
+      "tags": [
+        "programbench/o2sh_1776_onefetch.e5958ce:task"
+      ],
+      "digests": [
+        "programbench/o2sh_1776_onefetch.e5958ce@sha256:f9ca437e2abab2f7d7099d3302fd3c8f76a8b43cd74528ad738b2dc5b68081aa"
+      ],
+      "reported_size_bytes": 970328020
+    },
+    {
+      "id": "sha256:faa8c7949890c546f92eb49fb68cebed9e28ea29a72f642420af36b9ce8a6cd1",
+      "tags": [
+        "programbench/osgeo_1776_proj.75d455c:task"
+      ],
+      "digests": [
+        "programbench/osgeo_1776_proj.75d455c@sha256:faa8c7949890c546f92eb49fb68cebed9e28ea29a72f642420af36b9ce8a6cd1"
+      ],
+      "reported_size_bytes": 782688335
+    },
+    {
+      "id": "sha256:fb15fedc260adf203bdd4f596df33f70fa7c334a792518aa729594064569bebf",
+      "tags": [
+        "programbench/antonmedv_1776_walk.bf802ef:task"
+      ],
+      "digests": [
+        "programbench/antonmedv_1776_walk.bf802ef@sha256:fb15fedc260adf203bdd4f596df33f70fa7c334a792518aa729594064569bebf"
+      ],
+      "reported_size_bytes": 686816019
+    },
+    {
+      "id": "sha256:fb6acd7418e4fbb976b657ac67312efce8000efaa6d1c5e7b1cde5034de00a54",
+      "tags": [
+        "programbench/jqlang_1776_jq.b33a763:task"
+      ],
+      "digests": [
+        "programbench/jqlang_1776_jq.b33a763@sha256:fb6acd7418e4fbb976b657ac67312efce8000efaa6d1c5e7b1cde5034de00a54"
+      ],
+      "reported_size_bytes": 640684025
+    },
+    {
+      "id": "sha256:fbdf88507e2ab423327195a727115c5bec3ae6191dbca3abf61c03cd23f801dc",
+      "tags": [
+        "programbench/noborus_1776_trdsql.d8c5ff6:task"
+      ],
+      "digests": [
+        "programbench/noborus_1776_trdsql.d8c5ff6@sha256:fbdf88507e2ab423327195a727115c5bec3ae6191dbca3abf61c03cd23f801dc"
+      ],
+      "reported_size_bytes": 1167835950
+    },
+    {
+      "id": "sha256:fdc85b7e1a7e605b4b428359736086e0c8798178618c6cd855c7b768328538ba",
+      "tags": [
+        "programbench/wintermute-cell_1776_ngrrram.8ea13c3:task"
+      ],
+      "digests": [
+        "programbench/wintermute-cell_1776_ngrrram.8ea13c3@sha256:fdc85b7e1a7e605b4b428359736086e0c8798178618c6cd855c7b768328538ba"
+      ],
+      "reported_size_bytes": 644862143
+    },
+    {
+      "id": "sha256:fe0ac55bf4ee2726d80d36cd7edba671ec31293c64c29e74a1572a4f343e3dea",
+      "tags": [
+        "programbench/oppiliappan_1776_eva.41ae245:task"
+      ],
+      "digests": [
+        "programbench/oppiliappan_1776_eva.41ae245@sha256:fe0ac55bf4ee2726d80d36cd7edba671ec31293c64c29e74a1572a4f343e3dea"
+      ],
+      "reported_size_bytes": 735138258
+    },
+    {
+      "id": "sha256:ff46a5a0a5a5cdaff544c7411261b8aadf3aad46c7ab7054a9119ec0e91d2d67",
+      "tags": [
+        "programbench/sirwart_1776_ripsecrets.34c9e03:task"
+      ],
+      "digests": [
+        "programbench/sirwart_1776_ripsecrets.34c9e03@sha256:ff46a5a0a5a5cdaff544c7411261b8aadf3aad46c7ab7054a9119ec0e91d2d67"
+      ],
+      "reported_size_bytes": 767989764
+    }
+  ],
+  "note": "No running or stopped container references these image IDs. Image sizes share layers and cannot be summed as reclaimed bytes. No images deleted."
+}

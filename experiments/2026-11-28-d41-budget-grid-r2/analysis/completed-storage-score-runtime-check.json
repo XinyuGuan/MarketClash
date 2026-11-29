@@ -1,0 +1,35 @@
+{
+  "host": {
+    "python": "3.10.7",
+    "differences": [
+      {
+        "round": 2,
+        "actor": "p3",
+        "field": "standard_error",
+        "saved": 5.225722475996774,
+        "recomputed": 5.225722475996773,
+        "absolute_difference": 8.881784197001252e-16
+      },
+      {
+        "round": 4,
+        "actor": "p3",
+        "field": "standard_error",
+        "saved": 9.157082586279076,
+        "recomputed": 9.157082586279074,
+        "absolute_difference": 1.7763568394002505e-15
+      },
+      {
+        "round": 5,
+        "actor": "p2",
+        "field": "standard_error",
+        "saved": 4.590238637611394,
+        "recomputed": 4.590238637611395,
+        "absolute_difference": 8.881784197001252e-16
+      }
+    ]
+  },
+  "formal_interpreter": "Python 3.12.16",
+  "problems_in_formal_interpreter": [
+    []
+  ]
+}

@@ -1,0 +1,69 @@
+[00:00] （音频开头仅见杂音与麦克风调整声）
+[00:04] Student: Hello. Uh...
+[00:05] TA: Hey, Xinyu! Hey, good to see you. Sorry, sorry, I... I... my... my thing ran a little bit long. Um... uh, give me one second. I'm messaging someone back, but...
+[00:13] Student: Okay.
+[00:14] TA: ...I am unfortunately running a little bit over, but I can... I can maybe take like two to three minutes to catch up.
+[00:18] Student: Sure. Uh, okay.
+[00:23] Student: Uh... sorry.
+[00:27] Student: So, uh as you suggested, I... uh... oh, okay. Again, this is uh using mar- uh market— uh introduce market to CodeClash, the project. Uh...
+[00:38] TA: Yes.
+[00:39] Student: Okay. And uh this time I uh introduce uh more... uh well, here it's... it's just two, but I mean since we... we can do two, we can do more uh different assets, and they can— uh we can converse different assets, uh and also buy them uh uh using cash. Uh, this is uh this is a new setting. So, I... I think I re- referred uh uh an engine called ETC, uh I don't know whether you have heard that, uh it's like uh...
+[01:07] TA: Oh, yeah, yeah, yeah. Like Electronic Trading Competition?
+[01:10] Student: Yeah, it's like a competition Jane— uh based on Jane Street, uh maybe.
+[01:14] TA: Oh, that's so cool! Wait, I know exactly what you're talking about. I actually did this [听不清] undergrad. No, this is... this is... this is really great for a bunch of reasons. Sorry, I'm getting excited. Please, please tell me more, yeah.
+[01:25] Student: Okay. Yeah, okay. Sure. Uh, so uh so this is uh so... so this is based on like the... the overlap of... of ABIDES and uh and uh ETC, uh, now.
+[01:37] TA: Okay.
+[01:38] Student: Uh, and there are some uh some background traders. Uh, I think I can skip the details. And then I run like a very simple pilot uh experiment. Uh there are four agents uh com- competing with each other. Uh two of them are driven by DeepSeek-V4 and two uh by uh DeepSeek-V4.1. Since I just run it like one hour ago, so I just finish like three rounds. Uh... uh, let me think. Oh, okay. And then... and then I tested the output of this agents uh or their... their... their trading code uh on like different uh slightly different uh markets. Uh there... there was like original one, we can lower the volatility and higher, and fewer orders noise, uh because there are like noise... noise traders. Uh, and then uh... I mean this is... this is just showing what I want to do, so I mean the results means nothing for me because it's so small the experiment. But uh here the... there are some uh difference, for example, uh the... the second... the second one, which is like 4.1, uh it's very sensitive to uh to the— how... how to pronounce this word? Vol- volatility. Vola- volatility. So, uh when— I mean both these two sets are uh are higher, uh so it dropped uh from... I mean this is like profitable, I think. Yeah, this is profitable on two sets and this like negative results here. Uh so, so yeah. I mean again I... maybe one... one more minute. So... so I want to seek like some suggestion from you like what's the next. Uh especially uh I'm... I'm wondering whether we can have like scientific uh hypothesis or something more specific to see uh that can lead... maybe uh lead to some... some... some results.
+[03:40] TA: Mmm, okay. Um... sorry. Uh, yeah, I'm taking a look at this. Okay, this is really, really cool. So, basically you have Original, Low Volatility, Higher Volatility, Fewer Orders. And then V4-1, 4-2, 4-1-dash-1, 4-1-dash-2. Um, what is the V4-1, 4-2? Like what does all that mean? Are these like...
+[04:03] Student: Oh, these are DeepSeek... uh DeepSeek-V4, this is the model.
+[04:05] TA: Oh, oh, DeepSeek! Oh, you're running a bunch of DeepSeek models against each other. Okay, okay.
+[04:09] Student: Yeah, these are two models. So, each one— there are like two— four agents in the arena, so there's dash one, dash two.
+[04:18] TA: Yeah. Okay. Uh... uh give me one second. Yeah, that's great. Okay, I'm just kind of messaging back another student. Um, yeah, that's really cool. Can you go back to the chart? So you're saying like basically— oh, on slide five. Uh, this is like round one, round two, round three, round four, like as we go down, right?
+[04:37] Student: Uh, no, it's not training process. So, we... we finish the training, and we use the... the code they wrote in the training process in four different markets.
+[04:49] TA: I see. So the markets are the columns.
+[04:51] Student: Yeah, the markets are columns.
+[04:52] TA: Original, lower volatility, higher volatility, fewer orders.
+[04:55] Student: Yes. So there's like no time here. There's no time here.
+[04:58] TA: Oh, I see. And then so do the rows like 1, 2, 3, 4— is that ranks then?
+[05:03] Student: Uh, they are just different... uh the results of different agents.
+[05:07] TA: Oh, no, no, no. I mean like 1, 2, 3, 4 on the left. Like... uh here, let me see if I can use like a pointer. Uh...
+[05:14] Student: I think this... this is... this is the from different— there are four agents wri- writing four pieces of code.
+[05:23] TA: Uh, sorry, give me one second. Um... whiteboard... uh yeah. [听不清] just... share. Okay, I don't know. Like I'm just talking about like— not 4-1, 4-2, 4— like I understand what that is now. I meant like the 1, 2, 3, 4, like 1, 2, 3, 4 on the left.
+[05:44] Student: Yes, it's like four is one for V4-dash-1. Uh, I don't know whether you can see my mouse, so here is the V4.1... uh, yeah.
+[05:52] TA: Oh, oh!
+[05:56] TA: Oh, right. So I guess I know the color means that... um, oh, man, dang. Okay, uh...
+[06:02] Student: So basically means that I mean the results cannot be uh like exactly reproduced into different markets.
+[06:10] TA: Yeah. Okay, okay, wait, give me one second. Uh, point... uh...
+[06:16] Student: I know— I mean I cannot see the screen since I'm... I'm seeing my... my...
+[06:20] TA: Oh, no, that's okay. Yeah, I'm just trying to see if I can— ah, okay, this is a little bit annoying, but it's fine. Um, okay. That's fine. So, basically, in different markets, different models perform better or worse. Like 4.2 is the best in every market?
+[06:36] Student: Yeah, in this very simple setting, yeah.
+[06:38] TA: In this simple setting. Okay. No, this is like super, super cool. Um, so I guess what you're asking me now is that like is there like what more can you do?
+[06:47] Student: Yeah.
+[06:49] TA: Okay, okay, okay. Um... I... uh yeah, that makes sense. Um, I... sorry, I have to— I do have to go in like maybe one or two minutes. Uh, but I think this is really cool. Is there any way to just create like different kinds of markets? Like, you have Original, Lower, Higher Volatility. Are there other knobs that you could turn?
+[07:07] Student: Uh, yeah, I think there are a lot of things I can turn. I mean there are— we can... we can... we can simulate like there are some values, because there's some... something called fundamental value, we can... we can tune that uh in different ways, using different random process like Poisson or different. Uh so... so they're like... like NVIDIA, they met bad news— we can... we can simulate this. I think that is one way. Uh there's— another ways we can... we can tune the parameters a lot. I mean we can change the... the ratio of different types of traders. I mean a lot of maybe noise traders, there are some inside traders, I mean we can increase the number and so on. There are... there are so many ways I think.
+[07:47] TA: Okay. Yeah, I think— I mean like something that might be cool is just like, yeah, if you want to kind of like expand the number of different kinds of markets that you have... um, like maybe your rankings of the models don't necessarily change, but maybe what you find is that like in different markets, like models like um, you know, the solutions that they code up, like are they kind of different in their behavior? Um, I think even here something that could be interesting is like: how many rounds are you running this for?
+[08:17] Student: Three.
+[08:18] TA: Just— oh, three rounds. Okay. Um, like I'm— I would be curious to know like to what degree is the code changing from round to round? You know, like is it just kind of like the models are all just kind of generally converging on some solution and like they're just letting it be, or like to what extent does the market— like the setting kind of motivate like...
+[08:37] Student: Okay.
+[08:38] TA: ...you know, like to what degree maybe is the market like a rock-paper-scissors setting versus like sort of a "oh, there's just like a one strategy that beats all"? Does that kind of make sense?
+[08:49] Student: Yes. Yes.
+[08:51] TA: Yeah. Okay. Yeah, like basically...
+[08:52] Student: And maybe also... sorry, please.
+[08:54] TA: No, oh, yeah, I was just going to say like basically like, you know, I think like here it's like— honestly, the rankings and the fact that you have this graph is really, really cool, but maybe part of it that would be really— uh beyond just sort of like the rankings in the market— is if you can kind of more explain sort of like give more easy ways to understand like what's happening under the hood, you know?
+[09:10] Student: Okay.
+[09:13] TA: Like, so for something that might be cool is like, "Oh, is 4.2 winning because like, oh, it just kind of proposed like the best solution...
+[09:22] Student: Mhm.
+[09:23] TA: ...and, you know, this is a market where like there is actually sort of like a dominant like correct solution that just wins no matter what?
+[09:31] Student: Uh.
+[09:32] TA: Um, or is it that like 4.2 is actually better at like adjusting their solution in response to what their opponents do?" You know, stuff like that.
+[09:40] Student: Okay. And also, maybe is it— do you think it's important to maybe introduce like a small new benchmark, which like the robustness benchmark? Saying that uh not only for this market... uh, market— market CodeClash, but maybe for other arenas in CodeClash in general, like uh it can... it can survive in like multiple different settings instead of one, or instead of the original one.
+[10:11] TA: Yeah, that's very cool. Yeah, I think like if you want— like we never did this exploration with CodeClash, but to— like if I'm understanding what you're saying, for example, one of the arenas in CodeClash is like BattleSnake or something like that.
+[10:23] Student: Yes.
+[10:23] TA: And you can like configure the arena to be a different size. It can be larger or smaller, or like the probability at which food shows up is different, or like um, you know, like the... you know, there's like a bunch of these like hyperparameters or... or like parameters of the game, right? So yeah, I...
+[10:39] Student: Yes.
+[10:40] TA: ...I don't actually think we ever did a study of like if you change these parameters, does it like change the ranking? Um, yeah, you totally could if you want. I think that honestly fits quite well into your— into this market clash uh setting, you know.
+[10:51] Student: Mhm.
+[10:54] TA: Um, yeah, this is super cool. Yeah. No, Xinyu, this is great. Sorry, I guess at this point I do have to run, but I...
+[10:57] Student: Okay.
+[11:00] TA: ...I think this is like really interesting. I'm happy to spend a little bit more time attending to this. I think maybe the easiest thing to do if you... if you need sort of feedback on this as it evolves is: definitely feel free if you want to [听不清/音频在此中断]
+[11:14 - 11:54] 

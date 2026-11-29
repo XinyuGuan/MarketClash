@@ -1,0 +1,11 @@
+{
+  "source_commit": "87053b20b03c640846ba1f33c5a22fa1effcab77",
+  "source_path": "configs/mini/default.yaml",
+  "sha256": "48fa996e3f2da7ea81263bd318ecf023d5816230845dde426807b81eea759f26",
+  "paper": "https://arxiv.org/html/2511.00839v2#A3.SS1",
+  "evidence": "Unmodified pre-v2-migration configuration; ReAct bash, limit_note, step_limit=30 and cost_limit=1 match Appendix C.1. This is not a claim that the exact experiment commit is known.",
+  "dependency_family": "mini-swe-agent<2",
+  "migration_commit": "d77984c1fe59115c07762f603a71c14207084fab",
+  "migration_date": "2026-06-24",
+  "runtime_status": "Reference only; not loaded by the current v2 runner. Pin the compatible runtime before executing this study."
+}

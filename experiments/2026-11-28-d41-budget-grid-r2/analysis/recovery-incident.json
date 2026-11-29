@@ -1,0 +1,60 @@
+{
+  "utc": "2026-11-29T00:26:25.337834+00:00",
+  "scope": "Operational recovery of the existing 200-run grid; no new trials or model pilots.",
+  "faults": [
+    "Auxiliary HTTP adapters buffered complete generations, violating the native 60-second idle read timeout.",
+    "An exhausted transport retry aborted a queue; fourcore drained its four remaining tasks and twocore stopped."
+  ],
+  "evidence": {
+    "upstream_before_fix": {
+      "responses": 2073,
+      "status_200": 2073,
+      "over_60_seconds": 27,
+      "over_75_seconds": 15,
+      "max_seconds": 134.87146496772766
+    }
+  },
+  "changes": [
+    "Stream headers and response chunks at both relay layers; preserve model, provider and native timeout.",
+    "Audited restoration of three interrupted phases from prior archives plus literal file writes in their recorded actions.",
+    "Retain original native turn counter, including the failed query, prior cost and message history. No strategy changes or fresh budget.",
+    "Fourcore recovery queue fills slots released by the four original draining tasks, capped at six total runs; twocore original queue resumed.",
+    "New coordinators preserve a live workspace checkpoint on exceptions."
+  ],
+  "research_record": "The three trajectories retain a transport-recovery flag and original failed request records. One phase had reached its native cap at interruption and ends at that cap without an extra query. Their wall-clock recovery times must not be treated as uninterrupted development time.",
+  "validation": [
+    "Local two-layer fake upstream: response longer than idle timeout succeeds; request payload unchanged; HTTP 429 forwarded; zero real API calls.",
+    "9 native agent resume and generalization tests passed."
+  ],
+  "deployment": {
+    "primary": [
+      "relay.py"
+    ],
+    "fourcore": [
+      "train.py",
+      "relay_client.py",
+      "prepare_interrupted.py",
+      "resume_queue.py"
+    ],
+    "twocore": [
+      "train.py",
+      "relay_client.py",
+      "prepare_interrupted.py"
+    ]
+  },
+  "sha256": {
+    "codeclash/experiments/market_generalization/train.py": "493d8d1d3b4039574788fa608b830c63fa95b6d8b14b2ded909387d19ccceab5",
+    "experiments/2026-11-28-d41-budget-grid-r2/scripts/relay.py": "02e85c02d9edad8531d6b0372bc197903e48156b03c90d903f0e8190e620a2e5",
+    "experiments/2026-11-28-d41-budget-grid-r2/scripts/relay_client.py": "fa1ed4985e02105b6b98a112d84a4725171f35a1c6b700cc84728129130deb1d",
+    "experiments/2026-11-28-d41-budget-grid-r2/scripts/prepare_interrupted.py": "ea654175c723161de8d80680446236653fc219d1d173f3f38682f76adc32cb32",
+    "experiments/2026-11-28-d41-budget-grid-r2/scripts/resume_queue.py": "66c8987358a9cc004247c54c1dc6eba0caeb14b3328d272d2b8841e1b6b464b2"
+  },
+  "superseded_continuation": {
+    "user_instruction": "\u4e0d\u8981\u7eed\u8dd1\uff0c\u8981\u5220\u9664\u540e\u91cd\u65b0\u8dd1",
+    "action": "Deleted all three old run directories and restarted complete trajectories from round 0. Prior continuation results are excluded.",
+    "receipts": [
+      "analysis/fresh-restart-fourcore.json",
+      "analysis/fresh-restart-twocore.json"
+    ]
+  }
+}

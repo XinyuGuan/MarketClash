@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-29T04:18:10.237929+00:00",
+  "unchanged_files": {
+    "config.json": "5a46acfb9941bd1c6ca31313a27a3618e1220cfe3e1888c3cb3db7bb3b057047",
+    "initial.tar.gz": "3c2126a6f1488771da4f9753f3989225580f18fa9065b33ea1e99e76f1d4187d",
+    "private/seeds.json": "0c4ebe6e9b65a19918f4446e3e9e7041fc89ef57abaa9b6e09a0d7a39e96ee77",
+    "private/day-seeds.json": "7375cf742a6e09f302f999eb168d27d8da68a2bee3f78a26e9e900276a221041"
+  },
+  "legacy_runs": [
+    "budget-D41-k4-r25-t40-rep01"
+  ]
+}

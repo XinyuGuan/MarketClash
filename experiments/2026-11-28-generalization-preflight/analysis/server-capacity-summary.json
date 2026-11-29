@@ -1,0 +1,61 @@
+{
+  "server_simulation_days": 572,
+  "server_decisions": 1944000,
+  "llm_requests": 0,
+  "single_workload_days": 300,
+  "mixed_workload_days": 272,
+  "matched_mixed_cross_host_days": 136,
+  "matched_serial_cross_host_days": 36,
+  "matched_cross_architecture_days": 12,
+  "server_slots": {
+    "mem16": 16,
+    "nyc4-standard": 3
+  },
+  "mixed_days_per_second_by_host": {
+    "mem16": 6.240428223823114,
+    "nyc4-standard": 0.7488225864045982
+  },
+  "combined_mixed_days_per_second": 6.989250810227713,
+  "combined_days_per_second_by_workload": {
+    "S5-K2": 4.965710967062573,
+    "S7-K2": 3.7402595395871954,
+    "S5-K10": 2.517994873337124
+  },
+  "same_workload_speedup_vs_local_two_slots": {
+    "S5-K2": 13.061031017417344,
+    "S7-K2": 12.276958645010073,
+    "S5-K10": 11.580241929600335
+  },
+  "forecast": {
+    "startup": {
+      "simulation_days": 22720,
+      "seconds_observed_rate_low": 3306.678078677886,
+      "seconds_observed_rate_high": 3494.60802829193,
+      "seconds_at_70pct_rate": 4992.297183274186
+    },
+    "pilot": {
+      "simulation_days": 444352,
+      "seconds_observed_rate_low": 65125.04414008507,
+      "seconds_observed_rate_high": 70324.43941274029,
+      "seconds_at_70pct_rate": 100463.48487534327
+    },
+    "formal": {
+      "simulation_days": 50753280,
+      "seconds_observed_rate_low": 7315934.745609032,
+      "seconds_observed_rate_high": 7498301.968714501,
+      "seconds_at_70pct_rate": 10711859.955306431
+    },
+    "formal_with_extra_budget_points": {
+      "simulation_days": 75664128,
+      "seconds_observed_rate_low": 10880100.444677483,
+      "seconds_observed_rate_high": 11062467.667782953,
+      "seconds_at_70pct_rate": 15803525.239689933
+    }
+  },
+  "forecast_scope": "simulation time only; fixed-reference benchmark; does not include API latency or dispatcher implementation",
+  "mixed_raw_log_bytes_per_day": 382561.0882352941,
+  "formal_raw_log_TB_extrapolation": 19.416230028310586,
+  "throughput_needed_for_28_days": 20.979365079365078,
+  "throughput_needed_for_14_days": 41.958730158730155,
+  "design_sha256": "4e2d1d32ded9f23275b433ef0bca04abb4bfec5455dfdb66a55b20db787b1def"
+}

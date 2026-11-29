@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-11-28T21:00:10.255613+00:00",
+  "cpus": 16,
+  "loadavg": [
+    0.0,
+    0.0,
+    0.0048828125
+  ],
+  "cpu_busy_percent_one_second": 0.0,
+  "memory_bytes": {
+    "MemTotal": 67423494144,
+    "MemAvailable": 65564835840
+  },
+  "disk_bytes": {
+    "total": 82086711296,
+    "used": 66132287488,
+    "free": 15937646592
+  },
+  "docker_ps_returncode": 0,
+  "running_containers": [],
+  "docker_error": "",
+  "processes": [
+    "    PID COMMAND         %CPU %MEM",
+    " 164505 systemd          1.9  0.0",
+    " 164570 python3          0.9  0.0",
+    "4190557 containerd       0.0  0.0",
+    "  16161 dockerd          0.0  0.1",
+    "  36028 do-agent         0.0  0.0",
+    "    119 kcompactd0       0.0  0.0",
+    " 126485 kworker/1:1-mm_  0.0  0.0",
+    "4190558 multipathd       0.0  0.0"
+  ],
+  "host": "do-cloud",
+  "ip": "168.144.61.52"
+}

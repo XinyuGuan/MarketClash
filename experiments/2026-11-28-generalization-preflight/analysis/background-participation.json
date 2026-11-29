@@ -1,0 +1,284 @@
+{
+  "source": "Existing serial S5 capacity benchmark logs; no new simulations or model calls",
+  "market": "S5",
+  "background_per_symbol": 21,
+  "background_total": 105,
+  "programs": "market_maker, arbitrage, momentum repeated cyclically; fixed references, not LLM-generated code",
+  "metric": "Background volume / (background volume + experimental-program volume). Each matched quantity counts once for buyer and once for seller.",
+  "cases": [
+    {
+      "K": 2,
+      "days": 16,
+      "background_share_pooled": 0.9482269193816054,
+      "daily_share_min": 0.9427788000144316,
+      "daily_share_max": 0.9531997438698256,
+      "rows": [
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d0/days/day_0.json",
+          "sha256": "410769d6e680f408b97a0f1131c80b0e321fcbe0ef20fac24e1c5235b2143b37",
+          "seed": 9200000,
+          "background_volume": 51661,
+          "program_volume": 2547,
+          "background_share": 0.9530143152302243
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d1/days/day_0.json",
+          "sha256": "7756487229e55755539e3f23006d9f2d83a28ac5a3afe66df23f8870ba6469d3",
+          "seed": 9200001,
+          "background_volume": 51476,
+          "program_volume": 2628,
+          "background_share": 0.9514268815614372
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d10/days/day_0.json",
+          "sha256": "33d0ae4a92d7437fa68bf7c3d25fa487eba38e646995c96af17ddf1e13fc2b6e",
+          "seed": 9200010,
+          "background_volume": 51501,
+          "program_volume": 2887,
+          "background_share": 0.9469184378907112
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d11/days/day_0.json",
+          "sha256": "8348ab5c535ccbbfd2aeffabc7e96acdf446a08fb6aeff2f106589a78be7db38",
+          "seed": 9200011,
+          "background_volume": 50671,
+          "program_volume": 2719,
+          "background_share": 0.9490728600861584
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d12/days/day_0.json",
+          "sha256": "60fd6168b47e7d9269a6155f68e100c28f0fbf9ea3c514ef0f6f42c8d889f092",
+          "seed": 9200012,
+          "background_volume": 51658,
+          "program_volume": 2792,
+          "background_share": 0.9487235996326906
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d13/days/day_0.json",
+          "sha256": "a2fb746604d4eecabb23eb83f4781ef578ade6af3cb51b63333a82a5a9e254f2",
+          "seed": 9200013,
+          "background_volume": 51355,
+          "program_volume": 2887,
+          "background_share": 0.9467755613731057
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d14/days/day_0.json",
+          "sha256": "e662f5102175acccc38a92f9cb783fc117ce9566f4599b3f954f0271c5da0762",
+          "seed": 9200014,
+          "background_volume": 51267,
+          "program_volume": 2657,
+          "background_share": 0.9507269490393888
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d15/days/day_0.json",
+          "sha256": "8d688147c3308ff6669a1b0ee2f799a311758c0b0238d925032f5f8eb76fe016",
+          "seed": 9200015,
+          "background_volume": 51829,
+          "program_volume": 2953,
+          "background_share": 0.9460954328063963
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d2/days/day_0.json",
+          "sha256": "9a60fbb784080c6fa8eeb888c4118f53aa7bba0107344d22a45c99ba66a544ce",
+          "seed": 9200002,
+          "background_volume": 52262,
+          "program_volume": 3172,
+          "background_share": 0.9427788000144316
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d3/days/day_0.json",
+          "sha256": "79d7ba06e3e219391f57a75e0d2274005a8cac8905c40f416df5926250be3a16",
+          "seed": 9200003,
+          "background_volume": 51933,
+          "program_volume": 2929,
+          "background_share": 0.9466114979402865
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d4/days/day_0.json",
+          "sha256": "d6c28f5ab2148a08fb4f5d72e5cb61e733fcb848240fad2293a1aebc1fd01f87",
+          "seed": 9200004,
+          "background_volume": 51350,
+          "program_volume": 2782,
+          "background_share": 0.9486071085494716
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d5/days/day_0.json",
+          "sha256": "854dcd317e646f4857440fcbf89e3d97cd1e013c05bbaf4e0cc2ce02c2a1818d",
+          "seed": 9200005,
+          "background_volume": 51247,
+          "program_volume": 2933,
+          "background_share": 0.9458656330749354
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d6/days/day_0.json",
+          "sha256": "4edd71bec07abd732b4f97e3f611469f64bcf29e01ea1cc42a5a2111be4ac0cc",
+          "seed": 9200006,
+          "background_volume": 52311,
+          "program_volume": 3145,
+          "background_share": 0.943288372763993
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d7/days/day_0.json",
+          "sha256": "379e9bf76270a1e2caf99620c6091d8553c9e68c0e56720df00d36a410b34195",
+          "seed": 9200007,
+          "background_volume": 50613,
+          "program_volume": 2485,
+          "background_share": 0.9531997438698256
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d8/days/day_0.json",
+          "sha256": "9b8a6574270c03a4c17af1ac560fe5452e0e639cf463d8f0308bca516edc983c",
+          "seed": 9200008,
+          "background_volume": 52600,
+          "program_volume": 2816,
+          "background_share": 0.9491843510899379
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k2-w1-d9/days/day_0.json",
+          "sha256": "d10792eb97ea2d50ca7c80d1efbc9dbc7670e77d1eaa48dd9b14d166108f62d3",
+          "seed": 9200009,
+          "background_volume": 51341,
+          "program_volume": 2717,
+          "background_share": 0.94973916904066
+        }
+      ]
+    },
+    {
+      "K": 10,
+      "days": 16,
+      "background_share_pooled": 0.77070844402409,
+      "daily_share_min": 0.7652056246861224,
+      "daily_share_max": 0.7787456445993032,
+      "rows": [
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d0/days/day_0.json",
+          "sha256": "dfea3cf2cabea69e77ca32d50243fac6868f17c6dfe12e48d128aea0c32ccb05",
+          "seed": 9200000,
+          "background_volume": 55982,
+          "program_volume": 17128,
+          "background_share": 0.7657228833264943
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d1/days/day_0.json",
+          "sha256": "0b7dcd4fb3064d0b6526ee2c5f2af35b1e0448fddfffe8a9445a78be8af8b63a",
+          "seed": 9200001,
+          "background_volume": 54981,
+          "program_volume": 15621,
+          "background_share": 0.7787456445993032
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d10/days/day_0.json",
+          "sha256": "cd67ca8a390c33b57a04a4c67401531c47be71544a2de0d4b9ee0da980400fdd",
+          "seed": 9200010,
+          "background_volume": 56024,
+          "program_volume": 16990,
+          "background_share": 0.7673049004300545
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d11/days/day_0.json",
+          "sha256": "20648bd9bb495242dcfe979b4b9c3b504b32686ffd91694543fd41bdb8e94e35",
+          "seed": 9200011,
+          "background_volume": 55709,
+          "program_volume": 16781,
+          "background_share": 0.7685060008277004
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d12/days/day_0.json",
+          "sha256": "74d5039cd259e13245a19e801452bf1c4d91819a54bc3adf157ab82e5b3c0978",
+          "seed": 9200012,
+          "background_volume": 55158,
+          "program_volume": 16124,
+          "background_share": 0.7737998372660699
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d13/days/day_0.json",
+          "sha256": "90cddd77d199d40f1b026a7f83419676059bf19889c07b54bc936769d6734fc8",
+          "seed": 9200013,
+          "background_volume": 54853,
+          "program_volume": 16831,
+          "background_share": 0.7652056246861224
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d14/days/day_0.json",
+          "sha256": "c4e47fbb3d177e8eca8de9f1248dd792978bfb6b6af26b0f3d665d1b71e1ee51",
+          "seed": 9200014,
+          "background_volume": 55681,
+          "program_volume": 16409,
+          "background_share": 0.772381745040921
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d15/days/day_0.json",
+          "sha256": "ea95fb154cbfa9c6f7577496019aa8cfb5ac908212cdadb8f56e46e2bfc4575d",
+          "seed": 9200015,
+          "background_volume": 56105,
+          "program_volume": 16835,
+          "background_share": 0.769193857965451
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d2/days/day_0.json",
+          "sha256": "c3b86ebe4929a941186af740dfff939aeeba8bc7f90bf8c8f6a8cbede72e8791",
+          "seed": 9200002,
+          "background_volume": 55395,
+          "program_volume": 16601,
+          "background_share": 0.7694177454303017
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d3/days/day_0.json",
+          "sha256": "453353073c43be6431976d5e51bd26505efbe7a0bff55bceacf04eb41af9d901",
+          "seed": 9200003,
+          "background_volume": 55635,
+          "program_volume": 17065,
+          "background_share": 0.7652682255845942
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d4/days/day_0.json",
+          "sha256": "c01ab625436cf129a28067bc033f1480e02c2e1bdd29033750288f2db8a8d51f",
+          "seed": 9200004,
+          "background_volume": 55322,
+          "program_volume": 16368,
+          "background_share": 0.7716836378853397
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d5/days/day_0.json",
+          "sha256": "f6afb4a043ab28d0b26d4b3387d36fdca3a86bf3a6bcebd3964c2cc810b72896",
+          "seed": 9200005,
+          "background_volume": 55010,
+          "program_volume": 16148,
+          "background_share": 0.7730683830349363
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d6/days/day_0.json",
+          "sha256": "bb1e024ed3447b12a90b5da89315d533d820ad4937175f02e1ad032e89bb787c",
+          "seed": 9200006,
+          "background_volume": 55053,
+          "program_volume": 16063,
+          "background_share": 0.7741295910906125
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d7/days/day_0.json",
+          "sha256": "0c61a4ef2d15340c2e83a723a7606d667aa0d2cd83b19b84da7db036a7ebbb13",
+          "seed": 9200007,
+          "background_volume": 54751,
+          "program_volume": 16133,
+          "background_share": 0.7724027989391118
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d8/days/day_0.json",
+          "sha256": "3ec5c1bb6119f857c33c985b29715fc07a612329acb29da826574361494a3636",
+          "seed": 9200008,
+          "background_volume": 55821,
+          "program_volume": 16541,
+          "background_share": 0.7714131726596832
+        },
+        {
+          "source": "artifacts/servers-mem16/output/artifacts/capacity/S5-k10-w1-d9/days/day_0.json",
+          "sha256": "6e962195630a85a20405b08c600644332187a467f173174f6d6c120a2d30dfaf",
+          "seed": 9200009,
+          "background_volume": 55106,
+          "program_volume": 16128,
+          "background_share": 0.7735912625993205
+        }
+      ]
+    }
+  ]
+}

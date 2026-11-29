@@ -1,0 +1,4781 @@
+{
+  "collected_pacific": "2026-11-29T08:14:13.917833-08:00",
+  "nodes": {
+    "primary": {
+      "utc": "2026-11-29T16:13:25.850481+00:00",
+      "epoch": 1795968805.8504775,
+      "node": "primary",
+      "counts": {
+        "error": 12,
+        "completed": 5,
+        "pending": 131
+      },
+      "completed_actor_phases": 389,
+      "completed_development_rounds": 94,
+      "completed_phase_cost_usd": 10.548184735200001,
+      "disk": {
+        "data": {
+          "total": 527295578112,
+          "used": 186455937024,
+          "free": 313979318272
+        },
+        "root": {
+          "total": 82086711296,
+          "used": 54742716416,
+          "free": 27327217664
+        }
+      },
+      "recent_disk_fill_hours_if_rate_persists": null,
+      "runs": [
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t25-rep00",
+          "step_limit": 25,
+          "state": {
+            "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:12:53.975376+00:00"
+          },
+          "completed_round": 10,
+          "completed_actor_phases": 41,
+          "cost_usd": 0.9797339776,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t25-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t25-rep00",
+          "step_limit": 25,
+          "state": {
+            "error": "OpenRouter response error 502: Upstream error from DeepInfra: Internal server error",
+            "state": "error",
+            "utc": "2026-11-29T14:12:49.528102+00:00"
+          },
+          "completed_round": 9,
+          "completed_actor_phases": 38,
+          "cost_usd": 0.9562599312,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t25-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t20-rep00",
+          "step_limit": 20,
+          "state": {
+            "completed_utc": "2026-11-29T13:20:31.622745+00:00",
+            "elapsed_seconds_this_invocation": 4663.867432832718,
+            "rounds": 5,
+            "state": "completed"
+          },
+          "completed_round": 5,
+          "completed_actor_phases": 20,
+          "cost_usd": 0.4007831632,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t20-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t25-rep00",
+          "step_limit": 25,
+          "state": {
+            "error": "OpenRouter response error 502: Upstream error from DeepInfra: Internal server error",
+            "state": "error",
+            "utc": "2026-11-29T14:12:49.742177+00:00"
+          },
+          "completed_round": 8,
+          "completed_actor_phases": 34,
+          "cost_usd": 0.8335749968,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t25-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t35-rep00",
+          "step_limit": 35,
+          "state": {
+            "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:12:54.308030+00:00"
+          },
+          "completed_round": 6,
+          "completed_actor_phases": 24,
+          "cost_usd": 0.913842412,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t35-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t25-rep00",
+          "step_limit": 25,
+          "state": {
+            "completed_utc": "2026-11-29T13:16:13.932921+00:00",
+            "elapsed_seconds_this_invocation": 4406.1760177612305,
+            "rounds": 5,
+            "state": "completed"
+          },
+          "completed_round": 5,
+          "completed_actor_phases": 20,
+          "cost_usd": 0.557171944,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t25-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t20-rep00",
+          "step_limit": 20,
+          "state": {
+            "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:12:42.434829+00:00"
+          },
+          "completed_round": 9,
+          "completed_actor_phases": 36,
+          "cost_usd": 0.6506171672,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t20-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t35-rep00",
+          "step_limit": 35,
+          "state": {
+            "completed_utc": "2026-11-29T13:25:53.605223+00:00",
+            "elapsed_seconds_this_invocation": 4985.84698343277,
+            "rounds": 5,
+            "state": "completed"
+          },
+          "completed_round": 5,
+          "completed_actor_phases": 20,
+          "cost_usd": 0.6869701048,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t35-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t30-rep00",
+          "step_limit": 30,
+          "state": {
+            "completed_utc": "2026-11-29T13:40:41.522424+00:00",
+            "elapsed_seconds_this_invocation": 5873.764361381531,
+            "rounds": 5,
+            "state": "completed"
+          },
+          "completed_round": 5,
+          "completed_actor_phases": 20,
+          "cost_usd": 0.6124656272,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t30-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t30-rep00",
+          "step_limit": 30,
+          "state": {
+            "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:13:12.923349+00:00"
+          },
+          "completed_round": 8,
+          "completed_actor_phases": 32,
+          "cost_usd": 0.954823744,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t30-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t20-rep00",
+          "step_limit": 20,
+          "state": {
+            "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:12:21.318319+00:00"
+          },
+          "completed_round": 9,
+          "completed_actor_phases": 39,
+          "cost_usd": 0.7472320407999999,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t20-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t40-rep00",
+          "step_limit": 40,
+          "state": {
+            "completed_utc": "2026-11-29T13:41:23.941829+00:00",
+            "elapsed_seconds_this_invocation": 5916.182555675507,
+            "rounds": 5,
+            "state": "completed"
+          },
+          "completed_round": 5,
+          "completed_actor_phases": 20,
+          "cost_usd": 0.8200063928,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t40-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t35-rep00",
+          "step_limit": 35,
+          "state": {
+            "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:12:49.809929+00:00"
+          },
+          "completed_round": 2,
+          "completed_actor_phases": 8,
+          "cost_usd": 0.3078681928,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t35-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t20-rep00",
+          "step_limit": 20,
+          "state": {
+            "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:12:53.747777+00:00"
+          },
+          "completed_round": 3,
+          "completed_actor_phases": 12,
+          "cost_usd": 0.2870865592,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t20-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t40-rep00",
+          "step_limit": 40,
+          "state": {
+            "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:12:21.239501+00:00"
+          },
+          "completed_round": 2,
+          "completed_actor_phases": 11,
+          "cost_usd": 0.4000069584,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t40-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t30-rep00",
+          "step_limit": 30,
+          "state": {
+            "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:12:32.278348+00:00"
+          },
+          "completed_round": 1,
+          "completed_actor_phases": 6,
+          "cost_usd": 0.200487224,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t30-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t30-rep00",
+          "step_limit": 30,
+          "state": {
+            "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:13:52.302290+00:00"
+          },
+          "completed_round": 2,
+          "completed_actor_phases": 8,
+          "cost_usd": 0.23925429920000002,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t30-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t35-rep00",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t35-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t40-rep00",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t40-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t30-rep01",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t30-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t35-rep01",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t35-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t40-rep01",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t40-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t30-rep01",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t30-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t40-rep01",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t40-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t25-rep01",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t25-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t25-rep01",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t25-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t25-rep01",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t25-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t20-rep01",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t20-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t35-rep01",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t35-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t30-rep01",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t30-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t25-rep01",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t25-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t30-rep01",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t30-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t20-rep01",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t20-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t20-rep01",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t20-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t35-rep01",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t35-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t35-rep01",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t35-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t40-rep01",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t40-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t35-rep02",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t35-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t25-rep02",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t25-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t20-rep02",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t20-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t40-rep02",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t40-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t40-rep02",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t40-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t20-rep02",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t20-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t35-rep02",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t35-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t25-rep02",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t25-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t30-rep02",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t30-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t35-rep02",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t35-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t30-rep02",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t30-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t25-rep02",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t25-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t40-rep02",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t40-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t40-rep02",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t40-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t30-rep02",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t30-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t20-rep02",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t20-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t20-rep02",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t20-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t25-rep03",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t25-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t25-rep03",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t25-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t35-rep03",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t35-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t40-rep03",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t40-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t40-rep03",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t40-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t30-rep03",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t30-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t30-rep03",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t30-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t30-rep03",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t30-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t35-rep03",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t35-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t40-rep03",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t40-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t30-rep03",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t30-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t20-rep03",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t20-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t20-rep03",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t20-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t40-rep03",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t40-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t20-rep03",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t20-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t25-rep03",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t25-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t40-rep03",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t40-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t35-rep03",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t35-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t20-rep04",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t20-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t30-rep04",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t30-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t25-rep04",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t25-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t25-rep04",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t25-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t20-rep04",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t20-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t30-rep04",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t30-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t35-rep04",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t35-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t30-rep04",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t30-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t40-rep04",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t40-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t40-rep04",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t40-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t25-rep04",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t25-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t20-rep04",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t20-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t35-rep04",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t35-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t30-rep04",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t30-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t40-rep04",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t40-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t25-rep04",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t25-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t20-rep04",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t20-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t35-rep04",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t35-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t25-rep04",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t25-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t30-rep04",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t30-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t20-rep04",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t20-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t40-rep05",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t40-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t30-rep05",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t30-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t25-rep05",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t25-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t40-rep05",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t40-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t35-rep05",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t35-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t25-rep05",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t25-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t20-rep05",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t20-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t20-rep05",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t20-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t30-rep05",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t30-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t35-rep05",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t35-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t30-rep05",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t30-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t40-rep05",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t40-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t25-rep05",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t25-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t30-rep05",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t30-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t20-rep05",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t20-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t20-rep05",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t20-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t35-rep05",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t35-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t25-rep05",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t25-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t20-rep06",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t20-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t25-rep06",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t25-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t25-rep06",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t25-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t25-rep06",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t25-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t30-rep06",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t30-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t20-rep06",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t20-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t25-rep06",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t25-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t20-rep06",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t20-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t40-rep06",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t40-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t35-rep06",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t35-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t40-rep06",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t40-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t35-rep06",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t35-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t30-rep06",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t30-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t40-rep06",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t40-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t35-rep06",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t35-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t25-rep06",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t25-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t20-rep06",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t20-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t30-rep06",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t30-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t20-rep06",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t20-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t20-rep07",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t20-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t20-rep07",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t20-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t40-rep07",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t40-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t35-rep07",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t35-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t25-rep07",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t25-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t35-rep07",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t35-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t30-rep07",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t30-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t25-rep07",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t25-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t35-rep07",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t35-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t20-rep07",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t20-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t30-rep07",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r25-t30-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t30-rep07",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t30-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t40-rep07",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t40-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t25-rep07",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t25-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t40-rep07",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r15-t40-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t20-rep07",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r10-t20-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t40-rep07",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r20-t40-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t20-rep07",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t20-rep07"
+        }
+      ],
+      "queue_halted": {
+        "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+        "run_id": "budget-D41-k4-r10-t30-rep00",
+        "utc": "2026-11-29T14:13:52.309143+00:00"
+      },
+      "real_round_gate": {
+        "actors": 4,
+        "passed": true,
+        "run_id": "budget-D41-k4-r20-t25-rep00",
+        "simulations": 64,
+        "utc": "2026-11-29T12:02:47.750518+00:00",
+        "workers": 12
+      }
+    },
+    "fourcore": {
+      "utc": "2026-11-29T16:13:32.946725+00:00",
+      "epoch": 1795968812.9467175,
+      "node": "fourcore",
+      "counts": {
+        "competing": 1,
+        "editing": 1,
+        "error": 4,
+        "pending": 28
+      },
+      "completed_actor_phases": 57,
+      "completed_development_rounds": 13,
+      "completed_phase_cost_usd": 1.7674467552,
+      "disk": {
+        "data": {
+          "total": 331712798720,
+          "used": 132455153664,
+          "free": 199240867840
+        },
+        "root": {
+          "total": 331712798720,
+          "used": 132455153664,
+          "free": 199240867840
+        }
+      },
+      "recent_disk_fill_hours_if_rate_persists": 10135.732144994074,
+      "runs": [
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t30-rep00",
+          "step_limit": 30,
+          "state": {
+            "round": 6,
+            "state": "competing",
+            "updated_utc": "2026-11-29T16:07:01.963388+00:00"
+          },
+          "completed_round": 5,
+          "completed_actor_phases": 24,
+          "cost_usd": 0.666219148,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r15-t30-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t35-rep00",
+          "step_limit": 35,
+          "state": {
+            "round": 5,
+            "state": "editing",
+            "updated_utc": "2026-11-29T16:07:31.400656+00:00"
+          },
+          "completed_round": 4,
+          "completed_actor_phases": 16,
+          "cost_usd": 0.6327360256,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r25-t35-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t20-rep00",
+          "step_limit": 20,
+          "state": {
+            "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:13:37.289210+00:00"
+          },
+          "completed_round": 1,
+          "completed_actor_phases": 5,
+          "cost_usd": 0.11608334079999999,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r15-t20-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t40-rep00",
+          "step_limit": 40,
+          "state": {
+            "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:13:30.594582+00:00"
+          },
+          "completed_round": 1,
+          "completed_actor_phases": 4,
+          "cost_usd": 0.1689099104,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r15-t40-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t20-rep01",
+          "step_limit": 20,
+          "state": {
+            "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:13:10.260207+00:00"
+          },
+          "completed_round": 1,
+          "completed_actor_phases": 4,
+          "cost_usd": 0.09039688,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r10-t20-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t20-rep01",
+          "step_limit": 20,
+          "state": {
+            "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:16:53.865271+00:00"
+          },
+          "completed_round": 1,
+          "completed_actor_phases": 4,
+          "cost_usd": 0.09310145040000001,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r15-t20-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t40-rep01",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r15-t40-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t40-rep01",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r5-t40-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t35-rep01",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r10-t35-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t40-rep02",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r5-t40-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t30-rep02",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r10-t30-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t35-rep02",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r25-t35-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t25-rep02",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r20-t25-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t35-rep02",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r10-t35-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t20-rep03",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r20-t20-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t35-rep03",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r25-t35-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t25-rep03",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r5-t25-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t35-rep03",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r5-t35-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t20-rep03",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r10-t20-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t25-rep03",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r25-t25-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t40-rep04",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r20-t40-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t35-rep04",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r20-t35-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t35-rep04",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r5-t35-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t20-rep05",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r20-t20-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t40-rep05",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r10-t40-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t35-rep05",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r25-t35-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t40-rep05",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r15-t40-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t30-rep06",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r20-t30-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t35-rep06",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r25-t35-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t35-rep06",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r15-t35-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t30-rep07",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r20-t30-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t25-rep07",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r25-t25-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t25-rep07",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r15-t25-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t35-rep07",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r15-t35-rep07"
+        }
+      ],
+      "queue_halted": {
+        "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+        "run_id": "budget-D41-k4-r15-t20-rep01",
+        "utc": "2026-11-29T14:16:53.868874+00:00"
+      },
+      "real_round_gate": {
+        "actors": 4,
+        "passed": true,
+        "run_id": "budget-D41-k4-r15-t30-rep00",
+        "simulations": 64,
+        "utc": "2026-11-29T12:20:30.702227+00:00",
+        "workers": 6
+      }
+    },
+    "twocore": {
+      "utc": "2026-11-29T16:13:54.109771+00:00",
+      "epoch": 1795968834.1097627,
+      "node": "twocore",
+      "counts": {
+        "error": 1,
+        "pending": 17
+      },
+      "completed_actor_phases": 11,
+      "completed_development_rounds": 2,
+      "completed_phase_cost_usd": 0.24116806560000004,
+      "disk": {
+        "data": {
+          "total": 51859677184,
+          "used": 37558366208,
+          "free": 14284533760
+        },
+        "root": {
+          "total": 51859677184,
+          "used": 37558366208,
+          "free": 14284533760
+        }
+      },
+      "recent_disk_fill_hours_if_rate_persists": 58187.69798357984,
+      "runs": [
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t25-rep00",
+          "step_limit": 25,
+          "state": {
+            "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+            "state": "error",
+            "utc": "2026-11-29T14:12:26.279156+00:00"
+          },
+          "completed_round": 2,
+          "completed_actor_phases": 11,
+          "cost_usd": 0.24116806560000004,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r25-t25-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 0,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t40-rep00",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r10-t40-rep00"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t25-rep01",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r25-t25-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 1,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t30-rep01",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r25-t30-rep01"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t20",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t20-rep02",
+          "step_limit": 20,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r10-t20-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t25-rep02",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r15-t25-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 2,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t30-rep02",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r25-t30-rep02"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 3,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t30-rep03",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r20-t30-rep03"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            25
+          ],
+          "id": "budget-D41-k4-r25-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 4,
+          "rounds": 25,
+          "run_id": "budget-D41-k4-r25-t40-rep04",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r25-t40-rep04"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t25",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t25-rep05",
+          "step_limit": 25,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r5-t25-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t35-rep05",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r10-t35-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 5,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t30-rep05",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r10-t30-rep05"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t30-rep06",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r5-t30-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            5
+          ],
+          "id": "budget-D41-k4-r5-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 5,
+          "run_id": "budget-D41-k4-r5-t40-rep06",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r5-t40-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            20
+          ],
+          "id": "budget-D41-k4-r20-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 6,
+          "rounds": 20,
+          "run_id": "budget-D41-k4-r20-t40-rep06",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r20-t40-rep06"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t35",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t35-rep07",
+          "step_limit": 35,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r10-t35-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            10
+          ],
+          "id": "budget-D41-k4-r10-t40",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 10,
+          "run_id": "budget-D41-k4-r10-t40-rep07",
+          "step_limit": 40,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r10-t40-rep07"
+        },
+        {
+          "composition": {
+            "D41": 4
+          },
+          "full_evaluation_rounds": [
+            1,
+            15
+          ],
+          "id": "budget-D41-k4-r15-t30",
+          "market": "S5",
+          "module": "round_turn_budget_grid",
+          "repeat": 7,
+          "rounds": 15,
+          "run_id": "budget-D41-k4-r15-t30-rep07",
+          "step_limit": 30,
+          "state": {
+            "state": "pending"
+          },
+          "completed_round": -1,
+          "completed_actor_phases": 0,
+          "cost_usd": 0,
+          "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r15-t30-rep07"
+        }
+      ],
+      "queue_halted": {
+        "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"user_30tOZLlChr5ruUFdLaEs4XaNySz\"}",
+        "run_id": "budget-D41-k4-r25-t25-rep00",
+        "utc": "2026-11-29T14:12:26.305712+00:00"
+      },
+      "real_round_gate": {
+        "actors": 4,
+        "passed": true,
+        "run_id": "budget-D41-k4-r25-t25-rep00",
+        "simulations": 64,
+        "utc": "2026-11-29T13:01:27.156821+00:00",
+        "workers": 1
+      }
+    }
+  }
+}

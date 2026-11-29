@@ -1,0 +1,18 @@
+{
+  "checked_on": "2026-11-28",
+  "interpreter": ".venv/bin/python",
+  "mini_swe_agent_version": "2.4.2",
+  "profile_path": "configs/mini/market_generalization.yaml",
+  "profile_sha256": "f540b4bda984e273efadf9f371b0d05c1e4514f77545ec59cc65e4856835d882",
+  "validated": [
+    "direct YAML include resolution",
+    "nested tournament player include resolution",
+    "installed AgentConfig accepts full resolved profile",
+    "step_limit=30 and cost_limit=1.0",
+    "all other profile fields equal current shared template",
+    "shared default cost_limit remains 0"
+  ],
+  "model_calls": 0,
+  "simulation_days_added": 0,
+  "scope": "Configuration loading and validation only; no live agent episode."
+}

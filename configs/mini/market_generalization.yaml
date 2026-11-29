@@ -1,0 +1,5 @@
+# Current mini-SWE-agent 2.x scaffold with CodeClash's paper turn/cost limits.
+# Loaded through codeclash.utils.yaml_utils with configs/ as the base directory.
+<<: !include mini/default.yaml
+step_limit: 30
+cost_limit: 1.0

@@ -1,0 +1,262 @@
+{
+  "utc": "2026-11-29T10:30:32.909596+00:00",
+  "scope": "Audited 27 completed trajectories plus 12 confirmed affected active primary attempts; fresh restarts must receive a new reset_utc.",
+  "runs": {
+    "budget-D41-k4-r20-t40-rep00": {
+      "attempt_reset_utc": "2026-11-29T03:38:56.573573+00:00",
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "completed"
+    },
+    "budget-D41-k4-r25-t30-rep00": {
+      "attempt_reset_utc": "2026-11-29T03:38:56.573573+00:00",
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "completed"
+    },
+    "budget-D41-k4-r25-t40-rep00": {
+      "attempt_reset_utc": "2026-11-29T03:38:56.573573+00:00",
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "completed"
+    },
+    "budget-D41-k4-r10-t40-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "completed"
+    },
+    "budget-D41-k4-r20-t25-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "completed"
+    },
+    "budget-D41-k4-r10-t25-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "completed"
+    },
+    "budget-D41-k4-r25-t20-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "completed",
+      "snapshot_review": true,
+      "snapshot_difference_phases": [
+        {
+          "round": 8,
+          "actor": "p0",
+          "files": [
+            "README_agent.md"
+          ]
+        }
+      ]
+    },
+    "budget-D41-k4-r20-t30-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "completed"
+    },
+    "budget-D41-k4-r25-t30-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "completed"
+    },
+    "budget-D41-k4-r20-t40-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r25-t35-rep02": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r5-t25-rep02": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r10-t25-rep02": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r10-t30-rep02": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r20-t25-rep00": {
+      "attempt_reset_utc": "2026-11-29T09:54:27.226525+00:00",
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "competing"
+    },
+    "budget-D41-k4-r25-t35-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r20-t20-rep02": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r20-t20-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r5-t35-rep02": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r25-t40-rep01": {
+      "attempt_reset_utc": "2026-11-29T09:54:27.226525+00:00",
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r25-t25-rep00": {
+      "attempt_reset_utc": "2026-11-29T09:54:27.226525+00:00",
+      "invalid_infrastructure": true,
+      "reason": "评测容器父目录权限错误：交易程序未启动、决策为0；旧反馈无效，需从头重跑。",
+      "original_state": "editing"
+    },
+    "budget-D41-k4-r25-t35-rep00": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": false,
+      "snapshot_review": true,
+      "snapshot_difference_phases": [
+        {
+          "round": 10,
+          "actor": "p1",
+          "files": [
+            "analysis/sweep11.out"
+          ]
+        },
+        {
+          "round": 11,
+          "actor": "p1",
+          "files": [
+            "analysis/sweep12.out"
+          ]
+        },
+        {
+          "round": 16,
+          "actor": "p1",
+          "files": [
+            "analysis/tune16.out"
+          ]
+        },
+        {
+          "round": 22,
+          "actor": "p1",
+          "files": [
+            "analysis/tune22b.out"
+          ]
+        }
+      ]
+    },
+    "budget-D41-k4-r20-t30-rep00": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": false,
+      "snapshot_review": true,
+      "snapshot_difference_phases": [
+        {
+          "round": 16,
+          "actor": "p1",
+          "files": [
+            "analysis/grid17.out"
+          ]
+        }
+      ]
+    },
+    "budget-D41-k4-r20-t35-rep00": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": false,
+      "snapshot_review": true,
+      "snapshot_difference_phases": [
+        {
+          "round": 5,
+          "actor": "p1",
+          "files": [
+            "analysis/run2.log"
+          ]
+        },
+        {
+          "round": 11,
+          "actor": "p2",
+          "files": [
+            "analysis/sweep11.out"
+          ]
+        },
+        {
+          "round": 20,
+          "actor": "p1",
+          "files": [
+            "analysis/sweep_mm3.log"
+          ]
+        }
+      ]
+    },
+    "budget-D41-k4-r25-t25-rep01": {
+      "attempt_reset_utc": null,
+      "invalid_infrastructure": false,
+      "snapshot_review": true,
+      "snapshot_difference_phases": [
+        {
+          "round": 7,
+          "actor": "p0",
+          "files": [
+            "analysis/run_bt2.log",
+            "analysis/run_bt2.out"
+          ]
+        },
+        {
+          "round": 8,
+          "actor": "p0",
+          "files": [
+            "analysis/bt_adapt.out"
+          ]
+        },
+        {
+          "round": 20,
+          "actor": "p0",
+          "files": [
+            "analysis/cmp.out"
+          ]
+        }
+      ]
+    },
+    "budget-D41-k4-r5-t25-rep00": {
+      "attempt_reset_utc": "2026-11-29T00:37:34.035617+00:00",
+      "invalid_infrastructure": false,
+      "snapshot_review": true,
+      "snapshot_difference_phases": [
+        {
+          "round": 2,
+          "actor": "p2",
+          "files": [
+            "mm_results_R1.txt"
+          ]
+        }
+      ]
+    }
+  }
+}

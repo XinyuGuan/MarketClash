@@ -1,0 +1,14 @@
+[
+  {
+    "name": "mem16",
+    "returncode": 0,
+    "stdout": "{\"removed_own_temporary_directory\": \"/tmp/marketclash-capacity-20261128-430c02f6\", \"remaining_preflight_containers\": \"\", \"loadavg\": [0.0, 0.6650390625, 0.791015625], \"disk\": \"Filesystem       1B-blocks        Used   Available Use% Mounted on\\n/dev/vda1      82086711296 66132246528 15937687552  81% /\\n\", \"available_memory\": \"               total        used        free      shared  buff/cache   available\\nMem:     67423494144  1865330688  3378524160     4341760 62974775296 65558163456\\nSwap:              0           0           0\\n\"}\n",
+    "stderr": ""
+  },
+  {
+    "name": "nyc4-standard",
+    "returncode": 0,
+    "stdout": "{\"removed_own_temporary_directory\": \"/tmp/marketclash-capacity-20261128-c57372c5\", \"remaining_preflight_containers\": \"\", \"loadavg\": [1.38525390625, 2.39306640625, 1.611328125], \"disk\": \"Filesystem        1B-blocks         Used   Available Use% Mounted on\\n/dev/vda1      331712798720 298945351680 32750669824  91% /\\n\", \"available_memory\": \"               total        used        free      shared  buff/cache   available\\nMem:     16770076672  7646302208   868982784  1031475200  9895583744  9123774464\\nSwap:              0           0           0\\n\"}\n",
+    "stderr": ""
+  }
+]

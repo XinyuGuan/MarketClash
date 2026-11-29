@@ -1,0 +1,45 @@
+{
+  "node": "fourcore",
+  "utc": "2026-11-29T00:25:11.263656+00:00",
+  "completed_snapshots": 71,
+  "missing_snapshots": [],
+  "resumes": [
+    {
+      "run": "budget-D41-k4-r20-t20-rep00",
+      "actor": "p2",
+      "started": true,
+      "completed": null,
+      "last_request": {
+        "utc": "2026-11-28T23:06:30.235355+00:00",
+        "seconds": 60.068193197250366,
+        "error_type": "OpenRouterAPIError"
+      }
+    },
+    {
+      "run": "budget-D41-k4-r10-t20-rep00",
+      "actor": "p3",
+      "started": true,
+      "completed": {
+        "actor": "p3",
+        "cached_tokens": 284544,
+        "completed_utc": "2026-11-29T00:24:30.855173+00:00",
+        "cost_usd": 0.0125860448,
+        "elapsed_seconds": 0.6406862735748291,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 23,
+        "input_tokens": 298081,
+        "model_turns": 20,
+        "output_tokens": 22609,
+        "reasoning_tokens": 18338,
+        "round": 1,
+        "workspace_sha256": "a4454e8cec7fd423709490b70d6ed405d574484632c8b0d0c2d526e6122f08b2"
+      },
+      "last_request": {
+        "utc": "2026-11-28T23:01:17.973308+00:00",
+        "seconds": 60.06017446517944,
+        "error_type": "OpenRouterAPIError"
+      }
+    }
+  ],
+  "receipts": []
+}

@@ -102,21 +102,21 @@ After changing the runtime, remove the cached image with `docker rmi codeclash/m
 | `docs/reference/arenas/marketclash.md` | Arena reference page |
 | `marketclash/DEVLOG.md` | Development log: every change, its verification and open issues |
 | `marketclash/RELEASE_NOTES.md` | Release notes |
-| `marketclash/doc/` | Project proposal, feedback and meeting notes |
+| `marketclash/doc/` | Market design, validation protocols and research assessments |
+| [`docs/meeting/`](docs/meeting/README.md) | Meeting and feedback originals, dated summaries and source records |
 
 Everything else is upstream CodeClash (other arenas, agents, tournaments, analysis tools).
 
 ## Project documents
 
-- [Proposal](marketclash/doc/cs329z_proposal_v2.pdf): motivation, arena design, evaluation, research
-  questions and validation plan (CS329Z course project).
-- [Feedback on the proposal](marketclash/doc/proposal-feedback.md) from John Yang.
-- [Office hour notes, 2026-10-26](marketclash/doc/office-hour-2026-10-26.md): how the project direction
-  was chosen.
-- [Project follow-up transcript, 2026-11-11](marketclash/doc/project-follow-up-2026-11-11.md): guidance
-  after the midterm report on market extensions, model comparisons, and agent adaptation.
+- Proposal `cs329z_proposal_v2.pdf`: the original PDF is not present in this checkout; its feedback is
+  preserved in the meeting archive below.
+- [Meeting and feedback archive](docs/meeting/README.md): dated source records and summaries, including
+  office hours, John's proposal feedback, and the ABIDES PR discussion.
 - [Engine survey summary](marketclash/doc/engine-survey.md): open-source market simulators compared, and
   why MarketClash keeps its own engine.
+- [Environment readiness review, 2026-11-28](marketclash/doc/environment-readiness-2026-11-28.md): market
+  architectures, John's ABIDES PR comments, and the evidence for proceeding to agent research.
 - [v1 checkpoint](marketclash/doc/v1-checkpoint.md): testable criteria for "agents compete in a meaningful
   manner".
 - [Background trader models](marketclash/doc/background-models.md): how ABIDES, PAMS and PyMarketSim build

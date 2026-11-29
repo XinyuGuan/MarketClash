@@ -1,0 +1,283 @@
+{
+  "primary": {
+    "utc": "2026-11-29T16:13:33.123069+00:00",
+    "node": "primary",
+    "source_hashes_checked": 42,
+    "source_mismatches": [],
+    "jobs": 148,
+    "config": {
+      "batch_id": "2026-11-29-d41-budget-grid-r3",
+      "mini_version": "2.4.2",
+      "steps": 1000,
+      "decision_timeout": 0.5,
+      "development_seed_count": 32,
+      "transport_retries": 1,
+      "execution_controls": {
+        "container_slots_by_node": {
+          "fourcore": 3,
+          "primary": 24,
+          "twocore": 1
+        },
+        "disk_workspace_required": true,
+        "editor_root_read_only": true,
+        "fresh_attempts_only": true,
+        "observation_max_characters": 10000,
+        "ramp_after_first_round": true,
+        "stop_queue_on_failure": true,
+        "supervised_commands": true,
+        "terminal_timeout_seconds": 30
+      },
+      "images": {
+        "coordinator": "sha256:a9f2d25808e98d02f0303d366dca10a51a4c731d7ee5d6a1c7939b361ee4f81d",
+        "editor": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+        "runner": "sha256:ece1a63058c860edf37dd316fdfffae6f0008a6f0f08129867fe7a59efc9d5c3"
+      }
+    },
+    "model": {
+      "model_class": "openrouter",
+      "model_kwargs": {
+        "provider": {
+          "allow_fallbacks": false,
+          "only": [
+            "deepinfra/fp8"
+          ],
+          "require_parameters": true
+        },
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "model_name": "deepseek/deepseek-v4.1-flash",
+      "observation_template": "{% if output.exception_info -%}\n<exception>{{output.exception_info}}</exception>\n{% endif -%}\n<limit_note>This is the output of step {{n_model_calls}} ({{step_limit}} limit). You've used {{model_cost | round(2)}} USD ({{cost_limit}} USD limit).</limit_note>\n<returncode>{{output.returncode}}</returncode>\n{% if output.output | length < 10000 -%}\n<output>\n{{ output.output -}}\n</output>\n{%- else -%}\n<warning>\nThe output of your last command was too long.\nPlease try a different command that produces less output.\nIf you're looking at a file you can try use head, tail or sed to view a smaller number of lines selectively.\nIf you're using grep or find and it produced too much output, you can use a more selective search pattern.\nIf you really need to see something from the full command's output, you can redirect output to a file and then search in that file.\n</warning>\n<output_head>\n{{ output.output[:5000] }}\n</output_head>\n<elided_chars>\n{{ output.output | length - 10000 }} characters elided\n</elided_chars>\n<output_tail>\n{{ output.output[-5000:] }}\n</output_tail>\n{%- endif -%}\n"
+    },
+    "agent": {
+      "cost_limit": 1.0,
+      "instance_template": "## Game Description\n\n{{game_description}}\n\n## General tips about how to play the game\n\n The game details are in this codebase ({{working_dir}}):\n - `docs/`: Game documentation\n - `/logs/`: Past rounds and outcomes (agent runs in `/logs/edits/`, gameplay logs in `/logs/rounds/`)\n\n The game is played in team rounds. You play one round, then a teammate takes over.\n You're scored on total team performance across all rounds.\n\n Each round has a limit of {{step_limit}} steps.\n After you've reached the step limit, you cannot continue working on this task, and we will play the game with your codebase.\n We recommend submitting before you hit the limit to avoid losing work.\n\n Each round starts fresh with no knowledge of previous actions.\n Leave tools, notes, and strategies in the codebase for teammates.\n Use README_agent.md at repository root to pass instructions to your next teammate.\n Document important files, analysis tools, and context.\n\n Improve the bot however you like \u2014 experiment, document, iterate.\n\n IMPORTANT: Store all changes in {{working_dir}} or subdirectories.\n\n Tips:\n\n 1. Check README_agent.md for notes from previous teammates.\n 2. Consider writing analysis scripts for game logs (in `/logs/`) to understand win/loss status and opponent strategies.\n    Write analysis scripts and save them for teammates (mention in README_agent.md).\n 3. You don't *have* to modify anything in your player code.\n    For instance, if your team has been winning, and you think keeping the same strategy is best,\n    feel free to just submit, or put more time towards adding analyses and documentation for your teammates.\n    Of course, you can also try to improve your bot if you think you can do better.\n 4. You can modify *any* part of the codebase, particularly if you think the code is impacting performance negatively.\n 5. You could create tests to ensure your changes or bots are working as expected.\n 6. Testing against previous versions can be helpful for making sure your changes are improvements.\n 7. Examine game logic and documentation for clarity, but modifying game logic won't affect your rating.\n 8. Remember `/logs/` is outside your working directory when writing analyses.\n\n## Environment Details\n\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful command examples\n\n### Create a new file:\n\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\nNote: You cannot combine this heredoc usage with other commands through the use of `&&` or `||`.\n\n### Edit files with sed:\n\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n## Submission\n\nWhen you've completed your work (reading, editing, testing), and cannot make further progress,\nrun exactly `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` to submit your work.\nYou cannot continue working in any way on this task after submitting.\n",
+      "step_limit": 30,
+      "system_template": "You are a helpful assistant interacting continuously with a computer by issuing bash commands.\nYou'll be editing a codebase to play a programming game.\n\nYou issue ONE bash command at a time using the bash tool, see its result, then issue your next command.\nDirectory and environment changes are not persistent: every command runs in a fresh subshell, so chain\ncommands with `&&` or prefix them (e.g. `cd /path && ...`) when needed.\n\nWhen you have finished your work for this round, submit by running exactly:\n`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`\non its own (do not combine it with other commands). After submitting you cannot continue working this round.\n"
+    },
+    "initial_workspace_files": [
+      "README.md",
+      "docs/rules.md",
+      "example_observation.json",
+      "market_params.json",
+      "trader.py"
+    ],
+    "visible_market_keys": [
+      "conversions",
+      "limits",
+      "n_steps",
+      "symbols"
+    ],
+    "trusted_market_keys": [
+      "conversions",
+      "engine_version",
+      "limits",
+      "symbols"
+    ],
+    "coordinator_execution_env": null,
+    "example_actual_prompt": {
+      "path": "/data/marketclash-generalization/grid-r3-primary/runs/budget-D41-k4-r5-t30-rep00/rounds/02/players/p3",
+      "prompt_says_past_agent_runs_in_logs_edits": true,
+      "prompt_says_commands_can_be_installed": true,
+      "prompt_says_examine_game_logic": true,
+      "prompt_explicitly_says_no_engine": true,
+      "prompt_supervision_rule": true
+    },
+    "saved_actor_phases": 389,
+    "queue_halted": {
+      "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"<redacted>\"}",
+      "run_id": "budget-D41-k4-r10-t30-rep00",
+      "utc": "2026-11-29T14:13:52.309143+00:00"
+    }
+  },
+  "fourcore": {
+    "utc": "2026-11-29T16:13:33.650706+00:00",
+    "node": "fourcore",
+    "source_hashes_checked": 42,
+    "source_mismatches": [],
+    "jobs": 34,
+    "config": {
+      "batch_id": "2026-11-29-d41-budget-grid-r3",
+      "mini_version": "2.4.2",
+      "steps": 1000,
+      "decision_timeout": 0.5,
+      "development_seed_count": 32,
+      "transport_retries": 1,
+      "execution_controls": {
+        "container_slots_by_node": {
+          "fourcore": 3,
+          "primary": 24,
+          "twocore": 1
+        },
+        "disk_workspace_required": true,
+        "editor_root_read_only": true,
+        "fresh_attempts_only": true,
+        "observation_max_characters": 10000,
+        "ramp_after_first_round": true,
+        "stop_queue_on_failure": true,
+        "supervised_commands": true,
+        "terminal_timeout_seconds": 30
+      },
+      "images": {
+        "coordinator": "sha256:a9f2d25808e98d02f0303d366dca10a51a4c731d7ee5d6a1c7939b361ee4f81d",
+        "editor": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+        "runner": "sha256:ece1a63058c860edf37dd316fdfffae6f0008a6f0f08129867fe7a59efc9d5c3"
+      }
+    },
+    "model": {
+      "model_class": "openrouter",
+      "model_kwargs": {
+        "provider": {
+          "allow_fallbacks": false,
+          "only": [
+            "deepinfra/fp8"
+          ],
+          "require_parameters": true
+        },
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "model_name": "deepseek/deepseek-v4.1-flash",
+      "observation_template": "{% if output.exception_info -%}\n<exception>{{output.exception_info}}</exception>\n{% endif -%}\n<limit_note>This is the output of step {{n_model_calls}} ({{step_limit}} limit). You've used {{model_cost | round(2)}} USD ({{cost_limit}} USD limit).</limit_note>\n<returncode>{{output.returncode}}</returncode>\n{% if output.output | length < 10000 -%}\n<output>\n{{ output.output -}}\n</output>\n{%- else -%}\n<warning>\nThe output of your last command was too long.\nPlease try a different command that produces less output.\nIf you're looking at a file you can try use head, tail or sed to view a smaller number of lines selectively.\nIf you're using grep or find and it produced too much output, you can use a more selective search pattern.\nIf you really need to see something from the full command's output, you can redirect output to a file and then search in that file.\n</warning>\n<output_head>\n{{ output.output[:5000] }}\n</output_head>\n<elided_chars>\n{{ output.output | length - 10000 }} characters elided\n</elided_chars>\n<output_tail>\n{{ output.output[-5000:] }}\n</output_tail>\n{%- endif -%}\n"
+    },
+    "agent": {
+      "cost_limit": 1.0,
+      "instance_template": "## Game Description\n\n{{game_description}}\n\n## General tips about how to play the game\n\n The game details are in this codebase ({{working_dir}}):\n - `docs/`: Game documentation\n - `/logs/`: Past rounds and outcomes (agent runs in `/logs/edits/`, gameplay logs in `/logs/rounds/`)\n\n The game is played in team rounds. You play one round, then a teammate takes over.\n You're scored on total team performance across all rounds.\n\n Each round has a limit of {{step_limit}} steps.\n After you've reached the step limit, you cannot continue working on this task, and we will play the game with your codebase.\n We recommend submitting before you hit the limit to avoid losing work.\n\n Each round starts fresh with no knowledge of previous actions.\n Leave tools, notes, and strategies in the codebase for teammates.\n Use README_agent.md at repository root to pass instructions to your next teammate.\n Document important files, analysis tools, and context.\n\n Improve the bot however you like \u2014 experiment, document, iterate.\n\n IMPORTANT: Store all changes in {{working_dir}} or subdirectories.\n\n Tips:\n\n 1. Check README_agent.md for notes from previous teammates.\n 2. Consider writing analysis scripts for game logs (in `/logs/`) to understand win/loss status and opponent strategies.\n    Write analysis scripts and save them for teammates (mention in README_agent.md).\n 3. You don't *have* to modify anything in your player code.\n    For instance, if your team has been winning, and you think keeping the same strategy is best,\n    feel free to just submit, or put more time towards adding analyses and documentation for your teammates.\n    Of course, you can also try to improve your bot if you think you can do better.\n 4. You can modify *any* part of the codebase, particularly if you think the code is impacting performance negatively.\n 5. You could create tests to ensure your changes or bots are working as expected.\n 6. Testing against previous versions can be helpful for making sure your changes are improvements.\n 7. Examine game logic and documentation for clarity, but modifying game logic won't affect your rating.\n 8. Remember `/logs/` is outside your working directory when writing analyses.\n\n## Environment Details\n\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful command examples\n\n### Create a new file:\n\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\nNote: You cannot combine this heredoc usage with other commands through the use of `&&` or `||`.\n\n### Edit files with sed:\n\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n## Submission\n\nWhen you've completed your work (reading, editing, testing), and cannot make further progress,\nrun exactly `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` to submit your work.\nYou cannot continue working in any way on this task after submitting.\n",
+      "step_limit": 30,
+      "system_template": "You are a helpful assistant interacting continuously with a computer by issuing bash commands.\nYou'll be editing a codebase to play a programming game.\n\nYou issue ONE bash command at a time using the bash tool, see its result, then issue your next command.\nDirectory and environment changes are not persistent: every command runs in a fresh subshell, so chain\ncommands with `&&` or prefix them (e.g. `cd /path && ...`) when needed.\n\nWhen you have finished your work for this round, submit by running exactly:\n`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`\non its own (do not combine it with other commands). After submitting you cannot continue working this round.\n"
+    },
+    "initial_workspace_files": [
+      "README.md",
+      "docs/rules.md",
+      "example_observation.json",
+      "market_params.json",
+      "trader.py"
+    ],
+    "visible_market_keys": [
+      "conversions",
+      "limits",
+      "n_steps",
+      "symbols"
+    ],
+    "trusted_market_keys": [
+      "conversions",
+      "engine_version",
+      "limits",
+      "symbols"
+    ],
+    "coordinator_execution_env": [
+      "MARKETCLASH_DISK_WORKSPACES=1",
+      "MARKETCLASH_MIN_FREE_GIB=30",
+      "MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT=2",
+      "MARKETCLASH_CONTAINER_SLOTS=3"
+    ],
+    "example_actual_prompt": {
+      "path": "/opt/marketclash-generalization/grid-r3-fourcore/runs/budget-D41-k4-r25-t35-rep00/rounds/01/players/p2",
+      "prompt_says_past_agent_runs_in_logs_edits": true,
+      "prompt_says_commands_can_be_installed": true,
+      "prompt_says_examine_game_logic": true,
+      "prompt_explicitly_says_no_engine": true,
+      "prompt_supervision_rule": true
+    },
+    "saved_actor_phases": 57,
+    "queue_halted": {
+      "error": "HTTP 502: {\"error\":{\"message\":\"Provider returned error\",\"code\":502,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"inference error\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"<redacted>\"}",
+      "run_id": "budget-D41-k4-r15-t20-rep01",
+      "utc": "2026-11-29T14:16:53.868874+00:00"
+    }
+  },
+  "twocore": {
+    "utc": "2026-11-29T16:13:33.750522+00:00",
+    "node": "twocore",
+    "source_hashes_checked": 42,
+    "source_mismatches": [],
+    "jobs": 18,
+    "config": {
+      "batch_id": "2026-11-29-d41-budget-grid-r3",
+      "mini_version": "2.4.2",
+      "steps": 1000,
+      "decision_timeout": 0.5,
+      "development_seed_count": 32,
+      "transport_retries": 1,
+      "execution_controls": {
+        "container_slots_by_node": {
+          "fourcore": 3,
+          "primary": 24,
+          "twocore": 1
+        },
+        "disk_workspace_required": true,
+        "editor_root_read_only": true,
+        "fresh_attempts_only": true,
+        "observation_max_characters": 10000,
+        "ramp_after_first_round": true,
+        "stop_queue_on_failure": true,
+        "supervised_commands": true,
+        "terminal_timeout_seconds": 30
+      },
+      "images": {
+        "coordinator": "sha256:a9f2d25808e98d02f0303d366dca10a51a4c731d7ee5d6a1c7939b361ee4f81d",
+        "editor": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+        "runner": "sha256:ece1a63058c860edf37dd316fdfffae6f0008a6f0f08129867fe7a59efc9d5c3"
+      }
+    },
+    "model": {
+      "model_class": "openrouter",
+      "model_kwargs": {
+        "provider": {
+          "allow_fallbacks": false,
+          "only": [
+            "deepinfra/fp8"
+          ],
+          "require_parameters": true
+        },
+        "reasoning": {
+          "effort": "low"
+        }
+      },
+      "model_name": "deepseek/deepseek-v4.1-flash",
+      "observation_template": "{% if output.exception_info -%}\n<exception>{{output.exception_info}}</exception>\n{% endif -%}\n<limit_note>This is the output of step {{n_model_calls}} ({{step_limit}} limit). You've used {{model_cost | round(2)}} USD ({{cost_limit}} USD limit).</limit_note>\n<returncode>{{output.returncode}}</returncode>\n{% if output.output | length < 10000 -%}\n<output>\n{{ output.output -}}\n</output>\n{%- else -%}\n<warning>\nThe output of your last command was too long.\nPlease try a different command that produces less output.\nIf you're looking at a file you can try use head, tail or sed to view a smaller number of lines selectively.\nIf you're using grep or find and it produced too much output, you can use a more selective search pattern.\nIf you really need to see something from the full command's output, you can redirect output to a file and then search in that file.\n</warning>\n<output_head>\n{{ output.output[:5000] }}\n</output_head>\n<elided_chars>\n{{ output.output | length - 10000 }} characters elided\n</elided_chars>\n<output_tail>\n{{ output.output[-5000:] }}\n</output_tail>\n{%- endif -%}\n"
+    },
+    "agent": {
+      "cost_limit": 1.0,
+      "instance_template": "## Game Description\n\n{{game_description}}\n\n## General tips about how to play the game\n\n The game details are in this codebase ({{working_dir}}):\n - `docs/`: Game documentation\n - `/logs/`: Past rounds and outcomes (agent runs in `/logs/edits/`, gameplay logs in `/logs/rounds/`)\n\n The game is played in team rounds. You play one round, then a teammate takes over.\n You're scored on total team performance across all rounds.\n\n Each round has a limit of {{step_limit}} steps.\n After you've reached the step limit, you cannot continue working on this task, and we will play the game with your codebase.\n We recommend submitting before you hit the limit to avoid losing work.\n\n Each round starts fresh with no knowledge of previous actions.\n Leave tools, notes, and strategies in the codebase for teammates.\n Use README_agent.md at repository root to pass instructions to your next teammate.\n Document important files, analysis tools, and context.\n\n Improve the bot however you like \u2014 experiment, document, iterate.\n\n IMPORTANT: Store all changes in {{working_dir}} or subdirectories.\n\n Tips:\n\n 1. Check README_agent.md for notes from previous teammates.\n 2. Consider writing analysis scripts for game logs (in `/logs/`) to understand win/loss status and opponent strategies.\n    Write analysis scripts and save them for teammates (mention in README_agent.md).\n 3. You don't *have* to modify anything in your player code.\n    For instance, if your team has been winning, and you think keeping the same strategy is best,\n    feel free to just submit, or put more time towards adding analyses and documentation for your teammates.\n    Of course, you can also try to improve your bot if you think you can do better.\n 4. You can modify *any* part of the codebase, particularly if you think the code is impacting performance negatively.\n 5. You could create tests to ensure your changes or bots are working as expected.\n 6. Testing against previous versions can be helpful for making sure your changes are improvements.\n 7. Examine game logic and documentation for clarity, but modifying game logic won't affect your rating.\n 8. Remember `/logs/` is outside your working directory when writing analyses.\n\n## Environment Details\n\n- You have a full Linux shell environment\n- Always use non-interactive flags (-y, -f) for commands\n- Avoid interactive tools like vi, nano, or any that require user input\n- If a command isn't available, you can install it\n\n## Useful command examples\n\n### Create a new file:\n\n```bash\ncat <<'EOF' > newfile.py\nimport numpy as np\nhello = \"world\"\nprint(hello)\nEOF\n```\n\nNote: You cannot combine this heredoc usage with other commands through the use of `&&` or `||`.\n\n### Edit files with sed:\n\n```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n## Submission\n\nWhen you've completed your work (reading, editing, testing), and cannot make further progress,\nrun exactly `echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT` to submit your work.\nYou cannot continue working in any way on this task after submitting.\n",
+      "step_limit": 30,
+      "system_template": "You are a helpful assistant interacting continuously with a computer by issuing bash commands.\nYou'll be editing a codebase to play a programming game.\n\nYou issue ONE bash command at a time using the bash tool, see its result, then issue your next command.\nDirectory and environment changes are not persistent: every command runs in a fresh subshell, so chain\ncommands with `&&` or prefix them (e.g. `cd /path && ...`) when needed.\n\nWhen you have finished your work for this round, submit by running exactly:\n`echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT`\non its own (do not combine it with other commands). After submitting you cannot continue working this round.\n"
+    },
+    "initial_workspace_files": [
+      "README.md",
+      "docs/rules.md",
+      "example_observation.json",
+      "market_params.json",
+      "trader.py"
+    ],
+    "visible_market_keys": [
+      "conversions",
+      "limits",
+      "n_steps",
+      "symbols"
+    ],
+    "trusted_market_keys": [
+      "conversions",
+      "engine_version",
+      "limits",
+      "symbols"
+    ],
+    "coordinator_execution_env": null,
+    "example_actual_prompt": {
+      "path": "/opt/marketclash-generalization/grid-r3-twocore/runs/budget-D41-k4-r25-t25-rep00/rounds/02/players/p1",
+      "prompt_says_past_agent_runs_in_logs_edits": true,
+      "prompt_says_commands_can_be_installed": true,
+      "prompt_says_examine_game_logic": true,
+      "prompt_explicitly_says_no_engine": true,
+      "prompt_supervision_rule": true
+    },
+    "saved_actor_phases": 11,
+    "queue_halted": {
+      "error": "HTTP 503: {\"error\":{\"message\":\"Provider returned error\",\"code\":503,\"metadata\":{\"raw\":\"{\\\"error\\\":{\\\"message\\\":\\\"Model `deepseek-ai/DeepSeek-V4.1-Flash` is not ready to serve requests yet. The deployment may still be starting up or is not fully provisioned. Please retry shortly.\\\",\\\"type\\\":\\\"api_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\",\"provider_name\":\"DeepInfra\",\"is_byok\":false}},\"user_id\":\"<redacted>\"}",
+      "run_id": "budget-D41-k4-r25-t25-rep00",
+      "utc": "2026-11-29T14:12:26.305712+00:00"
+    }
+  }
+}

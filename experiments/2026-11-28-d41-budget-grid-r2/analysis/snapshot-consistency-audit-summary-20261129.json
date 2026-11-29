@@ -1,0 +1,89 @@
+{
+  "utc": "2026-11-29T10:30:32.991700+00:00",
+  "completed_runs_audited": 27,
+  "snapshots_audited": 1788,
+  "development_trajectories_scanned": 1680,
+  "complete_archives_verified": 20,
+  "snapshot_hash_failures": 0,
+  "archive_read_failures": 0,
+  "git_comparison_unavailable": 0,
+  "trader_syntax_failures": 0,
+  "trader_git_differences": 0,
+  "different_tracked_files": 14,
+  "different_phases": 13,
+  "different_runs": 6,
+  "async_command_candidate_phases": 424,
+  "last_async_or_timeout_candidate_phases": 119,
+  "metrics_rounds_checked": 447,
+  "invalid_completed_runs": [
+    {
+      "node": "primary",
+      "run_id": "budget-D41-k4-r20-t40-rep00",
+      "rounds_checked": 21,
+      "permission_failure_bot_days": 5376,
+      "total_bot_days": 5376
+    },
+    {
+      "node": "primary",
+      "run_id": "budget-D41-k4-r25-t30-rep00",
+      "rounds_checked": 26,
+      "permission_failure_bot_days": 6656,
+      "total_bot_days": 6656
+    },
+    {
+      "node": "primary",
+      "run_id": "budget-D41-k4-r25-t40-rep00",
+      "rounds_checked": 26,
+      "permission_failure_bot_days": 6656,
+      "total_bot_days": 6656
+    },
+    {
+      "node": "primary",
+      "run_id": "budget-D41-k4-r10-t40-rep01",
+      "rounds_checked": 11,
+      "permission_failure_bot_days": 2816,
+      "total_bot_days": 2816
+    },
+    {
+      "node": "primary",
+      "run_id": "budget-D41-k4-r20-t25-rep01",
+      "rounds_checked": 21,
+      "permission_failure_bot_days": 5376,
+      "total_bot_days": 5376
+    },
+    {
+      "node": "primary",
+      "run_id": "budget-D41-k4-r10-t25-rep01",
+      "rounds_checked": 11,
+      "permission_failure_bot_days": 2816,
+      "total_bot_days": 2816
+    },
+    {
+      "node": "primary",
+      "run_id": "budget-D41-k4-r25-t20-rep01",
+      "rounds_checked": 26,
+      "permission_failure_bot_days": 6656,
+      "total_bot_days": 6656
+    },
+    {
+      "node": "primary",
+      "run_id": "budget-D41-k4-r20-t30-rep01",
+      "rounds_checked": 21,
+      "permission_failure_bot_days": 5376,
+      "total_bot_days": 5376
+    },
+    {
+      "node": "primary",
+      "run_id": "budget-D41-k4-r25-t30-rep01",
+      "rounds_checked": 26,
+      "permission_failure_bot_days": 6656,
+      "total_bot_days": 6656
+    }
+  ],
+  "non_permission_failure_completed_runs": 18,
+  "invalid_active_primary_runs_stopped": 12,
+  "historical_process_lists_available": false,
+  "raw_results_deleted": false,
+  "trader_python_files_parsed": 1788,
+  "permission_failure_bot_days": 48384
+}

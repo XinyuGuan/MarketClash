@@ -1,0 +1,288 @@
+{
+  "checked_on": "2026-11-28",
+  "mini_swe_agent_version": "2.4.2",
+  "design_sha256": "21700d84a3ec1c32ffcccba7b933dbd262f93ccd3f48ff4a780975d96c8e451d",
+  "scope": "Config validation only; no model calls or simulated days. All 35 step overrides accepted by installed AgentConfig.",
+  "conditions": [
+    {
+      "id": "budget-D41-k4-r5-t15",
+      "rounds": 5,
+      "step_limit": 15,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "5b89e9770fd3fc5e9168bf082dd27e32fc41aa1137ff6db7ffae7e187bb2d4cd"
+    },
+    {
+      "id": "budget-D41-k4-r5-t20",
+      "rounds": 5,
+      "step_limit": 20,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "e2fae0ffa58696a067f75eeb9e5c83d6c2b2e8fc1130b6c4f7b289d44c5b3837"
+    },
+    {
+      "id": "budget-D41-k4-r5-t25",
+      "rounds": 5,
+      "step_limit": 25,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "1e18e710ac3e3c1f790ffbe62cf4c61fab4546d844c89fc06c88cf551aaff83e"
+    },
+    {
+      "id": "budget-D41-k4-r5-t30",
+      "rounds": 5,
+      "step_limit": 30,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "926d712987fe8cb3cd9e9ef830c1befb4cfbb587e2b9e6460299b84b6fa2dbc7"
+    },
+    {
+      "id": "budget-D41-k4-r5-t35",
+      "rounds": 5,
+      "step_limit": 35,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "4d1802c9c4115ec7b1b854c84d40b8d11781451808ae86b1a8e390b912ae6d22"
+    },
+    {
+      "id": "budget-D41-k4-r5-t40",
+      "rounds": 5,
+      "step_limit": 40,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "825b335bb9e438a5fa08e13513a677e7de7b65162cc207154aea37873c7b67f0"
+    },
+    {
+      "id": "budget-D41-k4-r5-t45",
+      "rounds": 5,
+      "step_limit": 45,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "7116d5fb1bdbb2db1e5998193776e5584b361061d4bc9728e8efd3469b4aa9db"
+    },
+    {
+      "id": "budget-D41-k4-r10-t15",
+      "rounds": 10,
+      "step_limit": 15,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "5b89e9770fd3fc5e9168bf082dd27e32fc41aa1137ff6db7ffae7e187bb2d4cd"
+    },
+    {
+      "id": "budget-D41-k4-r10-t20",
+      "rounds": 10,
+      "step_limit": 20,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "e2fae0ffa58696a067f75eeb9e5c83d6c2b2e8fc1130b6c4f7b289d44c5b3837"
+    },
+    {
+      "id": "budget-D41-k4-r10-t25",
+      "rounds": 10,
+      "step_limit": 25,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "1e18e710ac3e3c1f790ffbe62cf4c61fab4546d844c89fc06c88cf551aaff83e"
+    },
+    {
+      "id": "budget-D41-k4-r10-t30",
+      "rounds": 10,
+      "step_limit": 30,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "926d712987fe8cb3cd9e9ef830c1befb4cfbb587e2b9e6460299b84b6fa2dbc7"
+    },
+    {
+      "id": "budget-D41-k4-r10-t35",
+      "rounds": 10,
+      "step_limit": 35,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "4d1802c9c4115ec7b1b854c84d40b8d11781451808ae86b1a8e390b912ae6d22"
+    },
+    {
+      "id": "budget-D41-k4-r10-t40",
+      "rounds": 10,
+      "step_limit": 40,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "825b335bb9e438a5fa08e13513a677e7de7b65162cc207154aea37873c7b67f0"
+    },
+    {
+      "id": "budget-D41-k4-r10-t45",
+      "rounds": 10,
+      "step_limit": 45,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "7116d5fb1bdbb2db1e5998193776e5584b361061d4bc9728e8efd3469b4aa9db"
+    },
+    {
+      "id": "budget-D41-k4-r15-t15",
+      "rounds": 15,
+      "step_limit": 15,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "5b89e9770fd3fc5e9168bf082dd27e32fc41aa1137ff6db7ffae7e187bb2d4cd"
+    },
+    {
+      "id": "budget-D41-k4-r15-t20",
+      "rounds": 15,
+      "step_limit": 20,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "e2fae0ffa58696a067f75eeb9e5c83d6c2b2e8fc1130b6c4f7b289d44c5b3837"
+    },
+    {
+      "id": "budget-D41-k4-r15-t25",
+      "rounds": 15,
+      "step_limit": 25,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "1e18e710ac3e3c1f790ffbe62cf4c61fab4546d844c89fc06c88cf551aaff83e"
+    },
+    {
+      "id": "budget-D41-k4-r15-t30",
+      "rounds": 15,
+      "step_limit": 30,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": "scale-D41-k4",
+      "resolved_agent_config_sha256": "926d712987fe8cb3cd9e9ef830c1befb4cfbb587e2b9e6460299b84b6fa2dbc7"
+    },
+    {
+      "id": "budget-D41-k4-r15-t35",
+      "rounds": 15,
+      "step_limit": 35,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "4d1802c9c4115ec7b1b854c84d40b8d11781451808ae86b1a8e390b912ae6d22"
+    },
+    {
+      "id": "budget-D41-k4-r15-t40",
+      "rounds": 15,
+      "step_limit": 40,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "825b335bb9e438a5fa08e13513a677e7de7b65162cc207154aea37873c7b67f0"
+    },
+    {
+      "id": "budget-D41-k4-r15-t45",
+      "rounds": 15,
+      "step_limit": 45,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "7116d5fb1bdbb2db1e5998193776e5584b361061d4bc9728e8efd3469b4aa9db"
+    },
+    {
+      "id": "budget-D41-k4-r20-t15",
+      "rounds": 20,
+      "step_limit": 15,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "5b89e9770fd3fc5e9168bf082dd27e32fc41aa1137ff6db7ffae7e187bb2d4cd"
+    },
+    {
+      "id": "budget-D41-k4-r20-t20",
+      "rounds": 20,
+      "step_limit": 20,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "e2fae0ffa58696a067f75eeb9e5c83d6c2b2e8fc1130b6c4f7b289d44c5b3837"
+    },
+    {
+      "id": "budget-D41-k4-r20-t25",
+      "rounds": 20,
+      "step_limit": 25,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "1e18e710ac3e3c1f790ffbe62cf4c61fab4546d844c89fc06c88cf551aaff83e"
+    },
+    {
+      "id": "budget-D41-k4-r20-t30",
+      "rounds": 20,
+      "step_limit": 30,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "926d712987fe8cb3cd9e9ef830c1befb4cfbb587e2b9e6460299b84b6fa2dbc7"
+    },
+    {
+      "id": "budget-D41-k4-r20-t35",
+      "rounds": 20,
+      "step_limit": 35,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "4d1802c9c4115ec7b1b854c84d40b8d11781451808ae86b1a8e390b912ae6d22"
+    },
+    {
+      "id": "budget-D41-k4-r20-t40",
+      "rounds": 20,
+      "step_limit": 40,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "825b335bb9e438a5fa08e13513a677e7de7b65162cc207154aea37873c7b67f0"
+    },
+    {
+      "id": "budget-D41-k4-r20-t45",
+      "rounds": 20,
+      "step_limit": 45,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "7116d5fb1bdbb2db1e5998193776e5584b361061d4bc9728e8efd3469b4aa9db"
+    },
+    {
+      "id": "budget-D41-k4-r25-t15",
+      "rounds": 25,
+      "step_limit": 15,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "5b89e9770fd3fc5e9168bf082dd27e32fc41aa1137ff6db7ffae7e187bb2d4cd"
+    },
+    {
+      "id": "budget-D41-k4-r25-t20",
+      "rounds": 25,
+      "step_limit": 20,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "e2fae0ffa58696a067f75eeb9e5c83d6c2b2e8fc1130b6c4f7b289d44c5b3837"
+    },
+    {
+      "id": "budget-D41-k4-r25-t25",
+      "rounds": 25,
+      "step_limit": 25,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "1e18e710ac3e3c1f790ffbe62cf4c61fab4546d844c89fc06c88cf551aaff83e"
+    },
+    {
+      "id": "budget-D41-k4-r25-t30",
+      "rounds": 25,
+      "step_limit": 30,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "926d712987fe8cb3cd9e9ef830c1befb4cfbb587e2b9e6460299b84b6fa2dbc7"
+    },
+    {
+      "id": "budget-D41-k4-r25-t35",
+      "rounds": 25,
+      "step_limit": 35,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "4d1802c9c4115ec7b1b854c84d40b8d11781451808ae86b1a8e390b912ae6d22"
+    },
+    {
+      "id": "budget-D41-k4-r25-t40",
+      "rounds": 25,
+      "step_limit": 40,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "825b335bb9e438a5fa08e13513a677e7de7b65162cc207154aea37873c7b67f0"
+    },
+    {
+      "id": "budget-D41-k4-r25-t45",
+      "rounds": 25,
+      "step_limit": 45,
+      "cost_limit": 1.0,
+      "reuse_formal_condition": null,
+      "resolved_agent_config_sha256": "7116d5fb1bdbb2db1e5998193776e5584b361061d4bc9728e8efd3469b4aa9db"
+    }
+  ]
+}

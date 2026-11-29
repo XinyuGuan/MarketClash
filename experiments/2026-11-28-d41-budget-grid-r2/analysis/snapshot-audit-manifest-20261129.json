@@ -1,0 +1,116 @@
+{
+  "primary": [
+    {
+      "run_id": "budget-D41-k4-r10-t25-rep00",
+      "rounds": 10
+    },
+    {
+      "run_id": "budget-D41-k4-r15-t25-rep00",
+      "rounds": 15
+    },
+    {
+      "run_id": "budget-D41-k4-r25-t35-rep00",
+      "rounds": 25
+    },
+    {
+      "run_id": "budget-D41-k4-r5-t35-rep00",
+      "rounds": 5
+    },
+    {
+      "run_id": "budget-D41-k4-r5-t30-rep00",
+      "rounds": 5
+    },
+    {
+      "run_id": "budget-D41-k4-r20-t30-rep00",
+      "rounds": 20
+    },
+    {
+      "run_id": "budget-D41-k4-r5-t40-rep00",
+      "rounds": 5
+    },
+    {
+      "run_id": "budget-D41-k4-r25-t20-rep00",
+      "rounds": 25
+    },
+    {
+      "run_id": "budget-D41-k4-r20-t40-rep00",
+      "rounds": 20
+    },
+    {
+      "run_id": "budget-D41-k4-r25-t30-rep00",
+      "rounds": 25
+    },
+    {
+      "run_id": "budget-D41-k4-r20-t35-rep00",
+      "rounds": 20
+    },
+    {
+      "run_id": "budget-D41-k4-r25-t40-rep00",
+      "rounds": 25
+    },
+    {
+      "run_id": "budget-D41-k4-r25-t25-rep01",
+      "rounds": 25
+    },
+    {
+      "run_id": "budget-D41-k4-r15-t30-rep01",
+      "rounds": 15
+    },
+    {
+      "run_id": "budget-D41-k4-r10-t40-rep01",
+      "rounds": 10
+    },
+    {
+      "run_id": "budget-D41-k4-r20-t25-rep01",
+      "rounds": 20
+    },
+    {
+      "run_id": "budget-D41-k4-r10-t25-rep01",
+      "rounds": 10
+    },
+    {
+      "run_id": "budget-D41-k4-r25-t20-rep01",
+      "rounds": 25
+    },
+    {
+      "run_id": "budget-D41-k4-r20-t30-rep01",
+      "rounds": 20
+    },
+    {
+      "run_id": "budget-D41-k4-r25-t30-rep01",
+      "rounds": 25
+    }
+  ],
+  "fourcore": [
+    {
+      "run_id": "budget-D41-k4-r15-t30-rep00",
+      "rounds": 15
+    },
+    {
+      "run_id": "budget-D41-k4-r5-t20-rep00",
+      "rounds": 5
+    },
+    {
+      "run_id": "budget-D41-k4-r10-t20-rep00",
+      "rounds": 10
+    },
+    {
+      "run_id": "budget-D41-k4-r10-t35-rep00",
+      "rounds": 10
+    },
+    {
+      "run_id": "budget-D41-k4-r10-t40-rep00",
+      "rounds": 10
+    }
+  ],
+  "twocore": [
+    {
+      "run_id": "budget-D41-k4-r5-t25-rep00",
+      "rounds": 5
+    },
+    {
+      "run_id": "budget-D41-k4-r15-t20-rep00",
+      "rounds": 15
+    }
+  ]
+}

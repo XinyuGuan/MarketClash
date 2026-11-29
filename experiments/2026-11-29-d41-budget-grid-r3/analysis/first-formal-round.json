@@ -1,0 +1,29 @@
+{
+  "simulations": 64,
+  "actors": {
+    "p0": {
+      "min_decisions": 1000,
+      "disabled_days": 0,
+      "fills": 27552,
+      "mean_pnl": 36.30625
+    },
+    "p1": {
+      "min_decisions": 1000,
+      "disabled_days": 0,
+      "fills": 15339,
+      "mean_pnl": 49.4090625
+    },
+    "p2": {
+      "min_decisions": 1000,
+      "disabled_days": 0,
+      "fills": 4639,
+      "mean_pnl": -2.1575
+    },
+    "p3": {
+      "min_decisions": 1000,
+      "disabled_days": 0,
+      "fills": 10233,
+      "mean_pnl": 17.486406249999998
+    }
+  }
+}

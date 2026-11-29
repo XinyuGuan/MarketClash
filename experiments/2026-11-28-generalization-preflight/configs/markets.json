@@ -1,0 +1,1248 @@
+{
+  "schema_version": 2,
+  "status": "proposed_not_simulated",
+  "updated_on": "2026-11-28",
+  "purpose": "实验方案市场矩阵；不是已通过验证或已运行的市场注册表",
+  "evaluation_markets": [
+    "M0",
+    "M1",
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M10",
+    "M11",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+  ],
+  "common": {
+    "steps": 1000,
+    "mark": "fundamental",
+    "rng_mode": "keyed_v1",
+    "evaluation_focal_programs": 2,
+    "evaluation_seat_assignments": 2,
+    "development_focal_programs": "defined_by_training_condition",
+    "development_seat_assignments_per_seed": 2
+  },
+  "budget_seed_counts": {
+    "pilot": 16,
+    "formal": 32,
+    "status": "placeholders_pending_precision_calibration"
+  },
+  "source_files": {
+    "codeclash/arenas/marketclash/markets/multi-pair-v2.json": "2082b61051a8aebfc5ca0a486520e310ee83531c245341cdb63063f69435808e",
+    "codeclash/arenas/marketclash/markets/multi-basket-v2.json": "f585710dc6955c8d42768f19163aa210bcf530f0c78dabeccce196e19a43e79e"
+  },
+  "calibration_policy": "M0–M11保持既有配置；S3–S7复制同一A/B核心并增加同参数独立资产；同名资产参数固定，不按LLM收益重新拟合",
+  "markets": [
+    {
+      "id": "M0",
+      "label": "原市场",
+      "family": "baseline",
+      "change": "反馈干预模块的开发源市场；参数与生态变体的参考配置",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21
+      },
+      "background_total": 42,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M1",
+      "label": "低波动",
+      "family": "parameter",
+      "change": "只改变独立基本价值过程的扩散和跳跃幅度",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21
+      },
+      "background_total": 42,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0,
+              "sigma": 1.0,
+              "jump_sd": 30.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M2",
+      "label": "高波动",
+      "family": "parameter",
+      "change": "只改变独立基本价值过程的扩散和跳跃幅度",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21
+      },
+      "background_total": 42,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0,
+              "sigma": 4.0,
+              "jump_sd": 120.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M3",
+      "label": "低噪声交易频率",
+      "family": "parameter",
+      "change": "只改变噪声交易者下单概率；人数和比例不变",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21
+      },
+      "background_total": 42,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              },
+              "noise": {
+                "rate": 0.15
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              },
+              "noise": {
+                "rate": 0.15
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M4",
+      "label": "高噪声交易频率",
+      "family": "parameter",
+      "change": "只改变噪声交易者下单概率；人数和比例不变",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21
+      },
+      "background_total": 42,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              },
+              "noise": {
+                "rate": 0.6
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              },
+              "noise": {
+                "rate": 0.6
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M5",
+      "label": "低兑换费",
+      "family": "parameter",
+      "change": "只改变每次成功兑换的固定费用；不是每份资产费用",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21
+      },
+      "background_total": 42,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 5
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M6",
+      "label": "高兑换费",
+      "family": "parameter",
+      "change": "只改变每次成功兑换的固定费用；不是每份资产费用",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21
+      },
+      "background_total": 42,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 20
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M7",
+      "label": "背景人数加倍",
+      "family": "ecology",
+      "change": "所有类型人数乘二；类型比例和每人决策参数不变",
+      "background_per_symbol": {
+        "A": 42,
+        "B": 42
+      },
+      "background_total": 84,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=20,mm=4,momentum=6,fundamental=10,informed=2",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=20,mm=4,momentum=6,fundamental=10,informed=2",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M8",
+      "label": "知情交易者更多",
+      "family": "ecology",
+      "change": "每品种21人不变；4名噪声交易者替换为知情交易者",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21
+      },
+      "background_total": 42,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=6,mm=2,momentum=3,fundamental=5,informed=5",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=6,mm=2,momentum=3,fundamental=5,informed=5",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M9",
+      "label": "做市商更多",
+      "family": "ecology",
+      "change": "每品种21人不变；2名噪声交易者替换为做市商",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21
+      },
+      "background_total": 42,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=8,mm=4,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=8,mm=4,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M10",
+      "label": "等价资产对加独立资产",
+      "family": "asset_structure",
+      "change": "保留A/B的1:1兑换，增加独立资产F；F的做市参数取既有basket配置",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21,
+        "F": 21
+      },
+      "background_total": 63,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          },
+          "F": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30,
+            "F": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "M11",
+      "label": "两个独立资产加ETF",
+      "family": "asset_structure",
+      "change": "A/B独立，F=A+B；与M10保持资产标签、各品种背景构成、做市参数和限额一致",
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21,
+        "F": 21
+      },
+      "background_total": 63,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "F": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "F",
+            "basket": {
+              "A": 1,
+              "B": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30,
+            "F": 30
+          }
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "S3",
+      "label": "3资产规模市场",
+      "family": "asset_count",
+      "change": "保留A/B一比一兑换；其余资产独立且同分布；订单总额度随N线性变化，维持每品种机会",
+      "asset_count": 3,
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21,
+        "C1": 21
+      },
+      "background_total": 63,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          },
+          "C1": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30,
+            "C1": 30
+          },
+          "max_order_qty": 10,
+          "max_orders_per_step": 15,
+          "max_open_orders": 30
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "S4",
+      "label": "4资产规模市场",
+      "family": "asset_count",
+      "change": "保留A/B一比一兑换；其余资产独立且同分布；订单总额度随N线性变化，维持每品种机会",
+      "asset_count": 4,
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21,
+        "C1": 21,
+        "C2": 21
+      },
+      "background_total": 84,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          },
+          "C1": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C2": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30,
+            "C1": 30,
+            "C2": 30
+          },
+          "max_order_qty": 10,
+          "max_orders_per_step": 20,
+          "max_open_orders": 40
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "S5",
+      "label": "5资产规模市场",
+      "family": "asset_count",
+      "change": "保留A/B一比一兑换；其余资产独立且同分布；订单总额度随N线性变化，维持每品种机会",
+      "asset_count": 5,
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21,
+        "C1": 21,
+        "C2": 21,
+        "C3": 21
+      },
+      "background_total": 105,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          },
+          "C1": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C2": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C3": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30,
+            "C1": 30,
+            "C2": 30,
+            "C3": 30
+          },
+          "max_order_qty": 10,
+          "max_orders_per_step": 25,
+          "max_open_orders": 50
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "S6",
+      "label": "6资产规模市场",
+      "family": "asset_count",
+      "change": "保留A/B一比一兑换；其余资产独立且同分布；订单总额度随N线性变化，维持每品种机会",
+      "asset_count": 6,
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21,
+        "C1": 21,
+        "C2": 21,
+        "C3": 21,
+        "C4": 21
+      },
+      "background_total": 126,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          },
+          "C1": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C2": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C3": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C4": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30,
+            "C1": 30,
+            "C2": 30,
+            "C3": 30,
+            "C4": 30
+          },
+          "max_order_qty": 10,
+          "max_orders_per_step": 30,
+          "max_open_orders": 60
+        },
+        "engine_version": "multi-v2"
+      }
+    },
+    {
+      "id": "S7",
+      "label": "7资产规模市场",
+      "family": "asset_count",
+      "change": "保留A/B一比一兑换；其余资产独立且同分布；订单总额度随N线性变化，维持每品种机会",
+      "asset_count": 7,
+      "background_per_symbol": {
+        "A": 21,
+        "B": 21,
+        "C1": 21,
+        "C2": 21,
+        "C3": 21,
+        "C4": 21,
+        "C5": 21
+      },
+      "background_total": 147,
+      "params": {
+        "symbols": {
+          "A": {
+            "fundamental": {
+              "kappa": 0.0
+            },
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.8669,
+                "flow_persistence": 0.1458
+              }
+            }
+          },
+          "B": {
+            "same_value_as": "A",
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 0.7866,
+                "flow_persistence": 0.1287
+              }
+            }
+          },
+          "C1": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C2": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C3": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C4": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          },
+          "C5": {
+            "background": "noise=10,mm=2,momentum=3,fundamental=5,informed=1",
+            "traders": {
+              "mm": {
+                "belief_impact": 1.074,
+                "flow_persistence": 0.1615
+              }
+            },
+            "fundamental": {
+              "kappa": 0.0
+            }
+          }
+        },
+        "conversions": [
+          {
+            "symbol": "B",
+            "basket": {
+              "A": 1
+            },
+            "unit": 1,
+            "fee": 10
+          }
+        ],
+        "limits": {
+          "max_position": {
+            "A": 30,
+            "B": 30,
+            "C1": 30,
+            "C2": 30,
+            "C3": 30,
+            "C4": 30,
+            "C5": 30
+          },
+          "max_order_qty": 10,
+          "max_orders_per_step": 35,
+          "max_open_orders": 70
+        },
+        "engine_version": "multi-v2"
+      }
+    }
+  ],
+  "development_markets": {
+    "feedback_anchor": "M0",
+    "population_and_mixture": "S5",
+    "size_native_controls": [
+      "S3",
+      "S4",
+      "S6",
+      "S7"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-28T22:08:48.715431+00:00",
+  "state": "stopped_by_user",
+  "services": {
+    "marketclash-d41-grid.service": "inactive",
+    "marketclash-d41-timing.service": "inactive",
+    "marketclash-d41-calibration.service": "inactive"
+  },
+  "active_experiment_containers": [],
+  "automatic_restart": false
+}

@@ -1,0 +1,232 @@
+{
+  "fourcore": {
+    "node": "fourcore",
+    "utc": "2026-11-29T11:23:04.322277+00:00",
+    "reason": "User authorized fresh 200-run batch; retire previous protocol without deleting evidence",
+    "coordinator_paused": true,
+    "containers": [
+      {
+        "id": "fc0b084a1989edcfd4bdc883ddac6d97085d250cb867cee82e20fc139d118d52",
+        "name": "/mc-gen-sim-abec5c45603f",
+        "image": "sha256:58f3cb2f14d38cd937ebbc814a4a16bae0eb0987d6cc887803f5d25767523841",
+        "state": {
+          "Status": "paused",
+          "Running": true,
+          "Paused": true,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 4093748,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T11:23:00.468577523Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp/mc-generalization-task-e4s2hc_9/input",
+            "Destination": "/input",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp/mc-generalization-task-e4s2hc_9/output",
+            "Destination": "/output",
+            "Mode": "",
+            "RW": true,
+            "Propagation": "rprivate"
+          }
+        ]
+      },
+      {
+        "id": "71d5e661baa632d0a9ede980b7ad9f92f0b5dc09e6d578bd10573afb393e3b91",
+        "name": "/mc-gen-sim-97f822671ae4",
+        "image": "sha256:58f3cb2f14d38cd937ebbc814a4a16bae0eb0987d6cc887803f5d25767523841",
+        "state": {
+          "Status": "paused",
+          "Running": true,
+          "Paused": true,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 4093651,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T11:22:56.073593174Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp/mc-generalization-task-7m1ennli/input",
+            "Destination": "/input",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          },
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp/mc-generalization-task-7m1ennli/output",
+            "Destination": "/output",
+            "Mode": "",
+            "RW": true,
+            "Propagation": "rprivate"
+          }
+        ]
+      },
+      {
+        "id": "411fbe87d8ffa3dcce9e7e1501c99d8e47a774ef09161f80a19814f27a049888",
+        "name": "/minisweagent-3b4bbac2",
+        "image": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+        "state": {
+          "Status": "paused",
+          "Running": true,
+          "Paused": true,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 4085148,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T11:17:22.482015532Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp/mc-visible-elutzfbp/logs",
+            "Destination": "/logs",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          }
+        ]
+      },
+      {
+        "id": "ecdcb097baba33788bc686d8bcb9af2052a33dd4744df5d618ace7ca353b07a8",
+        "name": "/minisweagent-c0f87913",
+        "image": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+        "state": {
+          "Status": "paused",
+          "Running": true,
+          "Paused": true,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 4085134,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T11:17:22.442081528Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp/mc-visible-n6mpulvd/logs",
+            "Destination": "/logs",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          }
+        ]
+      },
+      {
+        "id": "3f236437fdf4d5a2da0c64199bec5d2f39691b74b571d2af183d5172daa120b6",
+        "name": "/minisweagent-25b220e7",
+        "image": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+        "state": {
+          "Status": "paused",
+          "Running": true,
+          "Paused": true,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 4085141,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T11:17:22.453132065Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp/mc-visible-m7de7f48/logs",
+            "Destination": "/logs",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          }
+        ]
+      },
+      {
+        "id": "af8cf853b4cbdb7ddd5bb6feb7681c8ba1fa673e5ce54d0af819356b3818d9cb",
+        "name": "/minisweagent-ab4de4c5",
+        "image": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+        "state": {
+          "Status": "paused",
+          "Running": true,
+          "Paused": true,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 4085108,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T11:17:22.476098352Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp/mc-visible-irglybb4/logs",
+            "Destination": "/logs",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          }
+        ]
+      }
+    ],
+    "service": "failed"
+  },
+  "twocore": {
+    "node": "twocore",
+    "utc": "2026-11-29T11:23:04.441009+00:00",
+    "reason": "User authorized fresh 200-run batch; retire previous protocol without deleting evidence",
+    "coordinator_paused": true,
+    "containers": [
+      {
+        "id": "3138a5dccf3c9b16ea49e5bcbc666d1c67d1a0eafbe7a2a6281bc9142c73150b",
+        "name": "/minisweagent-4fe3a9de",
+        "image": "sha256:ab76d195fb4cabc9d5c621b2b20379ee2f8ddff7192cdaeb1b5b5bebcfed1d4c",
+        "state": {
+          "Status": "paused",
+          "Running": true,
+          "Paused": true,
+          "Restarting": false,
+          "OOMKilled": false,
+          "Dead": false,
+          "Pid": 3722790,
+          "ExitCode": 0,
+          "Error": "",
+          "StartedAt": "2026-11-29T11:18:01.622503654Z",
+          "FinishedAt": "0001-01-01T00:00:00Z"
+        },
+        "mounts": [
+          {
+            "Type": "bind",
+            "Source": "/opt/marketclash-generalization/tmp/mc-visible-kzx43o7x/logs",
+            "Destination": "/logs",
+            "Mode": "ro",
+            "RW": false,
+            "Propagation": "rprivate"
+          }
+        ]
+      }
+    ],
+    "service": "deactivating"
+  }
+}

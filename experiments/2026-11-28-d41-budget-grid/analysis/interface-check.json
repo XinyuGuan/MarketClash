@@ -1,0 +1,106 @@
+{
+  "http_status": 200,
+  "elapsed_seconds": 1.8505520820617676,
+  "model": "deepseek/deepseek-v4.1-flash",
+  "provider": "DeepInfra",
+  "usage": {
+    "prompt_tokens": 318,
+    "completion_tokens": 59,
+    "total_tokens": 377,
+    "cost": 6.93e-05,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 6.93e-05,
+      "upstream_inference_prompt_cost": 4.452e-05,
+      "upstream_inference_completions_cost": 2.478e-05
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 18,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "error": null,
+  "choices": [
+    {
+      "index": 0,
+      "logprobs": null,
+      "finish_reason": "tool_calls",
+      "native_finish_reason": "tool_calls",
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "reasoning": "The user wants me to call bash tool with printf interface_ok. Just do it.",
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call-64e8e3a9-1176-404e-9d29-42967ef87c3c",
+            "function": {
+              "name": "bash",
+              "arguments": "{\"command\": \"printf interface_ok\"}"
+            }
+          }
+        ],
+        "reasoning_details": [
+          {
+            "type": "reasoning.text",
+            "text": "The user wants me to call bash tool with printf interface_ok. Just do it.",
+            "format": "unknown",
+            "index": 0
+          }
+        ]
+      }
+    }
+  ],
+  "request_without_credentials": {
+    "model": "deepseek/deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Interface check only. Call the bash tool with command printf interface_ok. Do not read or modify any file."
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "bash",
+          "description": "Execute a bash command",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "command": {
+                "type": "string",
+                "description": "The bash command to execute"
+              }
+            },
+            "required": [
+              "command"
+            ]
+          }
+        }
+      }
+    ],
+    "usage": {
+      "include": true
+    },
+    "reasoning": {
+      "effort": "low"
+    },
+    "provider": {
+      "only": [
+        "deepinfra/fp8"
+      ],
+      "allow_fallbacks": false,
+      "require_parameters": true
+    }
+  }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "node": "primary",
+    "service": "marketclash-r2-disk-watch-primary",
+    "state": "active",
+    "reserve_gib": 6,
+    "interval_seconds": 30,
+    "automatic_deletion": false,
+    "automatic_pause": false
+  },
+  {
+    "node": "fourcore",
+    "service": "marketclash-r2-disk-watch-fourcore",
+    "state": "active",
+    "reserve_gib": 4,
+    "interval_seconds": 30,
+    "automatic_deletion": false,
+    "automatic_pause": false
+  },
+  {
+    "node": "twocore",
+    "service": "marketclash-r2-disk-watch-twocore",
+    "state": "active",
+    "reserve_gib": 2,
+    "interval_seconds": 30,
+    "automatic_deletion": false,
+    "automatic_pause": false
+  }
+]

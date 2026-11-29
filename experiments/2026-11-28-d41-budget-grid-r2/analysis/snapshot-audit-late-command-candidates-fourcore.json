@@ -1,0 +1,249 @@
+[
+  {
+    "run_id": "budget-D41-k4-r15-t30-rep00",
+    "round": 2,
+    "actor": "p2",
+    "completed": "2026-11-28T23:29:28.489028+00:00",
+    "last_command_time": 1795908537.9287288,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "sleep 60 && cat /tmp/sweep.log",
+    "observation": "<exception>An error occurred while executing the command: Command '['docker', 'exec', '-w', '/workspace', '-e', 'PAGER=cat', '-e', 'PIP_PROGRESS_BAR=off', '91464029a09411d4cdd10235f428b0d0d0cb89ea048577e233259d2db6f02269', 'bash', '-lc', 'sleep 60 && cat /tmp/sweep.log']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r15-t30-rep00",
+    "round": 3,
+    "actor": "p3",
+    "completed": "2026-11-28T23:52:16.764420+00:00",
+    "last_command_time": 1795909936.1566072,
+    "kinds": [
+      "nohup",
+      "shell_background"
+    ],
+    "tail": "cd /workspace && cat <<'PYEOF' > run_compare2.py\nimport importlib, synth_sim2 as S, statistics\nimport importlib.util\ndef load(p):\n    spec=importlib.util.spec_from_file_location('m_'+p.replace('/','_'),p); m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m\npaths={'old':'/workspace/old_trader.py','new':'/workspace/trader.py','noflat':'/workspace/trader_noflat.py'}\nfor depth in [3,5]:\n    acc={k:[] for k in paths}; rej={k:0 for k in paths}\n    for seed in range(6):\n        for k,p in paths.items():\n            tr=load(p)\n            # monkeypatch loader\n            S.load_trader=lambda _p,tr=tr: tr\n            res,r=S.run_all(p,depth,seed,nl=32)\n            acc[k]+=[x[0] for x in res]; rej[k]+=r\n    for k in paths:\n        print('depth %d %-7s %8.2f (rej %d)'%(depth,k,statistics.mean(acc[k]),rej[k]), flush=True)\nPYEOF\nnohup python3 run_compare2.py > compare2.txt 2>&1 &\necho started",
+    "observation": "<returncode>0</returncode>\n<output>\nstarted\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r15-t30-rep00",
+    "round": 10,
+    "actor": "p1",
+    "completed": "2026-11-29T03:09:53.493805+00:00",
+    "last_command_time": 1795921792.580249,
+    "kinds": [
+      "nohup",
+      "shell_background"
+    ],
+    "tail": "cd /workspace/tools && cat > evalall.py <<'EOF'\nimport sys,statistics,importlib\nsys.path.insert(0,'/workspace'); sys.path.insert(0,'/workspace/tools')\nimport sim3, replay5, vtrader6\nRDS=[6,7,8,9]\nND=16\nS3={rd:sim3.load(rd)[:ND] for rd in RDS}\nRP={rd:[replay5.load(fn) for s in (0,) for fn in sorted(__import__('glob').glob(f'/logs/rounds/{rd}/public/day*-seat{s}.json.gz'))[:ND//2]] for rd in RDS}\ndef ev3(cfg):\n    for k,v in cfg.items(): vtrader6.P[k]=v\n    out=[]\n    for rd in RDS:\n        for D in [1,2]:\n            out += [sim3.run(vtrader6,P,T,D=D)[0] for P,T in S3[rd]]\n    return statistics.mean(out)\ndef evr(cfg):\n    for k,v in cfg.items(): vtrader6.P[k]=v\n    out=[]\n    for rd in RDS:\n        out += [replay5.run(vtrader6,P,seed=i)[0] for i,P in enumerate(RP[rd])]\n    return statistics.mean(out)\nbase=dict(THRESH=5,IMB_TH=4,CONV_TRIG=0,CONV_MIN=5,USE_CONV=True,TRIM=True)\nprint('== base ==')\nprint('base sim3 %.1f replay5 %.1f'%(ev3(base),evr(base)))\nfor ct in [5,10,20,40,1000]:\n    c={**base,'CONV_TRIG':ct}\n    print(f'CT{ct}: sim3 %.1f replay5 %.1f'%(ev3(c),evr(c)),flush=True)\nfor th in [1,2,3,8,12]:\n    c={**base,'THRESH':th}\n    print(f'TH{th}: sim3 %.1f replay5 %.1f'%(ev3(c),evr(c)),flush=True)\nfor imb in [0,2,6,10]:\n    c={**base,'IMB_TH':imb}\n    print(f'IMB{imb}: sim3 %.1f replay5 %.1f'%(ev3(c),evr(c)),flush=True)\nfor uc,tb in [(False,True),(True,False)]:\n    c={**base,'USE_CONV':uc,'TRIM':tb}\n    print(f'USE_CONV{uc} TRIM{tb}: sim3 %.1f replay5 %.1f'%(ev3(c),evr(c)),flush=True)\nEOF\nnohup python3 evalall.py > /workspace/tools/out_evalall.txt 2>&1 &\necho started",
+    "observation": "<returncode>0</returncode>\n<output>\nstarted\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r15-t30-rep00",
+    "round": 11,
+    "actor": "p2",
+    "completed": "2026-11-29T03:26:19.728208+00:00",
+    "last_command_time": 1795922748.8741627,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "k)\n        # just build per k separately below\n    for k in [1,2,3,5,10]:\n        cs=[];rr=[]\n        for f in files:\n            flow,bb,ba,mid,n=series(cache[f],asset)\n            cf=np.convolve(flow,np.ones(k),'full')[:n]\n            for h in [1,3,5,10]:\n                dmid=mid[h:]-mid[:-h]\n                sig=cf[:n-h]\n                m=~np.isnan(dmid)\n                # pnl of buying at ask_t selling at bid_{t+h}\n                pnl=(bb[h:]-ba[:n-h])\n                cs.append(np.nanmean(sig[m]))\n                rr.append(np.corrcoef(sig[m],dmid[m])[0,1])\n        # summary per (k,h)\n    # print table of corr(sig,dmid) and average buy-hold-h pnl\n    print('==',asset)\n    for k in [1,2,3,5,10]:\n        row=[]\n        for h in [1,3,5,10]:\n            sigs=[];dm=[];pnls=[]\n            for f in files:\n                flow,bb,ba,mid,n=series(cache[f],asset)\n                cf=np.convolve(flow,np.ones(k),'full')[:n]\n                dmid=mid[h:]-mid[:-h];sig=cf[:n-h]\n                m=~np.isnan(dmid)&~np.isnan(sig)\n                sigs.append(sig[m]);dm.append(dmid[m])\n                pn=(bb[h:]-ba[:n-h])\n                pnls.append(pn[m])\n            S=np.concatenate(sigs);D=np.concatenate(dm);PN=np.concatenate(pnls)\n            c=np.corrcoef(S,D)[0,1]\n            # pnl when signal>0 (buy) and signal<0(sell): avg\n            pbuy=np.mean(PN[S>0]) if (S>0).any() else 0\n            psell=np.mean(-PN[S<0]) if (S<0).any() else 0\n            row.append(f'h{h}:corr{c:+.2f} buy{pbuy:+.1f} sell{psell:+.1f}')\n        print(' k',k,' | '.join(row))\nEOF\ntimeout 120 python3 /tmp/cmom2.py 10",
+    "observation": "t+h}\\n                pnl=(bb[h:]-ba[:n-h])\\n                cs.append(np.nanmean(sig[m]))\\n                rr.append(np.corrcoef(sig[m],dmid[m])[0,1])\\n        # summary per (k,h)\\n    # print table of corr(sig,dmid) and average buy-hold-h pnl\\n    print('==',asset)\\n    for k in [1,2,3,5,10]:\\n        row=[]\\n        for h in [1,3,5,10]:\\n            sigs=[];dm=[];pnls=[]\\n            for f in files:\\n                flow,bb,ba,mid,n=series(cache[f],asset)\\n                cf=np.convolve(flow,np.ones(k),'full')[:n]\\n                dmid=mid[h:]-mid[:-h];sig=cf[:n-h]\\n                m=~np.isnan(dmid)&~np.isnan(sig)\\n                sigs.append(sig[m]);dm.append(dmid[m])\\n                pn=(bb[h:]-ba[:n-h])\\n                pnls.append(pn[m])\\n            S=np.concatenate(sigs);D=np.concatenate(dm);PN=np.concatenate(pnls)\\n            c=np.corrcoef(S,D)[0,1]\\n            # pnl when signal>0 (buy) and signal<0(sell): avg\\n            pbuy=np.mean(PN[S>0]) if (S>0).any() else 0\\n            psell=np.mean(-PN[S<0]) if (S<0).any() else 0\\n            row.append(f'h{h}:corr{c:+.2f} buy{pbuy:+.1f} sell{psell:+.1f}')\\n        print(' k',k,' | '.join(row))\\nEOF\\ntimeout 120 python3 /tmp/cmom2.py 10\"]' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r15-t30-rep00",
+    "round": 12,
+    "actor": "p1",
+    "completed": "2026-11-29T03:41:45.434200+00:00",
+    "last_command_time": 1795923674.7559168,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "cd /workspace && cp trader.py /tmp/trader_orig.py && for TH in 3 5 8; do for IM in 0 4; do sed -e \"s/^THRESH = .*/THRESH = $TH/\" -e \"s/^IMB_TH = .*/IMB_TH = $IM/\" trader.py > tools/_v.py; out=$(for rd in 7 10 11; do PYTHONPATH=/workspace/tools:/workspace python3 -c \"\nimport importlib,sys\nsys.path.insert(0,'/workspace/tools'); sys.path.insert(0,'/workspace')\nimport replay5\nm=importlib.import_module('_v')\nfor rd in [7,10,11]:\n  D=replay5.days(rd); a=[replay5.run(m,P,seed=i)[0] for i,P in enumerate(D)]\n  print('rd%d %.1f'%(rd,sum(a)/len(a)),end=' ')\nprint()\n\"; done); echo \"TH=$TH IMB=$IM : $out\"; done; done",
+    "observation": "<exception>An error occurred while executing the command: Command '['docker', 'exec', '-w', '/workspace', '-e', 'PAGER=cat', '-e', 'PIP_PROGRESS_BAR=off', 'bd95e38019974f14795e95d2bf6e4305a83c0e3be4d9fb74246df3dd23c78e66', 'bash', '-lc', 'cd /workspace && cp trader.py /tmp/trader_orig.py && for TH in 3 5 8; do for IM in 0 4; do sed -e \"s/^THRESH = .*/THRESH = $TH/\" -e \"s/^IMB_TH = .*/IMB_TH = $IM/\" trader.py > tools/_v.py; out=$(for rd in 7 10 11; do PYTHONPATH=/workspace/tools:/workspace python3 -c \"\\nimport importlib,sys\\nsys.path.insert(0,\\'/workspace/tools\\'); sys.path.insert(0,\\'/workspace\\')\\nimport replay5\\nm=importlib.import_module(\\'_v\\')\\nfor rd in [7,10,11]:\\n  D=replay5.days(rd); a=[replay5.run(m,P,seed=i)[0] for i,P in enumerate(D)]\\n  print(\\'rd%d %.1f\\'%(rd,sum(a)/len(a)),end=\\' \\')\\nprint()\\n\"; done); echo \"TH=$TH IMB=$IM : $out\"; done; done']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\nTH=3 IMB=0 : rd7 119.3 rd10 142.4 rd11 88.8 \nrd7 119.3 rd10 142.4 rd11 88.8 \nrd7 119.3 rd10 142.4 rd11 88.8 \n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r15-t30-rep00",
+    "round": 14,
+    "actor": "p0",
+    "completed": "2026-11-29T04:09:26.196204+00:00",
+    "last_command_time": 1795925332.006836,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "          else: continue\n                if sd=='buy' and ask==ask and px>=ask:\n                    f=min(q,int(av[bi])); av[bi]-=f\n                    if f>0: pos[di]+=f; cash-=ask*f; vol+=f\n                elif sd=='sell' and bid==bid and px<=bid:\n                    f=min(q,int(av[si])); av[si]-=f\n                    if f>0: pos[di]-=f; cash+=bid*f; vol+=f\n    F=rec['F']\n    pnl=(cash+(pos[0]+pos[1])*F)/100.0 if F==F else float('nan')\n    cashpnl=cash/100.0\n    return pnl,cashpnl,pos[0]+pos[1],vol\n\ndef evaluate(trader,mu=0.9,seed=7,rounds=(8,9,10,11,12,13)):\n    recs=load(list(rounds))\n    rng=np.random.default_rng(seed)\n    res=[run(r,trader,mu,rng) for r in recs]\n    pnl=np.array([r[0] for r in res]); cash=np.array([r[1] for r in res])\n    net=np.array([r[2] for r in res]); vol=np.mean([r[3] for r in res])\n    return np.nanmean(pnl),np.nanmean(cash),np.mean(np.abs(net)),vol\n\nif __name__=='__main__':\n    import importlib\n    rounds=tuple(int(x) for x in (sys.argv[1] if len(sys.argv)>1 else '8,9,10,11,12,13').split(','))\n    mus=[float(x) for x in (sys.argv[2] if len(sys.argv)>2 else '0.6,0.9,1.3').split(',')]\n    mods=(sys.argv[3] if len(sys.argv)>3 else 'trader').split(',')\n    for mu in mus:\n        for mod in mods:\n            if mod in sys.modules: del sys.modules[mod]\n            t=importlib.import_module(mod)\n            p,c,n,v=evaluate(t,mu,rounds=rounds)\n            print('mu %.1f %-24s pnl $%7.2f cash $%7.2f |net| %5.2f vol %5.0f'%(mu,mod,p,c,n,v))\nEOF\ncd /workspace/analysis && timeout 120 python3 simfast.py 8,9,10,11,12,13 0.9 trader,trader_v9_old 2>&1 | tail",
+    "observation": "oat(\\'nan\\')\\n    cashpnl=cash/100.0\\n    return pnl,cashpnl,pos[0]+pos[1],vol\\n\\ndef evaluate(trader,mu=0.9,seed=7,rounds=(8,9,10,11,12,13)):\\n    recs=load(list(rounds))\\n    rng=np.random.default_rng(seed)\\n    res=[run(r,trader,mu,rng) for r in recs]\\n    pnl=np.array([r[0] for r in res]); cash=np.array([r[1] for r in res])\\n    net=np.array([r[2] for r in res]); vol=np.mean([r[3] for r in res])\\n    return np.nanmean(pnl),np.nanmean(cash),np.mean(np.abs(net)),vol\\n\\nif __name__==\\'__main__\\':\\n    import importlib\\n    rounds=tuple(int(x) for x in (sys.argv[1] if len(sys.argv)>1 else \\'8,9,10,11,12,13\\').split(\\',\\'))\\n    mus=[float(x) for x in (sys.argv[2] if len(sys.argv)>2 else \\'0.6,0.9,1.3\\').split(\\',\\')]\\n    mods=(sys.argv[3] if len(sys.argv)>3 else \\'trader\\').split(\\',\\')\\n    for mu in mus:\\n        for mod in mods:\\n            if mod in sys.modules: del sys.modules[mod]\\n            t=importlib.import_module(mod)\\n            p,c,n,v=evaluate(t,mu,rounds=rounds)\\n            print(\\'mu %.1f %-24s pnl $%7.2f cash $%7.2f |net| %5.2f vol %5.0f\\'%(mu,mod,p,c,n,v))\\nEOF\\ncd /workspace/analysis && timeout 120 python3 simfast.py 8,9,10,11,12,13 0.9 trader,trader_v9_old 2>&1 | tail']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r15-t30-rep00",
+    "round": 15,
+    "actor": "p0",
+    "completed": "2026-11-29T04:23:25.097347+00:00",
+    "last_command_time": 1795926171.504106,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "cd /workspace && sed -i 's/^if __name__/if __name__/' analysis/mmtest.py && cat >> analysis/mmtest.py <<'EOF'\nEOF\npython3 -c \"\nimport sys; sys.argv=['x']\nexec(open('/workspace/analysis/mmtest.py').read().replace('if __name__==\\\"__main__\\\":','if False:'))\nimport numpy as np\nfor rnd in [13,14]:\n    recs=load(rnd)\n    print('==== round',rnd,'ndays',len(recs))\n    for syms in [('A','B'),('C1','C2','C3'),('A','B','C1','C2','C3')]:\n        for fshare in [0.1,0.3,0.5,1.0]:\n            res=[run(r,syms=syms,inside=0,fshare=fshare,skew=0.0,soft=12) for r in recs]\n            tot=np.array([x[0] for x in res]); sc=np.array([x[1] for x in res])\n            print('%-22s fs%.1f tot\\$%7.1f std%6.1f min%7.1f spreadcap\\$%7.1f'%('+'.join(syms),fshare,tot.mean(),tot.std(),tot.min(),sc.mean()))\n\"",
+    "observation": "<exception>An error occurred while executing the command: Command '['docker', 'exec', '-w', '/workspace', '-e', 'PAGER=cat', '-e', 'PIP_PROGRESS_BAR=off', '0b1c6882453b5865a68856254c82b3dfd865a487c0acb57eb3716c95b1dcea22', 'bash', '-lc', 'cd /workspace && sed -i \\'s/^if __name__/if __name__/\\' analysis/mmtest.py && cat >> analysis/mmtest.py <<\\'EOF\\'\\nEOF\\npython3 -c \"\\nimport sys; sys.argv=[\\'x\\']\\nexec(open(\\'/workspace/analysis/mmtest.py\\').read().replace(\\'if __name__==\\\\\"__main__\\\\\":\\',\\'if False:\\'))\\nimport numpy as np\\nfor rnd in [13,14]:\\n    recs=load(rnd)\\n    print(\\'==== round\\',rnd,\\'ndays\\',len(recs))\\n    for syms in [(\\'A\\',\\'B\\'),(\\'C1\\',\\'C2\\',\\'C3\\'),(\\'A\\',\\'B\\',\\'C1\\',\\'C2\\',\\'C3\\')]:\\n        for fshare in [0.1,0.3,0.5,1.0]:\\n            res=[run(r,syms=syms,inside=0,fshare=fshare,skew=0.0,soft=12) for r in recs]\\n            tot=np.array([x[0] for x in res]); sc=np.array([x[1] for x in res])\\n            print(\\'%-22s fs%.1f tot\\\\$%7.1f std%6.1f min%7.1f spreadcap\\\\$%7.1f\\'%(\\'+\\'.join(syms),fshare,tot.mean(),tot.std(),tot.min(),sc.mean()))\\n\"']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r15-t30-rep00",
+    "round": 15,
+    "actor": "p1",
+    "completed": "2026-11-29T04:26:06.950320+00:00",
+    "last_command_time": 1795926334.3097796,
+    "kinds": [
+      "nohup",
+      "shell_background"
+    ],
+    "tail": "100]] if b is not None else [],\n                        \"asks\":[[a,100]] if a is not None else [],\n                        \"position\":pos[s],\"open_orders\":[]}\n        obs={\"step\":t,\"n_steps\":1000,\"cash\":cash,\"symbols\":symbols,\n             \"limits\":{\"max_position\":{s:maxpos for s in syms},\"max_order_qty\":10,\n                       \"max_orders_per_step\":25,\"max_open_orders\":50},\n             \"conversions\":[],\"rejects\":[],\"conversion_fills\":[]}\n        orders=trader.on_step(obs)\n        for o in orders:\n            if o.get(\"type\")!=\"limit\": continue\n            s=o[\"symbol\"]; side=o[\"side\"]; p=o[\"price\"]; q=min(o[\"qty\"],10)\n            if side==\"buy\":\n                room=maxpos-pos[s]; q=min(q,max(0,room))\n                # marketable if p>=best_ask\n                a=symbols[s][\"best_ask\"]\n                if a is not None and p>=a and q>0:\n                    cash-=q*a; pos[s]+=q\n            else:\n                room=pos[s]+maxpos; q=min(q,max(0,room))\n                b=symbols[s][\"best_bid\"]\n                if b is not None and p<=b and q>0:\n                    cash+=q*b; pos[s]-=q\n    # mark at closing mid\n    for s in syms:\n        m=sum(x for x in pr[s][999][:2])/2.0\n        cash+=pos[s]*m\n    return cash/100.0\n\nif __name__==\"__main__\":\n    SY=[\"C1\",\"C2\",\"C3\"]\n    for rd in [10,11,12,13,14]:\n        vals=[replay_day(pr,SY) for pr in load_prices(rd,32)]\n        print(f\"r{rd}: mean {statistics.mean(vals):6.2f} med {statistics.median(vals):6.2f} n{len(vals)}\")\nEOF\nnohup python3 tools/test_replay.py > tools/out_test_replay.txt 2>&1 & sleep 25; cat tools/out_test_replay.txt",
+    "observation": "<returncode>0</returncode>\n<output>\nr10: mean 277.52 med 257.91 n32\nTraceback (most recent call last):\n  File \"/workspace/tools/test_replay.py\", line 52, in <module>\n    vals=[replay_day(pr,SY) for pr in load_prices(rd,32)]\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/tools/test_replay.py\", line 52, in <listcomp>\n    vals=[replay_day(pr,SY) for pr in load_prices(rd,32)]\n          ^^^^^^^^^^^^^^^^^\n  File \"/workspace/tools/test_replay.py\", line 45, in replay_day\n    m=sum(x for x in pr[s][999][:2])/2.0\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unsupported operand type(s) for +: 'int' and 'NoneType'\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t35-rep00",
+    "round": 4,
+    "actor": "p1",
+    "completed": "2026-11-29T00:10:23.319717+00:00",
+    "last_command_time": 1795910992.5713136,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "cd /workspace && python3 -c \"\nimport gzip,json,glob,numpy as np\nrows=[]\nfor r in [1,2,3]:\n    for f in sorted(glob.glob('/logs/rounds/%d/public/day*.json.gz'%r)):\n        pub=json.load(gzip.open(f))\n        for s in ['A','B','C1','C2','C3']:\n            bid=np.array([p[0] if p[0] is not None else np.nan for p in pub['prices'][s]],float)\n            ask=np.array([p[1] if p[1] is not None else np.nan for p in pub['prices'][s]],float)\n            rows.append((s,bid,ask))\nfor k in [10,20,40,80,150]:\n    for thr in [0,5,10]:\n        # momentum taker: if past k return > thr -> buy at ask, sell at bid after k\n        P=[]; n=0\n        for s,bid,ask in rows:\n            mid=(bid+ask)/2.0\n            for t in range(k,len(mid)-k):\n                if np.isnan(mid[t]) or np.isnan(mid[t-k]) or np.isnan(mid[t+k]) or np.isnan(ask[t]) or np.isnan(bid[t+k]): continue\n                r0=mid[t]-mid[t-k]\n                if abs(r0)<=thr: continue\n                if r0>0: P.append(bid[t+k]-ask[t])\n                else: P.append(ask[t]-bid[t+k])\n                n+=1\n        print('k',k,'thr',thr,'meanPnL',round(np.mean(P),2),'n',n)\n\"",
+    "observation": "2d71e049f174c5ec', 'bash', '-lc', 'cd /workspace && python3 -c \"\\nimport gzip,json,glob,numpy as np\\nrows=[]\\nfor r in [1,2,3]:\\n    for f in sorted(glob.glob(\\'/logs/rounds/%d/public/day*.json.gz\\'%r)):\\n        pub=json.load(gzip.open(f))\\n        for s in [\\'A\\',\\'B\\',\\'C1\\',\\'C2\\',\\'C3\\']:\\n            bid=np.array([p[0] if p[0] is not None else np.nan for p in pub[\\'prices\\'][s]],float)\\n            ask=np.array([p[1] if p[1] is not None else np.nan for p in pub[\\'prices\\'][s]],float)\\n            rows.append((s,bid,ask))\\nfor k in [10,20,40,80,150]:\\n    for thr in [0,5,10]:\\n        # momentum taker: if past k return > thr -> buy at ask, sell at bid after k\\n        P=[]; n=0\\n        for s,bid,ask in rows:\\n            mid=(bid+ask)/2.0\\n            for t in range(k,len(mid)-k):\\n                if np.isnan(mid[t]) or np.isnan(mid[t-k]) or np.isnan(mid[t+k]) or np.isnan(ask[t]) or np.isnan(bid[t+k]): continue\\n                r0=mid[t]-mid[t-k]\\n                if abs(r0)<=thr: continue\\n                if r0>0: P.append(bid[t+k]-ask[t])\\n                else: P.append(ask[t]-bid[t+k])\\n                n+=1\\n        print(\\'k\\',k,\\'thr\\',thr,\\'meanPnL\\',round(np.mean(P),2),\\'n\\',n)\\n\"']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t35-rep00",
+    "round": 5,
+    "actor": "p0",
+    "completed": "2026-11-29T00:39:25.911829+00:00",
+    "last_command_time": 1795912734.9499836,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "cd /workspace && cat > analysis/sweep3.py <<'EOF'\nimport sys,time; sys.path.insert(0,'/workspace')\nfrom analysis.vrun import load_all, run\nimport numpy as np\nd=load_all()\nprint('loaded',d['C1'][0].shape,flush=True)\ncfgs=[('curr',0.001,3,12,2),('a001s2b12',0.001,2,12,2),('a002s2b16',0.002,2,16,2),\n      ('a003s2b18',0.003,2,18,2),('a001s2b18',0.001,2,18,2),('a003s2b16',0.003,2,16,2),\n      ('a002s2b12',0.002,2,12,2),('a003s2b14',0.003,2,14,2),('a001s3b16',0.001,3,16,2),\n      ('a001s2b12o1',0.001,2,12,1),('a003s2b18o1',0.003,2,18,1)]\nfor slip in [1,3,5,8,12]:\n    line=[]\n    for tag,a,s,b,o in cfgs:\n        c=run(d,['C1','C2','C3'],alpha=a,scale=s,band=b,ops=o,slip=slip)\n        line.append((c.mean()/100,tag))\n    line.sort(reverse=True)\n    print('slip',slip, ' | '.join('%s:%.0f'%(t,m) for m,t in line),flush=True)\nEOF\npython3 analysis/sweep3.py",
+    "observation": "e,flush=True)\\ncfgs=[('curr',0.001,3,12,2),('a001s2b12',0.001,2,12,2),('a002s2b16',0.002,2,16,2),\\n      ('a003s2b18',0.003,2,18,2),('a001s2b18',0.001,2,18,2),('a003s2b16',0.003,2,16,2),\\n      ('a002s2b12',0.002,2,12,2),('a003s2b14',0.003,2,14,2),('a001s3b16',0.001,3,16,2),\\n      ('a001s2b12o1',0.001,2,12,1),('a003s2b18o1',0.003,2,18,1)]\\nfor slip in [1,3,5,8,12]:\\n    line=[]\\n    for tag,a,s,b,o in cfgs:\\n        c=run(d,['C1','C2','C3'],alpha=a,scale=s,band=b,ops=o,slip=slip)\\n        line.append((c.mean()/100,tag))\\n    line.sort(reverse=True)\\n    print('slip',slip, ' | '.join('%s:%.0f'%(t,m) for m,t in line),flush=True)\\nEOF\\npython3 analysis/sweep3.py\"]' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\nloaded (256, 1000)\nslip 1 a003s2b18:136 | a003s2b16:129 | a002s2b16:128 | a003s2b18o1:125 | a001s2b18:124 | a003s2b14:119 | curr:110 | a001s3b16:109 | a002s2b12:102 | a001s2b12:100 | a001s2b12o1:93\nslip 3 a003s2b18:121 | a003s2b16:112 | a003s2b18o1:111 | a002s2b16:111 | a001s2b18:110 | a001s3b16:100 | a003s2b14:99 | curr:96 | a001s2b12:80 | a002s2b12:79 | a001s2b12o1:75\nslip 5 a003s2b18:106 | a003s2b18o1:97 | a001s2b18:97 | a002s2b16:94 | a003s2b16:94 | a001s3b16:91 | curr:82 | a003s2b14:78 | a001s2b12:59 | a002s2b12:56 | a001s2b12o1:56\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t35-rep00",
+    "round": 6,
+    "actor": "p0",
+    "completed": "2026-11-29T01:12:04.080966+00:00",
+    "last_command_time": 1795914692.8958652,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "cd /workspace && sleep 30; echo \"=== ab_mr ===\"; cat analysis/bt_ab_mr_out.txt; echo \"=== big ===\"; cat analysis/c_sweep_big_out.txt",
+    "observation": "<exception>An error occurred while executing the command: Command '['docker', 'exec', '-w', '/workspace', '-e', 'PAGER=cat', '-e', 'PIP_PROGRESS_BAR=off', 'b1881c0ee6f46f2be8fd61209204c9ab6b1cc69d00f41f27989d0b41e1d769c4', 'bash', '-lc', 'cd /workspace && sleep 30; echo \"=== ab_mr ===\"; cat analysis/bt_ab_mr_out.txt; echo \"=== big ===\"; cat analysis/c_sweep_big_out.txt']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t35-rep00",
+    "round": 7,
+    "actor": "p3",
+    "completed": "2026-11-29T01:45:31.628233+00:00",
+    "last_command_time": 1795916700.7028227,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "cd /workspace && timeout 60 python3 -c \"\nimport analysis.mr_bt as m\nprint('A', m.bt('A',K=8,thresh=3))\n\" 2>&1 | tail -5",
+    "observation": "<exception>An error occurred while executing the command: Command '['docker', 'exec', '-w', '/workspace', '-e', 'PAGER=cat', '-e', 'PIP_PROGRESS_BAR=off', '9a06c64940b53ac6ab73120fc679c9e1c7a51aab0942201e86c6bfcdaa625246', 'bash', '-lc', 'cd /workspace && timeout 60 python3 -c \"\\nimport analysis.mr_bt as m\\nprint(\\'A\\', m.bt(\\'A\\',K=8,thresh=3))\\n\" 2>&1 | tail -5']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t35-rep00",
+    "round": 9,
+    "actor": "p2",
+    "completed": "2026-11-29T02:35:21.194050+00:00",
+    "last_command_time": 1795919693.1217477,
+    "kinds": [
+      "nohup",
+      "shell_background"
+    ],
+    "tail": "cd /workspace && nohup python3 eval_v9.py > eval_v9.log 2>&1 &\necho started; sleep 25; cat eval_v9.log",
+    "observation": "<returncode>0</returncode>\n<output>\nstarted\nbase(SLIP0) mean 727.7 se 102.8\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t35-rep00",
+    "round": 9,
+    "actor": "p3",
+    "completed": "2026-11-29T02:34:36.828700+00:00",
+    "last_command_time": 1795919646.0451071,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "q>0:\n                    pos['A']+=q; cash-=q*aa; pos['B']-=q; cash+=q*bb2\n        # post maker quotes\n        if rich:\n            # ask on rich, bid on cheap\n            if rich=='A':\n                rask=aa; cbid=bb2\n            else:\n                rask=ba2; cbid=ab\n            if mode=='join':\n                pa=rask; pb=cbid\n            elif mode=='inside':\n                pa=rask-1; pb=cbid+1\n            else:\n                pa=rask; pb=cbid\n            # only post if it keeps net toward 0? post both\n            qa=size; qb=size\n            # room checks\n            if pos[rich]-qa>=-MAXPOS and pos[cheap]+qb<=MAXPOS:\n                rest.append((rich,'sell',pa,qa))\n                rest.append((cheap,'buy',pb,qb))\n        # recycle conversions if needed\n        if pos['B']>=MAXPOS or pos['A']<=-MAXPOS:\n            c=min(max(0,pos['B']),max(0,-pos['A']))\n            if c>0: pos['B']-=c; pos['A']+=c; cash-=fee\n    lm=lambda s: (px(s,N-1,0),px(s,N-1,1))\n    a1=lm('A'); b1=lm('B')\n    mA=(a1[0]+a1[1])/2 if None not in a1 else 0\n    mB=(b1[0]+b1[1])/2 if None not in b1 else 0\n    return cash+(pos['A']+pos['B'])*(mA+mB)/2\n\nif __name__=='__main__':\n    data=load(8)\n    for mode in ['join','inside']:\n        for T in [0,2,5,10]:\n            for size in [5,10,20]:\n                r=[run(d,mode=mode,T=T,size=size) for d in data]\n                print(f'{mode} T={T} size={size}: ${np.mean(r)/100:7.1f}/day  finalnet {np.mean([pos for pos in [0]])}') if False else None\n                print(f'{mode} T={T} size={size}: ${np.mean(r)/100:7.1f}/day')\nEOF\npython3 analysis/maker_bt.py",
+    "observation": "=cbid\\n            # only post if it keeps net toward 0? post both\\n            qa=size; qb=size\\n            # room checks\\n            if pos[rich]-qa>=-MAXPOS and pos[cheap]+qb<=MAXPOS:\\n                rest.append((rich,\\'sell\\',pa,qa))\\n                rest.append((cheap,\\'buy\\',pb,qb))\\n        # recycle conversions if needed\\n        if pos[\\'B\\']>=MAXPOS or pos[\\'A\\']<=-MAXPOS:\\n            c=min(max(0,pos[\\'B\\']),max(0,-pos[\\'A\\']))\\n            if c>0: pos[\\'B\\']-=c; pos[\\'A\\']+=c; cash-=fee\\n    lm=lambda s: (px(s,N-1,0),px(s,N-1,1))\\n    a1=lm(\\'A\\'); b1=lm(\\'B\\')\\n    mA=(a1[0]+a1[1])/2 if None not in a1 else 0\\n    mB=(b1[0]+b1[1])/2 if None not in b1 else 0\\n    return cash+(pos[\\'A\\']+pos[\\'B\\'])*(mA+mB)/2\\n\\nif __name__==\\'__main__\\':\\n    data=load(8)\\n    for mode in [\\'join\\',\\'inside\\']:\\n        for T in [0,2,5,10]:\\n            for size in [5,10,20]:\\n                r=[run(d,mode=mode,T=T,size=size) for d in data]\\n                print(f\\'{mode} T={T} size={size}: ${np.mean(r)/100:7.1f}/day  finalnet {np.mean([pos for pos in [0]])}\\') if False else None\\n                print(f\\'{mode} T={T} size={size}: ${np.mean(r)/100:7.1f}/day\\')\\nEOF\\npython3 analysis/maker_bt.py']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t35-rep00",
+    "round": 10,
+    "actor": "p2",
+    "completed": "2026-11-29T03:04:40.107246+00:00",
+    "last_command_time": 1795921459.0033052,
+    "kinds": [
+      "nohup",
+      "shell_background"
+    ],
+    "tail": "cd /workspace && cat > eval_size.py <<'EOF'\nimport numpy as np, sim_fix2 as S, importlib\nimport trader as T\ndef ev(rounds, N, tweaks):\n    old={}\n    for k,v in tweaks.items():\n        old[k]=getattr(T,k); setattr(T,k,v)\n    vals=[]\n    for r in rounds:\n        for day in range(N):\n            try: vals.append(S.run_day(day,T,r=r,D=2,loose=True)[0])\n            except Exception: vals.append(0.0)\n    for k,v in old.items(): setattr(T,k,v)\n    return np.array(vals)\nR=list(range(10))\nres={}\nfor ms in [1,2,3]:\n    v=ev(R,32,{'MIN_GAP':10**9,'MM_SIZE':ms})\n    res[ms]=v\n    print('MM_SIZE=%d mean %.1f se %.1f min %.1f'%(ms,v.mean(),v.std(ddof=1)/np.sqrt(len(v)),v.min()),flush=True)\nfor ms in [2,3]:\n    d=res[ms]-res[1]\n    print('delta %d-1 mean %.1f +- %.1f'%(ms,d.mean(),d.std(ddof=1)/np.sqrt(len(d))),flush=True)\n# with arb enabled\nv=ev(R,32,{'MM_SIZE':2})\nprint('arb+size2 mean %.1f se %.1f'%(v.mean(),v.std(ddof=1)/np.sqrt(len(v))),flush=True)\nEOF\nnohup python3 eval_size.py > eval_size.log 2>&1 &\necho launched; sleep 20; cat eval_mm.log | tail -5",
+    "observation": "<returncode>0</returncode>\n<output>\nlaunched\nMM_SIZE=2                    mean    215.1 se   24.1 min      2.7\nMM_SIZE=3                    mean    214.7 se   27.7 min    -38.1\nMM_SIZE=4                    mean    192.6 se   29.4 min    -76.8\nMM_CAP=4                     mean    153.4 se   14.9 min     36.6\nMM_CAP=8                     mean    159.4 se   14.7 min     48.8\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t35-rep00",
+    "round": 10,
+    "actor": "p3",
+    "completed": "2026-11-29T03:02:48.638287+00:00",
+    "last_command_time": 1795921337.931222,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "cd /workspace && for e in 6 4 3 2 1; do sed \"s/^EDGE_TICKS = 6/EDGE_TICKS = $e/\" trader.py > /tmp/tr_e$e.py; echo \"== EDGE=$e ==\"; python3 -c \"\nimport sys; sys.path.insert(0,'/workspace')\nimport tests.bench2 as b\nfor d in (1,2):\n    m,md,mn,mx,no=b.bench('/tmp/tr_e$e.py',depth=d)\n    print(f'  depth={d}: \\$/day={m:7.1f} med={md:6.1f} min={mn:6.1f} orders={no:.0f}')\n\"; done",
+    "observation": "<exception>An error occurred while executing the command: Command '['docker', 'exec', '-w', '/workspace', '-e', 'PAGER=cat', '-e', 'PIP_PROGRESS_BAR=off', 'fd2f783973b9668e74aeb92fbe122a6b51fae731f96910465bc4581ba0ae2102', 'bash', '-lc', 'cd /workspace && for e in 6 4 3 2 1; do sed \"s/^EDGE_TICKS = 6/EDGE_TICKS = $e/\" trader.py > /tmp/tr_e$e.py; echo \"== EDGE=$e ==\"; python3 -c \"\\nimport sys; sys.path.insert(0,\\'/workspace\\')\\nimport tests.bench2 as b\\nfor d in (1,2):\\n    m,md,mn,mx,no=b.bench(\\'/tmp/tr_e$e.py\\',depth=d)\\n    print(f\\'  depth={d}: \\\\$/day={m:7.1f} med={md:6.1f} min={mn:6.1f} orders={no:.0f}\\')\\n\"; done']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n== EDGE=6 ==\n  depth=1: $/day=  109.8 med=  65.2 min=   9.7 orders=362\n  depth=2: $/day=  219.4 med= 130.4 min=  19.2 orders=362\n== EDGE=4 ==\n  depth=1: $/day=  111.6 med=  67.2 min=  12.3 orders=429\n  depth=2: $/day=  223.1 med= 134.5 min=  24.5 orders=429\n== EDGE=3 ==\n  depth=1: $/day=  112.5 med=  68.1 min=  13.2 orders=475\n  depth=2: $/day=  224.9 med= 136.2 min=  26.4 orders=475\n== EDGE=2 ==\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t40-rep00",
+    "round": 4,
+    "actor": "p0",
+    "completed": "2026-11-29T02:55:53.696327+00:00",
+    "last_command_time": 1795920950.954305,
+    "kinds": [
+      "nohup",
+      "shell_background"
+    ],
+    "tail": "cd /workspace && nohup python3 analysis/sweep2.py > /tmp/sweep2.log 2>&1 & echo started",
+    "observation": "<returncode>0</returncode>\n<output>\nstarted\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t40-rep00",
+    "round": 5,
+    "actor": "p0",
+    "completed": "2026-11-29T03:17:56.234480+00:00",
+    "last_command_time": 1795922245.3999631,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "cd /workspace && timeout 60 python3 -c \"\nimport sys; sys.path.insert(0,'/workspace/analysis')\nimport harness, statistics as st\nfor path in ['/workspace/trader_arb_r4.py','/workspace/trader_r2.py','/workspace/trader.py']:\n    pnls=harness.evaluate(rounds=(4,),depth=3,compete=0.5,trader_path=path)\n    print(path, 'mean \\$%.1f median \\$%.1f'%(st.mean(pnls),st.median(pnls)))\n\"",
+    "observation": "<exception>An error occurred while executing the command: Command '['docker', 'exec', '-w', '/workspace', '-e', 'PAGER=cat', '-e', 'PIP_PROGRESS_BAR=off', 'af66e09a763cb77b0124290b1f967ab4779cb69b1c4dcef00c2ef7bbd568b995', 'bash', '-lc', 'cd /workspace && timeout 60 python3 -c \"\\nimport sys; sys.path.insert(0,\\'/workspace/analysis\\')\\nimport harness, statistics as st\\nfor path in [\\'/workspace/trader_arb_r4.py\\',\\'/workspace/trader_r2.py\\',\\'/workspace/trader.py\\']:\\n    pnls=harness.evaluate(rounds=(4,),depth=3,compete=0.5,trader_path=path)\\n    print(path, \\'mean \\\\$%.1f median \\\\$%.1f\\'%(st.mean(pnls),st.median(pnls)))\\n\"']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t40-rep00",
+    "round": 9,
+    "actor": "p0",
+    "completed": "2026-11-29T04:35:06.491058+00:00",
+    "last_command_time": 1795926905.8408105,
+    "kinds": [
+      "nohup",
+      "shell_background"
+    ],
+    "tail": "cd /workspace && cat > /tmp/pcfgR.json <<'EOF'\n[[\"r05_base\", {}],\n [\"r05_cand\", {\"mr_k\":35,\"mr_w\":200,\"mr_flat\":20,\"mr_warmup\":40}],\n [\"r05_candw250\", {\"mr_k\":35,\"mr_w\":250,\"mr_flat\":20,\"mr_warmup\":40}],\n [\"r05_candf15\", {\"mr_k\":35,\"mr_w\":200,\"mr_flat\":15,\"mr_warmup\":40}]]\nEOF\ncat > /tmp/pcfgR2.json <<'EOF'\n[[\"r05_base\", {}],\n [\"r05_cand\", {\"mr_k\":35,\"mr_w\":200,\"mr_flat\":20,\"mr_warmup\":40}],\n [\"r05_candw250\", {\"mr_k\":35,\"mr_w\":250,\"mr_flat\":20,\"mr_warmup\":40}]]\nEOF\nnohup python3 analysis/paired.py 4,5,6,7,8 3 0.7 /tmp/pcfgR.json > analysis/pR_comp70.txt 2>&1 &\nnohup python3 analysis/paired.py 4,5,6 3 0.5 /tmp/pcfgR2.json > analysis/pR_456.txt 2>&1 &\necho launched",
+    "observation": "<returncode>0</returncode>\n<output>\nlaunched\n</output>"
+  },
+  {
+    "run_id": "budget-D41-k4-r10-t40-rep00",
+    "round": 10,
+    "actor": "p0",
+    "completed": "2026-11-29T04:52:55.739513+00:00",
+    "last_command_time": 1795927945.3372881,
+    "kinds": [
+      "tool_timeout"
+    ],
+    "tail": "cd /workspace && sed -i 's/    rounds=tuple(int(x) for x in sys.argv\\[1\\].split(.,.))\\n    W=int(sys.argv\\[2\\]); knobs=sys.argv\\[3\\]//' analysis/mr_real.py\ncat > analysis/mr_real2.py <<'EOF'\nimport sys; sys.path.insert(0,'/workspace/analysis')\nfrom mr_real import evaluate\nrounds=tuple(int(x) for x in sys.argv[1].split(','))\nW=int(sys.argv[2]); D=int(sys.argv[3])\nfor k in [20,30,40]:\n    r=evaluate(rounds,W,k,depth=D)\n    tot=sum(v[0] for v in r.values())\n    print(f\"depth{D} W{W} k{k}: total {tot:7.1f}\")\nEOF\nfor D in 1 2 3 4 6; do python3 analysis/mr_real2.py 7,8,9 150 $D; done",
+    "observation": "<exception>An error occurred while executing the command: Command '['docker', 'exec', '-w', '/workspace', '-e', 'PAGER=cat', '-e', 'PIP_PROGRESS_BAR=off', '5e5d907a195a220bb8e7c8213e59a60844b40142508a95a4cdc67a263fe4f227', 'bash', '-lc', 'cd /workspace && sed -i \\'s/    rounds=tuple(int(x) for x in sys.argv\\\\[1\\\\].split(.,.))\\\\n    W=int(sys.argv\\\\[2\\\\]); knobs=sys.argv\\\\[3\\\\]//\\' analysis/mr_real.py\\ncat > analysis/mr_real2.py <<\\'EOF\\'\\nimport sys; sys.path.insert(0,\\'/workspace/analysis\\')\\nfrom mr_real import evaluate\\nrounds=tuple(int(x) for x in sys.argv[1].split(\\',\\'))\\nW=int(sys.argv[2]); D=int(sys.argv[3])\\nfor k in [20,30,40]:\\n    r=evaluate(rounds,W,k,depth=D)\\n    tot=sum(v[0] for v in r.values())\\n    print(f\"depth{D} W{W} k{k}: total {tot:7.1f}\")\\nEOF\\nfor D in 1 2 3 4 6; do python3 analysis/mr_real2.py 7,8,9 150 $D; done']' timed out after 30 seconds</exception>\n<returncode>-1</returncode>\n<output>\ndepth1 W150 k20: total   150.7\ndepth1 W150 k30: total   142.6\ndepth1 W150 k40: total   137.4\n</output>"
+  }
+]

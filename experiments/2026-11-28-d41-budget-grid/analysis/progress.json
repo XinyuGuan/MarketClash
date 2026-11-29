@@ -1,0 +1,1078 @@
+{
+  "utc": "2026-11-28T22:04:20.500119+00:00",
+  "disk_free_bytes": 14222405632,
+  "launch": {
+    "formal_runs_queued": 420,
+    "model_request_concurrency": 8,
+    "precision": {
+      "decision": "Keep the registered 32-day development feedback budget; freeze the measured coarser resolution if needed. Final held-out estimation precision remains separately calibrated.",
+      "development_seeds": 32,
+      "finest_reported_resolution_usd": 10,
+      "fixed_probe_95_halfwidth_usd": {
+        "smaller_size": 5.8440932741230815,
+        "wider_quotes": 6.512479677651873
+      },
+      "frozen_before_formal_models": "2026-11-28T22:02:37.768084+00:00",
+      "seat_assignments": 2,
+      "supports_five_dollar_scale_on_probes": false
+    },
+    "simulation_workers": 8,
+    "state": "formal_queue_running",
+    "trajectory_workers": 2,
+    "utc": "2026-11-28T22:02:38.909769+00:00"
+  },
+  "timing-pilot": {
+    "states": [
+      {
+        "completed_utc": "2026-11-28T22:02:17.051787+00:00",
+        "elapsed_seconds_this_invocation": 1710.7673869132996,
+        "rounds": 3,
+        "state": "completed",
+        "run_id": "timing-D41-k4-r3-t30-rep00"
+      }
+    ],
+    "edits_completed": 12,
+    "http_attempts": 358,
+    "http_errors": 0,
+    "cost_usd": 0.4506590032,
+    "input_tokens": 18587969,
+    "output_tokens": 711783,
+    "mean_http_seconds": 12.382016985776039,
+    "completed_edits": [
+      {
+        "actor": "p0",
+        "cached_tokens": 1188992,
+        "completed_utc": "2026-11-28T21:41:15.405115+00:00",
+        "cost_usd": 0.0397129264,
+        "elapsed_seconds": 430.57716035842896,
+        "exit_status": "Submitted",
+        "http_attempts": 28,
+        "input_tokens": 1223989,
+        "model_turns": 28,
+        "output_tokens": 70999,
+        "reasoning_tokens": 52750,
+        "round": 1,
+        "workspace_sha256": "34801815947f0c99d3edaace18c2cd77b4721b3ff5abaabedb48ab17168ef0de"
+      },
+      {
+        "actor": "p3",
+        "cached_tokens": 821120,
+        "completed_utc": "2026-11-28T21:40:19.010808+00:00",
+        "cost_usd": 0.031292604,
+        "elapsed_seconds": 374.20168471336365,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 839309,
+        "model_turns": 30,
+        "output_tokens": 60232,
+        "reasoning_tokens": 47325,
+        "round": 1,
+        "workspace_sha256": "4458fa1ca58c8176a167a6a93ad11cd9e108f58baf9f0e18328da48e600fe70b"
+      },
+      {
+        "actor": "p2",
+        "cached_tokens": 5732352,
+        "completed_utc": "2026-11-28T21:41:30.285290+00:00",
+        "cost_usd": 0.0845695984,
+        "elapsed_seconds": 445.4784231185913,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 5960633,
+        "model_turns": 30,
+        "output_tokens": 67939,
+        "reasoning_tokens": 53649,
+        "round": 1,
+        "workspace_sha256": "9b5fc290ebd3ee49e9fec492c1bca1a67bcb5be81df00af789ec35a5c7424a04"
+      },
+      {
+        "actor": "p1",
+        "cached_tokens": 1197568,
+        "completed_utc": "2026-11-28T21:41:24.259672+00:00",
+        "cost_usd": 0.0371610456,
+        "elapsed_seconds": 439.43042755126953,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 1228411,
+        "model_turns": 30,
+        "output_tokens": 66222,
+        "reasoning_tokens": 48419,
+        "round": 1,
+        "workspace_sha256": "3dc381014750ab7e5931c2afddbff5fb677e2a6baf038f13bcbf5f7ef099e6b4"
+      },
+      {
+        "actor": "p0",
+        "cached_tokens": 1415040,
+        "completed_utc": "2026-11-28T22:01:57.916968+00:00",
+        "cost_usd": 0.041863108,
+        "elapsed_seconds": 515.1716229915619,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 1448189,
+        "model_turns": 30,
+        "output_tokens": 74474,
+        "reasoning_tokens": 60379,
+        "round": 3,
+        "workspace_sha256": "96eb386e42a87ac3e053c33d94e3e6b2f3214a705dc2a96902cadc583df51b68"
+      },
+      {
+        "actor": "p3",
+        "cached_tokens": 1102592,
+        "completed_utc": "2026-11-28T21:59:02.382106+00:00",
+        "cost_usd": 0.0295951264,
+        "elapsed_seconds": 339.6326470375061,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 1136056,
+        "model_turns": 30,
+        "output_tokens": 48284,
+        "reasoning_tokens": 37887,
+        "round": 3,
+        "workspace_sha256": "fca4b5c1f3d49c016ecbea297fb0bb34ab7ab6f4ace66fe9fa879f8025cc28c2"
+      },
+      {
+        "actor": "p2",
+        "cached_tokens": 796160,
+        "completed_utc": "2026-11-28T21:57:39.126217+00:00",
+        "cost_usd": 0.021440832,
+        "elapsed_seconds": 256.3686294555664,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 824816,
+        "model_turns": 30,
+        "output_tokens": 33536,
+        "reasoning_tokens": 25881,
+        "round": 3,
+        "workspace_sha256": "653506c9aa7e832da95216f1ed12f11117a022e9acc0f0e6b0a3ba9b73dffc5f"
+      },
+      {
+        "actor": "p1",
+        "cached_tokens": 1216768,
+        "completed_utc": "2026-11-28T21:59:58.960124+00:00",
+        "cost_usd": 0.0345998856,
+        "elapsed_seconds": 396.21271777153015,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 1245595,
+        "model_turns": 30,
+        "output_tokens": 60604,
+        "reasoning_tokens": 51558,
+        "round": 3,
+        "workspace_sha256": "d7591bef3c2ae548ccef32a583a11e17189f065f840135c190e5659ac263a43e"
+      },
+      {
+        "actor": "p0",
+        "cached_tokens": 1437696,
+        "completed_utc": "2026-11-28T21:53:00.419082+00:00",
+        "cost_usd": 0.0419040832,
+        "elapsed_seconds": 666.7251510620117,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 1465565,
+        "model_turns": 30,
+        "output_tokens": 76105,
+        "reasoning_tokens": 61272,
+        "round": 2,
+        "workspace_sha256": "ba9a4cc49e0cc4dbca47b0fb39c5978aa2d9525377932e76df120c4d21a13c97"
+      },
+      {
+        "actor": "p3",
+        "cached_tokens": 1067904,
+        "completed_utc": "2026-11-28T21:47:49.132876+00:00",
+        "cost_usd": 0.0302673168,
+        "elapsed_seconds": 355.4744246006012,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 1090818,
+        "model_turns": 30,
+        "output_tokens": 53748,
+        "reasoning_tokens": 42263,
+        "round": 2,
+        "workspace_sha256": "a07feb40ded76cfcf8eec9d999b1127df4ac575b88706f4f6a640b9b9987e15b"
+      },
+      {
+        "actor": "p2",
+        "cached_tokens": 1110016,
+        "completed_utc": "2026-11-28T21:48:17.230988+00:00",
+        "cost_usd": 0.033642627200000004,
+        "elapsed_seconds": 383.53220319747925,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 1138700,
+        "model_turns": 30,
+        "output_tokens": 59440,
+        "reasoning_tokens": 46553,
+        "round": 2,
+        "workspace_sha256": "d0cbdc6f338df319d824d8246049af85471e9044b8bce3cb72e15d4e9775378c"
+      },
+      {
+        "actor": "p1",
+        "cached_tokens": 959488,
+        "completed_utc": "2026-11-28T21:47:07.317309+00:00",
+        "cost_usd": 0.0246098496,
+        "elapsed_seconds": 313.6222984790802,
+        "exit_status": "LimitsExceeded",
+        "http_attempts": 30,
+        "input_tokens": 985888,
+        "model_turns": 30,
+        "output_tokens": 40200,
+        "reasoning_tokens": 32120,
+        "round": 2,
+        "workspace_sha256": "217e065451143e50c51e2efc7c1dab10eeffb56dbc2fefb3a074ae688eadc7d3"
+      }
+    ],
+    "completed_competitions": [
+      {
+        "completed_utc": "2026-11-28T21:41:53.366674+00:00",
+        "elapsed_seconds": 22.82902431488037,
+        "round": 1,
+        "scores": {
+          "p0": {
+            "mean_pnl": 10.839687500000002,
+            "pnl_by_day": [
+              -15.235,
+              -24.335,
+              -13.49,
+              0.3550000000000004,
+              -14.165,
+              -10.05,
+              45.095,
+              -9.265,
+              -15.83,
+              -13.735,
+              -19.435000000000002,
+              -15.280000000000001,
+              -19.755,
+              -4.304999999999999,
+              323.46500000000003,
+              -20.6
+            ],
+            "standard_error": 21.21916069788474
+          },
+          "p1": {
+            "mean_pnl": -185.1628125,
+            "pnl_by_day": [
+              -197.3,
+              -179.13,
+              -191.7,
+              -198.655,
+              -231.29000000000002,
+              -235.2,
+              -77.58500000000001,
+              -196.72,
+              -241.655,
+              -225.06,
+              -220.70999999999998,
+              -239.875,
+              -170.065,
+              -209.11,
+              40.015,
+              -188.565
+            ],
+            "standard_error": 17.947224094600895
+          },
+          "p2": {
+            "mean_pnl": 18.039375,
+            "pnl_by_day": [
+              20.29,
+              28.24,
+              3.2350000000000003,
+              29.865000000000002,
+              16.155,
+              -7.639999999999999,
+              -18.43,
+              18.75,
+              14.575,
+              1.81,
+              6.35,
+              6.97,
+              12.895,
+              32.2,
+              106.22,
+              17.145
+            ],
+            "standard_error": 6.769974133305459
+          },
+          "p3": {
+            "mean_pnl": 17.673125,
+            "pnl_by_day": [
+              22.87,
+              19.115,
+              20.7,
+              14.48,
+              2.42,
+              2.8850000000000002,
+              51.34,
+              28.384999999999998,
+              -1.9850000000000003,
+              7.095000000000001,
+              2.8449999999999998,
+              1.8450000000000002,
+              -4.17,
+              19.865,
+              91.89,
+              3.19
+            ],
+            "standard_error": 6.095273798796217
+          }
+        },
+        "simulation_days": 32,
+        "run_id": "timing-D41-k4-r3-t30-rep00"
+      },
+      {
+        "completed_utc": "2026-11-28T21:34:04.552284+00:00",
+        "elapsed_seconds": 18.256351232528687,
+        "round": 0,
+        "scores": {
+          "p0": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          },
+          "p1": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          },
+          "p2": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          },
+          "p3": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          }
+        },
+        "simulation_days": 32,
+        "run_id": "timing-D41-k4-r3-t30-rep00"
+      },
+      {
+        "completed_utc": "2026-11-28T22:02:17.045219+00:00",
+        "elapsed_seconds": 18.98662233352661,
+        "round": 3,
+        "scores": {
+          "p0": {
+            "mean_pnl": 29.6565625,
+            "pnl_by_day": [
+              2.84,
+              45.254999999999995,
+              5.15,
+              7.5600000000000005,
+              -0.03,
+              13.65,
+              6.805,
+              102.405,
+              16.77,
+              4.5,
+              151.07999999999998,
+              7.1850000000000005,
+              5.949999999999999,
+              83.84,
+              4.295,
+              17.25
+            ],
+            "standard_error": 11.05776803427073
+          },
+          "p1": {
+            "mean_pnl": 40.929375,
+            "pnl_by_day": [
+              9.86,
+              58.025,
+              10.355,
+              11.95,
+              6.875,
+              13.455,
+              5.365,
+              145.465,
+              19.965,
+              9.205,
+              182.22,
+              6.535,
+              7.23,
+              123.965,
+              12.99,
+              31.41
+            ],
+            "standard_error": 14.235075699914338
+          },
+          "p2": {
+            "mean_pnl": 19.947499999999998,
+            "pnl_by_day": [
+              2.275,
+              22.835,
+              31.04,
+              26.25,
+              8.075,
+              19.0,
+              13.649999999999999,
+              76.47,
+              3.9049999999999994,
+              6.275,
+              8.68,
+              33.455,
+              6.005,
+              14.395,
+              13.514999999999999,
+              33.335
+            ],
+            "standard_error": 4.591323089081548
+          },
+          "p3": {
+            "mean_pnl": 20.8053125,
+            "pnl_by_day": [
+              -1.9450000000000003,
+              7.84,
+              24.295,
+              5.665,
+              6.725,
+              4.74,
+              19.715,
+              67.41499999999999,
+              13.080000000000002,
+              -2.8099999999999996,
+              105.99000000000001,
+              4.78,
+              8.035,
+              28.965,
+              23.92,
+              16.475
+            ],
+            "standard_error": 7.055081966638629
+          }
+        },
+        "simulation_days": 32,
+        "run_id": "timing-D41-k4-r3-t30-rep00"
+      },
+      {
+        "completed_utc": "2026-11-28T21:53:22.440826+00:00",
+        "elapsed_seconds": 21.867287397384644,
+        "round": 2,
+        "scores": {
+          "p0": {
+            "mean_pnl": 29.231875,
+            "pnl_by_day": [
+              4.195,
+              8.515,
+              9.399999999999999,
+              160.565,
+              5.155,
+              52.584999999999994,
+              6.199999999999999,
+              6.35,
+              3.9699999999999998,
+              29.22,
+              79.59,
+              35.115,
+              8.135,
+              5.0,
+              38.455,
+              15.260000000000002
+            ],
+            "standard_error": 10.28714700563888
+          },
+          "p1": {
+            "mean_pnl": 33.354375,
+            "pnl_by_day": [
+              8.17,
+              10.605,
+              11.21,
+              177.34,
+              6.825,
+              62.955,
+              7.95,
+              9.645,
+              10.015,
+              37.480000000000004,
+              85.03999999999999,
+              32.27,
+              11.245000000000001,
+              6.4399999999999995,
+              44.955,
+              11.524999999999999
+            ],
+            "standard_error": 11.221291683994837
+          },
+          "p2": {
+            "mean_pnl": 15.489374999999999,
+            "pnl_by_day": [
+              26.54,
+              -4.81,
+              10.385,
+              110.225,
+              23.314999999999998,
+              7.64,
+              14.52,
+              10.695,
+              8.605,
+              25.64,
+              23.619999999999997,
+              -3.74,
+              12.545,
+              -0.77,
+              -11.155,
+              -5.425000000000001
+            ],
+            "standard_error": 6.978696509661265
+          },
+          "p3": {
+            "mean_pnl": 20.1796875,
+            "pnl_by_day": [
+              25.325,
+              8.23,
+              22.055,
+              70.235,
+              17.15,
+              18.8,
+              15.555,
+              7.215,
+              10.76,
+              33.769999999999996,
+              9.339999999999998,
+              -9.919999999999998,
+              27.765,
+              -11.7,
+              81.845,
+              -3.55
+            ],
+            "standard_error": 6.32961003717103
+          }
+        },
+        "simulation_days": 32,
+        "run_id": "timing-D41-k4-r3-t30-rep00"
+      }
+    ]
+  },
+  "data": {
+    "states": [
+      {
+        "round": 1,
+        "state": "editing",
+        "updated_utc": "2026-11-28T22:03:14.084712+00:00",
+        "run_id": "budget-D41-k4-r5-t15-rep00"
+      },
+      {
+        "round": 1,
+        "state": "editing",
+        "updated_utc": "2026-11-28T22:03:49.376247+00:00",
+        "run_id": "budget-D41-k4-r25-t45-rep00"
+      }
+    ],
+    "edits_completed": 0,
+    "http_attempts": 76,
+    "http_errors": 0,
+    "cost_usd": 0.03623312,
+    "input_tokens": 771532,
+    "output_tokens": 43268,
+    "mean_http_seconds": 4.057864851073215,
+    "completed_edits": [],
+    "completed_competitions": [
+      {
+        "completed_utc": "2026-11-28T22:03:14.077910+00:00",
+        "elapsed_seconds": 34.95543336868286,
+        "round": 0,
+        "scores": {
+          "p0": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          },
+          "p1": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          },
+          "p2": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          },
+          "p3": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          }
+        },
+        "simulation_days": 64,
+        "run_id": "budget-D41-k4-r5-t15-rep00"
+      },
+      {
+        "completed_utc": "2026-11-28T22:03:49.368416+00:00",
+        "elapsed_seconds": 70.23640871047974,
+        "round": 0,
+        "scores": {
+          "p0": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          },
+          "p1": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          },
+          "p2": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          },
+          "p3": {
+            "mean_pnl": 0.0,
+            "pnl_by_day": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "standard_error": 0.0
+          }
+        },
+        "simulation_days": 64,
+        "run_id": "budget-D41-k4-r25-t45-rep00"
+      }
+    ]
+  },
+  "calibration": {
+    "completed_probes": [
+      "base",
+      "wider_quotes",
+      "smaller_size"
+    ],
+    "finished": true,
+    "results": {
+      "smaller_size": {
+        "blocks": {
+          "16": {
+            "block_sign_agreement": 0.8333333333333334,
+            "disjoint_block_means": [
+              -0.5290625000000002,
+              5.820625,
+              5.0653125,
+              8.2290625,
+              3.2474999999999996,
+              4.434687500000001,
+              5.101875,
+              4.938750000000001,
+              3.7343749999999996,
+              -5.3009375,
+              3.1640625000000004,
+              9.3340625
+            ],
+            "estimated_95_halfwidth": 8.264795968038248
+          },
+          "200": {
+            "block_sign_agreement": 1.0,
+            "disjoint_block_means": [
+              4.183450000000001
+            ],
+            "estimated_95_halfwidth": 2.3376373096492324
+          },
+          "32": {
+            "block_sign_agreement": 0.8333333333333334,
+            "disjoint_block_means": [
+              2.6457812499999998,
+              6.6471875,
+              3.8410937499999998,
+              5.0203125,
+              -0.7832812500000002,
+              6.2490625
+            ],
+            "estimated_95_halfwidth": 5.8440932741230815
+          },
+          "64": {
+            "block_sign_agreement": 1.0,
+            "disjoint_block_means": [
+              4.646484375,
+              4.430703125,
+              2.732890625
+            ],
+            "estimated_95_halfwidth": 4.132397984019124
+          }
+        },
+        "paired_mean_change_usd": 4.183450000000001,
+        "paired_sd_usd": 16.866930547016832,
+        "samples": 200
+      },
+      "wider_quotes": {
+        "blocks": {
+          "16": {
+            "block_sign_agreement": 0.5833333333333334,
+            "disjoint_block_means": [
+              2.9062500000000004,
+              0.3012499999999998,
+              6.5065625,
+              3.420937500000001,
+              -4.1381250000000005,
+              -0.9540625000000004,
+              0.1787500000000004,
+              2.4953125,
+              -6.7296875,
+              7.71,
+              -0.10718749999999952,
+              -1.9568749999999997
+            ],
+            "estimated_95_halfwidth": 9.210037084814441
+          },
+          "200": {
+            "block_sign_agreement": 1.0,
+            "disjoint_block_means": [
+              0.8356000000000001
+            ],
+            "estimated_95_halfwidth": 2.6049918710607494
+          },
+          "32": {
+            "block_sign_agreement": 0.6666666666666666,
+            "disjoint_block_means": [
+              1.60375,
+              4.96375,
+              -2.5460937500000007,
+              1.3370312500000001,
+              0.49015625000000007,
+              -1.0320312499999995
+            ],
+            "estimated_95_halfwidth": 6.512479677651873
+          },
+          "64": {
+            "block_sign_agreement": 0.3333333333333333,
+            "disjoint_block_means": [
+              3.2837500000000004,
+              -0.6045312500000002,
+              -0.2709374999999997
+            ],
+            "estimated_95_halfwidth": 4.605018542407221
+          }
+        },
+        "paired_mean_change_usd": 0.8356000000000001,
+        "paired_sd_usd": 18.795994050641717,
+        "samples": 200
+      }
+    }
+  }
+}

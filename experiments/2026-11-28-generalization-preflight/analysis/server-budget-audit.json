@@ -1,0 +1,16 @@
+{
+  "design_sha256": "4e2d1d32ded9f23275b433ef0bca04abb4bfec5455dfdb66a55b20db787b1def",
+  "new_module_conditions": 33,
+  "program_checkpoints": 11448,
+  "markets": 17,
+  "opponents": 4,
+  "seeds": 32,
+  "seat_assignments": 2,
+  "frozen_days": 49821696,
+  "development_days": 405504,
+  "reference_anchor_days_from_manifest": 526080,
+  "scheduled_days": 50753280,
+  "extra_budget_points_upper_days": 24910848,
+  "frozen_fraction": 0.9816448513278354,
+  "interpretation": "gross planned scoring slots; unchanged full inputs can reuse exact cached evaluations; realized savings unknown before code exists"
+}

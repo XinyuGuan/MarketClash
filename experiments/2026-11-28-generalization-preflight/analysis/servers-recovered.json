@@ -1,0 +1,14 @@
+[
+  {
+    "ip": "178.128.148.138",
+    "returncode": 0,
+    "stdout": "{\"cpus\": 4, \"nproc\": \"4\", \"machine\": \"x86_64\", \"loadavg\": [9.97216796875, 9.865234375, 9.87890625], \"memory\": \"total        used        free      shared  buff/cache   available\\nMem:     16770088960  7387009024   524021760     4632576  9247883264  9383079936\\nSwap:              0           0           0\", \"disk\": \"Filesystem        1B-blocks         Used   Available Use% Mounted on\\n/dev/vda1      123690532864 112993181696 10680573952  92% /\", \"processes\": [\"PID COMMAND         %CPU %MEM STAT\", \"1601911 executable      95.8  0.0 R+\", \" 779951 node            34.1  0.1 Rl\", \" 643027 node            34.0  0.1 Rl\", \" 805602 node            33.9  0.1 Rl\", \" 591436 node            33.9  0.1 Rl\", \" 603944 node            33.8  0.1 Rl\", \" 799810 node            33.6  0.1 Rl\", \" 828641 node            33.5  0.1 Rl\", \" 853667 node            33.5  0.1 Rl\", \"1532010 executable      32.8 20.3 Rl+\", \" 382242 python3         25.0  0.0 Ss\"], \"python\": \"3.12.3\", \"docker_path\": \"/usr/bin/docker\", \"docker\": {\"NCPU\": 4, \"MemTotal\": 16770088960, \"ContainersRunning\": 0, \"ServerVersion\": \"29.4.1\"}, \"containers\": \"\"}\n",
+    "stderr": ""
+  },
+  {
+    "ip": "159.89.236.54",
+    "returncode": 0,
+    "stdout": "{\"cpus\": 2, \"nproc\": \"2\", \"machine\": \"x86_64\", \"loadavg\": [0.02978515625, 0.01123046875, 0.0], \"memory\": \"total        used        free      shared  buff/cache   available\\nMem:      2058551296   345325568   134524928     4255744  1578700800  1507516416\\nSwap:              0           0           0\", \"disk\": \"Filesystem       1B-blocks        Used   Available Use% Mounted on\\n/dev/vda1      51859677184 34086531072 17756368896  66% /\", \"processes\": [\"PID COMMAND         %CPU %MEM STAT\", \"3552752 sshd             1.0  0.5 Ss\", \"1035593 python           0.2  4.3 Sl+\", \"      1 systemd          0.0  0.5 Ss\", \"      2 kthreadd         0.0  0.0 S\", \"      3 rcu_gp           0.0  0.0 I<\", \"      4 rcu_par_gp       0.0  0.0 I<\", \"      5 slub_flushwq     0.0  0.0 I<\", \"      6 netns            0.0  0.0 I<\", \"      8 kworker/0:0H-ev  0.0  0.0 I<\", \"     10 mm_percpu_wq     0.0  0.0 I<\", \"     11 rcu_tasks_kthre  0.0  0.0 I\"], \"python\": \"3.10.7\", \"docker_path\": null}\n",
+    "stderr": ""
+  }
+]

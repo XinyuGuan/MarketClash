@@ -1,0 +1,3762 @@
+{
+  "started_utc": "2026-11-28T20:04:57.427244+00:00",
+  "steps": 1000,
+  "decision_timeout": 0.5,
+  "days_per_workload_and_workers": 16,
+  "seed_start": 9200000,
+  "worker_sequence": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "scope": "fixed trusted reference policies; isolated bot users; no model requests",
+  "runtime_sha256": "30afedbad70331a8692e5af08c44c04d6b1438202dbd97e3c3a3a14c884f03a6",
+  "rows": [
+    {
+      "market": "S5",
+      "agents": 2,
+      "workers": 1,
+      "elapsed_seconds": 37.57710058987141,
+      "days_per_second": 0.4257912331935654,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 85401600,
+      "tasks": [
+        {
+          "case": "S5-k2-w1-d0",
+          "seconds": 2.417478645220399,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -33.99,
+            "p1": 14.18
+          },
+          "fingerprint": "f9584f01a9d634da2126ac8efcccaa0ef12791d2f0732661539fcb3dde4e5743"
+        },
+        {
+          "case": "S5-k2-w1-d1",
+          "seconds": 2.3672611797228456,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 5.99,
+            "p1": 15.66
+          },
+          "fingerprint": "2115ab93c62d8477ef4ac745054809ee16d9c3c4fd40dd9c3e4ea30dc6bf7d97"
+        },
+        {
+          "case": "S5-k2-w1-d2",
+          "seconds": 2.316691618412733,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 15.8,
+            "p1": 953.76
+          },
+          "fingerprint": "4c0095c1ce881b3ece4a6490c624a8f74088793fd58ff4167165cb27ba5ca5e5"
+        },
+        {
+          "case": "S5-k2-w1-d3",
+          "seconds": 2.3171067917719483,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 9.85,
+            "p1": 25.82
+          },
+          "fingerprint": "59e369b1d84f193edcf20f717b753e65bfa8201270886ebd137402fc43147f34"
+        },
+        {
+          "case": "S5-k2-w1-d4",
+          "seconds": 2.317410673946142,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -22.2,
+            "p1": 21.46
+          },
+          "fingerprint": "0af99ca546af31c42f01dda5090284a821374e333dea8eeeba2a74fcc1d396d3"
+        },
+        {
+          "case": "S5-k2-w1-d5",
+          "seconds": 2.3671116810292006,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 16.26,
+            "p1": 47.27
+          },
+          "fingerprint": "28ba78485194002f6d27d22fde5ab0f7ec460994929f922a2c21118ff9b768c2"
+        },
+        {
+          "case": "S5-k2-w1-d6",
+          "seconds": 2.316930990666151,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -35.97,
+            "p1": 107.22
+          },
+          "fingerprint": "f1560925e4b0eaaaeb29255dc2ea4a53c5afd2e0977dc8327556adfba0c2ed25"
+        },
+        {
+          "case": "S5-k2-w1-d7",
+          "seconds": 2.366689749993384,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -9.43,
+            "p1": 10.28
+          },
+          "fingerprint": "a37241774485a45b699f2641a86c9dc937c0ba2e3d416947ab9403b234334b69"
+        },
+        {
+          "case": "S5-k2-w1-d8",
+          "seconds": 2.3171443454921246,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -20.33,
+            "p1": 28.72
+          },
+          "fingerprint": "0abbe062f511c40dd17a374beb00898594cceccd741d71e1f922f1e4d2d543de"
+        },
+        {
+          "case": "S5-k2-w1-d9",
+          "seconds": 2.317381859757006,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -22.68,
+            "p1": 16.78
+          },
+          "fingerprint": "b452b38ac0a50f4741d2fe43081c7ba2b60c3f20bf36344b2824d5dbd6768da9"
+        },
+        {
+          "case": "S5-k2-w1-d10",
+          "seconds": 2.367008845321834,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.3,
+            "p1": 25.37
+          },
+          "fingerprint": "ce07f4248bbedef61f4f754a9f312c246f73fc2a0da2a567bffc46a9cc16f53c"
+        },
+        {
+          "case": "S5-k2-w1-d11",
+          "seconds": 2.3173422468826175,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 20.5,
+            "p1": 80.24
+          },
+          "fingerprint": "f0c151282c7ae7e3c3483e2bd7c12ce3befde8ba4dae7e64e4f831af084f3249"
+        },
+        {
+          "case": "S5-k2-w1-d12",
+          "seconds": 2.316905589774251,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.76,
+            "p1": 30.23
+          },
+          "fingerprint": "203336ec27cf4e31cfb63e8c2adaaded09cc25e98fafe23d2cc20b6e70cd3ce8"
+        },
+        {
+          "case": "S5-k2-w1-d13",
+          "seconds": 2.367526221089065,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -0.91,
+            "p1": 23.21
+          },
+          "fingerprint": "f6c09b91c8951f32a2fa999c04fb6e8618c702f8f433942bf82560c62fad0828"
+        },
+        {
+          "case": "S5-k2-w1-d14",
+          "seconds": 2.3674488281831145,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -3.22,
+            "p1": 21.49
+          },
+          "fingerprint": "0aef6093530b3c745e8d3a348847797cfc3587da5442cb1559d6690a4459fff1"
+        },
+        {
+          "case": "S5-k2-w1-d15",
+          "seconds": 2.317377190105617,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 5.16,
+            "p1": 30.72
+          },
+          "fingerprint": "7adba166548442718dbf61b32ec3cc72f3287c1057136c65ae27a8ebc4e693a4"
+        }
+      ]
+    },
+    {
+      "market": "S5",
+      "agents": 2,
+      "workers": 4,
+      "elapsed_seconds": 9.956626662053168,
+      "days_per_second": 1.6069699651368288,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 249020416,
+      "tasks": [
+        {
+          "case": "S5-k2-w4-d0",
+          "seconds": 2.367772006429732,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -33.99,
+            "p1": 14.18
+          },
+          "fingerprint": "f9584f01a9d634da2126ac8efcccaa0ef12791d2f0732661539fcb3dde4e5743"
+        },
+        {
+          "case": "S5-k2-w4-d1",
+          "seconds": 2.5677263839170337,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 5.99,
+            "p1": 15.66
+          },
+          "fingerprint": "2115ab93c62d8477ef4ac745054809ee16d9c3c4fd40dd9c3e4ea30dc6bf7d97"
+        },
+        {
+          "case": "S5-k2-w4-d2",
+          "seconds": 2.372074873186648,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 15.8,
+            "p1": 953.76
+          },
+          "fingerprint": "4c0095c1ce881b3ece4a6490c624a8f74088793fd58ff4167165cb27ba5ca5e5"
+        },
+        {
+          "case": "S5-k2-w4-d3",
+          "seconds": 2.517756648361683,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 9.85,
+            "p1": 25.82
+          },
+          "fingerprint": "59e369b1d84f193edcf20f717b753e65bfa8201270886ebd137402fc43147f34"
+        },
+        {
+          "case": "S5-k2-w4-d4",
+          "seconds": 2.418692738749087,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -22.2,
+            "p1": 21.46
+          },
+          "fingerprint": "0af99ca546af31c42f01dda5090284a821374e333dea8eeeba2a74fcc1d396d3"
+        },
+        {
+          "case": "S5-k2-w4-d5",
+          "seconds": 2.421221953816712,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 16.26,
+            "p1": 47.27
+          },
+          "fingerprint": "28ba78485194002f6d27d22fde5ab0f7ec460994929f922a2c21118ff9b768c2"
+        },
+        {
+          "case": "S5-k2-w4-d6",
+          "seconds": 2.467878080904484,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -35.97,
+            "p1": 107.22
+          },
+          "fingerprint": "f1560925e4b0eaaaeb29255dc2ea4a53c5afd2e0977dc8327556adfba0c2ed25"
+        },
+        {
+          "case": "S5-k2-w4-d7",
+          "seconds": 2.467776925303042,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -9.43,
+            "p1": 10.28
+          },
+          "fingerprint": "a37241774485a45b699f2641a86c9dc937c0ba2e3d416947ab9403b234334b69"
+        },
+        {
+          "case": "S5-k2-w4-d8",
+          "seconds": 2.42527168802917,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -20.33,
+            "p1": 28.72
+          },
+          "fingerprint": "0abbe062f511c40dd17a374beb00898594cceccd741d71e1f922f1e4d2d543de"
+        },
+        {
+          "case": "S5-k2-w4-d9",
+          "seconds": 2.418163176625967,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -22.68,
+            "p1": 16.78
+          },
+          "fingerprint": "b452b38ac0a50f4741d2fe43081c7ba2b60c3f20bf36344b2824d5dbd6768da9"
+        },
+        {
+          "case": "S5-k2-w4-d10",
+          "seconds": 2.5178165240213275,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.3,
+            "p1": 25.37
+          },
+          "fingerprint": "ce07f4248bbedef61f4f754a9f312c246f73fc2a0da2a567bffc46a9cc16f53c"
+        },
+        {
+          "case": "S5-k2-w4-d11",
+          "seconds": 2.4175120815634727,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 20.5,
+            "p1": 80.24
+          },
+          "fingerprint": "f0c151282c7ae7e3c3483e2bd7c12ce3befde8ba4dae7e64e4f831af084f3249"
+        },
+        {
+          "case": "S5-k2-w4-d12",
+          "seconds": 2.4221314769238234,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.76,
+            "p1": 30.23
+          },
+          "fingerprint": "203336ec27cf4e31cfb63e8c2adaaded09cc25e98fafe23d2cc20b6e70cd3ce8"
+        },
+        {
+          "case": "S5-k2-w4-d13",
+          "seconds": 2.4176431987434626,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -0.91,
+            "p1": 23.21
+          },
+          "fingerprint": "f6c09b91c8951f32a2fa999c04fb6e8618c702f8f433942bf82560c62fad0828"
+        },
+        {
+          "case": "S5-k2-w4-d14",
+          "seconds": 2.4180590575560927,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -3.22,
+            "p1": 21.49
+          },
+          "fingerprint": "0aef6093530b3c745e8d3a348847797cfc3587da5442cb1559d6690a4459fff1"
+        },
+        {
+          "case": "S5-k2-w4-d15",
+          "seconds": 2.4186315424740314,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 5.16,
+            "p1": 30.72
+          },
+          "fingerprint": "7adba166548442718dbf61b32ec3cc72f3287c1057136c65ae27a8ebc4e693a4"
+        }
+      ]
+    },
+    {
+      "market": "S5",
+      "agents": 2,
+      "workers": 8,
+      "elapsed_seconds": 5.666952560655773,
+      "days_per_second": 2.8233869665830587,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 459800576,
+      "tasks": [
+        {
+          "case": "S5-k2-w8-d0",
+          "seconds": 2.719107766635716,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -33.99,
+            "p1": 14.18
+          },
+          "fingerprint": "f9584f01a9d634da2126ac8efcccaa0ef12791d2f0732661539fcb3dde4e5743"
+        },
+        {
+          "case": "S5-k2-w8-d1",
+          "seconds": 2.669080619700253,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 5.99,
+            "p1": 15.66
+          },
+          "fingerprint": "2115ab93c62d8477ef4ac745054809ee16d9c3c4fd40dd9c3e4ea30dc6bf7d97"
+        },
+        {
+          "case": "S5-k2-w8-d2",
+          "seconds": 2.868597384542227,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 15.8,
+            "p1": 953.76
+          },
+          "fingerprint": "4c0095c1ce881b3ece4a6490c624a8f74088793fd58ff4167165cb27ba5ca5e5"
+        },
+        {
+          "case": "S5-k2-w8-d3",
+          "seconds": 2.669072026386857,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 9.85,
+            "p1": 25.82
+          },
+          "fingerprint": "59e369b1d84f193edcf20f717b753e65bfa8201270886ebd137402fc43147f34"
+        },
+        {
+          "case": "S5-k2-w8-d4",
+          "seconds": 2.7686749789863825,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -22.2,
+            "p1": 21.46
+          },
+          "fingerprint": "0af99ca546af31c42f01dda5090284a821374e333dea8eeeba2a74fcc1d396d3"
+        },
+        {
+          "case": "S5-k2-w8-d5",
+          "seconds": 2.8681811429560184,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 16.26,
+            "p1": 47.27
+          },
+          "fingerprint": "28ba78485194002f6d27d22fde5ab0f7ec460994929f922a2c21118ff9b768c2"
+        },
+        {
+          "case": "S5-k2-w8-d6",
+          "seconds": 2.6181625006720424,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -35.97,
+            "p1": 107.22
+          },
+          "fingerprint": "f1560925e4b0eaaaeb29255dc2ea4a53c5afd2e0977dc8327556adfba0c2ed25"
+        },
+        {
+          "case": "S5-k2-w8-d7",
+          "seconds": 2.61754191853106,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -9.43,
+            "p1": 10.28
+          },
+          "fingerprint": "a37241774485a45b699f2641a86c9dc937c0ba2e3d416947ab9403b234334b69"
+        },
+        {
+          "case": "S5-k2-w8-d8",
+          "seconds": 2.6714239856228232,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -20.33,
+            "p1": 28.72
+          },
+          "fingerprint": "0abbe062f511c40dd17a374beb00898594cceccd741d71e1f922f1e4d2d543de"
+        },
+        {
+          "case": "S5-k2-w8-d9",
+          "seconds": 2.7728861942887306,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -22.68,
+            "p1": 16.78
+          },
+          "fingerprint": "b452b38ac0a50f4741d2fe43081c7ba2b60c3f20bf36344b2824d5dbd6768da9"
+        },
+        {
+          "case": "S5-k2-w8-d10",
+          "seconds": 2.8199613438919187,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.3,
+            "p1": 25.37
+          },
+          "fingerprint": "ce07f4248bbedef61f4f754a9f312c246f73fc2a0da2a567bffc46a9cc16f53c"
+        },
+        {
+          "case": "S5-k2-w8-d11",
+          "seconds": 2.7191825602203608,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 20.5,
+            "p1": 80.24
+          },
+          "fingerprint": "f0c151282c7ae7e3c3483e2bd7c12ce3befde8ba4dae7e64e4f831af084f3249"
+        },
+        {
+          "case": "S5-k2-w8-d12",
+          "seconds": 2.668563605286181,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.76,
+            "p1": 30.23
+          },
+          "fingerprint": "203336ec27cf4e31cfb63e8c2adaaded09cc25e98fafe23d2cc20b6e70cd3ce8"
+        },
+        {
+          "case": "S5-k2-w8-d13",
+          "seconds": 2.876056590117514,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -0.91,
+            "p1": 23.21
+          },
+          "fingerprint": "f6c09b91c8951f32a2fa999c04fb6e8618c702f8f433942bf82560c62fad0828"
+        },
+        {
+          "case": "S5-k2-w8-d14",
+          "seconds": 2.5705081587657332,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -3.22,
+            "p1": 21.49
+          },
+          "fingerprint": "0aef6093530b3c745e8d3a348847797cfc3587da5442cb1559d6690a4459fff1"
+        },
+        {
+          "case": "S5-k2-w8-d15",
+          "seconds": 2.67088486161083,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 5.16,
+            "p1": 30.72
+          },
+          "fingerprint": "7adba166548442718dbf61b32ec3cc72f3287c1057136c65ae27a8ebc4e693a4"
+        }
+      ]
+    },
+    {
+      "market": "S5",
+      "agents": 2,
+      "workers": 16,
+      "elapsed_seconds": 3.6048377780243754,
+      "days_per_second": 4.438479894307136,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 852557824,
+      "tasks": [
+        {
+          "case": "S5-k2-w16-d0",
+          "seconds": 3.485495563596487,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -33.99,
+            "p1": 14.18
+          },
+          "fingerprint": "f9584f01a9d634da2126ac8efcccaa0ef12791d2f0732661539fcb3dde4e5743"
+        },
+        {
+          "case": "S5-k2-w16-d1",
+          "seconds": 3.3815904734656215,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 5.99,
+            "p1": 15.66
+          },
+          "fingerprint": "2115ab93c62d8477ef4ac745054809ee16d9c3c4fd40dd9c3e4ea30dc6bf7d97"
+        },
+        {
+          "case": "S5-k2-w16-d2",
+          "seconds": 3.4711951445788145,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 15.8,
+            "p1": 953.76
+          },
+          "fingerprint": "4c0095c1ce881b3ece4a6490c624a8f74088793fd58ff4167165cb27ba5ca5e5"
+        },
+        {
+          "case": "S5-k2-w16-d3",
+          "seconds": 3.370630261488259,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 9.85,
+            "p1": 25.82
+          },
+          "fingerprint": "59e369b1d84f193edcf20f717b753e65bfa8201270886ebd137402fc43147f34"
+        },
+        {
+          "case": "S5-k2-w16-d4",
+          "seconds": 3.523982534185052,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -22.2,
+            "p1": 21.46
+          },
+          "fingerprint": "0af99ca546af31c42f01dda5090284a821374e333dea8eeeba2a74fcc1d396d3"
+        },
+        {
+          "case": "S5-k2-w16-d5",
+          "seconds": 3.525106079876423,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 16.26,
+            "p1": 47.27
+          },
+          "fingerprint": "28ba78485194002f6d27d22fde5ab0f7ec460994929f922a2c21118ff9b768c2"
+        },
+        {
+          "case": "S5-k2-w16-d6",
+          "seconds": 3.4704792080447078,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -35.97,
+            "p1": 107.22
+          },
+          "fingerprint": "f1560925e4b0eaaaeb29255dc2ea4a53c5afd2e0977dc8327556adfba0c2ed25"
+        },
+        {
+          "case": "S5-k2-w16-d7",
+          "seconds": 3.5491945147514343,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -9.43,
+            "p1": 10.28
+          },
+          "fingerprint": "a37241774485a45b699f2641a86c9dc937c0ba2e3d416947ab9403b234334b69"
+        },
+        {
+          "case": "S5-k2-w16-d8",
+          "seconds": 3.4951249063014984,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -20.33,
+            "p1": 28.72
+          },
+          "fingerprint": "0abbe062f511c40dd17a374beb00898594cceccd741d71e1f922f1e4d2d543de"
+        },
+        {
+          "case": "S5-k2-w16-d9",
+          "seconds": 3.534410390071571,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -22.68,
+            "p1": 16.78
+          },
+          "fingerprint": "b452b38ac0a50f4741d2fe43081c7ba2b60c3f20bf36344b2824d5dbd6768da9"
+        },
+        {
+          "case": "S5-k2-w16-d10",
+          "seconds": 3.494410435669124,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.3,
+            "p1": 25.37
+          },
+          "fingerprint": "ce07f4248bbedef61f4f754a9f312c246f73fc2a0da2a567bffc46a9cc16f53c"
+        },
+        {
+          "case": "S5-k2-w16-d11",
+          "seconds": 3.5473350221291184,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 20.5,
+            "p1": 80.24
+          },
+          "fingerprint": "f0c151282c7ae7e3c3483e2bd7c12ce3befde8ba4dae7e64e4f831af084f3249"
+        },
+        {
+          "case": "S5-k2-w16-d12",
+          "seconds": 3.5858378699049354,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.76,
+            "p1": 30.23
+          },
+          "fingerprint": "203336ec27cf4e31cfb63e8c2adaaded09cc25e98fafe23d2cc20b6e70cd3ce8"
+        },
+        {
+          "case": "S5-k2-w16-d13",
+          "seconds": 3.427198937162757,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -0.91,
+            "p1": 23.21
+          },
+          "fingerprint": "f6c09b91c8951f32a2fa999c04fb6e8618c702f8f433942bf82560c62fad0828"
+        },
+        {
+          "case": "S5-k2-w16-d14",
+          "seconds": 3.4939654879271984,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -3.22,
+            "p1": 21.49
+          },
+          "fingerprint": "0aef6093530b3c745e8d3a348847797cfc3587da5442cb1559d6690a4459fff1"
+        },
+        {
+          "case": "S5-k2-w16-d15",
+          "seconds": 3.42712421156466,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 5.16,
+            "p1": 30.72
+          },
+          "fingerprint": "7adba166548442718dbf61b32ec3cc72f3287c1057136c65ae27a8ebc4e693a4"
+        }
+      ]
+    },
+    {
+      "market": "S7",
+      "agents": 2,
+      "workers": 1,
+      "elapsed_seconds": 50.48316781595349,
+      "days_per_second": 0.31693732172931793,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 852557824,
+      "tasks": [
+        {
+          "case": "S7-k2-w1-d0",
+          "seconds": 3.1679392931982875,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -53.56,
+            "p1": 14.18
+          },
+          "fingerprint": "652b8b146647afd252913e5f2cfec575d02db52d364a7673559d85f7fcbbbe1a"
+        },
+        {
+          "case": "S7-k2-w1-d1",
+          "seconds": 3.1179156294092536,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.85,
+            "p1": 15.66
+          },
+          "fingerprint": "bda4a1ffdf256ec72a0436b1b1b3a77035c37f9002478003d1b1c545e915909a"
+        },
+        {
+          "case": "S7-k2-w1-d2",
+          "seconds": 3.118175451643765,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 6.93,
+            "p1": 953.76
+          },
+          "fingerprint": "7dbfd0ad94373be1a0b0574517b73367229b0b2faa44f8b6554e3c940618578a"
+        },
+        {
+          "case": "S7-k2-w1-d3",
+          "seconds": 3.117922835983336,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 9.92,
+            "p1": 25.82
+          },
+          "fingerprint": "586fa841bb9ba3438124cbe2f28c0b59e647046ca6c3130c5aea40a595f18451"
+        },
+        {
+          "case": "S7-k2-w1-d4",
+          "seconds": 3.117915865033865,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -31.8,
+            "p1": 21.46
+          },
+          "fingerprint": "7db6da3a9d01432bb7126f5d704dc972482b5dde9901927dd4ee0895a768c275"
+        },
+        {
+          "case": "S7-k2-w1-d5",
+          "seconds": 3.168289533816278,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 7.38,
+            "p1": 47.27
+          },
+          "fingerprint": "4a78afe9eda38e788ee9a7b2afec0a2d7fa6ef140c4f024d390bc823b78b16f3"
+        },
+        {
+          "case": "S7-k2-w1-d6",
+          "seconds": 3.118328676559031,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -45.39,
+            "p1": 107.22
+          },
+          "fingerprint": "9c91fbbdba62af9b05e0f5a32cc7cb1e27b965c62be5640796198ddb13765eb0"
+        },
+        {
+          "case": "S7-k2-w1-d7",
+          "seconds": 3.118181704543531,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -20.95,
+            "p1": 10.28
+          },
+          "fingerprint": "ac8b39ac0a30c83456ecdb146850ba9c2cc52877cee6a8fd814f643f57a0eb49"
+        },
+        {
+          "case": "S7-k2-w1-d8",
+          "seconds": 3.1182322008535266,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -40.82,
+            "p1": 28.72
+          },
+          "fingerprint": "5cf403b4b2ebb15324f4189fff0567bee5f1469274299da56723ad733cbb87cc"
+        },
+        {
+          "case": "S7-k2-w1-d9",
+          "seconds": 3.1185228740796447,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -27.95,
+            "p1": 16.78
+          },
+          "fingerprint": "fc6ab81efee1491871fb8cce279eb5f24ab881af25630766acfe820704571ff4"
+        },
+        {
+          "case": "S7-k2-w1-d10",
+          "seconds": 3.168775205500424,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 12.75,
+            "p1": 25.37
+          },
+          "fingerprint": "3a86d4557c894b31ad8abf3ca9a83f09349e5637915e4812824f35a3a2b61052"
+        },
+        {
+          "case": "S7-k2-w1-d11",
+          "seconds": 3.218865690752864,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -4.57,
+            "p1": 80.24
+          },
+          "fingerprint": "c7c3a103a39d4ed0fd59b6762b4197374dde37abb4ad0a5cc0f8fc118f71e716"
+        },
+        {
+          "case": "S7-k2-w1-d12",
+          "seconds": 3.1687750620767474,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -5.15,
+            "p1": 30.23
+          },
+          "fingerprint": "320717fc7a43d9658ed03cad69b7e5cbebd06ad5becff9e862545a838fa07663"
+        },
+        {
+          "case": "S7-k2-w1-d13",
+          "seconds": 3.218833896331489,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -14.06,
+            "p1": 23.21
+          },
+          "fingerprint": "df528b165e02c92a01056f6d90bc0ebcc207d784ba1bf464e401dd7cf2e5446e"
+        },
+        {
+          "case": "S7-k2-w1-d14",
+          "seconds": 3.1686437036842108,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 0.28,
+            "p1": 21.49
+          },
+          "fingerprint": "0faa629404510c52a906619c51109e734a8e04d8c32d015960691c2b1968e715"
+        },
+        {
+          "case": "S7-k2-w1-d15",
+          "seconds": 3.118654112331569,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 6.56,
+            "p1": 30.72
+          },
+          "fingerprint": "92d38e77708783a62006a2d6e076d0046cc8b79034ed6ce0553c4ed91cb43784"
+        }
+      ]
+    },
+    {
+      "market": "S7",
+      "agents": 2,
+      "workers": 4,
+      "elapsed_seconds": 13.597206220962107,
+      "days_per_second": 1.1767123142792106,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 852557824,
+      "tasks": [
+        {
+          "case": "S7-k2-w4-d0",
+          "seconds": 3.168739004060626,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -53.56,
+            "p1": 14.18
+          },
+          "fingerprint": "652b8b146647afd252913e5f2cfec575d02db52d364a7673559d85f7fcbbbe1a"
+        },
+        {
+          "case": "S7-k2-w4-d1",
+          "seconds": 3.1694575743749738,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.85,
+            "p1": 15.66
+          },
+          "fingerprint": "bda4a1ffdf256ec72a0436b1b1b3a77035c37f9002478003d1b1c545e915909a"
+        },
+        {
+          "case": "S7-k2-w4-d2",
+          "seconds": 3.2256763633340597,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 6.93,
+            "p1": 953.76
+          },
+          "fingerprint": "7dbfd0ad94373be1a0b0574517b73367229b0b2faa44f8b6554e3c940618578a"
+        },
+        {
+          "case": "S7-k2-w4-d3",
+          "seconds": 3.168459491804242,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 9.92,
+            "p1": 25.82
+          },
+          "fingerprint": "586fa841bb9ba3438124cbe2f28c0b59e647046ca6c3130c5aea40a595f18451"
+        },
+        {
+          "case": "S7-k2-w4-d4",
+          "seconds": 3.876768918707967,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -31.8,
+            "p1": 21.46
+          },
+          "fingerprint": "7db6da3a9d01432bb7126f5d704dc972482b5dde9901927dd4ee0895a768c275"
+        },
+        {
+          "case": "S7-k2-w4-d5",
+          "seconds": 3.833267142996192,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 7.38,
+            "p1": 47.27
+          },
+          "fingerprint": "4a78afe9eda38e788ee9a7b2afec0a2d7fa6ef140c4f024d390bc823b78b16f3"
+        },
+        {
+          "case": "S7-k2-w4-d6",
+          "seconds": 3.2753431145101786,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -45.39,
+            "p1": 107.22
+          },
+          "fingerprint": "9c91fbbdba62af9b05e0f5a32cc7cb1e27b965c62be5640796198ddb13765eb0"
+        },
+        {
+          "case": "S7-k2-w4-d7",
+          "seconds": 3.1681171217933297,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -20.95,
+            "p1": 10.28
+          },
+          "fingerprint": "ac8b39ac0a30c83456ecdb146850ba9c2cc52877cee6a8fd814f643f57a0eb49"
+        },
+        {
+          "case": "S7-k2-w4-d8",
+          "seconds": 3.2240667305886745,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -40.82,
+            "p1": 28.72
+          },
+          "fingerprint": "5cf403b4b2ebb15324f4189fff0567bee5f1469274299da56723ad733cbb87cc"
+        },
+        {
+          "case": "S7-k2-w4-d9",
+          "seconds": 3.168977688997984,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -27.95,
+            "p1": 16.78
+          },
+          "fingerprint": "fc6ab81efee1491871fb8cce279eb5f24ab881af25630766acfe820704571ff4"
+        },
+        {
+          "case": "S7-k2-w4-d10",
+          "seconds": 3.219006024301052,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 12.75,
+            "p1": 25.37
+          },
+          "fingerprint": "3a86d4557c894b31ad8abf3ca9a83f09349e5637915e4812824f35a3a2b61052"
+        },
+        {
+          "case": "S7-k2-w4-d11",
+          "seconds": 3.2738649249076843,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -4.57,
+            "p1": 80.24
+          },
+          "fingerprint": "c7c3a103a39d4ed0fd59b6762b4197374dde37abb4ad0a5cc0f8fc118f71e716"
+        },
+        {
+          "case": "S7-k2-w4-d12",
+          "seconds": 3.223993893712759,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -5.15,
+            "p1": 30.23
+          },
+          "fingerprint": "320717fc7a43d9658ed03cad69b7e5cbebd06ad5becff9e862545a838fa07663"
+        },
+        {
+          "case": "S7-k2-w4-d13",
+          "seconds": 3.2199657754972577,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -14.06,
+            "p1": 23.21
+          },
+          "fingerprint": "df528b165e02c92a01056f6d90bc0ebcc207d784ba1bf464e401dd7cf2e5446e"
+        },
+        {
+          "case": "S7-k2-w4-d14",
+          "seconds": 3.169138990342617,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 0.28,
+            "p1": 21.49
+          },
+          "fingerprint": "0faa629404510c52a906619c51109e734a8e04d8c32d015960691c2b1968e715"
+        },
+        {
+          "case": "S7-k2-w4-d15",
+          "seconds": 3.219024649821222,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 6.56,
+            "p1": 30.72
+          },
+          "fingerprint": "92d38e77708783a62006a2d6e076d0046cc8b79034ed6ce0553c4ed91cb43784"
+        }
+      ]
+    },
+    {
+      "market": "S7",
+      "agents": 2,
+      "workers": 8,
+      "elapsed_seconds": 7.377711847424507,
+      "days_per_second": 2.168694078989471,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 852557824,
+      "tasks": [
+        {
+          "case": "S7-k2-w8-d0",
+          "seconds": 3.5206717681139708,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -53.56,
+            "p1": 14.18
+          },
+          "fingerprint": "652b8b146647afd252913e5f2cfec575d02db52d364a7673559d85f7fcbbbe1a"
+        },
+        {
+          "case": "S7-k2-w8-d1",
+          "seconds": 3.6202438566833735,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.85,
+            "p1": 15.66
+          },
+          "fingerprint": "bda4a1ffdf256ec72a0436b1b1b3a77035c37f9002478003d1b1c545e915909a"
+        },
+        {
+          "case": "S7-k2-w8-d2",
+          "seconds": 3.6200089612975717,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 6.93,
+            "p1": 953.76
+          },
+          "fingerprint": "7dbfd0ad94373be1a0b0574517b73367229b0b2faa44f8b6554e3c940618578a"
+        },
+        {
+          "case": "S7-k2-w8-d3",
+          "seconds": 3.520216898061335,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 9.92,
+            "p1": 25.82
+          },
+          "fingerprint": "586fa841bb9ba3438124cbe2f28c0b59e647046ca6c3130c5aea40a595f18451"
+        },
+        {
+          "case": "S7-k2-w8-d4",
+          "seconds": 3.569774942472577,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -31.8,
+            "p1": 21.46
+          },
+          "fingerprint": "7db6da3a9d01432bb7126f5d704dc972482b5dde9901927dd4ee0895a768c275"
+        },
+        {
+          "case": "S7-k2-w8-d5",
+          "seconds": 3.6396312387660146,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 7.38,
+            "p1": 47.27
+          },
+          "fingerprint": "4a78afe9eda38e788ee9a7b2afec0a2d7fa6ef140c4f024d390bc823b78b16f3"
+        },
+        {
+          "case": "S7-k2-w8-d6",
+          "seconds": 3.638779859058559,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -45.39,
+            "p1": 107.22
+          },
+          "fingerprint": "9c91fbbdba62af9b05e0f5a32cc7cb1e27b965c62be5640796198ddb13765eb0"
+        },
+        {
+          "case": "S7-k2-w8-d7",
+          "seconds": 3.6387262670323253,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -20.95,
+            "p1": 10.28
+          },
+          "fingerprint": "ac8b39ac0a30c83456ecdb146850ba9c2cc52877cee6a8fd814f643f57a0eb49"
+        },
+        {
+          "case": "S7-k2-w8-d8",
+          "seconds": 3.388935866765678,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -40.82,
+            "p1": 28.72
+          },
+          "fingerprint": "5cf403b4b2ebb15324f4189fff0567bee5f1469274299da56723ad733cbb87cc"
+        },
+        {
+          "case": "S7-k2-w8-d9",
+          "seconds": 3.539240103214979,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -27.95,
+            "p1": 16.78
+          },
+          "fingerprint": "fc6ab81efee1491871fb8cce279eb5f24ab881af25630766acfe820704571ff4"
+        },
+        {
+          "case": "S7-k2-w8-d10",
+          "seconds": 3.572743274271488,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 12.75,
+            "p1": 25.37
+          },
+          "fingerprint": "3a86d4557c894b31ad8abf3ca9a83f09349e5637915e4812824f35a3a2b61052"
+        },
+        {
+          "case": "S7-k2-w8-d11",
+          "seconds": 3.4747748859226704,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -4.57,
+            "p1": 80.24
+          },
+          "fingerprint": "c7c3a103a39d4ed0fd59b6762b4197374dde37abb4ad0a5cc0f8fc118f71e716"
+        },
+        {
+          "case": "S7-k2-w8-d12",
+          "seconds": 3.574302414432168,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -5.15,
+            "p1": 30.23
+          },
+          "fingerprint": "320717fc7a43d9658ed03cad69b7e5cbebd06ad5becff9e862545a838fa07663"
+        },
+        {
+          "case": "S7-k2-w8-d13",
+          "seconds": 3.52410458214581,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -14.06,
+            "p1": 23.21
+          },
+          "fingerprint": "df528b165e02c92a01056f6d90bc0ebcc207d784ba1bf464e401dd7cf2e5446e"
+        },
+        {
+          "case": "S7-k2-w8-d14",
+          "seconds": 3.67422257643193,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 0.28,
+            "p1": 21.49
+          },
+          "fingerprint": "0faa629404510c52a906619c51109e734a8e04d8c32d015960691c2b1968e715"
+        },
+        {
+          "case": "S7-k2-w8-d15",
+          "seconds": 3.5236722761765122,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 6.56,
+            "p1": 30.72
+          },
+          "fingerprint": "92d38e77708783a62006a2d6e076d0046cc8b79034ed6ce0553c4ed91cb43784"
+        }
+      ]
+    },
+    {
+      "market": "S7",
+      "agents": 2,
+      "workers": 16,
+      "elapsed_seconds": 4.786480032838881,
+      "days_per_second": 3.3427487193569956,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 945397760,
+      "tasks": [
+        {
+          "case": "S7-k2-w16-d0",
+          "seconds": 4.582990863360465,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -53.56,
+            "p1": 14.18
+          },
+          "fingerprint": "652b8b146647afd252913e5f2cfec575d02db52d364a7673559d85f7fcbbbe1a"
+        },
+        {
+          "case": "S7-k2-w16-d1",
+          "seconds": 4.529419790022075,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 3.85,
+            "p1": 15.66
+          },
+          "fingerprint": "bda4a1ffdf256ec72a0436b1b1b3a77035c37f9002478003d1b1c545e915909a"
+        },
+        {
+          "case": "S7-k2-w16-d2",
+          "seconds": 4.62985192425549,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 6.93,
+            "p1": 953.76
+          },
+          "fingerprint": "7dbfd0ad94373be1a0b0574517b73367229b0b2faa44f8b6554e3c940618578a"
+        },
+        {
+          "case": "S7-k2-w16-d3",
+          "seconds": 4.634658960625529,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 9.92,
+            "p1": 25.82
+          },
+          "fingerprint": "586fa841bb9ba3438124cbe2f28c0b59e647046ca6c3130c5aea40a595f18451"
+        },
+        {
+          "case": "S7-k2-w16-d4",
+          "seconds": 4.547123579308391,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -31.8,
+            "p1": 21.46
+          },
+          "fingerprint": "7db6da3a9d01432bb7126f5d704dc972482b5dde9901927dd4ee0895a768c275"
+        },
+        {
+          "case": "S7-k2-w16-d5",
+          "seconds": 4.627941046841443,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 7.38,
+            "p1": 47.27
+          },
+          "fingerprint": "4a78afe9eda38e788ee9a7b2afec0a2d7fa6ef140c4f024d390bc823b78b16f3"
+        },
+        {
+          "case": "S7-k2-w16-d6",
+          "seconds": 4.547637107782066,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -45.39,
+            "p1": 107.22
+          },
+          "fingerprint": "9c91fbbdba62af9b05e0f5a32cc7cb1e27b965c62be5640796198ddb13765eb0"
+        },
+        {
+          "case": "S7-k2-w16-d7",
+          "seconds": 4.679881229065359,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -20.95,
+            "p1": 10.28
+          },
+          "fingerprint": "ac8b39ac0a30c83456ecdb146850ba9c2cc52877cee6a8fd814f643f57a0eb49"
+        },
+        {
+          "case": "S7-k2-w16-d8",
+          "seconds": 4.629323883913457,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -40.82,
+            "p1": 28.72
+          },
+          "fingerprint": "5cf403b4b2ebb15324f4189fff0567bee5f1469274299da56723ad733cbb87cc"
+        },
+        {
+          "case": "S7-k2-w16-d9",
+          "seconds": 4.52510342746973,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -27.95,
+            "p1": 16.78
+          },
+          "fingerprint": "fc6ab81efee1491871fb8cce279eb5f24ab881af25630766acfe820704571ff4"
+        },
+        {
+          "case": "S7-k2-w16-d10",
+          "seconds": 4.489569287747145,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 12.75,
+            "p1": 25.37
+          },
+          "fingerprint": "3a86d4557c894b31ad8abf3ca9a83f09349e5637915e4812824f35a3a2b61052"
+        },
+        {
+          "case": "S7-k2-w16-d11",
+          "seconds": 4.639913707971573,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -4.57,
+            "p1": 80.24
+          },
+          "fingerprint": "c7c3a103a39d4ed0fd59b6762b4197374dde37abb4ad0a5cc0f8fc118f71e716"
+        },
+        {
+          "case": "S7-k2-w16-d12",
+          "seconds": 4.73465536441654,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -5.15,
+            "p1": 30.23
+          },
+          "fingerprint": "320717fc7a43d9658ed03cad69b7e5cbebd06ad5becff9e862545a838fa07663"
+        },
+        {
+          "case": "S7-k2-w16-d13",
+          "seconds": 4.578623973764479,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": -14.06,
+            "p1": 23.21
+          },
+          "fingerprint": "df528b165e02c92a01056f6d90bc0ebcc207d784ba1bf464e401dd7cf2e5446e"
+        },
+        {
+          "case": "S7-k2-w16-d14",
+          "seconds": 4.578809044323862,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 0.28,
+            "p1": 21.49
+          },
+          "fingerprint": "0faa629404510c52a906619c51109e734a8e04d8c32d015960691c2b1968e715"
+        },
+        {
+          "case": "S7-k2-w16-d15",
+          "seconds": 4.4289398323744535,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 2000,
+          "expected_decisions": 2000,
+          "programs": 2,
+          "pnl": {
+            "p0": 6.56,
+            "p1": 30.72
+          },
+          "fingerprint": "92d38e77708783a62006a2d6e076d0046cc8b79034ed6ce0553c4ed91cb43784"
+        }
+      ]
+    },
+    {
+      "market": "S5",
+      "agents": 10,
+      "workers": 1,
+      "elapsed_seconds": 55.799112292937934,
+      "days_per_second": 0.28674291296969245,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 945397760,
+      "tasks": [
+        {
+          "case": "S5-k10-w1-d0",
+          "seconds": 3.519132566638291,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": 0.25,
+            "p1": 125.45,
+            "p2": -1366.19,
+            "p3": 4.21,
+            "p4": 202.63,
+            "p5": -1397.99,
+            "p6": -9.6,
+            "p7": 181.38,
+            "p8": -1383.73,
+            "p9": -2.31
+          },
+          "fingerprint": "24a7f2c5f8c204756edb0e767c3676c204ff1f093a3a6f88dbaf644e6a67c263"
+        },
+        {
+          "case": "S5-k10-w1-d1",
+          "seconds": 3.519419797696173,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -54.71,
+            "p1": 45.09,
+            "p2": -1070.93,
+            "p3": -57.82,
+            "p4": 146.02,
+            "p5": -1050.37,
+            "p6": -34.77,
+            "p7": 116.49,
+            "p8": -1085.51,
+            "p9": -42.05
+          },
+          "fingerprint": "51554534982b87418371408d9ff3be12e68be95b0503ad2e07636ca236e694a9"
+        },
+        {
+          "case": "S5-k10-w1-d2",
+          "seconds": 3.519342862069607,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -42.26,
+            "p1": 425.65,
+            "p2": -2130.1,
+            "p3": -16.05,
+            "p4": 469.55,
+            "p5": -2161.29,
+            "p6": -20.81,
+            "p7": 285.88,
+            "p8": -2138.71,
+            "p9": -36.85
+          },
+          "fingerprint": "5127a11d49372f8b4d526067d055635e9c743430fcf49ff057aab18f9533c2d3"
+        },
+        {
+          "case": "S5-k10-w1-d3",
+          "seconds": 3.41952649038285,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -35.34,
+            "p1": 329.46,
+            "p2": -1044.6,
+            "p3": -50.99,
+            "p4": 266.62,
+            "p5": -1023.25,
+            "p6": -36.35,
+            "p7": 354.76,
+            "p8": -991.55,
+            "p9": -49.73
+          },
+          "fingerprint": "6d699477eec7c5df7b15128f0d52299616f344b998f4b9b4d55bd733278cfec3"
+        },
+        {
+          "case": "S5-k10-w1-d4",
+          "seconds": 3.469376200810075,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -87.11,
+            "p1": 396.62,
+            "p2": -2003.04,
+            "p3": -94.73,
+            "p4": 306.91,
+            "p5": -1958.24,
+            "p6": -107.6,
+            "p7": 301.12,
+            "p8": -2014.43,
+            "p9": -59.78
+          },
+          "fingerprint": "37363bdf548c0964b120d0e42c2a4e9f913d5495a29f1bf5ac66fbe2f52e74be"
+        },
+        {
+          "case": "S5-k10-w1-d5",
+          "seconds": 3.4691719226539135,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -82.89,
+            "p1": 29.59,
+            "p2": -899.37,
+            "p3": -80.09,
+            "p4": 17.04,
+            "p5": -889.66,
+            "p6": -88.5,
+            "p7": 9.18,
+            "p8": -896.15,
+            "p9": -74.19
+          },
+          "fingerprint": "aa05e070e9f732fdff12f4373f1283ab51156af2da8bfa8ba0564aa956be4904"
+        },
+        {
+          "case": "S5-k10-w1-d6",
+          "seconds": 3.4196810415014625,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -73.41,
+            "p1": 136.96,
+            "p2": -758.6,
+            "p3": -69.72,
+            "p4": 133.11,
+            "p5": -786.19,
+            "p6": -62.08,
+            "p7": 151.34,
+            "p8": -766.7,
+            "p9": -85.06
+          },
+          "fingerprint": "32ca2fcdd6f29fab916a4615584366e524e1794867ae6b725d2b497773228718"
+        },
+        {
+          "case": "S5-k10-w1-d7",
+          "seconds": 3.4191460963338614,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -66.51,
+            "p1": 203.19,
+            "p2": -1394.61,
+            "p3": -28.73,
+            "p4": 189.78,
+            "p5": -1397.65,
+            "p6": -41.94,
+            "p7": 152.83,
+            "p8": -1435.23,
+            "p9": -61.18
+          },
+          "fingerprint": "00718600fc8b9429387b50de81cdbbfc35d653dd39a74d2bb78e299002c8e052"
+        },
+        {
+          "case": "S5-k10-w1-d8",
+          "seconds": 3.5197150511667132,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -15.12,
+            "p1": 386.86,
+            "p2": -1641.33,
+            "p3": -11.63,
+            "p4": 470.17,
+            "p5": -1674.67,
+            "p6": 1.29,
+            "p7": 375.39,
+            "p8": -1643.3,
+            "p9": -18.83
+          },
+          "fingerprint": "752848c156d7f1413774b2e53958f35380ee77fdb26bf7ec2c1c7e88474d2d74"
+        },
+        {
+          "case": "S5-k10-w1-d9",
+          "seconds": 3.42079243529588,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -65.04,
+            "p1": 304.46,
+            "p2": -1582.28,
+            "p3": -113.17,
+            "p4": 242.01,
+            "p5": -1568.4,
+            "p6": -115.86,
+            "p7": 277.91,
+            "p8": -1517.31,
+            "p9": -87.28
+          },
+          "fingerprint": "550d15470a503129e454b6659f01e08e07c14f92959227e550088e963c37446c"
+        },
+        {
+          "case": "S5-k10-w1-d10",
+          "seconds": 3.4706938806921244,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -64.13,
+            "p1": 216.76,
+            "p2": -892.94,
+            "p3": -70.08,
+            "p4": 155.32,
+            "p5": -870.14,
+            "p6": -73.74,
+            "p7": 168.99,
+            "p8": -875.08,
+            "p9": -67.13
+          },
+          "fingerprint": "36ab741775963ac56fc73809bc29c1ac42a7dd9ff94938dceb87b787ae76fe7e"
+        },
+        {
+          "case": "S5-k10-w1-d11",
+          "seconds": 3.4708084296435118,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -59.08,
+            "p1": 254.37,
+            "p2": -1101.35,
+            "p3": -39.87,
+            "p4": 266.16,
+            "p5": -1100.86,
+            "p6": -52.82,
+            "p7": 394.57,
+            "p8": -1109.4,
+            "p9": -42.54
+          },
+          "fingerprint": "11bbca431b26fe1ecc6f90ea3327c1ea4c6f0a023ca562cc89fac6aae09adbbb"
+        },
+        {
+          "case": "S5-k10-w1-d12",
+          "seconds": 3.520367059856653,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -73.39,
+            "p1": 203.9,
+            "p2": -1108.04,
+            "p3": -55.03,
+            "p4": 165.52,
+            "p5": -1121.2,
+            "p6": -51.22,
+            "p7": 136.98,
+            "p8": -1104.75,
+            "p9": -77.5
+          },
+          "fingerprint": "cbdf40dfb6510ca1f293a0c32d4520336adef6e1fde10e27af6aa34e71af0409"
+        },
+        {
+          "case": "S5-k10-w1-d13",
+          "seconds": 3.4707260197028518,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -80.28,
+            "p1": 109.38,
+            "p2": -1560.84,
+            "p3": -124.44,
+            "p4": 221.33,
+            "p5": -1526.97,
+            "p6": -112.06,
+            "p7": 132.4,
+            "p8": -1566.63,
+            "p9": -120.98
+          },
+          "fingerprint": "1b8ddd867dedbb397d92465470fff0fab0e5e03bd721c8b5eb4a0c76c6e3a37e"
+        },
+        {
+          "case": "S5-k10-w1-d14",
+          "seconds": 3.470523181371391,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -22.43,
+            "p1": 117.72,
+            "p2": -1137.35,
+            "p3": -31.02,
+            "p4": 125.88,
+            "p5": -1122.28,
+            "p6": -27.63,
+            "p7": 117.49,
+            "p8": -1115.99,
+            "p9": -51.24
+          },
+          "fingerprint": "61992ea89a602803be7ef6f32a21b5e71b7e4465d1aa577e675063ab42c49cdb"
+        },
+        {
+          "case": "S5-k10-w1-d15",
+          "seconds": 3.47152959369123,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -36.99,
+            "p1": 7.32,
+            "p2": -798.97,
+            "p3": -53.01,
+            "p4": 26.72,
+            "p5": -812.88,
+            "p6": -50.07,
+            "p7": 19.25,
+            "p8": -815.89,
+            "p9": -30.05
+          },
+          "fingerprint": "cd278335b32240040a67ed2091efa29810e22874585d95d9109db12139363790"
+        }
+      ]
+    },
+    {
+      "market": "S5",
+      "agents": 10,
+      "workers": 4,
+      "elapsed_seconds": 15.873915468342602,
+      "days_per_second": 1.0079428753358834,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 945397760,
+      "tasks": [
+        {
+          "case": "S5-k10-w4-d0",
+          "seconds": 3.721093717031181,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": 0.25,
+            "p1": 125.45,
+            "p2": -1366.19,
+            "p3": 4.21,
+            "p4": 202.63,
+            "p5": -1397.99,
+            "p6": -9.6,
+            "p7": 181.38,
+            "p8": -1383.73,
+            "p9": -2.31
+          },
+          "fingerprint": "24a7f2c5f8c204756edb0e767c3676c204ff1f093a3a6f88dbaf644e6a67c263"
+        },
+        {
+          "case": "S5-k10-w4-d1",
+          "seconds": 3.7822944493964314,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -54.71,
+            "p1": 45.09,
+            "p2": -1070.93,
+            "p3": -57.82,
+            "p4": 146.02,
+            "p5": -1050.37,
+            "p6": -34.77,
+            "p7": 116.49,
+            "p8": -1085.51,
+            "p9": -42.05
+          },
+          "fingerprint": "51554534982b87418371408d9ff3be12e68be95b0503ad2e07636ca236e694a9"
+        },
+        {
+          "case": "S5-k10-w4-d2",
+          "seconds": 3.731803238391876,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -42.26,
+            "p1": 425.65,
+            "p2": -2130.1,
+            "p3": -16.05,
+            "p4": 469.55,
+            "p5": -2161.29,
+            "p6": -20.81,
+            "p7": 285.88,
+            "p8": -2138.71,
+            "p9": -36.85
+          },
+          "fingerprint": "5127a11d49372f8b4d526067d055635e9c743430fcf49ff057aab18f9533c2d3"
+        },
+        {
+          "case": "S5-k10-w4-d3",
+          "seconds": 3.7819079430773854,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -35.34,
+            "p1": 329.46,
+            "p2": -1044.6,
+            "p3": -50.99,
+            "p4": 266.62,
+            "p5": -1023.25,
+            "p6": -36.35,
+            "p7": 354.76,
+            "p8": -991.55,
+            "p9": -49.73
+          },
+          "fingerprint": "6d699477eec7c5df7b15128f0d52299616f344b998f4b9b4d55bd733278cfec3"
+        },
+        {
+          "case": "S5-k10-w4-d4",
+          "seconds": 3.6331969648599625,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -87.11,
+            "p1": 396.62,
+            "p2": -2003.04,
+            "p3": -94.73,
+            "p4": 306.91,
+            "p5": -1958.24,
+            "p6": -107.6,
+            "p7": 301.12,
+            "p8": -2014.43,
+            "p9": -59.78
+          },
+          "fingerprint": "37363bdf548c0964b120d0e42c2a4e9f913d5495a29f1bf5ac66fbe2f52e74be"
+        },
+        {
+          "case": "S5-k10-w4-d5",
+          "seconds": 3.733039586804807,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -82.89,
+            "p1": 29.59,
+            "p2": -899.37,
+            "p3": -80.09,
+            "p4": 17.04,
+            "p5": -889.66,
+            "p6": -88.5,
+            "p7": 9.18,
+            "p8": -896.15,
+            "p9": -74.19
+          },
+          "fingerprint": "aa05e070e9f732fdff12f4373f1283ab51156af2da8bfa8ba0564aa956be4904"
+        },
+        {
+          "case": "S5-k10-w4-d6",
+          "seconds": 3.721229658462107,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -73.41,
+            "p1": 136.96,
+            "p2": -758.6,
+            "p3": -69.72,
+            "p4": 133.11,
+            "p5": -786.19,
+            "p6": -62.08,
+            "p7": 151.34,
+            "p8": -766.7,
+            "p9": -85.06
+          },
+          "fingerprint": "32ca2fcdd6f29fab916a4615584366e524e1794867ae6b725d2b497773228718"
+        },
+        {
+          "case": "S5-k10-w4-d7",
+          "seconds": 3.6708885561674833,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -66.51,
+            "p1": 203.19,
+            "p2": -1394.61,
+            "p3": -28.73,
+            "p4": 189.78,
+            "p5": -1397.65,
+            "p6": -41.94,
+            "p7": 152.83,
+            "p8": -1435.23,
+            "p9": -61.18
+          },
+          "fingerprint": "00718600fc8b9429387b50de81cdbbfc35d653dd39a74d2bb78e299002c8e052"
+        },
+        {
+          "case": "S5-k10-w4-d8",
+          "seconds": 3.7201178846880794,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -15.12,
+            "p1": 386.86,
+            "p2": -1641.33,
+            "p3": -11.63,
+            "p4": 470.17,
+            "p5": -1674.67,
+            "p6": 1.29,
+            "p7": 375.39,
+            "p8": -1643.3,
+            "p9": -18.83
+          },
+          "fingerprint": "752848c156d7f1413774b2e53958f35380ee77fdb26bf7ec2c1c7e88474d2d74"
+        },
+        {
+          "case": "S5-k10-w4-d9",
+          "seconds": 3.772475549019873,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -65.04,
+            "p1": 304.46,
+            "p2": -1582.28,
+            "p3": -113.17,
+            "p4": 242.01,
+            "p5": -1568.4,
+            "p6": -115.86,
+            "p7": 277.91,
+            "p8": -1517.31,
+            "p9": -87.28
+          },
+          "fingerprint": "550d15470a503129e454b6659f01e08e07c14f92959227e550088e963c37446c"
+        },
+        {
+          "case": "S5-k10-w4-d10",
+          "seconds": 3.772138045169413,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -64.13,
+            "p1": 216.76,
+            "p2": -892.94,
+            "p3": -70.08,
+            "p4": 155.32,
+            "p5": -870.14,
+            "p6": -73.74,
+            "p7": 168.99,
+            "p8": -875.08,
+            "p9": -67.13
+          },
+          "fingerprint": "36ab741775963ac56fc73809bc29c1ac42a7dd9ff94938dceb87b787ae76fe7e"
+        },
+        {
+          "case": "S5-k10-w4-d11",
+          "seconds": 3.821185336448252,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -59.08,
+            "p1": 254.37,
+            "p2": -1101.35,
+            "p3": -39.87,
+            "p4": 266.16,
+            "p5": -1100.86,
+            "p6": -52.82,
+            "p7": 394.57,
+            "p8": -1109.4,
+            "p9": -42.54
+          },
+          "fingerprint": "11bbca431b26fe1ecc6f90ea3327c1ea4c6f0a023ca562cc89fac6aae09adbbb"
+        },
+        {
+          "case": "S5-k10-w4-d12",
+          "seconds": 3.6819128673523664,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -73.39,
+            "p1": 203.9,
+            "p2": -1108.04,
+            "p3": -55.03,
+            "p4": 165.52,
+            "p5": -1121.2,
+            "p6": -51.22,
+            "p7": 136.98,
+            "p8": -1104.75,
+            "p9": -77.5
+          },
+          "fingerprint": "cbdf40dfb6510ca1f293a0c32d4520336adef6e1fde10e27af6aa34e71af0409"
+        },
+        {
+          "case": "S5-k10-w4-d13",
+          "seconds": 4.521307974122465,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -80.28,
+            "p1": 109.38,
+            "p2": -1560.84,
+            "p3": -124.44,
+            "p4": 221.33,
+            "p5": -1526.97,
+            "p6": -112.06,
+            "p7": 132.4,
+            "p8": -1566.63,
+            "p9": -120.98
+          },
+          "fingerprint": "1b8ddd867dedbb397d92465470fff0fab0e5e03bd721c8b5eb4a0c76c6e3a37e"
+        },
+        {
+          "case": "S5-k10-w4-d14",
+          "seconds": 4.42078051250428,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -22.43,
+            "p1": 117.72,
+            "p2": -1137.35,
+            "p3": -31.02,
+            "p4": 125.88,
+            "p5": -1122.28,
+            "p6": -27.63,
+            "p7": 117.49,
+            "p8": -1115.99,
+            "p9": -51.24
+          },
+          "fingerprint": "61992ea89a602803be7ef6f32a21b5e71b7e4465d1aa577e675063ab42c49cdb"
+        },
+        {
+          "case": "S5-k10-w4-d15",
+          "seconds": 3.6700780047103763,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -36.99,
+            "p1": 7.32,
+            "p2": -798.97,
+            "p3": -53.01,
+            "p4": 26.72,
+            "p5": -812.88,
+            "p6": -50.07,
+            "p7": 19.25,
+            "p8": -815.89,
+            "p9": -30.05
+          },
+          "fingerprint": "cd278335b32240040a67ed2091efa29810e22874585d95d9109db12139363790"
+        }
+      ]
+    },
+    {
+      "market": "S5",
+      "agents": 10,
+      "workers": 8,
+      "elapsed_seconds": 9.201699659228325,
+      "days_per_second": 1.7388091974892599,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 1506586624,
+      "tasks": [
+        {
+          "case": "S5-k10-w8-d0",
+          "seconds": 4.4245196636766195,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": 0.25,
+            "p1": 125.45,
+            "p2": -1366.19,
+            "p3": 4.21,
+            "p4": 202.63,
+            "p5": -1397.99,
+            "p6": -9.6,
+            "p7": 181.38,
+            "p8": -1383.73,
+            "p9": -2.31
+          },
+          "fingerprint": "24a7f2c5f8c204756edb0e767c3676c204ff1f093a3a6f88dbaf644e6a67c263"
+        },
+        {
+          "case": "S5-k10-w8-d1",
+          "seconds": 4.4737336207181215,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -54.71,
+            "p1": 45.09,
+            "p2": -1070.93,
+            "p3": -57.82,
+            "p4": 146.02,
+            "p5": -1050.37,
+            "p6": -34.77,
+            "p7": 116.49,
+            "p8": -1085.51,
+            "p9": -42.05
+          },
+          "fingerprint": "51554534982b87418371408d9ff3be12e68be95b0503ad2e07636ca236e694a9"
+        },
+        {
+          "case": "S5-k10-w8-d2",
+          "seconds": 4.476855002343655,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -42.26,
+            "p1": 425.65,
+            "p2": -2130.1,
+            "p3": -16.05,
+            "p4": 469.55,
+            "p5": -2161.29,
+            "p6": -20.81,
+            "p7": 285.88,
+            "p8": -2138.71,
+            "p9": -36.85
+          },
+          "fingerprint": "5127a11d49372f8b4d526067d055635e9c743430fcf49ff057aab18f9533c2d3"
+        },
+        {
+          "case": "S5-k10-w8-d3",
+          "seconds": 4.534187603741884,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -35.34,
+            "p1": 329.46,
+            "p2": -1044.6,
+            "p3": -50.99,
+            "p4": 266.62,
+            "p5": -1023.25,
+            "p6": -36.35,
+            "p7": 354.76,
+            "p8": -991.55,
+            "p9": -49.73
+          },
+          "fingerprint": "6d699477eec7c5df7b15128f0d52299616f344b998f4b9b4d55bd733278cfec3"
+        },
+        {
+          "case": "S5-k10-w8-d4",
+          "seconds": 4.474508225917816,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -87.11,
+            "p1": 396.62,
+            "p2": -2003.04,
+            "p3": -94.73,
+            "p4": 306.91,
+            "p5": -1958.24,
+            "p6": -107.6,
+            "p7": 301.12,
+            "p8": -2014.43,
+            "p9": -59.78
+          },
+          "fingerprint": "37363bdf548c0964b120d0e42c2a4e9f913d5495a29f1bf5ac66fbe2f52e74be"
+        },
+        {
+          "case": "S5-k10-w8-d5",
+          "seconds": 4.473427156917751,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -82.89,
+            "p1": 29.59,
+            "p2": -899.37,
+            "p3": -80.09,
+            "p4": 17.04,
+            "p5": -889.66,
+            "p6": -88.5,
+            "p7": 9.18,
+            "p8": -896.15,
+            "p9": -74.19
+          },
+          "fingerprint": "aa05e070e9f732fdff12f4373f1283ab51156af2da8bfa8ba0564aa956be4904"
+        },
+        {
+          "case": "S5-k10-w8-d6",
+          "seconds": 4.53321024402976,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -73.41,
+            "p1": 136.96,
+            "p2": -758.6,
+            "p3": -69.72,
+            "p4": 133.11,
+            "p5": -786.19,
+            "p6": -62.08,
+            "p7": 151.34,
+            "p8": -766.7,
+            "p9": -85.06
+          },
+          "fingerprint": "32ca2fcdd6f29fab916a4615584366e524e1794867ae6b725d2b497773228718"
+        },
+        {
+          "case": "S5-k10-w8-d7",
+          "seconds": 4.373885620385408,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -66.51,
+            "p1": 203.19,
+            "p2": -1394.61,
+            "p3": -28.73,
+            "p4": 189.78,
+            "p5": -1397.65,
+            "p6": -41.94,
+            "p7": 152.83,
+            "p8": -1435.23,
+            "p9": -61.18
+          },
+          "fingerprint": "00718600fc8b9429387b50de81cdbbfc35d653dd39a74d2bb78e299002c8e052"
+        },
+        {
+          "case": "S5-k10-w8-d8",
+          "seconds": 4.442628416232765,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -15.12,
+            "p1": 386.86,
+            "p2": -1641.33,
+            "p3": -11.63,
+            "p4": 470.17,
+            "p5": -1674.67,
+            "p6": 1.29,
+            "p7": 375.39,
+            "p8": -1643.3,
+            "p9": -18.83
+          },
+          "fingerprint": "752848c156d7f1413774b2e53958f35380ee77fdb26bf7ec2c1c7e88474d2d74"
+        },
+        {
+          "case": "S5-k10-w8-d9",
+          "seconds": 4.3578523080796,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -65.04,
+            "p1": 304.46,
+            "p2": -1582.28,
+            "p3": -113.17,
+            "p4": 242.01,
+            "p5": -1568.4,
+            "p6": -115.86,
+            "p7": 277.91,
+            "p8": -1517.31,
+            "p9": -87.28
+          },
+          "fingerprint": "550d15470a503129e454b6659f01e08e07c14f92959227e550088e963c37446c"
+        },
+        {
+          "case": "S5-k10-w8-d10",
+          "seconds": 4.475155989639461,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -64.13,
+            "p1": 216.76,
+            "p2": -892.94,
+            "p3": -70.08,
+            "p4": 155.32,
+            "p5": -870.14,
+            "p6": -73.74,
+            "p7": 168.99,
+            "p8": -875.08,
+            "p9": -67.13
+          },
+          "fingerprint": "36ab741775963ac56fc73809bc29c1ac42a7dd9ff94938dceb87b787ae76fe7e"
+        },
+        {
+          "case": "S5-k10-w8-d11",
+          "seconds": 4.422004606574774,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -59.08,
+            "p1": 254.37,
+            "p2": -1101.35,
+            "p3": -39.87,
+            "p4": 266.16,
+            "p5": -1100.86,
+            "p6": -52.82,
+            "p7": 394.57,
+            "p8": -1109.4,
+            "p9": -42.54
+          },
+          "fingerprint": "11bbca431b26fe1ecc6f90ea3327c1ea4c6f0a023ca562cc89fac6aae09adbbb"
+        },
+        {
+          "case": "S5-k10-w8-d12",
+          "seconds": 4.42253343667835,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -73.39,
+            "p1": 203.9,
+            "p2": -1108.04,
+            "p3": -55.03,
+            "p4": 165.52,
+            "p5": -1121.2,
+            "p6": -51.22,
+            "p7": 136.98,
+            "p8": -1104.75,
+            "p9": -77.5
+          },
+          "fingerprint": "cbdf40dfb6510ca1f293a0c32d4520336adef6e1fde10e27af6aa34e71af0409"
+        },
+        {
+          "case": "S5-k10-w8-d13",
+          "seconds": 4.521878773346543,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -80.28,
+            "p1": 109.38,
+            "p2": -1560.84,
+            "p3": -124.44,
+            "p4": 221.33,
+            "p5": -1526.97,
+            "p6": -112.06,
+            "p7": 132.4,
+            "p8": -1566.63,
+            "p9": -120.98
+          },
+          "fingerprint": "1b8ddd867dedbb397d92465470fff0fab0e5e03bd721c8b5eb4a0c76c6e3a37e"
+        },
+        {
+          "case": "S5-k10-w8-d14",
+          "seconds": 4.474231199361384,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -22.43,
+            "p1": 117.72,
+            "p2": -1137.35,
+            "p3": -31.02,
+            "p4": 125.88,
+            "p5": -1122.28,
+            "p6": -27.63,
+            "p7": 117.49,
+            "p8": -1115.99,
+            "p9": -51.24
+          },
+          "fingerprint": "61992ea89a602803be7ef6f32a21b5e71b7e4465d1aa577e675063ab42c49cdb"
+        },
+        {
+          "case": "S5-k10-w8-d15",
+          "seconds": 4.444116664119065,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -36.99,
+            "p1": 7.32,
+            "p2": -798.97,
+            "p3": -53.01,
+            "p4": 26.72,
+            "p5": -812.88,
+            "p6": -50.07,
+            "p7": 19.25,
+            "p8": -815.89,
+            "p9": -30.05
+          },
+          "fingerprint": "cd278335b32240040a67ed2091efa29810e22874585d95d9109db12139363790"
+        }
+      ]
+    },
+    {
+      "market": "S5",
+      "agents": 10,
+      "workers": 16,
+      "elapsed_seconds": 7.127883013337851,
+      "days_per_second": 2.2447057520529516,
+      "healthy": true,
+      "matches_serial": true,
+      "cgroup_memory_peak_bytes_cumulative": 2764337152,
+      "tasks": [
+        {
+          "case": "S5-k10-w16-d0",
+          "seconds": 6.764726923778653,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": 0.25,
+            "p1": 125.45,
+            "p2": -1366.19,
+            "p3": 4.21,
+            "p4": 202.63,
+            "p5": -1397.99,
+            "p6": -9.6,
+            "p7": 181.38,
+            "p8": -1383.73,
+            "p9": -2.31
+          },
+          "fingerprint": "24a7f2c5f8c204756edb0e767c3676c204ff1f093a3a6f88dbaf644e6a67c263"
+        },
+        {
+          "case": "S5-k10-w16-d1",
+          "seconds": 6.917691104114056,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -54.71,
+            "p1": 45.09,
+            "p2": -1070.93,
+            "p3": -57.82,
+            "p4": 146.02,
+            "p5": -1050.37,
+            "p6": -34.77,
+            "p7": 116.49,
+            "p8": -1085.51,
+            "p9": -42.05
+          },
+          "fingerprint": "51554534982b87418371408d9ff3be12e68be95b0503ad2e07636ca236e694a9"
+        },
+        {
+          "case": "S5-k10-w16-d2",
+          "seconds": 6.642719483934343,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -42.26,
+            "p1": 425.65,
+            "p2": -2130.1,
+            "p3": -16.05,
+            "p4": 469.55,
+            "p5": -2161.29,
+            "p6": -20.81,
+            "p7": 285.88,
+            "p8": -2138.71,
+            "p9": -36.85
+          },
+          "fingerprint": "5127a11d49372f8b4d526067d055635e9c743430fcf49ff057aab18f9533c2d3"
+        },
+        {
+          "case": "S5-k10-w16-d3",
+          "seconds": 6.821784934960306,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -35.34,
+            "p1": 329.46,
+            "p2": -1044.6,
+            "p3": -50.99,
+            "p4": 266.62,
+            "p5": -1023.25,
+            "p6": -36.35,
+            "p7": 354.76,
+            "p8": -991.55,
+            "p9": -49.73
+          },
+          "fingerprint": "6d699477eec7c5df7b15128f0d52299616f344b998f4b9b4d55bd733278cfec3"
+        },
+        {
+          "case": "S5-k10-w16-d4",
+          "seconds": 6.918948160484433,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -87.11,
+            "p1": 396.62,
+            "p2": -2003.04,
+            "p3": -94.73,
+            "p4": 306.91,
+            "p5": -1958.24,
+            "p6": -107.6,
+            "p7": 301.12,
+            "p8": -2014.43,
+            "p9": -59.78
+          },
+          "fingerprint": "37363bdf548c0964b120d0e42c2a4e9f913d5495a29f1bf5ac66fbe2f52e74be"
+        },
+        {
+          "case": "S5-k10-w16-d5",
+          "seconds": 6.9882502146065235,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -82.89,
+            "p1": 29.59,
+            "p2": -899.37,
+            "p3": -80.09,
+            "p4": 17.04,
+            "p5": -889.66,
+            "p6": -88.5,
+            "p7": 9.18,
+            "p8": -896.15,
+            "p9": -74.19
+          },
+          "fingerprint": "aa05e070e9f732fdff12f4373f1283ab51156af2da8bfa8ba0564aa956be4904"
+        },
+        {
+          "case": "S5-k10-w16-d6",
+          "seconds": 6.378944847732782,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -73.41,
+            "p1": 136.96,
+            "p2": -758.6,
+            "p3": -69.72,
+            "p4": 133.11,
+            "p5": -786.19,
+            "p6": -62.08,
+            "p7": 151.34,
+            "p8": -766.7,
+            "p9": -85.06
+          },
+          "fingerprint": "32ca2fcdd6f29fab916a4615584366e524e1794867ae6b725d2b497773228718"
+        },
+        {
+          "case": "S5-k10-w16-d7",
+          "seconds": 6.788845461793244,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -66.51,
+            "p1": 203.19,
+            "p2": -1394.61,
+            "p3": -28.73,
+            "p4": 189.78,
+            "p5": -1397.65,
+            "p6": -41.94,
+            "p7": 152.83,
+            "p8": -1435.23,
+            "p9": -61.18
+          },
+          "fingerprint": "00718600fc8b9429387b50de81cdbbfc35d653dd39a74d2bb78e299002c8e052"
+        },
+        {
+          "case": "S5-k10-w16-d8",
+          "seconds": 6.714999491348863,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -15.12,
+            "p1": 386.86,
+            "p2": -1641.33,
+            "p3": -11.63,
+            "p4": 470.17,
+            "p5": -1674.67,
+            "p6": 1.29,
+            "p7": 375.39,
+            "p8": -1643.3,
+            "p9": -18.83
+          },
+          "fingerprint": "752848c156d7f1413774b2e53958f35380ee77fdb26bf7ec2c1c7e88474d2d74"
+        },
+        {
+          "case": "S5-k10-w16-d9",
+          "seconds": 6.662877149879932,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -65.04,
+            "p1": 304.46,
+            "p2": -1582.28,
+            "p3": -113.17,
+            "p4": 242.01,
+            "p5": -1568.4,
+            "p6": -115.86,
+            "p7": 277.91,
+            "p8": -1517.31,
+            "p9": -87.28
+          },
+          "fingerprint": "550d15470a503129e454b6659f01e08e07c14f92959227e550088e963c37446c"
+        },
+        {
+          "case": "S5-k10-w16-d10",
+          "seconds": 6.92027397826314,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -64.13,
+            "p1": 216.76,
+            "p2": -892.94,
+            "p3": -70.08,
+            "p4": 155.32,
+            "p5": -870.14,
+            "p6": -73.74,
+            "p7": 168.99,
+            "p8": -875.08,
+            "p9": -67.13
+          },
+          "fingerprint": "36ab741775963ac56fc73809bc29c1ac42a7dd9ff94938dceb87b787ae76fe7e"
+        },
+        {
+          "case": "S5-k10-w16-d11",
+          "seconds": 6.871998194605112,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -59.08,
+            "p1": 254.37,
+            "p2": -1101.35,
+            "p3": -39.87,
+            "p4": 266.16,
+            "p5": -1100.86,
+            "p6": -52.82,
+            "p7": 394.57,
+            "p8": -1109.4,
+            "p9": -42.54
+          },
+          "fingerprint": "11bbca431b26fe1ecc6f90ea3327c1ea4c6f0a023ca562cc89fac6aae09adbbb"
+        },
+        {
+          "case": "S5-k10-w16-d12",
+          "seconds": 6.865337630733848,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -73.39,
+            "p1": 203.9,
+            "p2": -1108.04,
+            "p3": -55.03,
+            "p4": 165.52,
+            "p5": -1121.2,
+            "p6": -51.22,
+            "p7": 136.98,
+            "p8": -1104.75,
+            "p9": -77.5
+          },
+          "fingerprint": "cbdf40dfb6510ca1f293a0c32d4520336adef6e1fde10e27af6aa34e71af0409"
+        },
+        {
+          "case": "S5-k10-w16-d13",
+          "seconds": 6.821946118958294,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -80.28,
+            "p1": 109.38,
+            "p2": -1560.84,
+            "p3": -124.44,
+            "p4": 221.33,
+            "p5": -1526.97,
+            "p6": -112.06,
+            "p7": 132.4,
+            "p8": -1566.63,
+            "p9": -120.98
+          },
+          "fingerprint": "1b8ddd867dedbb397d92465470fff0fab0e5e03bd721c8b5eb4a0c76c6e3a37e"
+        },
+        {
+          "case": "S5-k10-w16-d14",
+          "seconds": 6.787199016660452,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -22.43,
+            "p1": 117.72,
+            "p2": -1137.35,
+            "p3": -31.02,
+            "p4": 125.88,
+            "p5": -1122.28,
+            "p6": -27.63,
+            "p7": 117.49,
+            "p8": -1115.99,
+            "p9": -51.24
+          },
+          "fingerprint": "61992ea89a602803be7ef6f32a21b5e71b7e4465d1aa577e675063ab42c49cdb"
+        },
+        {
+          "case": "S5-k10-w16-d15",
+          "seconds": 6.612762428820133,
+          "returncode": 0,
+          "timeouts": 0,
+          "errors": 0,
+          "disabled": 0,
+          "decisions": 10000,
+          "expected_decisions": 10000,
+          "programs": 10,
+          "pnl": {
+            "p0": -36.99,
+            "p1": 7.32,
+            "p2": -798.97,
+            "p3": -53.01,
+            "p4": 26.72,
+            "p5": -812.88,
+            "p6": -50.07,
+            "p7": 19.25,
+            "p8": -815.89,
+            "p9": -30.05
+          },
+          "fingerprint": "cd278335b32240040a67ed2091efa29810e22874585d95d9109db12139363790"
+        }
+      ]
+    }
+  ],
+  "updated_utc": "2026-11-28T20:08:38.496906+00:00",
+  "completed_utc": "2026-11-28T20:08:38.500082+00:00",
+  "server": "mem16",
+  "host": "do-cloud",
+  "returncode": 0,
+  "settings": {
+    "remote": "/tmp/marketclash-capacity-20261128-430c02f6",
+    "name": "marketclash-capacity-20261128-430c02f6",
+    "cpus": 16,
+    "days": 16,
+    "workers": [
+      1,
+      4,
+      8,
+      16
+    ]
+  }
+}

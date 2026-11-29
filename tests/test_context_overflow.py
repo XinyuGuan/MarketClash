@@ -31,10 +31,15 @@ def _agent(model) -> ClashAgent:
     )
 
 
-def test_context_overflow_ends_the_turn_without_retrying(monkeypatch):
+@pytest.mark.parametrize('overflow', [OVERFLOW,
+    'This model configuration accepts at most 1048576 combined input and output tokens. '
+    'However, your request has 919303 input tokens and asks for 131072 output tokens '
+    '(1050375 tokens total). Please reduce the input length or requested output length.',
+    'The total text input size exceeds 8 MB'])
+def test_context_overflow_ends_the_turn_without_retrying(monkeypatch, overflow):
     monkeypatch.setenv("MSWEA_MODEL_RETRY_STOP_AFTER_ATTEMPT", "3")
     model = OpenRouterModel(model_name="test/model")
-    with patch("minisweagent.models.openrouter_model.requests.post", return_value=_response(400, OVERFLOW)) as post:
+    with patch("minisweagent.models.openrouter_model.requests.post", return_value=_response(400, overflow)) as post:
         result = _agent(model).run()
 
     assert result["exit_status"] == "ContextWindowExceeded"

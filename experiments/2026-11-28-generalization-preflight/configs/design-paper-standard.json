@@ -1,0 +1,1149 @@
+{
+  "schema_version": 4,
+  "status": "native_codeclash_protocol_planned_not_launched",
+  "updated_on": "2026-11-28",
+  "market_file": "code-adaptation-generalization-markets.json",
+  "models": [
+    {
+      "key": "D4",
+      "name": "DeepSeek V4 Flash",
+      "model_id": "deepseek/deepseek-v4-flash",
+      "role": "core",
+      "provider_preference": "DeepInfra FP8",
+      "source_url": "https://openrouter.ai/deepseek/deepseek-v4-flash",
+      "posted_usd_per_million": {
+        "input": 0.09,
+        "output": 0.18,
+        "provider": "DeepInfra standard"
+      }
+    },
+    {
+      "key": "D41",
+      "name": "DeepSeek V4.1 Flash",
+      "model_id": "deepseek/deepseek-v4.1-flash",
+      "role": "core",
+      "provider_preference": "DeepInfra FP8",
+      "source_url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+      "posted_usd_per_million": {
+        "input": 0.14,
+        "output": 0.42,
+        "provider": "DeepInfra standard"
+      },
+      "dated_candidate": "deepseek/deepseek-v4.1-flash-1017",
+      "dated_candidate_policy": "Separate version; do not silently substitute or pool with the historical ID."
+    },
+    {
+      "key": "Z",
+      "name": "GLM 5.3 Flash",
+      "model_id": "z-ai/glm-5.3-flash",
+      "role": "core",
+      "provider_preference": "DeepInfra FP8 standard",
+      "source_url": "https://openrouter.ai/z-ai/glm-5.3-flash",
+      "posted_usd_per_million": {
+        "input": 0.09,
+        "output": 0.3,
+        "provider": "DeepInfra standard"
+      }
+    },
+    {
+      "key": "Q",
+      "name": "Qwen3.8 Flash",
+      "model_id": "qwen/qwen3.8-flash",
+      "role": "core",
+      "provider_preference": "Alibaba Cloud International standard",
+      "source_url": "https://openrouter.ai/qwen/qwen3.8-flash",
+      "posted_usd_per_million": {
+        "input": 0.15,
+        "output": 0.47,
+        "provider": "Alibaba Cloud International standard"
+      }
+    },
+    {
+      "key": "X",
+      "name": "MiMo-V2.6-Flash",
+      "model_id": "xiaomi/mimo-v2.6-flash",
+      "role": "core_comparison",
+      "provider_preference": "DeepInfra standard",
+      "source_url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash",
+      "posted_usd_per_million": {
+        "input": 0.14,
+        "output": 0.28,
+        "provider": "DeepInfra standard"
+      },
+      "version_note": "Original xiaomi/mimo-v2-flash currently has no serving provider; choose this explicit available revision."
+    }
+  ],
+  "model_freeze": {
+    "catalog_pages_checked_on": "2026-11-28",
+    "authenticated_requests_performed": false,
+    "endpoint_slug_and_revision": "pending_interface_preflight",
+    "reasoning_configuration": "freeze supported explicit mode per model during interface-only preflight; record mandatory reasoning and usage; no PnL-based selection",
+    "allow_provider_fallbacks": false,
+    "require_parameters": true,
+    "pricing_note": "Public page snapshot, not a quote or measured invoice; discounts, caching and routing can change."
+  },
+  "request_caps": {
+    "semantic_retries": "Native format/tool feedback consumes the same 30-turn budget; no extra edit episode after submission",
+    "transport_retries": 1,
+    "input_policy": "No additional project input-token cap; use the frozen model context window and paper-compatible terminal output template.",
+    "output_policy": "No added uniform 8000-token cap. Preserve model-specific original settings where available; for new models record and freeze required adapter/provider settings, without labeling them paper defaults.",
+    "sampling_policy": "Remove the unverified uniform temperature=0.7. Reuse sourced model-specific configuration; new-model adaptations must be recorded explicitly."
+  },
+  "development_seat_assignments_per_seed": 2,
+  "evaluation": {
+    "opponents": [
+      "market_maker",
+      "arbitrage",
+      "momentum",
+      "idle"
+    ],
+    "opponent_weights": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "seat_assignments": 2,
+    "anchor_markets": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11"
+    ],
+    "new_module_markets": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7"
+    ],
+    "budget_checkpoints_per_trajectory_max": 3,
+    "budget_checkpoint_values": "freeze using interface-pilot token use without hidden scores; evaluate last completed full round within budget; no interpolation",
+    "test_seed_counts": {
+      "pilot": 16,
+      "formal": 32,
+      "status": "budget placeholders pending paired precision calibration"
+    },
+    "budget_checkpoint_role": "Offline analysis only. Run all 15 formal rounds; do not stop development on reaching token or aggregate-dollar checkpoints."
+  },
+  "pilot": {
+    "repeats_per_condition": 2,
+    "conditions": [
+      {
+        "id": "scale-D4-k4",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D4": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "scale-D41-k4",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D41": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "scale-Z-k4",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "Z": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "compare-Q-k4",
+        "module": "model_comparison",
+        "market": "S5",
+        "composition": {
+          "Q": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "native-D41-n3",
+        "module": "size_native_control",
+        "market": "S3",
+        "composition": {
+          "D41": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "native-D41-n7",
+        "module": "size_native_control",
+        "market": "S7",
+        "composition": {
+          "D41": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "mix-four",
+        "module": "mixture",
+        "market": "S5",
+        "composition": {
+          "D4": 1,
+          "D41": 1,
+          "Z": 1,
+          "Q": 1
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "compare-X-k4",
+        "module": "model_comparison",
+        "market": "S5",
+        "composition": {
+          "X": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "feedback-anchor",
+        "module": "feedback_anchor",
+        "market": "M0",
+        "composition": {
+          "D4": 1,
+          "D41": 1
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3
+        ],
+        "fork_rounds": [
+          1
+        ]
+      }
+    ],
+    "counts": {
+      "conditions": 9,
+      "independent_development_runs": 18,
+      "main_submissions": 204,
+      "fork_submissions": 24,
+      "total_submissions": 228,
+      "max_http_attempts": 13680,
+      "new_module_checkpoints": 192,
+      "max_model_turns": 6840,
+      "submission_unit": "one completed agent edit phase, up to 30 model turns; not one API call"
+    },
+    "budget": {
+      "main_and_fork_submissions_by_model": {
+        "D4": 48,
+        "D41": 96,
+        "Z": 30,
+        "Q": 30,
+        "X": 24
+      },
+      "nominal_edit_phase_cost_caps_sum_usd": 228.0,
+      "cost_cap_note": "Sum of $1 per edit-phase stopping thresholds, not expected spending or a strict billing ceiling; a final call can overshoot and transport retries can be billed. Replace with pilot measured usage before launch.",
+      "reference_anchor_simulation_days": 25088,
+      "reference_anchor_breakdown": {
+        "development_including_r0": 256,
+        "frozen_all_rounds": 18432,
+        "paired_edit_deltas": 768,
+        "branch_feedback": 256,
+        "branch_scoring": 5376
+      },
+      "new_module_development_simulation_days": 2048,
+      "initial_round_simulation_days": 576,
+      "new_module_frozen_simulation_days": 417792,
+      "additional_budget_checkpoint_simulation_days_upper": 0,
+      "scheduled_simulation_days": 444928,
+      "simulation_days_including_extra_checkpoint_upper": 444928,
+      "excluded_compute": "Agent-initiated local tests during terminal edit phases; measure and record separately."
+    }
+  },
+  "formal": {
+    "repeats_per_condition": 12,
+    "conditions": [
+      {
+        "id": "scale-D4-k2",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D4": 2
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D4-k3",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D4": 3
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D4-k4",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D4": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D4-k6",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D4": 6
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D4-k8",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D4": 8
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D4-k10",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D4": 10
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D41-k2",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D41": 2
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D41-k3",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D41": 3
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D41-k4",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D41": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D41-k6",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D41": 6
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D41-k8",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D41": 8
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-D41-k10",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D41": 10
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-Z-k2",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "Z": 2
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-Z-k3",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "Z": 3
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-Z-k4",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "Z": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-Z-k6",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "Z": 6
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-Z-k8",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "Z": 8
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "scale-Z-k10",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "Z": 10
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "compare-Q-k4",
+        "module": "model_comparison",
+        "market": "S5",
+        "composition": {
+          "Q": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "native-D41-n3",
+        "module": "size_native_control",
+        "market": "S3",
+        "composition": {
+          "D41": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "native-D41-n4",
+        "module": "size_native_control",
+        "market": "S4",
+        "composition": {
+          "D41": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "native-D41-n6",
+        "module": "size_native_control",
+        "market": "S6",
+        "composition": {
+          "D41": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "native-D41-n7",
+        "module": "size_native_control",
+        "market": "S7",
+        "composition": {
+          "D41": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "native-Z-n3",
+        "module": "size_native_control",
+        "market": "S3",
+        "composition": {
+          "Z": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "native-Z-n4",
+        "module": "size_native_control",
+        "market": "S4",
+        "composition": {
+          "Z": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "native-Z-n6",
+        "module": "size_native_control",
+        "market": "S6",
+        "composition": {
+          "Z": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "native-Z-n7",
+        "module": "size_native_control",
+        "market": "S7",
+        "composition": {
+          "Z": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "mix-D4-D41",
+        "module": "mixture",
+        "market": "S5",
+        "composition": {
+          "D4": 2,
+          "D41": 2
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "mix-D41-Z",
+        "module": "mixture",
+        "market": "S5",
+        "composition": {
+          "D41": 2,
+          "Z": 2
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "mix-D41-Q",
+        "module": "mixture",
+        "market": "S5",
+        "composition": {
+          "D41": 2,
+          "Q": 2
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "mix-four",
+        "module": "mixture",
+        "market": "S5",
+        "composition": {
+          "D4": 1,
+          "D41": 1,
+          "Z": 1,
+          "Q": 1
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "compare-X-k4",
+        "module": "model_comparison",
+        "market": "S5",
+        "composition": {
+          "X": 4
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "mix-D41-X",
+        "module": "mixture",
+        "market": "S5",
+        "composition": {
+          "D41": 2,
+          "X": 2
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          15
+        ]
+      },
+      {
+        "id": "feedback-anchor",
+        "module": "feedback_anchor",
+        "market": "M0",
+        "composition": {
+          "D4": 1,
+          "D41": 1
+        },
+        "rounds": 15,
+        "full_evaluation_rounds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "fork_rounds": [
+          1,
+          3
+        ]
+      }
+    ],
+    "counts": {
+      "conditions": 34,
+      "independent_development_runs": 408,
+      "main_submissions": 28980,
+      "fork_submissions": 288,
+      "total_submissions": 29268,
+      "max_http_attempts": 1756080,
+      "new_module_checkpoints": 11448,
+      "max_model_turns": 878040,
+      "submission_unit": "one completed agent edit phase, up to 30 model turns; not one API call"
+    },
+    "budget": {
+      "main_and_fork_submissions_by_model": {
+        "D4": 6804,
+        "D41": 10764,
+        "Z": 9360,
+        "Q": 1260,
+        "X": 1080
+      },
+      "nominal_edit_phase_cost_caps_sum_usd": 29268.0,
+      "cost_cap_note": "Sum of $1 per edit-phase stopping thresholds, not expected spending or a strict billing ceiling; a final call can overshoot and transport retries can be billed. Replace with pilot measured usage before launch.",
+      "reference_anchor_simulation_days": 1317888,
+      "reference_anchor_breakdown": {
+        "development_including_r0": 12288,
+        "frozen_all_rounds": 1105920,
+        "paired_edit_deltas": 64512,
+        "branch_feedback": 6144,
+        "branch_scoring": 129024
+      },
+      "new_module_development_simulation_days": 405504,
+      "initial_round_simulation_days": 26112,
+      "new_module_frozen_simulation_days": 49821696,
+      "additional_budget_checkpoint_simulation_days_upper": 24910848,
+      "scheduled_simulation_days": 51545088,
+      "simulation_days_including_extra_checkpoint_upper": 76455936,
+      "excluded_compute": "Agent-initiated local tests during terminal edit phases; measure and record separately."
+    }
+  },
+  "source_links": [
+    "https://arxiv.org/html/2511.00839v2#S4.SS1",
+    "https://arxiv.org/abs/2102.08370",
+    "https://arxiv.org/abs/1906.01202",
+    "https://openrouter.ai/docs/guides/routing/provider-selection",
+    "https://openrouter.ai/docs/guides/best-practices/reasoning-tokens"
+  ],
+  "model_change_note": "2026-11-28 用户要求移除 Gemini，GLM 5.3 Flash接替其主实验角色；新增MiMo-V2.6-Flash基础比较与2+2混合。",
+  "startup": {
+    "status": "planned_not_launched",
+    "purpose": "Three-round engineering pilot of the same native mini-SWE-agent workflow; separate from formal samples",
+    "repeats_per_condition": 2,
+    "conditions": [
+      {
+        "id": "scale-D4-k4",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D4": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "scale-D41-k4",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "D41": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "scale-Z-k4",
+        "module": "population",
+        "market": "S5",
+        "composition": {
+          "Z": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "compare-Q-k4",
+        "module": "model_comparison",
+        "market": "S5",
+        "composition": {
+          "Q": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": "compare-X-k4",
+        "module": "model_comparison",
+        "market": "S5",
+        "composition": {
+          "X": 4
+        },
+        "rounds": 3,
+        "full_evaluation_rounds": [
+          1,
+          3
+        ]
+      }
+    ],
+    "development_seed_count": 16,
+    "test_seed_count": 2,
+    "full_evaluation_rounds": [
+      1,
+      3
+    ],
+    "evaluation_markets": [
+      "M0",
+      "M1",
+      "M2",
+      "M3",
+      "M4",
+      "M5",
+      "M6",
+      "M7",
+      "M8",
+      "M9",
+      "M10",
+      "M11",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7"
+    ],
+    "opponents": [
+      "market_maker",
+      "arbitrage",
+      "momentum",
+      "idle"
+    ],
+    "counts": {
+      "conditions": 5,
+      "independent_development_runs": 10,
+      "main_submissions": 120,
+      "fork_submissions": 0,
+      "total_submissions": 120,
+      "max_http_attempts": 7200,
+      "development_simulation_days": 1280,
+      "frozen_simulation_days": 21760,
+      "total_simulation_days": 23040,
+      "max_model_turns": 3600,
+      "submission_unit": "one completed agent edit phase, up to 30 model turns; not one API call",
+      "initial_round_simulation_days": 320,
+      "nominal_edit_phase_cost_caps_sum_usd": 120.0
+    },
+    "scheduling": {
+      "simulation_slots_global": 19,
+      "model_requests_global": 4,
+      "model_request_limit_status": "initial setting; provider rate limits not tested",
+      "per_simulation_task_inner_parallelism": 1,
+      "simulation_dispatch": "global task queue; host caps are shared by all experiments; do not nest experiment-level pools",
+      "server_workers": [
+        {
+          "name": "mem16",
+          "ssh_host": "do-cloud",
+          "slots": 16
+        },
+        {
+          "name": "nyc4-standard",
+          "ssh_host": "do-digitaloccean-programbench-annotation",
+          "slots": 3
+        }
+      ],
+      "local_fallback_slots": 2,
+      "deployment_status": "capacity probes only; distributed experiment dispatcher not yet implemented"
+    },
+    "note": "Reuse these five condition trajectories when continuing the expanded pilot; do not double-count or regenerate them."
+  },
+  "capacity_evidence": "../../experiments/2026-11-28-generalization-preflight/report/capacity.md",
+  "server_capacity_evidence": "../../experiments/2026-11-28-generalization-preflight/report/server-capacity.md",
+  "protocol_revision": {
+    "date": "2026-11-28",
+    "reason": "User requests the CodeClash standard before running formal trajectories",
+    "paper": "https://arxiv.org/html/2511.00839v2#S3",
+    "main_rounds": 15,
+    "initial_round": 0,
+    "initial_round_uses_model": false,
+    "agent_class": "mini",
+    "step_limit": 30,
+    "cost_limit_usd_per_agent_round": 1.0,
+    "round_memory": "fresh conversation each round; preserve full own workspace and prior allowed log files",
+    "old_direct_submission_plan": "Archived in experiments/2026-11-28-generalization-preflight/configs/design.json; not the native execution protocol",
+    "limits_confirmation": "2026-11-28 user explicitly confirmed retaining paper limits and adding no extra thresholds.",
+    "additional_project_stopping_thresholds": false,
+    "paper_compatible_config": {
+      "path": "../../experiments/2026-11-28-generalization-preflight/configs/codeclash-paper-compatible-mini.yaml",
+      "source_commit": "87053b20b03c640846ba1f33c5a22fa1effcab77",
+      "sha256": "48fa996e3f2da7ea81263bd318ecf023d5816230845dde426807b81eea759f26",
+      "interaction": "ReAct text with exactly one bash block; not the later v2 native tool-calling protocol",
+      "dependency_family": "mini-swe-agent<2",
+      "runtime_status": "not implemented or launched"
+    }
+  },
+  "standardization_notes": [
+    "Formal trajectories have 15 edit rounds plus an initial no-LLM round 0.",
+    "The 3-round engineering pilot uses the same native scaffold; it is not pooled into formal samples.",
+    "Save every round full workspace, code, notes, allowed logs, model usage, and endpoint settings; offline checkpoint views never require regenerating code.",
+    "Keep 12 formal independent development repeats; the paper used 10 for its main two-player leaderboard. K and market shifts are the planned research interventions.",
+    "Four reference opponents and 17 held-out configurations are our research evaluations; do not label them original CodeClash defaults.",
+    "The native $1 cost_limit must be explicitly overridden: configs/mini/default.yaml currently has cost_limit=0.",
+    "User confirmed: keep paper $1/30-turn limits; no extra token, aggregate-cost or performance-based early stopping.",
+    "Budget points are offline trajectory-prefix evaluations, never development stopping rules.",
+    "Freeze the paper-compatible ReAct/bash prompt and limit_note; current repository migrated to mini-SWE-agent v2 after the paper. Do not claim that changing cost_limit alone reproduces the paper scaffold."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "status": "completed_cpu_preflight_no_model_calls",
+  "recorded_date": "2026-11-28",
+  "simulation_days": 620,
+  "decisions": 2160000,
+  "llm_requests": 0,
+  "source_market_matrix_sha256": "1076d51f0d6431eb5b493f25b3b44b933da3fe59e8d7c24712a0448fcd919aa0",
+  "files": {
+    "README.md": "239acd1c97f73eefd75a3636625e4584b96fa21833c817b122ad9fb357acfdc9",
+    "analysis/background-participation.json": "af2e92af8b0ed333e15b70b1fcbe64a1e15b598d88115eda5b8cdefb37ae13db",
+    "analysis/budget-before-budget-grid.json": "3ad745e3ec8406e40580b0f40803f2ee79feefdb59ec877b012f6d0ab5cee44e",
+    "analysis/budget-before-duration.json": "e3a1be5cc4c6012eb115d93410f48f4522a7fab41caa2a7f8b8d930b519a0ce2",
+    "analysis/budget-grid-config-check.json": "e02379c16eb848deac34557990eade1935604712e24df00c2d1900cf4135dc89",
+    "analysis/capacity.json": "7b82646168ed44c4abeb8c5a60db61718a4331ab8c433b53a6051d7a845c73b4",
+    "analysis/current-agent-profile-check.json": "819e0ac9121cc0e1c474f81e92e778df2df8a28f921af763f12e04929a61e6de",
+    "analysis/current-budget.json": "bd4fe241fb82ebb1ce658f34fc8be7df844ec8e419a81c78eb09681652436ec5",
+    "analysis/host.json": "44602ff8273f3d4becf5d06f9165477e47a86c4fe7739ff7dbcb37174ee4df1a",
+    "analysis/native-standard-budget.json": "2de56fa933209e2e693d52abe6f27c1512ee7c8d293c6727b704327cb835bf4b",
+    "analysis/paper-standard-budget.json": "bb8a53c3607f9af6a06f1ff5eb865cd48db528120222d19b0f04e4940ff6f5bd",
+    "analysis/server-budget-audit.json": "bc617773d4a6f30812ec3cf02df01b68fc27ea8514fd06b61c282575a15406a1",
+    "analysis/server-capacity-summary.json": "adb58200831f2fddbcc6e3b6fdc15ecdcf0cc252456611fdfb82cbacf3e31c18",
+    "analysis/server-input-manifest.json": "17545cd7ff61a47e90fdd1a60f566688e42796484c1d60157802101e30651c3f",
+    "analysis/servers-inventory.json": "6f33ea1c6a2d814e3763b42f7ee8b33ff8265b1ed9acb097877ecd27a243cb2e",
+    "analysis/servers-mem16-current.json": "315770c133a24cc61fca95939aeb30c7021db809171e079829136313525b1f06",
+    "analysis/servers-mem16-mixed.json": "f8ddf6d948650c2ef7cd3f1f055fb28260778329b5e5d2088000bd8f357994ff",
+    "analysis/servers-mem16.json": "4e4b76e95386fd0d8f0cb9d795b79c2bb2178154fa96794fe0ef56242f411698",
+    "analysis/servers-nyc4-standard-mixed.json": "65f9a36c7684849e34a761856e217303050e1cd652284cfc7c0afd2ef18d66f0",
+    "analysis/servers-nyc4-standard.json": "ba1eeaf3c0c85698add55d88727243e60ef6b7c70bf66e8ad644dd0c098501a0",
+    "analysis/servers-postflight.json": "a947680e90846c17833e24cd07dfb6e84a384966edc1b4bb5062100bf730953f",
+    "analysis/servers-recovered.json": "0a8998546010e42522e0213f72451bfb078817cce4d5bba7ce482b9f4f42b1a3",
+    "configs/codeclash-paper-compatible-mini.source.json": "d92def1dc19dda94a502f1f0165a539eaf2ccf83c92585354e446a5cd2d37281",
+    "configs/codeclash-paper-compatible-mini.yaml": "48fa996e3f2da7ea81263bd318ecf023d5816230845dde426807b81eea759f26",
+    "configs/design-before-budget-grid.json": "daf6afdb48e744e09b19c2d2afb39b497dbe67b8775b57ded74a38dcbf2199f2",
+    "configs/design-before-duration.json": "979e3b35754f7028e98d72a9f9b87699604473c02f3c7ce5ebc90c97f4480cb1",
+    "configs/design-current.json": "21700d84a3ec1c32ffcccba7b933dbd262f93ccd3f48ff4a780975d96c8e451d",
+    "configs/design-native-standard.json": "2d73fcb2168575400da3db5dc9fafe699a3ea73f61d950b5e6797478155c33d2",
+    "configs/design-paper-standard.json": "da652e1740da42bc47a17ce2f0830a6b9046ffec08470fc527cff655feb05791",
+    "configs/design.json": "4e2d1d32ded9f23275b433ef0bca04abb4bfec5455dfdb66a55b20db787b1def",
+    "configs/markets.json": "1076d51f0d6431eb5b493f25b3b44b933da3fe59e8d7c24712a0448fcd919aa0",
+    "report/capacity.md": "7042e1361820c18ef1d3195f3145c4b5861ed77ec4b4b43f01200692e04d3a41",
+    "report/server-capacity.md": "06563e67566e88b8bc3bff0f5384717131e74bdcc87fa1e80962e6959ce231a1",
+    "scripts/audit_native_budget.py": "87e051ee26580a5a4f7e004e1c1d8ef164989e3405e06a39ae29f53db853c877",
+    "scripts/capacity_probe.py": "0d431df76102de30f21452e13fb4b28f32d5eb2479cf36fef9a07c4fd6f79b3d",
+    "scripts/mixed_capacity_probe.py": "15f85f8c7abcf090d663768ad136dcdba227d184641844110ac05baafd7cc1db",
+    "scripts/server_capacity.py": "73db943520c3c020dcd83ae8ced3355a37a79fcde19a22e51fbe2f5f54963493",
+    "scripts/server_mixed_capacity.py": "6581464717b58780071c4031df6967751c64f1a9e832ed76a143ed0e2641edd0",
+    "scripts/summarize_server_capacity.py": "1e8d7af8e73805f0a0522c039e80f37a438d6a1b6ca6207279165651e7292869"
+  },
+  "source_files": {
+    "codeclash/arenas/marketclash/runtime/market/__init__.py": "d737e677dcfbef28629dbff75cabee3ce80321ed85fad2e0378c5cf0ed18406a",
+    "codeclash/arenas/marketclash/runtime/market/background.py": "7061795c0a193ed6b65707ab3198a1584547a0ac2117b802b3b8df547bf646f3",
+    "codeclash/arenas/marketclash/runtime/market/fundamental.py": "e24f52d589eea2085f60cfda0f8f5907dd35aac9d1f743d384093ecff148255c",
+    "codeclash/arenas/marketclash/runtime/market/multi_asset.py": "f3f78dc945dbbddf3107a15c8b7d534c43f1bd156504d53e846a45361c1bea7a",
+    "codeclash/arenas/marketclash/runtime/market/orderbook.py": "d971f38858b23a1c89bfcaac5f1458e4a47fdb4e0fb5684ece95119c71eaab38",
+    "codeclash/arenas/marketclash/runtime/market/random_inputs.py": "541923e654d4b6f7c9be3e2cc7cb0c144bbb7cb44cb06814ea844799edfc3d2d",
+    "codeclash/arenas/marketclash/runtime/market/sandbox.py": "6a0d6112c43e9bf3b7f0efcb7c7108aded3780e8c63bec3955afecd77c5b4141",
+    "codeclash/arenas/marketclash/runtime/market/simulation.py": "2432ad66047e037fd0c5bb85803b7f09ffc6ede3b3647da391bf6ab4f75542c9",
+    "codeclash/arenas/marketclash/runtime/multi/trader.py": "4faf43b669e5aa02e9fb36293d3527859b5ae175f4b4cfbed3dd2bcf0aad34e9",
+    "codeclash/arenas/marketclash/runtime/multi_asset_spec.py": "497605e9a08502d79c977f9349672becb8bee54dcd09324b06dbc70de1fb1764",
+    "codeclash/arenas/marketclash/runtime/run_market.py": "30afedbad70331a8692e5af08c44c04d6b1438202dbd97e3c3a3a14c884f03a6",
+    "codeclash/arenas/marketclash/runtime/trader.py": "de8e52bbc7b05bdb64eb374d44eb8454edc1a1a93a0b3c9196e2494a593a9e27",
+    "codeclash/arenas/marketclash/multi_baselines/arbitrage.py": "4b3ee7f2225684413447f38d5225e63261e4f66dd056148a61f30c338004babc",
+    "codeclash/arenas/marketclash/multi_baselines/idle.py": "ca3cfa35434f0de24c099c8f8dec3ef81831f5e85387d354be68b00f6318feae",
+    "codeclash/arenas/marketclash/multi_baselines/market_maker.py": "bd7257219e297c99fbf90f50be7c7a5239c383dce41e89f088fdc5503032bfdc",
+    "codeclash/arenas/marketclash/multi_baselines/momentum.py": "c5d94362a479858adca84c522271303ef5860657bf1048f59fb40af216ee8166",
+    "codeclash/arenas/marketclash/multi_baselines/multi_asset_strategy.py": "5960c670122140a389ba03ecf023b38df947af243824bc5541853bd22a71a570"
+  },
+  "platform_breakdown": {
+    "local": {
+      "simulation_days": 48,
+      "decisions": 216000
+    },
+    "servers": {
+      "simulation_days": 572,
+      "decisions": 1944000
+    }
+  },
+  "artifact_archives": {
+    "artifacts/server-input.tar.gz": {
+      "sha256": "4d20400f139f0d333251fc619f8470166da1eda8485e14b1cf9ab137db13ae74",
+      "bytes": 32511
+    },
+    "artifacts/servers-mem16/mixed-output.tar.gz": {
+      "sha256": "fb4aa5a1d2c0af015a25f4ab11b92f76b6e1d1c3d95b6834427b3080e11d92c3",
+      "bytes": 7423323
+    },
+    "artifacts/servers-mem16/output.tar.gz": {
+      "sha256": "5de87eeac3060646c57ebf0068f4012eaaf524bba4ce9d17998fa893f16fbd6a",
+      "bytes": 23431048
+    },
+    "artifacts/servers-nyc4-standard/mixed-output.tar.gz": {
+      "sha256": "aec70d74a5a80cbcf0cd3d4c848ba2ea1a7452cc1d6db85fcb5ca5ef1e5d1572",
+      "bytes": 7424426
+    },
+    "artifacts/servers-nyc4-standard/output.tar.gz": {
+      "sha256": "ecf64345563f5d76a1305d63798e355d81c7278a5ef570dff0706a103959e5e7",
+      "bytes": 13226748
+    }
+  },
+  "protocol_revision": "D41-only 5x7 R/T factorial grid, K4/S5, 12 independent runs per cell (420); (15,30) shares 12 main runs. 816 unique formal runs overall. Replaces the former five-model 25-round extension; fixed $1 cost limit retained.",
+  "ssh_recovery": {
+    "verified": true,
+    "hosts": {
+      "178.128.148.138": {
+        "cpus": 4,
+        "added_simulation_slots": 0
+      },
+      "159.89.236.54": {
+        "cpus": 2,
+        "added_simulation_slots": 0
+      }
+    }
+  }
+}

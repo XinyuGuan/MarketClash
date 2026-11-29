@@ -25,8 +25,15 @@ class ContextWindowExceeded(Exception):
 
 
 def is_context_overflow(e: Exception) -> bool:
-    # OpenRouter answers HTTP 400 "This endpoint's maximum context length is ..."; litellm has its own type.
-    return "maximum context length" in str(e) or type(e).__name__ == "ContextWindowExceededError"
+    message = str(e).lower()
+    return (
+        isinstance(e, ContextWindowExceeded)
+        or "maximum context length" in message
+        or type(e).__name__ == "ContextWindowExceededError"
+        or "total text input size exceeds 8 mb" in message
+        or ("accepts at most" in message and "combined input and output tokens" in message
+            and "please reduce" in message)
+    )
 
 
 def stop_retrying_on_context_overflow(model: Model) -> None:

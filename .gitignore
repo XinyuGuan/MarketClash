@@ -10,6 +10,7 @@ logs/**
 # Experiment payloads are backed up as checksum-verified release assets.
 experiments/*/archives/
 experiments/*/source/
+experiments/*/progress/history/
 experiments/*/artifacts/**
 !experiments/*/artifacts/README.md
 !experiments/*/artifacts/formal

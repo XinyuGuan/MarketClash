@@ -1,0 +1,20 @@
+{
+  "captured_utc": "2026-11-28T19:51:43.834340+00:00",
+  "hw.model": "MacBookPro18,1",
+  "machdep.cpu.brand_string": "Apple M1 Pro",
+  "hw.memsize": "17179869184",
+  "hw.physicalcpu": "10",
+  "hw.logicalcpu": "10",
+  "vm.swapusage": "total = 36864.00M  used = 35791.69M  free = 1072.31M  (encrypted)",
+  "uptime": "11:51  up 14 days, 19:58, 2 users, load averages: 44.09 46.98 46.52\n",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     3769.\nPages active:                                 155853.\nPages inactive:                               151321.\nPages speculative:                              3284.\nPages throttled:                                   0.\nPages wired down:                             225283.\nPages purgeable:                                   2.\n\"Translation faults\":                    29690152846.\nPages copy-on-write:                        91494963.\nPages zero filled:                        4309165411.\nPages reactivated:                       10693794829.\nPages purged:                              333026236.\nFile-backed pages:                            115451.\nAnonymous pages:                              195007.\nPages stored in compressor:                  4664695.\nPages occupied by compressor:                 467647.\nDecompressions:                          17979934817.\nCompressions:                            18616491628.\nPageins:                                   718234044.\nPageouts:                                   10215950.\nSwapins:                                   423976992.\nSwapouts:                                  442560729.\n",
+  "docker": {
+    "ServerVersion": "29.5.2",
+    "OperatingSystem": "Ubuntu 24.04.4 LTS",
+    "Architecture": "aarch64",
+    "NCPU": 2,
+    "MemTotal": 4094447616,
+    "ContainersRunning": 1
+  },
+  "image_id": "sha256:2b3a3a6719756fbc50f0fbe975bc0f0bb037647870567670d2bb827ec989400d"
+}
