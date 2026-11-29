@@ -1,0 +1,49 @@
+{
+  "completed_at_utc": "2026-11-29T22:28:54.997268+00:00",
+  "request": "Delete discarded old experiment data, trajectories and metadata",
+  "batches": [
+    "2026-11-28-d41-budget-grid",
+    "2026-11-28-d41-budget-grid-r2",
+    "2026-11-29-d41-budget-grid-r3"
+  ],
+  "nodes": {
+    "primary": {
+      "removed_paths": 74,
+      "removed_allocated_bytes": 4588888064,
+      "free_bytes_after": {
+        "/": 24797257728,
+        "/data": 311853051904
+      },
+      "credentials_preserved": true
+    },
+    "fourcore": {
+      "removed_paths": 28,
+      "removed_allocated_bytes": 5994631168,
+      "free_bytes_after": {
+        "/": 203556528128
+      },
+      "credentials_preserved": true
+    },
+    "twocore": {
+      "removed_paths": 14,
+      "removed_allocated_bytes": 1272086528,
+      "free_bytes_after": {
+        "/": 15555633152
+      },
+      "credentials_preserved": true
+    },
+    "local": {
+      "removed_paths": 121,
+      "removed_allocated_bytes": 29532160
+    }
+  },
+  "preserved": [
+    "Current native CodeClash pilot and credentials",
+    "Earlier valid experiments and market validation",
+    "Independent engineering calibration and release-gate fixtures",
+    "Source code and engineering incident explanations",
+    "Existing Git history; no history rewrite"
+  ],
+  "server_removed_allocated_bytes": 11855605760,
+  "note": "Allocated sizes are measured per deleted path; hardlinked files may be counted more than once. Free disk observations include concurrent native-run writes."
+}

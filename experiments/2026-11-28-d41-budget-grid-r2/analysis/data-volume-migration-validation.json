@@ -1,1 +1,0 @@
-{"passed": ["cross-device copy and checksum", "atomic original-path preservation", "locked active run untouched", "pending run on data disk", "rerun idempotency", "archive symlink resolves to complete contents"], "model_calls": 0}

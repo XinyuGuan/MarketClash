@@ -1,9 +1,0 @@
-{
-  "utc": "2026-11-29T03:22:18.060918+00:00",
-  "node": "twocore",
-  "df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/vda1        49G   35G   15G  71% /\n/dev/vda1        49G   35G   15G  71% /\n/dev/vda1        49G   35G   15G  71% /\n",
-  "inodes": "Filesystem      Inodes  IUsed   IFree IUse% Mounted on\n/dev/vda1      6355200 423361 5931839    7% /\n/dev/vda1      6355200 423361 5931839    7% /\n/dev/vda1      6355200 423361 5931839    7% /\n",
-  "mounts": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/vda1 ext4   rw,relatime,discard,errors=remount-ro\n",
-  "docker": "TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE\nImages          3         2         1.628GB   1.486GB (91%)\nContainers      4         4         1.049MB   0B (0%)\nLocal Volumes   0         0         0B        0B\nBuild Cache     0         0         0B        0B\n",
-  "archive_service": "MainPID=0\nActiveState=inactive\n"
-}
