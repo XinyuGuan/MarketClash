@@ -80,6 +80,8 @@ class CodeArena(ABC):
     # worker threads don't all race `docker build` on a cold start and fail with "already exists".
     _build_lock = threading.Lock()
 
+    minimum_valid_players = 2
+
     def __init__(self, config: dict, *, tournament_id: str, local_output_dir: Path, keep_containers: bool = False):
         """The CodeArena class is responsible for running games, i.e., taking a list of code
         from different agents/players and running them against each other.
@@ -190,6 +192,10 @@ class CodeArena(ABC):
     def log_round(self, round_num: int) -> Path:
         return self.log_local / "rounds" / str(round_num)
 
+    def feedback_dir(self, round_num: int, player_name: str) -> Path:
+        """Agent-visible feedback; arenas may provide a player-specific view."""
+        return self.log_round(round_num)
+
     def get_environment(self, branch_name: str | None = None) -> DockerEnvironment:
         """Get docker container ID with the game code installed."""
         self.build_image()
@@ -280,7 +286,7 @@ class CodeArena(ABC):
             validated.append(a)
 
         sims = self.config["game"]["sims_per_round"]
-        if len(validated) > 1:
+        if len(validated) >= self.minimum_valid_players:
             self._pre_round_setup(validated)
             self.execute_round(validated)
             if copy_logs:

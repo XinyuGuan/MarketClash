@@ -84,6 +84,8 @@ class TradingDay:
         mark: str = "fundamental",
         reveal_fundamental: bool = False,
         market_params: dict | None = None,
+        rng_mode: str = "legacy",
+        audit: bool = False,
     ) -> None:
         if mark not in MARK_MODES:
             raise ValueError(f"mark must be one of {MARK_MODES}, got {mark!r}")
@@ -91,6 +93,8 @@ class TradingDay:
         self.seed = seed
         self.n_steps = n_steps
         self.limits = {**DEFAULT_LIMITS, **(limits or {})}
+        self.audit = audit
+        self.rng_mode = rng_mode
         self.mark = mark
         self.reveal_fundamental = reveal_fundamental
 
@@ -101,7 +105,7 @@ class TradingDay:
             raise ValueError(f"Unknown market_params group(s) {sorted(unknown)}; expected {MARKET_PARAM_GROUPS}")
         self.fundamental = FundamentalValue(random.Random(f"{seed}:fundamental"), **params.get("fundamental", {}))
         self.activity = Activity(random.Random(f"{seed}:activity"), **params.get("activity", {}))
-        self.background = build_background(background_spec, seed, params.get("traders"))
+        self.background = build_background(background_spec, seed, params.get("traders"), rng_mode=rng_mode)
         self.participants = list(self.bots) + [t.name for t in self.background]
         self._priority_rngs = {name: random.Random(f"{seed}:order:{name}") for name in self.participants}
         """Each participant draws its own priority every step; the order is a uniformly random permutation,
@@ -346,6 +350,18 @@ class TradingDay:
             "prices": self.price_log,
             "trades": self.trade_log,
         }
+        if self.audit:
+            accounts = {
+                name: {"cash_ticks": a.cash, "position": a.position, "pnl_ticks": a.cash + a.position * mark_price}
+                for name, a in self.accounts.items()
+            }
+            log["audit"] = {
+                "rng_mode": self.rng_mode,
+                "accounts": accounts,
+                "cash_ticks": sum(a["cash_ticks"] for a in accounts.values()),
+                "position": sum(a["position"] for a in accounts.values()),
+                "pnl_ticks": sum(a["pnl_ticks"] for a in accounts.values()),
+            }
         if self.reveal_fundamental:
             log["fundamental"] = self.fundamental_log
             log["activity"] = self.activity_log

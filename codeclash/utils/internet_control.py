@@ -1,7 +1,6 @@
 """Toggle a running container's internet access via iptables in its network namespace.
 
-Ported from RevEngBench (reveng/utils/environment_internet_control.py). Works where the Docker daemon
-runs on this machine (Linux) or in a colima VM (macOS).
+Ported from RevEngBench (reveng/utils/environment_internet_control.py), Linux-only path.
 Used to disable internet DURING the agent's editing turn (so it can't look up solutions),
 while leaving it on for setup (git fetch of the starting codebase) and the post-round push.
 Loopback is always kept up, so localhost gameplay (bot servers on 0.0.0.0:PORT) is unaffected.
@@ -12,9 +11,7 @@ Player._isolate_git — internet-off stops re-fetching, git-strip hides the alre
 """
 
 import os
-import shutil
 import subprocess
-import sys
 import threading
 
 from minisweagent.environments.docker import DockerEnvironment
@@ -36,20 +33,11 @@ def _docker_pid(env: DockerEnvironment) -> str:
     ).stdout.strip()
 
 
-def _root_prefix() -> list[str]:
-    """Prefix that runs a command as root where the Docker daemon (and the container's PID) lives.
-
-    On macOS with colima the daemon runs inside the colima VM, so the command goes over `colima ssh`.
-    """
-    if sys.platform == "darwin" and shutil.which("colima"):
-        return ["colima", "ssh", "--", "sudo", "-n"]
-    return [] if os.getuid() == 0 else ["sudo", "-n"]
-
-
 def _iptables(env: DockerEnvironment, rule_args: list[str]) -> None:
-    """Run one iptables command in the container's net namespace (sudo nsenter on the daemon's host)."""
+    """Run one iptables command in the container's net namespace (sudo nsenter on Linux)."""
     pid = _docker_pid(env)
-    subprocess.run([*_root_prefix(), "nsenter", "-t", pid, "-n", "iptables", *rule_args], check=True)
+    prefix = [] if os.getuid() == 0 else ["sudo", "-n"]
+    subprocess.run([*prefix, "nsenter", "-t", pid, "-n", "iptables", *rule_args], check=True)
 
 
 def _dns_servers(env: DockerEnvironment) -> set[str]:

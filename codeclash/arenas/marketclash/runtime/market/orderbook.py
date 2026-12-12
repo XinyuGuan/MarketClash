@@ -5,6 +5,7 @@ Prices and quantities are integers. Prices are in ticks (1 tick = $0.01).
 
 import bisect
 from collections import deque
+from collections.abc import Callable
 from dataclasses import dataclass
 
 BUY = "buy"
@@ -34,13 +35,14 @@ class Fill:
 
 
 class OrderBook:
-    def __init__(self) -> None:
+    def __init__(self, id_allocator: Callable[[], int] | None = None) -> None:
         self._levels: dict[str, dict[int, deque[Order]]] = {BUY: {}, SELL: {}}
         self._prices: dict[str, list[int]] = {BUY: [], SELL: []}
         """Sorted ascending. Best bid is the last bid price, best ask is the first ask price."""
         self._orders: dict[int, Order] = {}
         self._by_owner: dict[str, set[int]] = {}
         self._next_id = 1
+        self._id_allocator = id_allocator
         self.stp_intercepts: dict[str, int] = {}
         """Number of incoming orders cut short by self-trade prevention, per owner."""
 
@@ -76,8 +78,11 @@ class OrderBook:
         Self-trade prevention uses cancel-newest: if the incoming order would trade against a
         resting order of the same owner, the rest of the incoming order is cancelled.
         """
-        order_id = self._next_id
-        self._next_id += 1
+        if self._id_allocator is None:
+            order_id = self._next_id
+            self._next_id += 1
+        else:
+            order_id = self._id_allocator()
         opposite = SELL if side == BUY else BUY
         fills: list[Fill] = []
         remaining = qty

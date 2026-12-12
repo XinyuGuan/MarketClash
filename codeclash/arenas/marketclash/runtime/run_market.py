@@ -16,8 +16,10 @@ import sys
 from pathlib import Path
 
 from market.background import DEFAULT_BACKGROUND
+from market.multi_asset import MultiAssetTradingDay
 from market.sandbox import PolicyController
 from market.simulation import DEFAULT_LIMITS, MARK_MODES, TradingDay
+from multi_asset_spec import MarketSpec
 
 SUMMARY_SAMPLE_LIMIT = 5
 DEFAULT_MARKET_PARAMS = Path(__file__).resolve().parent / "market_params.json"
@@ -39,6 +41,15 @@ def parse_agents(values: list[str]) -> dict[str, str]:
 
 
 def summarize(days: list[dict]) -> dict:
+    if days and isinstance(days[0]["final_position"], dict):
+        symbols = days[0]["final_position"]
+        summary = summarize([{**d, "final_position": 0} for d in days])
+        summary["mean_abs_final_position"] = {
+            s: round(statistics.fmean(abs(d["final_position"][s]) for d in days), 2) for s in symbols
+        }
+        summary["conversions"] = sum(d["conversions"] for d in days)
+        summary["conversion_fees"] = round(sum(d["conversion_fees"] for d in days), 2)
+        return summary
     pnls = [d["pnl"] for d in days]
     mean = statistics.fmean(pnls) if pnls else 0.0
     std = statistics.pstdev(pnls) if len(pnls) > 1 else 0.0
@@ -68,7 +79,7 @@ def summarize(days: list[dict]) -> dict:
     return summary
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None, *, opportunity_probe=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--agent", action="append", default=[], help="NAME=PATH to a trader.py (repeatable)")
     parser.add_argument("--sims", type=int, default=3, help="Number of simulated trading days")
@@ -76,6 +87,9 @@ def main(argv: list[str] | None = None) -> int:
     seed_group = parser.add_mutually_exclusive_group()
     seed_group.add_argument("--seed", type=int, default=0, help="Seed of day 0; day i uses seed + i")
     seed_group.add_argument("--seed-file", help="Read --seed from this file (keeps it off the command line)")
+    seed_group.add_argument("--day-seeds-file", help="JSON list of explicit day seeds (trusted caller only)")
+    parser.add_argument("--rng-mode", choices=("legacy", "keyed_v1"), default=None)
+    parser.add_argument("--audit", action="store_true", help="Include host-side integer account audit")
     parser.add_argument(
         "--isolate-bots",
         action="store_true",
@@ -103,12 +117,28 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("at least one --agent is required")
     if args.seed_file:
         args.seed = int(Path(args.seed_file).read_text().strip())
+    args.day_seeds = None
+    if args.day_seeds_file:
+        args.day_seeds = json.loads(Path(args.day_seeds_file).read_text())
+        if (
+            not isinstance(args.day_seeds, list)
+            or not args.day_seeds
+            or any(type(s) is not int for s in args.day_seeds)
+        ):
+            parser.error("day-seeds-file must contain a nonempty list of integers")
+        args.sims = len(args.day_seeds)
     market_params = args.market_params
     if market_params is None:
         market_params = f"@{DEFAULT_MARKET_PARAMS}" if DEFAULT_MARKET_PARAMS.exists() else "{}"
     args.market_params = json.loads(
         Path(market_params[1:]).read_text() if market_params.startswith("@") else market_params
     )
+    multi = "symbols" in args.market_params
+    if multi:
+        MarketSpec(args.market_params)
+    args.rng_mode = args.rng_mode or ("keyed_v1" if multi else "legacy")
+    if multi and args.rng_mode != "keyed_v1":
+        parser.error("multi-asset markets require --rng-mode keyed_v1")
     output = Path(args.output)
     log_dir = Path(args.log_dir) if args.log_dir else output.parent / "days"
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -121,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
     uids = bot_uids(agents)
     try:
         with private_bot_dirs(agents, uids) if args.isolate_bots else contextlib.nullcontext():
-            return _run(args, agents, output, log_dir, uids)
+            return _run(args, agents, output, log_dir, uids, opportunity_probe=opportunity_probe)
     finally:
         for d, mode in private.items():
             d.chmod(mode)
@@ -167,10 +197,18 @@ def bot_seed(day_seed: int) -> int:
     return int.from_bytes(hashlib.sha256(f"{day_seed}:bot".encode()).digest()[:4], "big")
 
 
-def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir: Path, uids: dict[str, int]) -> int:
+def _run(
+    args: argparse.Namespace,
+    agents: dict[str, str],
+    output: Path,
+    log_dir: Path,
+    uids: dict[str, int],
+    *,
+    opportunity_probe=None,
+) -> int:
     days_by_player: dict[str, list[dict]] = {name: [] for name in agents}
     for day_idx in range(args.sims):
-        seed = args.seed + day_idx
+        seed = args.day_seeds[day_idx] if args.day_seeds is not None else args.seed + day_idx
         # Bot processes start one after another and the day begins once the last one is ready; under CPU
         # load the newest process is the most likely to miss early deadlines, so the start order varies.
         spawn_order = sorted(agents)
@@ -189,7 +227,9 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
             for name in spawn_order
         }
         try:
-            day = TradingDay(
+            day_type = MultiAssetTradingDay if "symbols" in args.market_params else TradingDay
+            extra = {"opportunity_probe": opportunity_probe} if day_type is MultiAssetTradingDay else {}
+            day = day_type(
                 controllers,
                 seed=seed,
                 n_steps=args.steps,
@@ -197,6 +237,9 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
                 mark=args.mark,
                 reveal_fundamental=args.reveal_fundamental,
                 market_params=args.market_params,
+                rng_mode=args.rng_mode,
+                audit=args.audit,
+                **extra,
             ).run()
         finally:
             for controller in controllers.values():
@@ -222,12 +265,14 @@ def _run(args: argparse.Namespace, agents: dict[str, str], output: Path, log_dir
             "background": args.background,
             "mark": args.mark,
             "market_params": args.market_params,
-            "limits": DEFAULT_LIMITS,
+            "limits": MarketSpec(args.market_params).limits if "symbols" in args.market_params else DEFAULT_LIMITS,
         },
         "players": players,
         "average_scores": {name: summary["mean_pnl"] for name, summary in players.items()},
         "details": details,
     }
+    if args.rng_mode != "legacy" or args.audit or args.day_seeds is not None:
+        result["config"].update(rng_mode=args.rng_mode, audit=args.audit, day_seeds=args.day_seeds)
     output.write_text(json.dumps(result, indent=2))
     print("FINAL_RESULTS")
     for name, summary in sorted(players.items(), key=lambda kv: -kv[1]["mean_pnl"]):

@@ -1,0 +1,9 @@
+code_id,model,development,round,calls_per_round,agent,training_daily_profit_usd,round_15_outcome
+MiniMaxM31Flash-S5-P02-R15-T30-G01-20261208-beta-r15,minimax/minimax-m3.1-flash,self-play,15,30,beta,96.37,Win
+MiniMaxM31Flash-S5-P02-R15-T30-G07-20261208-alpha-r15,minimax/minimax-m3.1-flash,self-play,15,30,alpha,126.34,Win
+MiniMaxM31Flash-S5-P02-R15-T30-G08-20261208-alpha-r15,minimax/minimax-m3.1-flash,self-play,15,30,alpha,211.89,Win
+MiniMaxM31Flash-S5-P02-R15-T30-G02-20261208-alpha-r15,minimax/minimax-m3.1-flash,self-play,15,30,alpha,66.99,Loss
+D41-S5-P01-R15-T30-G05-I02-20261207-alpha-r15,deepseek/deepseek-v4.1-flash,independent,15,30,alpha,3359.72,N/A
+D41-S5-P01-R15-T30-G05-I01-20261207-alpha-r15,deepseek/deepseek-v4.1-flash,independent,15,30,alpha,1854.96,N/A
+D41-S5-P01-R15-T30-G01-20261205-alpha-r15,deepseek/deepseek-v4.1-flash,independent,15,30,alpha,457.04,N/A
+D41-S5-P01-R15-T30-G08-I01-20261207-alpha-r15,deepseek/deepseek-v4.1-flash,independent,15,30,alpha,130.35,N/A

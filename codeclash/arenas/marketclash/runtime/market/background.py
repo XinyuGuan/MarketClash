@@ -8,6 +8,7 @@ import random
 from dataclasses import dataclass
 
 from market.orderbook import BUY, SELL, Order
+from market.random_inputs import EventRandom
 
 PROTECTION_TICKS = 20
 """Background "market" orders are immediate-or-cancel limits this far through the reference price, so
@@ -53,6 +54,9 @@ class BackgroundTrader:
         self.name = name
         self.rng = rng
 
+    def random_input(self, step: int, event: str):
+        return self.rng.at(step, event) if isinstance(self.rng, EventRandom) else self.rng
+
     def decide(self, state: MarketState, position: int, open_orders: list[Order]) -> list[dict]:
         raise NotImplementedError
 
@@ -91,25 +95,30 @@ class NoiseTrader(BackgroundTrader):
         self.replenish_random_side = replenish_random_side
 
     def decide(self, state, position, open_orders):
-        rng = self.rng
-        if rng.random() > self.rate * state.activity:
+        if self.random_input(state.step, "activation").random() > self.rate * state.activity:
             return []
         actions = []
         if len(open_orders) >= self.max_open:
             actions.append({"type": "cancel", "order_id": open_orders[0].order_id})
-        side = BUY if rng.random() < 0.5 else SELL
-        qty = rng.randint(1, self.max_qty)
-        if rng.random() < self.market_prob:
+        side = BUY if self.random_input(state.step, "side").random() < 0.5 else SELL
+        qty = self.random_input(state.step, "order_size").randint(1, self.max_qty)
+        if self.random_input(state.step, "order_type").random() < self.market_prob:
             actions.append(protected_market_order(side, qty, state.reference))
-        elif self.replenish > 0 and state.flow != 0 and rng.random() < self.replenish:
-            random_side = BUY if rng.random() < 0.5 else SELL
+        elif (
+            self.replenish > 0
+            and state.flow != 0
+            and self.random_input(state.step, "replenish").random() < self.replenish
+        ):
+            random_side = BUY if self.random_input(state.step, "replenish_side").random() < 0.5 else SELL
             consumed = SELL if state.flow > 0 else BUY
             side = random_side if self.replenish_random_side else consumed
-            offset = rng.randint(1, self.max_offset)
+            offset = self.random_input(state.step, "replenish_offset").randint(1, self.max_offset)
             price = state.reference + offset if side == SELL else state.reference - offset
             actions.append({"type": "limit", "side": side, "price": max(price, 1), "qty": qty})
         else:
-            price = state.reference + rng.randint(-self.max_offset, self.max_offset)
+            price = state.reference + self.random_input(state.step, "limit_offset").randint(
+                -self.max_offset, self.max_offset
+            )
             actions.append({"type": "limit", "side": side, "price": max(price, 1), "qty": qty})
         return actions
 
@@ -165,7 +174,7 @@ class MarketMaker(BackgroundTrader):
         self.flow_persistence = flow_persistence
         self.belief: float | None = None
         self.last_flow = 0
-        self.offset = rng.randrange(requote_every)
+        self.offset = self.random_input(-1, "quote_offset").randrange(requote_every)
 
     def decide(self, state, position, open_orders):
         self.flow += self.flow_weight * (state.flow - self.flow)
@@ -179,7 +188,9 @@ class MarketMaker(BackgroundTrader):
             return []
         anchor = state.reference if self.belief is None else self.belief
         if self.value_weight > 0:
-            estimate = state.fundamental + self.rng.gauss(0.0, self.value_noise_sd)
+            estimate = state.fundamental + self.random_input(state.step, "observation_noise").gauss(
+                0.0, self.value_noise_sd
+            )
             anchor = (1 - self.value_weight) * state.reference + self.value_weight * estimate
         center = round(anchor + self.flow_impact * self.flow) - round(self.skew * position)
         return [
@@ -202,7 +213,7 @@ class MomentumTrader(BackgroundTrader):
         self.qty = qty
 
     def decide(self, state, position, open_orders):
-        if len(state.history) < self.window or self.rng.random() > self.rate:
+        if len(state.history) < self.window or self.random_input(state.step, "activation").random() > self.rate:
             return []
         move = state.reference - state.history[-self.window]
         if move > self.threshold:
@@ -272,19 +283,18 @@ class FundamentalTrader(BackgroundTrader):
         return self.mean + (self.estimate - self.mean) * remaining
 
     def decide(self, state, position, open_orders):
-        rng = self.rng
         if self.learn and self.mean is None:
             self.mean = self.estimate = float(state.reference)  # the fundamental opens at its mean
-        if rng.random() > self.rate:
+        if self.random_input(state.step, "activation").random() > self.rate:
             return []
-        observation = state.fundamental + rng.gauss(0.0, self.noise_sd)
+        observation = state.fundamental + self.random_input(state.step, "observation_noise").gauss(0.0, self.noise_sd)
         estimate = round(self._valuation(state, observation) if self.learn else observation)
         actions = [{"type": "cancel_all"}] if open_orders else []
         if state.best_ask is not None and state.best_ask < estimate - self.margin:
             actions.append({"type": "limit", "side": BUY, "price": state.best_ask, "qty": self.qty})
         elif state.best_bid is not None and state.best_bid > estimate + self.margin:
             actions.append({"type": "limit", "side": SELL, "price": state.best_bid, "qty": self.qty})
-        elif rng.random() < 0.5:
+        elif self.random_input(state.step, "passive_side").random() < 0.5:
             actions.append({"type": "limit", "side": BUY, "price": max(estimate - self.margin, 1), "qty": self.qty})
         else:
             actions.append({"type": "limit", "side": SELL, "price": estimate + self.margin, "qty": self.qty})
@@ -307,7 +317,7 @@ class InformedTrader(BackgroundTrader):
         self.qty = qty
 
     def decide(self, state, position, open_orders):
-        if self.rng.random() > self.rate:
+        if self.random_input(state.step, "activation").random() > self.rate:
             return []
         value = state.fundamental
         if state.best_ask is not None and state.best_ask < value - self.margin:
@@ -342,13 +352,15 @@ class InstitutionalTrader(BackgroundTrader):
         self.side = BUY
 
     def decide(self, state, position, open_orders):
-        rng = self.rng
         if self.remaining == 0:
-            self.remaining = min(int(self.min_size * (1 - rng.random()) ** (-1 / self.tail)), self.max_size)
-            self.side = BUY if rng.random() < 0.5 else SELL
-        if rng.random() > self.child_rate:
+            self.remaining = min(
+                int(self.min_size * (1 - self.random_input(state.step, "parent_size").random()) ** (-1 / self.tail)),
+                self.max_size,
+            )
+            self.side = BUY if self.random_input(state.step, "side").random() < 0.5 else SELL
+        if self.random_input(state.step, "activation").random() > self.child_rate:
             return []
-        fresh = BUY if rng.random() < 0.5 else SELL
+        fresh = BUY if self.random_input(state.step, "child_side").random() < 0.5 else SELL
         self.remaining -= 1
         return [protected_market_order(fresh if self.shuffle_sides else self.side, 1, state.reference)]
 
@@ -372,8 +384,12 @@ def parse_background_spec(spec: str) -> dict[str, int]:
     return counts
 
 
-def build_background(spec: str, seed: int, params: dict[str, dict] | None = None) -> list[BackgroundTrader]:
+def build_background(
+    spec: str, seed: int, params: dict[str, dict] | None = None, *, rng_mode: str = "legacy"
+) -> list[BackgroundTrader]:
     """`params` maps a trader type to keyword arguments for its constructor."""
+    if rng_mode not in ("legacy", "keyed_v1"):
+        raise ValueError(f"Unknown rng_mode: {rng_mode}")
     params = params or {}
     unknown = set(params) - set(TRADER_TYPES)
     if unknown:
@@ -382,5 +398,6 @@ def build_background(spec: str, seed: int, params: dict[str, dict] | None = None
     for kind, count in parse_background_spec(spec).items():
         for i in range(count):
             name = f"{kind}{i}"
-            traders.append(TRADER_TYPES[kind](name, random.Random(f"{seed}:bg:{name}"), **params.get(kind, {})))
+            rng = random.Random(f"{seed}:bg:{name}") if rng_mode == "legacy" else EventRandom(seed, name)
+            traders.append(TRADER_TYPES[kind](name, rng, **params.get(kind, {})))
     return traders

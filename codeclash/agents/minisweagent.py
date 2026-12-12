@@ -3,12 +3,13 @@ import os
 import traceback
 from collections.abc import Callable
 
+import yaml
 from minisweagent.agents.default import AgentConfig, DefaultAgent
 from minisweagent.environments.docker import DockerEnvironment
-from minisweagent.exceptions import LimitsExceeded
-from minisweagent.models import Model, get_model
+from minisweagent.models import Model, get_model as _get_model
 
 from codeclash import REPO_DIR
+from codeclash.agents.mini_openrouter_model import ReliableOpenRouterModel, protect_openrouter
 from codeclash.agents.player import Player
 from codeclash.agents.utils import GameContext
 from codeclash.utils.environment import copy_to_container
@@ -20,37 +21,13 @@ os.environ["LITELLM_MODEL_REGISTRY_PATH"] = str(
 )
 
 
-class ContextWindowExceeded(Exception):
-    """The prompt no longer fits the model's context window, so no retry can succeed."""
-
-
-def is_context_overflow(e: Exception) -> bool:
-    # OpenRouter answers HTTP 400 "This endpoint's maximum context length is ..."; litellm has its own type.
-    return "maximum context length" in str(e) or type(e).__name__ == "ContextWindowExceededError"
-
-
-def stop_retrying_on_context_overflow(model: Model) -> None:
-    """Make a context overflow abort the model's retries (by default 90 attempts, about 85 minutes)."""
-    if not hasattr(model, "_query") or not hasattr(model, "abort_exceptions"):
-        return
-    query = model._query
-
-    def _query(*args, **kwargs):
-        try:
-            return query(*args, **kwargs)
-        except Exception as e:
-            if is_context_overflow(e):
-                raise ContextWindowExceeded(str(e)) from e
-            raise
-
-    model._query = _query
-    model.abort_exceptions = [*model.abort_exceptions, ContextWindowExceeded]
+def get_model(*args, **kwargs):
+    return protect_openrouter(_get_model(*args, **kwargs))
 
 
 class ClashAgent(DefaultAgent):
     """`DefaultAgent` from mini-SWE-agent (https://github.com/SWE-agent/mini-swe-agent)
-    with per-player debug logging. A prompt that outgrows the model's context window ends the
-    agent's turn, like the step limit, instead of the tournament."""
+    with per-player debug logging."""
 
     def __init__(
         self,
@@ -63,21 +40,6 @@ class ClashAgent(DefaultAgent):
     ):
         super().__init__(model, env, config_class=config_class, **kwargs)
         self.logger = logger
-        stop_retrying_on_context_overflow(model)
-
-    def query(self) -> dict:
-        try:
-            return super().query()
-        except Exception as e:
-            if not is_context_overflow(e):
-                raise
-            self.logger.critical(f"Agent turn ended, the prompt no longer fits the context window: {e}")
-            exit_message = {
-                "role": "exit",
-                "content": "ContextWindowExceeded",
-                "extra": {"exit_status": "ContextWindowExceeded", "submission": ""},
-            }
-            raise LimitsExceeded(exit_message) from e
 
     def add_messages(self, *messages: dict) -> list[dict]:
         result = super().add_messages(*messages)
@@ -93,12 +55,21 @@ class MiniSWEAgent(Player):
         super().__init__(config, environment=environment, game_context=game_context)
 
     def run(self):
-        model = get_model(config=self.config["config"]["model"])
+        traj_path = (
+            self.game_context.log_local
+            / "players"
+            / self.name
+            / f"{self.name}_r{self.game_context.round}.traj.json"
+        )
+        model_defaults = yaml.safe_load((REPO_DIR / "configs/mini/model_defaults.yaml").read_text())
+        model = get_model(config=model_defaults | self.config["config"]["model"])
+        if isinstance(model, ReliableOpenRouterModel):
+            model.provider_events_path = traj_path.with_suffix(".provider-events.jsonl")
         self.agent = ClashAgent(
             model=model,
             env=self.environment,
             logger=self.logger,
-            **self.config["config"]["agent"],
+            **(self.config["config"]["agent"] | {"output_path": traj_path}),
         )
         # Disable the container's internet DURING the agent's editing turn so it can't look up
         # solutions online (setup fetch + post-round push happen outside run(), with net on).
@@ -125,12 +96,6 @@ class MiniSWEAgent(Player):
                     turn_on_internet(self.environment)
                 except Exception as e:
                     self.logger.error(f"Failed to restore internet after agent turn: {e}")
-            traj_path = (
-                self.game_context.log_local
-                / "players"
-                / self.name
-                / f"{self.name}_r{self.game_context.round}.traj.json"
-            )
             self.agent.save(traj_path)
             copy_to_container(
                 self.environment,

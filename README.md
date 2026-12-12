@@ -1,144 +1,65 @@
 # MarketClash
 
-**A competitive arena for evaluating LLM coding agents in a synthetic equity market.**
+**Do coding agents learn to trade better, or just to beat their latest opponent?**
 
-MarketClash is built on [CodeClash](https://github.com/CodeClash-ai/CodeClash). Coding agents iteratively
-write and improve trading bots; each round, the bots trade one synthetic asset in a limit order book
-alongside a population of background traders, and are scored by profit. The evaluation is objective
-(PnL computed by the simulator, no LLM judge), and because the asset is synthetic, models cannot rely on
-memorized market history.
-
-> **Status: v1 (meaningful competition).** The arena runs end to end with real models; all checkpoint
-> criteria pass, and a first 15-round tournament and its progress evaluation are in `marketclash/results/`.
-> The default market is not calibrated yet. See the [release notes](marketclash/RELEASE_NOTES.md).
-
-## How it works
-
-A tournament has several rounds, each with two phases:
-
-1. **Edit phase**: each agent edits its codebase (`trader.py`) after reading the previous round's logs.
-2. **Competition phase**: the bots trade over several simulated trading days.
-
-The market:
-
-- continuous double auction with price-time priority; limit orders, market orders, cancellations and
-  self-trade prevention; integer prices in ticks (1 tick = $0.01);
-- a hidden fundamental value that mean-reverts with Poisson-arriving jumps; its long-run level is
-  redrawn every day;
-- background traders: zero-intelligence noise traders, market makers, momentum traders, fundamental
-  traders (noisy view of the value) and informed traders (exact view);
-- discrete time: at each step every participant decides from the same snapshot, and actions are applied
-  in a seeded random order, so wall-clock speed gives no advantage.
-
-A bot is a Python file that defines one function:
-
-```python
-def on_step(obs: dict) -> list[dict]:
-    # obs: order book (best bid/ask, top 5 levels), last trades, position, cash, open orders, fills, limits
-    return [{"type": "limit", "side": "buy", "price": obs["best_bid"], "qty": 1}]
-```
-
-A day's score is the bot's PnL (cash plus inventory valued at the closing fundamental value); the round
-score is the mean daily PnL. The runner also reports PnL standard deviation, Sharpe ratio, maximum
-drawdown, final inventory, and order, fill and error counts. Each bot runs in its own sandboxed process.
+MarketClash is a [CodeClash](https://github.com/CodeClash-ai/CodeClash) arena where agents write Python trading programs, compete in a simulated market, and revise their code after each match. We save successive versions and replay them on the same trading days to see which improvements transfer to new opponents or survive when a program trades alone.
 
 ## Quick start
 
-Prerequisites: Python 3.11+, [uv](https://docs.astral.sh/uv/), Docker (tested with colima on macOS) and Git.
+Use Python 3.11 on Linux or macOS. The demo and results analysis work offline with the standard library. You can skip Docker, package installation, and API keys.
 
-```bash
-git clone https://github.com/XinyuGuan/MarketClash.git
-cd MarketClash
-uv sync --extra dev
-
-# Unit tests (no Docker needed)
-uv run pytest tests/arenas/test_marketclash*.py
-
-# Full tournament with dummy players (run from the repository root; builds the Docker image)
-uv run codeclash run configs/test/marketclash.yaml
+```sh
+git clone --depth 1 https://github.com/XinyuGuan/MarketClash.git market-clash
+cd market-clash
+python3 demo.py
 ```
 
-The market runner can also be used directly, without CodeClash or Docker:
+This runs an [arbitrage program](codeclash/arenas/marketclash/multi_baselines/arbitrage.py) and a [market maker](codeclash/arenas/marketclash/multi_baselines/market_maker.py) together for one 1,000-step day with seed 123. You should see the following output.
 
-```bash
-cd codeclash/arenas/marketclash/runtime
-python run_market.py --agent me=trader.py --agent rival=trader.py --sims 2 --output /tmp/mc/results.json
+```text
+arbitrage: +18.42 dollars/day, 629 fills, 0 errors
+maker: +12.74 dollars/day, 1008 fills, 0 errors
 ```
 
-To compare bots over many paired days with confidence intervals, or to regenerate the
-[v1 checkpoint report](marketclash/results/checkpoint.md) (about 15 minutes on 8 cores):
+A fill is an executed trade. The [standard market](codeclash/arenas/marketclash/markets/multi-s5-v2.json) has five assets and 105 background traders. Assets A and B share a hidden value and can be exchanged one for one for a fee. Programs place orders using public market data and their own account information. The simulator values remaining positions at the closing hidden values.
 
-```bash
-python codeclash/arenas/marketclash/tools/evaluate.py --days 200 \
-    --agent naive=codeclash/arenas/marketclash/baselines/naive_mm.py \
-    --agent inventory=codeclash/arenas/marketclash/baselines/inventory_mm.py
-python codeclash/arenas/marketclash/tools/checkpoint.py --days 200
+## Reproduce the study
+
+Run these commands from the repository root.
+
+| Command | What it does | Expected check |
+| --- | --- | --- |
+| `python3 reproduce/results.py` | Recomputes the main comparisons from the [recorded outcomes](reproduce/data/). | `Direct wins: 378/768` and 204 complete development histories |
+| `python3 demo.py --case` | Runs the archived [round 7](case/r07.py) and [round 8](case/r08.py) submissions separately on the same [50 held-out days](case/days.json). This takes several minutes. | Checks all 100 daily profits. The change in mean daily profit is −$140.24. |
+
+The local simulator runs the bundled Python programs in child processes. Only run code you trust. For the data definitions, statistical tests, and figure commands, see the [reproduction guide](reproduce/README.md).
+
+### Two comparisons
+
+Across 96 matched blocks, competitive development showed **no consistent advantage over independent development** at the same total model call limit. In a separate analysis of eight two-agent runs, **the gains from code revisions transferred**. Across 137 edits, daily profit rose by an average of 33.91 dollars against the latest opponent and 45.31 dollars against a fixed panel of other opponents.
+
+![Median profit differences between development methods and mean gains from individual revisions across four evaluation settings](reproduce/figures/competition.png)
+
+The left panel compares final programs from two development methods. The right panel compares successive versions of the same program. Both panels use dollars per simulated day.
+
+## Optional agent development
+
+The [competitive configuration](configs/competition.yaml) gives two agents 15 rounds each. The [independent configuration](configs/independent.yaml) gives one agent 30 rounds. Both allow up to 30 model calls per agent per round, or 900 calls in total. Each round ends with 32 simulated trading days. The model weights stay fixed.
+
+To preview both configurations without calling a model, run
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install PyYAML
+python develop.py competition
+python develop.py independent
 ```
 
-To run real models, copy `.env.example` to `.env` and add API keys (see the CodeClash documentation).
-After changing the runtime, remove the cached image with `docker rmi codeclash/marketclash`.
+**Generating new programs incurs model charges.** Use a dedicated Linux host with Git, Docker, `nsenter`, and `iptables`. The runner needs permission to manage Docker containers and their network access without interactive prompts. Install the remaining dependencies with `python -m pip install -r requirements-dev.txt`, check the provider and model in the selected YAML file, and set `OPENROUTER_API_KEY` privately in the host environment.
 
-## Repository layout
+To start one run, explicitly use `python develop.py competition --run-paid` or `python develop.py independent --run-paid`. The [tournament runner](codeclash/tournaments/pvp.py) writes records under `logs/`. Fresh model responses can vary.
 
-| Path | Content |
-|---|---|
-| `codeclash/arenas/marketclash/` | The arena: CodeClash wrapper (`marketclash.py`) and Dockerfile |
-| `codeclash/arenas/marketclash/runtime/` | Market engine, bot sandbox, runner, starter bot; becomes the agents' `/workspace` |
-| `codeclash/arenas/marketclash/baselines/` | Reference strategies and exploit probes (not visible to agents) |
-| `codeclash/arenas/marketclash/tools/` | Paired multi-day evaluation (`evaluate.py`), v1 checkpoint experiments (`checkpoint.py`), tournament log checks (`inspect_tournament.py`), progress evaluation (`progress.py`), head-to-head analysis (`matchup.py`), stylized facts and calibration (`stylized_facts.py`, `calibrate_market.py`), market facts (`market_facts.py`), market diagnostics (`diagnose_market.py`), market validation scorecards (`validate_market.py`) |
-| `marketclash/results/` | Generated evaluation reports |
-| `configs/test/marketclash.yaml` | Smoke-test tournament config |
-| `tests/arenas/test_marketclash*.py` | Unit tests for the arena and the engine |
-| `docs/reference/arenas/marketclash.md` | Arena reference page |
-| `marketclash/DEVLOG.md` | Development log: every change, its verification and open issues |
-| `marketclash/RELEASE_NOTES.md` | Release notes |
-| `marketclash/doc/` | Project proposal, feedback and meeting notes |
+## Credits
 
-Everything else is upstream CodeClash (other arenas, agents, tournaments, analysis tools).
-
-## Project documents
-
-- [Proposal](marketclash/doc/cs329z_proposal_v2.pdf): motivation, arena design, evaluation, research
-  questions and validation plan (CS329Z course project).
-- [Feedback on the proposal](marketclash/doc/proposal-feedback.md) from John Yang.
-- [Office hour notes, 2026-10-26](marketclash/doc/office-hour-2026-10-26.md): how the project direction
-  was chosen.
-- [Engine survey summary](marketclash/doc/engine-survey.md): open-source market simulators compared, and
-  why MarketClash keeps its own engine.
-- [v1 checkpoint](marketclash/doc/v1-checkpoint.md): testable criteria for "agents compete in a meaningful
-  manner".
-- [Background trader models](marketclash/doc/background-models.md): how ABIDES, PAMS and PyMarketSim build
-  their background markets.
-- [Validation review summary](marketclash/doc/validation-review.md): what we took from the reviews of how to
-  validate the market.
-- [Market validation protocol](marketclash/doc/validation-protocol.md): the tiered checks each market version
-  must pass, fixed in advance.
-
-## Relationship to CodeClash
-
-This repository started from CodeClash at commit `f0694c6`. Upstream is tracked as the `upstream` remote:
-
-```bash
-git fetch upstream && git merge upstream/main
-```
-
-MarketClash only adds files, apart from registering the arena in `codeclash/arenas/__init__.py` and
-adding its page to `mkdocs.yml`. For everything about CodeClash itself (other arenas, agents, ladders,
-the viewer), see the [CodeClash README](https://github.com/CodeClash-ai/CodeClash) and
-[docs](https://docs.codeclash.ai/).
-
-## License and citation
-
-MIT, as upstream CodeClash (see `LICENSE`). If you use this work, please also cite CodeClash:
-
-```bibtex
-@misc{yang2025codeclashbenchmarkinggoalorientedsoftware,
-    title={CodeClash: Benchmarking Goal-Oriented Software Engineering},
-    author={John Yang and Kilian Lieret and Joyce Yang and Carlos E. Jimenez and Ofir Press and Ludwig Schmidt and Diyi Yang},
-    year={2025},
-    eprint={2511.00839},
-    archivePrefix={arXiv},
-    primaryClass={cs.SE},
-    url={https://arxiv.org/abs/2511.00839},
-}
-```
+MarketClash was developed by Xinyu Guan for Stanford CS 329Z. This repository includes the parts of CodeClash used by the [market arena](codeclash/arenas/marketclash/), [agent workflow](codeclash/agents/), and [match runner](codeclash/arenas/marketclash/public/). See the [MIT license](LICENSE).
